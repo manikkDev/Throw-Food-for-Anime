@@ -730,6 +730,33 @@
    ],
    "children": [
     {
+     "type": "icon",
+     "icon": "FxGlow",
+     "name": "TapGlow",
+     "size": [
+      1.25,
+      0,
+      1.25,
+      0
+     ],
+     "pos": [
+      0.5,
+      0,
+      0.5,
+      0
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 0,
+     "tint": "#7CFF9E",
+     "overhang": true,
+     "centre": false,
+     "visible": false,
+     "mockHide": true
+    },
+    {
      "type": "frame",
      "name": "TapFace",
      "colour": "#FFC831",

@@ -3,7 +3,9 @@
 -- able to see below the characters that we get, equip and unequip them properly", a way to keep a
 -- catch instead of placing it, and "a simple one" like the reference's hotbar).
 --
---   HeroBar      five square tiles and two page buttons: every hero the player owns, the ones in
+--   HeroBar      five square tiles and two page buttons: every hero the player CAUGHT WITH A THROW
+--                (owner, 2026-11-28: "only keep those which i obtain from the throwing, not all":
+--                summons, store, gifts and test grants stay on the Squad page), the ones in
 --                the BACKPACK first (they are the ones waiting for a place), then the placed ones,
 --                best earners first. A tile shows the hero, what it earns a second, its key (1 to
 --                5) and where it is: a green tick on the base, the backpack in the backpack. A tap
@@ -88,8 +90,10 @@ function HeroBarController:_render()
 	local order: { string } = {}
 	local worth: { [string]: number } = {}
 	for uid, hero in state.heroes do
-		table.insert(order, uid)
-		worth[uid] = earn(hero)
+		if hero.src == "throw" then
+			table.insert(order, uid)
+			worth[uid] = earn(hero)
+		end
 	end
 	table.sort(order, function(a: string, b: string): boolean
 		local ha, hb = state.heroes[a], state.heroes[b]

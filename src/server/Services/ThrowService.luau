@@ -224,7 +224,7 @@ function ThrowService:_handle(
 	end
 	local arriveIn = flight + LAND_PAUSE + reveal + DASH_SECONDS
 
-	local grant = self._squad:Grant(player, roll.id, roll.mutation, roll.size, arriveIn)
+	local grant = self._squad:Grant(player, roll.id, roll.mutation, roll.size, arriveIn, "throw")
 	if not grant then
 		return
 	end

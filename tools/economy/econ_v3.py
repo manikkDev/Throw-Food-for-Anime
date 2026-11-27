@@ -51,7 +51,7 @@ GEAR_LEVEL_TIME = (0.20, 0.35, 0.45)  # share of the zone's training a player do
 GEAR_SHARE = (0.015, 0.045, 0.10)
 
 TAP_BONUS = 1.5  # design average: about 60% of training played (x1.85), 40% left running (x1.0)
-TAP_AFK, TAP_TYPICAL, TAP_PERFECT = 1.0, 1.85, 2.3
+TAP_AFK, TAP_TYPICAL, TAP_PERFECT = 1.0, 2.05, 2.44  # Beat.rate at FocusFull 20 (owner 2026-11-28: half the taps)
 SHARE_SLOT, SHARE_REBIRTH = 0.30, 0.22
 
 # id, name, flavour: three per zone in the order Snack, Meal, Signature. Names are dishes, never
@@ -411,8 +411,8 @@ GROUND_FEEL = {
 GEAR_MODELS = ["Wooden Post", "Banded Post", "Iron Post", "Mountain Falls", "Shrine Falls", "Dragon Falls",
                "Granite Boulder", "Obsidian Boulder", "Magma Boulder", "Storm Peak", "Thunder Peak", "Heaven's Peak",
                "Gravity Room", "Gravity Core", "Singularity", "Spirit Orb", "Sun Orb", "Star Orb", "Galaxy Orb"]
-BEAT = {"PerfectBonus": 1.0, "GoodBonus": 0.5, "FocusPerfect": 2, "FocusGood": 1, "FocusFull": 40,
-        "AwakeningSeconds": 8, "AwakeningMult": 1.5, "PerfectWindow": 0.12, "GoodWindow": 0.3,
+BEAT = {"PerfectBonus": 1.0, "GoodBonus": 0.5, "FocusPerfect": 2, "FocusGood": 1, "FocusFull": 20,
+        "AwakeningSeconds": 8, "AwakeningMult": 1.5, "PerfectWindow": 0.16, "GoodWindow": 0.32,
         "MinTapGap": 0.1}
 
 

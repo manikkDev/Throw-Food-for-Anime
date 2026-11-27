@@ -3106,6 +3106,61 @@
       0.5
      ],
      "z": 3
+    },
+    {
+     "type": "frame",
+     "name": "TimerBar",
+     "colour": [
+      "#0B0D29",
+      "#0B0D29"
+     ],
+     "alpha": 0.25,
+     "corner": 3,
+     "outline": false,
+     "size": [
+      1,
+      -40,
+      0,
+      6
+     ],
+     "pos": [
+      0.5,
+      0,
+      1,
+      -5
+     ],
+     "anchor": [
+      0.5,
+      1
+     ],
+     "z": 7,
+     "overhang": true,
+     "children": [
+      {
+       "type": "frame",
+       "name": "Fill",
+       "colour": [
+        "#FFD66D",
+        "#FFC93C"
+       ],
+       "corner": 3,
+       "outline": false,
+       "size": [
+        1,
+        0,
+        1,
+        0
+       ],
+       "pos": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [],
+       "overhang": true
+      }
+     ]
     }
    ],
    "strokePx": 3
@@ -4676,9 +4731,9 @@
    "name": "ThrowButton",
    "size": [
     0,
-    210,
+    176,
     0,
-    68
+    56
    ],
    "children": [
     {
@@ -4687,9 +4742,9 @@
      "name": "Icon",
      "size": [
       0,
-      39,
+      32,
       0,
-      39
+      32
      ]
     },
     {
@@ -4697,30 +4752,30 @@
      "text": "THROW",
      "size": [
       0,
-      103,
+      91,
       0,
-      47
+      38
      ],
      "textColour": "onDark",
      "align": "center",
-     "textScale": 0.6383,
-     "textStroke": 3,
+     "textScale": 0.6842,
+     "textStroke": 2.5,
      "name": "Label",
      "font": "display",
-     "maxText": 30,
+     "maxText": 26,
      "autoX": true,
-     "capW": 139
+     "capW": 114
     }
    ],
    "layout": {
     "type": "list",
     "dir": "x",
-    "gap": 10,
+    "gap": 8,
     "align": "center"
    },
-   "sizeClass": "L",
-   "depth": 5,
-   "corner": 23,
+   "sizeClass": "M",
+   "depth": 4,
+   "corner": 19,
    "pos": [
     0.5,
     0,
@@ -4755,7 +4810,7 @@
     ]
    ],
    "attrs": {
-    "PressLip": 5,
+    "PressLip": 4,
     "AutoShine": true
    },
    "stroke": 3,
@@ -4766,9 +4821,9 @@
    "name": "StoreButton",
    "size": [
     0,
-    332,
+    281,
     0,
-    68
+    56
    ],
    "children": [
     {
@@ -4777,9 +4832,9 @@
      "name": "Icon",
      "size": [
       0,
-      39,
+      32,
       0,
-      39
+      32
      ]
     },
     {
@@ -4787,30 +4842,30 @@
      "text": "PUT IN BACKPACK",
      "size": [
       0,
-      239,
+      205,
       0,
-      47
+      38
      ],
      "textColour": "onDark",
      "align": "center",
-     "textScale": 0.6383,
-     "textStroke": 3,
+     "textScale": 0.6842,
+     "textStroke": 2.5,
      "name": "Label",
      "font": "display",
-     "maxText": 30,
+     "maxText": 26,
      "autoX": true,
-     "capW": 261
+     "capW": 219
     }
    ],
    "layout": {
     "type": "list",
     "dir": "x",
-    "gap": 10,
+    "gap": 8,
     "align": "center"
    },
-   "sizeClass": "L",
-   "depth": 5,
-   "corner": 23,
+   "sizeClass": "M",
+   "depth": 4,
+   "corner": 19,
    "pos": [
     0.5,
     0,
@@ -4845,7 +4900,7 @@
     ]
    ],
    "attrs": {
-    "PressLip": 5
+    "PressLip": 4
    },
    "visible": false,
    "mockHide": true,

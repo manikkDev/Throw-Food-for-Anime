@@ -2682,6 +2682,98 @@
    ],
    "stroke": 3,
    "bevel": "#8D96F0"
+  },
+  {
+   "type": "button",
+   "name": "AutoStop",
+   "size": [
+    0,
+    208,
+    0,
+    56
+   ],
+   "children": [
+    {
+     "type": "icon",
+     "icon": "IconAuto",
+     "name": "Icon",
+     "size": [
+      0,
+      32,
+      0,
+      32
+     ]
+    },
+    {
+     "type": "label",
+     "text": "STOP AUTO",
+     "size": [
+      0,
+      132,
+      0,
+      38
+     ],
+     "textColour": "onDark",
+     "align": "center",
+     "textScale": 0.6842,
+     "textStroke": 2.5,
+     "name": "Label",
+     "font": "display",
+     "maxText": 26,
+     "autoX": true,
+     "capW": 146
+    }
+   ],
+   "layout": {
+    "type": "list",
+    "dir": "x",
+    "gap": 8,
+    "align": "center"
+   },
+   "sizeClass": "M",
+   "depth": 4,
+   "corner": 19,
+   "pos": [
+    1,
+    -24,
+    1,
+    -24
+   ],
+   "anchor": [
+    1,
+    1
+   ],
+   "z": 9,
+   "selfFace": true,
+   "colour": "#FF6A6F",
+   "paintable": true,
+   "gloss": true,
+   "stops": [
+    [
+     0.0,
+     "#FF6A6F"
+    ],
+    [
+     0.49,
+     "#FF6A6F"
+    ],
+    [
+     0.5,
+     "#DB5B5F"
+    ],
+    [
+     1.0,
+     "#BD4E52"
+    ]
+   ],
+   "attrs": {
+    "PressLip": 4,
+    "AutoShine": true
+   },
+   "visible": false,
+   "mockHide": true,
+   "stroke": 3,
+   "keyline": "#0B0D2B"
   }
  ],
  "displayOrder": 15

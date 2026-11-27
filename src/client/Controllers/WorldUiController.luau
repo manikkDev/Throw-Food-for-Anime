@@ -47,6 +47,12 @@ local BOARDS: { [string]: { anchor: string, title: string, colour: string, icon:
 			sub = "Rarest hero caught",
 		},
 	}
+-- the slot sign's pill: what it says decides its colour
+local PILL_GREEN = Color3.fromHex("1FB46A")
+local PILL_RED = Color3.fromHex("D93A48")
+local PILL_GREY = Color3.fromHex("5B6390")
+local PILL_GOLD = Color3.fromHex("F5A524")
+
 local SIGN_FACES = { Enum.NormalId.Front, Enum.NormalId.Back }
 
 type Mount = { part: BasePart, guis: { SurfaceGui } }
@@ -152,16 +158,33 @@ function WorldUiController:_paintSign()
 		state.bestZone or 1,
 		state.rebirth or 0
 	)
+	-- UI v5.8: the slots open out of the most, a bar of them, and one pill that says what to do
+	local most = Config.Plot.MaxSlots + bonus
 	for _, gui in made.guis do
 		Screens.label(gui, "FromTo").Text = if not cost
 			then `ALL {state.slots} SLOTS OPEN`
-			elseif lock and lock.zone then `REACH {Config.Zones[lock.zone].Name:upper()}`
 			else `SLOT {state.slots} -> {state.slots + 1}`
 		Screens.label(gui, "Price").Text = if cost then Format.short(cost) else "MAX"
-		Screens.label(gui, "BuyPrompt").Text = if not cost
-			then ""
-			elseif state.yen >= cost then "Buy this slot here!"
-			else "Not enough yen"
+		Screens.label(gui, "SlotsText").Text = `{state.slots} / {most} SLOTS`
+		Screens.fill(
+			Screens.frame(Screens.frame(gui, "SlotsBar"), "Fill"),
+			state.slots / math.max(1, most)
+		)
+		local pill = Screens.frame(gui, "BuyPill")
+		local prompt = Screens.label(gui, "BuyPrompt")
+		if not cost then
+			prompt.Text = "MAX SLOTS"
+			Screens.tint(pill, PILL_GOLD)
+		elseif lock and lock.zone then
+			prompt.Text = `REACH {Config.Zones[lock.zone].Name:upper()}`
+			Screens.tint(pill, PILL_GREY)
+		elseif state.yen >= cost then
+			prompt.Text = "PRESS E TO BUY"
+			Screens.tint(pill, PILL_GREEN)
+		else
+			prompt.Text = `NEED {Format.short(cost - state.yen)} MORE`
+			Screens.tint(pill, PILL_RED)
+		end
 	end
 end
 

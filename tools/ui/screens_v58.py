@@ -1,0 +1,261 @@
+"""UI v5.8 (owner's third review, 2026-11-28), on top of screens_v56. What the owner named:
+
+  HUD          ThrowButton  a little smaller (M, not L). StoreButton the same.
+               Announcement a draining TimerBar along its bottom edge (the reference's "NEW EQUIPMENT!" card):
+                            HudController runs its Fill from full to empty over the banner's time.
+  ToastTemplate             the same TimerBar under every toast.
+  HudFx        AutoStop     "STOP AUTO" bottom right, shown while Auto Throw runs, also over the throw's
+                            cinematic and the reveal: the AUTO toggle on the meter is only up for a moment
+                            between auto throws, so it could not be switched off.
+  TrainingBar  TapGlow      a soft glow behind the TAP button, shown (pulsing) while the button is green.
+  Rebirth      YOU KEEP is four icon tiles (heroes, gear, foods, plot slots) with a green tick each; YOU LOSE
+               two wide tiles (yen, power) that show what the player has now going to 0, with a red cross.
+  FoodShop     a CATEGORY RAIL on the left (ALL, SNACKS, MEALS, SIGNATURES, OWNED, each with how many are
+               owned) and the AUTO PICK switch under it; the cards scroll on the right.
+  SlotSign     sized to the sign's own face (the old 600 x 300 canvas was stretched over a tall face):
+               PLOT SLOTS ribbon, SLOT n -> n+1, a bar of slots open out of the most, the price, and a pill
+               that says BUY THIS SLOT (green) / NEED x MORE (red) / REACH <zone>.
+"""
+
+from __future__ import annotations
+
+import mangapop as mp
+import mp4
+import screens_v4 as v4
+import screens_v42 as v42
+import screens_v43 as v43
+import screens_v44 as v44
+import screens_v56 as v56
+from mp4 import T, measure
+from screens import page
+from screens_v4 import WHITE, frame, ico, row
+
+CX, CY = v56.CX, v56.CY
+
+
+# =================================================================== a draining timer bar
+
+def timer_bar(w=None, h=6, pos=None, anchor=None, colour="#FFC93C", **kw):
+    """A thin dark track with a gold Fill the client runs from full to empty."""
+    fill = {"type": "frame", "name": "Fill", "colour": [mp4.light(colour, 0.25), colour], "corner": h // 2,
+            "outline": False, "size": [1, 0, 1, 0], "pos": [0, 0, 0, 0], "children": [], "overhang": True}
+    return {"type": "frame", "name": "TimerBar", "colour": ["#0B0D29", "#0B0D29"], "alpha": 0.25,
+            "corner": h // 2, "outline": False,
+            "size": [0, w, 0, h] if w else [1, -40, 0, h], "pos": pos or [0.5, 0, 1, -6],
+            "anchor": anchor or [0.5, 1], "z": 7, "overhang": True, "children": [fill], **kw}
+
+
+# =================================================================== HUD
+
+def hud():
+    spec = v56.hud()
+    root = {"children": spec["children"]}
+    over = -(v56.TILE + 12 + 16)
+    for name, colour, icon, text, minw in (("ThrowButton", "coral", "IconThrow", "THROW", 176),
+                                           ("StoreButton", "info", "IconBench", "PUT IN BACKPACK", None)):
+        old = v4.find(root, name)
+        new = mp4.vbtn(name, colour, "M", icon=icon, text=text, minw=minw, pos=[0.5, 0, 1, over],
+                       anchor=[0.5, 1], z=3)
+        for key in ("visible", "mockHide"):
+            if key in old:
+                new[key] = old[key]
+        old.clear()
+        old.update(new)
+    banner = v4.find(root, "Announcement")
+    banner["children"].append(timer_bar(pos=[0.5, 0, 1, -5]))
+    return spec
+
+
+def toast_template(name="ToastTemplate", text=None, kind="info"):
+    node = v44.toast_template(name, text, kind)
+    face = node["children"][0]
+    bar = timer_bar(h=4, pos=[0, 18, 1, 0], anchor=[0, 1])
+    bar["size"] = [1, -36, 0, 4]
+    node["children"].append(bar)
+    assert face["name"] == "Face"
+    return node
+
+
+# =================================================================== HudFx: STOP AUTO
+
+def hud_fx():
+    spec = next(fn for fn in v56.SCREENS if getattr(fn, "__name__", "") == "hud_fx")()
+    stop = {**mp4.vbtn("AutoStop", "coral", "M", icon="IconAuto", text="STOP AUTO", pos=[1, -24, 1, -24],
+                       anchor=[1, 1], z=9), "visible": False, "mockHide": True}
+    spec["children"].append(stop)
+    return spec
+
+
+# =================================================================== TrainingBar: the glow
+
+def training():
+    spec = v56.training()
+    ring = v4.find({"children": spec["children"]}, "TimingRing")
+    glow = v42.fx("FxGlow", 100, "TapGlow", tint="#7CFF9E", alpha=0.0, pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5],
+                  z=0)
+    glow.update({"size": [1.25, 0, 1.25, 0], "visible": False, "mockHide": True})
+    ring["children"].insert(0, glow)
+    return spec
+
+
+# =================================================================== Rebirth: keep / lose tiles
+
+def rebirth():
+    spec = v56.rebirth()
+    root = {"children": spec["children"]}
+    w, h = v44.KEEP_W, v44.R2_H
+    y0 = 54
+    th = h - y0 - 10
+
+    def badge(good):
+        return {"type": "frame", "name": "Badge", "colour": ["#7BF0A8", "#1FB866"] if good else ["#FF8A8A", "#D93A48"],
+                "keyline": mp4.INK, "corner": 1, "size": [0, 22, 0, 22], "pos": [1, 6, 0, -6], "anchor": [1, 0],
+                "z": 6, "overhang": True, "noBevel": True,
+                "children": [{**ico("IconTick" if good else "IconClose", 13, pos=[0.5, 0, 0.5, 0],
+                                    anchor=[0.5, 0.5]), "z": 7}]}
+
+    def keep_tile(i, icon, caption, n):
+        tw = (w - 2 * 12 - (n - 1) * 8) // n
+        assert measure(caption, 15) + 8 <= tw, (caption, tw)
+        return {"type": "frame", "name": f"Item{i}", "colour": ["#2F8F5B", "#1C5E3B"], "keyline": "#9BF5C0",
+                "corner": 14, "size": [0, tw, 0, th], "pos": [0, 12 + (i - 1) * (tw + 8), 0, 0], "z": 3,
+                "children": [
+                    {**ico(icon, 38, name="ItemIcon", pos=[0.5, 0, 0, 6], anchor=[0.5, 0]), "z": 4},
+                    {**T("Text", caption, tw - 6, 15, font="display", pos=[0.5, 0, 1, -4], anchor=[0.5, 1]),
+                     "z": 4},
+                    badge(True)]}
+
+    def lose_tile(i, icon, caption, value_name, n):
+        tw = (w - 2 * 12 - (n - 1) * 10) // n
+        return {"type": "frame", "name": f"Item{i}", "colour": ["#8E2A36", "#5C1622"], "keyline": "#FFB1B1",
+                "corner": 14, "size": [0, tw, 0, th], "pos": [0, 12 + (i - 1) * (tw + 10), 0, 0], "z": 3,
+                "children": [
+                    {**ico(icon, 40, name="ItemIcon", pos=[0, 10, 0.5, 0], anchor=[0, 0.5]), "z": 4},
+                    {**T("Text", caption, tw - 64, 15, font="display", colour="soft", align="left",
+                         pos=[0, 58, 0, 8]), "z": 4},
+                    {**T(value_name, None, tw - 64, 22, font="display", align="left",
+                         samples=["999.99Qi -> 0", "4.45M -> 0"], pos=[0, 58, 1, -8], anchor=[0, 1]), "z": 4},
+                    badge(False)]}
+
+    for name, items in (("Keeps", None), ("Resets", None)):
+        card = v4.find(root, name)
+        lst = next(k for k in card["children"] if k.get("name") == "List")
+        card["children"].remove(lst)
+    keeps = v4.find(root, "Keeps")
+    keeps["children"].append(frame("List", w, th, [
+        keep_tile(1, "IconSquadBig", "HEROES", 4), keep_tile(2, "IconTrainBig", "GEAR", 4),
+        keep_tile(3, "IconShopBig", "FOODS", 4), keep_tile(4, "IconPlaceBig", "SLOTS", 4),
+    ], pos=[0, 0, 0, y0]))
+    resets = v4.find(root, "Resets")
+    resets["children"].append(frame("List", w, th, [
+        lose_tile(1, "IconYenBig", "YEN", "LoseYen", 2), lose_tile(2, "IconPowerBig", "POWER", "LosePower", 2),
+    ], pos=[0, 0, 0, y0]))
+    return spec
+
+
+# =================================================================== FoodShop: categories
+
+RAIL_W = 196
+TAB_H = 56
+SHOP_W = 1040
+CARD_H = v4.FOOD_CARD_H
+CATEGORIES = [("All", "ALL", "IconShop"), ("Snack", "SNACKS", "IconShop"), ("Meal", "MEALS", "IconShop"),
+              ("Signature", "SIGNATURES", "IconShop"), ("Owned", "OWNED", "IconTick")]
+
+
+def cat_tab(key, label, icon, on):
+    colour = ["#4C8DFF", "#2459D8"] if on else ["#343B8F", "#20255E"]
+    node = {"type": "button", "name": f"Cat{key}", "colour": colour, "size": [0, RAIL_W, 0, TAB_H], "corner": 16,
+            "depth": 3, "sizeClass": "M", "centre": False, "children": [
+                {**ico(icon, 34, name="CatIcon", pos=[0, 12, 0.5, -1], anchor=[0, 0.5]), "z": 3},
+                {**frame("CatText", RAIL_W - 76, 42, [
+                    T("CatName", label, RAIL_W - 76, 18, font="display", align="left"),
+                    T("CatCount", None, RAIL_W - 76, 14, font="display", align="left", colour="soft",
+                      samples=["17 / 17 OWNED", "0 / 51 OWNED"])], layout=v4.col(0, "start"),
+                         pos=[0, 56, 0.5, -1], anchor=[0, 0.5]), "z": 3},
+            ]}
+    mp4.mp3.gloss(node, colour[1])
+    node["attrs"] = {**node.get("attrs", {}), "PressLip": 3}
+    return node
+
+
+def food_shop():
+    body_h = CARD_H + 60
+    gap = 8
+    tabs = [cat_tab(k, lab, icon, k == "All") for k, lab, icon in CATEGORIES]
+    tabs_h = len(tabs) * TAB_H + (len(tabs) - 1) * gap
+    rail = frame("CategoryRail", RAIL_W, tabs_h, tabs, layout=v4.col(gap, "start"), pos=[0, 0, 0, 0])
+    auto_h = body_h - tabs_h - 14
+    auto_btn = mp4.vbtn("AutoPick", "confirm", "S", icon="IconAuto", samples=["AUTO: ON", "AUTO: OFF"],
+                        text_name="AutoText", w=RAIL_W - 20, pos=[0.5, 0, 1, -7], anchor=[0.5, 1], z=3)
+    auto = {"type": "panel", "name": "AutoCard", "colour": "panelHi", "keyline": mp4.PANEL_EDGE, "depth": 0,
+            "corner": 16, "size": [0, RAIL_W, 0, auto_h], "pos": [0, 0, 1, 0], "anchor": [0, 1], "children": [
+                {**T("AutoTitle", "AUTO PICK", RAIL_W - 20, 18, font="display", pos=[0.5, 0, 0, 6],
+                     anchor=[0.5, 0]), "z": 3},
+                {**T("AutoHint", "Best food for your aim", RAIL_W - 24, 14,
+                     colour="soft", pos=[0.5, 0, 0, 29], anchor=[0.5, 0]), "z": 3},
+                auto_btn]}
+    assert auto_h >= 34 + 18 + 4 + mp4.SIZE_H["S"] + 10, auto_h
+    cards_w = SHOP_W - RAIL_W - 14
+    cards = [mp.sample(v4.food_card_template(food=v4.FOODS[0], state="equipped"), 1),
+             mp.sample(v4.food_card_template(food=v4.FOODS[1], state="equip"), 2),
+             mp.sample(v4.food_card_template(food=v4.FOODS[2], state="afford", nxt=True), 3),
+             mp.sample(v4.food_card_template(food=v4.FOODS[3], state="locked", dim=True), 4)]
+    scroller = {"type": "frame", "name": "FoodScroller", "transparent": True, "cls": "ScrollingFrame", "scroll": "X",
+                "scrollXok": True, "size": [0, cards_w, 0, body_h], "padding": 14, "layout": row(14, "start"),
+                "props": {"ScrollBarThickness": 8, "HorizontalScrollBarInset": "ScrollBar"},
+                "attrs": {"WheelScrollsX": True}, "pos": [1, 0, 0, 0], "anchor": [1, 0], "children": cards}
+    # the old flavour filter row: kept (hidden) so nothing that looks for it breaks
+    filt = {**frame("FlavourFilter", 10, 10, [v4.vbtn(f"Filter{n}", "panelHi", "S", text=n.upper())
+                                              for n in ("All", "Savory", "Sweet", "Spicy", "Seafood")],
+                    layout=row(4, "start"), pos=[0, 0, 0, 0]), "visible": False, "mockHide": True}
+    side = frame("Side", RAIL_W, body_h, [rail, auto], pos=[0, 0, 0, 0])
+    return page("FoodShop", mp4.window("FOOD SHOP", SHOP_W, body_h, [side, scroller, filt], colour="orange",
+                                       icon="IconShopBig"))
+
+
+# =================================================================== SlotSign: fitted to the sign's face
+
+def slot_sign():
+    # the anchor's face is 7.36 x 9.64 studs (100 px a stud); the sign's cream board is 6.24 x 4 of it, from
+    # 2.04 studs under the top: the card covers the board and a little more
+    cw, ch = 736, 964
+    w, hgt, top = 660, 440, 184
+    ribbon = {"type": "frame", "name": "SignHeader", "colour": ["#6EE68E", "#1FB46A"], "corner": 22,
+              "keyline": mp4.INK, "size": [0, w - 40, 0, 84], "pos": [0.5, 0, 0, 14], "anchor": [0.5, 0],
+              "pattern": {"name": "stripes", "colour": "#FFFFFF", "opacity": 0.14, "tile": 96}, "children": [
+                  mp4.sheen(corner=22, opacity=0.25, z=1),
+                  {**ico("IconPlaceBig", 58, name="HeaderIcon", pos=[0, 18, 0.5, 0], anchor=[0, 0.5]), "z": 2},
+                  {**T("FromTo", None, w - 40 - 110, 50, font="display",
+                       samples=["SLOT 23 -> 24", "REACH DEMON SLAYER CORPS", "ALL 24 SLOTS OPEN"],
+                       pos=[0, 96, 0.5, 0], anchor=[0, 0.5]), "z": 2}]}
+    bar = mp4.track("SlotsBar", w - 80, 44, 0.42, "#38BDF8", text_name="SlotsText",
+                    samples=["24 / 26 SLOTS", "10 / 24 SLOTS"], px=28, pos=[0.5, 0, 0, 116], anchor=[0.5, 0])
+    price = frame("PriceRow", w - 40, 96, [ico("IconYenBig", 80), mp4.auto_label("Price", [v4.LONG_NUM, "1.5K"], 70,
+                                                                                colour="yen")],
+                  layout=row(16, "center"), pos=[0.5, 0, 0, 190], anchor=[0.5, 0])
+    pill = {"type": "panel", "name": "BuyPill", "colour": ["#4BE08A", "#14935A"], "paintable": True,
+            "keyline": mp4.INK, "depth": 0, "corner": 30, "size": [0, w - 80, 0, 72], "pos": [0.5, 0, 1, -18],
+            "anchor": [0.5, 1], "children": [
+                mp4.sheen(corner=30, opacity=0.25),
+                {**T("BuyPrompt", None, w - 120, 36, font="display",
+                     samples=["PRESS E TO BUY", "NEED 999.99Qi MORE", "MAX SLOTS"],
+                     pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 3}]}
+    sign = {"type": "panel", "name": "Sign", "colour": ["#2C3280", "#161944"], "keyline": mp4.INK, "depth": 0,
+            "stroke": 6, "corner": 34, "size": [0, w, 0, hgt], "pos": [0.5, 0, 0, top], "anchor": [0.5, 0],
+            "pattern": {"name": "dots", "colour": "#FFFFFF", "opacity": 0.06, "tile": 28},
+            "children": [ribbon, bar, price, pill]}
+    return {"name": "SlotSign", "theme": "theme.json", "resolution": [cw, ch], "kind": "world",
+            "rootClass": "SurfaceGui", "children": [sign],
+            "rootProps": {"SizingMode": "FixedSize", "CanvasSize": {"Vector2": [cw, ch]}, "Face": "Front",
+                          "LightInfluence": 0, "AlwaysOnTop": False}}
+
+
+# =================================================================== the set
+
+_REPLACE = {"hud": hud, "hud_fx": hud_fx, "training": training, "rebirth": rebirth, "food_shop": food_shop,
+            "slot_sign": slot_sign}
+SCREENS = [_REPLACE.get(getattr(fn, "__name__", ""), fn) for fn in v56.SCREENS]
+TEMPLATES = [((toast_template if getattr(f, "__name__", "") == "toast_template" else f), o)
+             for f, o in v56.TEMPLATES]
+_ = (WHITE, v43, page)

@@ -2201,6 +2201,58 @@
      },
      "children": [
       {
+       "className": "ImageLabel",
+       "name": "TapGlow",
+       "properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1.25,
+           0
+          ],
+          [
+           1.25,
+           0
+          ]
+         ]
+        },
+        "Position": {
+         "UDim2": [
+          [
+           0.5,
+           0
+          ],
+          [
+           0.5,
+           0
+          ]
+         ]
+        },
+        "AnchorPoint": {
+         "Vector2": [
+          0.5,
+          0.5
+         ]
+        },
+        "ZIndex": 0,
+        "Visible": false,
+        "BackgroundTransparency": 1,
+        "ScaleType": "Fit",
+        "ImageColor3": {
+         "Color3": [
+          0.4863,
+          1.0,
+          0.6196
+         ]
+        }
+       },
+       "attributes": {
+        "PendingIcon": "FxGlow",
+        "IconName": "FxGlow",
+        "IconKey": "FxGlow"
+       }
+      },
+      {
        "className": "Frame",
        "name": "TapFace",
        "properties": {

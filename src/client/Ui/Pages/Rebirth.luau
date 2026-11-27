@@ -15,31 +15,19 @@ local Types = require(script.Parent.Types)
 
 local Rebirth = { name = "Rebirth" } :: Types.Page
 
--- the two lists, written over the tree's (which still names the old wipe)
-local KEEPS = { "Your heroes", "Gear and foods", "Plot slots", "Hero Index" }
-local LOSES = { "Yen", "Power" }
+-- UI v5.8: YOU KEEP is four icon tiles (heroes, gear, foods, plot slots: their captions ship in the
+-- tree); YOU LOSE two tiles that show the yen and the power the player has now, which go to 0
 
 local ctx: Types.Ctx
 local gui: ScreenGui
-
-local function writeList(panel: string, lines: { string })
-	local list = Screens.frame(Screens.frame(gui, panel), "List")
-	for i = 1, 4 do
-		local item = list:FindFirstChild("Item" .. i)
-		if item and item:IsA("GuiObject") then
-			item.Visible = lines[i] ~= nil
-			if lines[i] then
-				Screens.label(item, "Text").Text = lines[i]
-			end
-		end
-	end
-end
 
 local function percent(fraction: number): number
 	return math.floor(fraction * 100 + 0.5)
 end
 
 function Rebirth.render(state: any)
+	Screens.label(gui, "LoseYen").Text = `-{Format.short(state.yen)}`
+	Screens.label(gui, "LosePower").Text = `-{Format.short(state.power)}`
 	local tier = Progress.nextRebirth(Config, state.rebirth)
 	local powerBar = Screens.frame(gui, "PowerBar")
 	local yenBar = Screens.frame(gui, "YenBar")
@@ -105,8 +93,27 @@ Rebirth.tick = Rebirth.render
 function Rebirth.init(context: Types.Ctx)
 	ctx = context
 	gui = Screens.get("Rebirth")
-	writeList("Keeps", KEEPS)
-	writeList("Resets", LOSES)
+	-- the tiles take their card's colour: green for what is kept, red for what goes
+	for panel, color in { Keeps = Color3.fromHex("1F8A55"), Resets = Color3.fromHex("A8303F") } do
+		for _, item in Screens.frame(Screens.frame(gui, panel), "List"):GetChildren() do
+			if item:IsA("GuiObject") and item.Name:match("^Item%d") then
+				-- (the tile's colour is its gradient: the face under it goes white)
+				item.BackgroundColor3 = Color3.new(1, 1, 1)
+				item.BackgroundTransparency = 0
+				local gradient = item:FindFirstChildOfClass("UIGradient")
+				if gradient then
+					gradient.Color = ColorSequence.new(
+						color:Lerp(Color3.new(1, 1, 1), 0.12),
+						color:Lerp(Color3.new(), 0.25)
+					)
+				end
+				local stroke = item:FindFirstChildOfClass("UIStroke")
+				if stroke then
+					stroke.Color = color:Lerp(Color3.new(1, 1, 1), 0.55)
+				end
+			end
+		end
+	end
 	Screens.button(gui, "ConfirmButton").Activated:Connect(function()
 		ctx.fire("ProgressAction", "rebirth")
 	end)

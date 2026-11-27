@@ -1,5 +1,8 @@
 --!strict
--- FoodShop - the foods, in ONE row that scrolls sideways (touch drag, or the
+-- FoodShop - (UI v5.8, owner 2026-11-28: "proper categories") a CATEGORY RAIL on the left: ALL,
+-- SNACKS, MEALS, SIGNATURES, OWNED, each with how many of its foods the player owns, and under it the
+-- AUTO PICK switch (on: every throw takes the best owned food for the aimed world; off: the food in use
+-- now stays pinned). The cards of the chosen category are in ONE row that scrolls sideways (touch drag, or the
 -- mouse wheel: Screens reads the row's WheelScrollsX attribute): buy with
 -- Yen, pin, and how many heroes not yet caught love each dish. Cards are built
 -- once and updated in place; opening the page brings the NEXT food into view.
@@ -31,8 +34,10 @@ local Viewports = require(script.Parent.Parent.Viewports)
 local Types = require(script.Parent.Types)
 
 local MAPS = Lookup.of(Config)
--- the four flavour filters of the old shop are hidden (flavours are gone): only All is left
-local FILTERS = { "All", "Savory", "Sweet", "Spicy", "Seafood" }
+-- the categories: a food's Role, plus All and Owned; the rail's icon is that role's first dish
+local CATEGORIES = { "All", "Snack", "Meal", "Signature", "Owned" }
+local CATEGORY_ICON: { [string]: string } =
+	{ Snack = "onigiri", Meal = "tricolor_dango", Signature = "legend_ramen" }
 
 local FoodShop = { name = "FoodShop" } :: Types.Page
 
@@ -41,6 +46,7 @@ local scroller: ScrollingFrame
 local cards: Screens.RowSet
 local filterButtons: { [string]: GuiButton } = {}
 local filter = "All"
+local autoButton: GuiButton
 local keys: { string } = {}
 local keyline: Color3? = nil -- the card border as the tree ships it
 local nextId: string? = nil -- the first food the player does not own
@@ -77,9 +83,26 @@ function FoodShop.render(state: any)
 			break
 		end
 	end
+	-- the rail: the chosen category lit, each with its owned count
 	for name, button in filterButtons do
-		Screens.setButtonState(button, if name == filter then "neutral" else "idle")
+		Screens.setButtonState(button, if name == filter then "neutral" else "panel")
+		local owned, total = 0, 0
+		for _, food in Config.Foods do
+			if name == "All" or name == "Owned" or food.Role == name then
+				total += 1
+				if state.foods[food.Id] then
+					owned += 1
+				end
+			end
+		end
+		Screens.label(button, "CatCount").Text = if name == "Owned"
+			then `{owned} FOOD{if owned == 1 then "" else "S"}`
+			else `{owned} / {total} OWNED`
 	end
+	-- AUTO PICK: on unless the player pinned a food
+	local auto = state.autoFood ~= false
+	Screens.setButtonState(autoButton, if auto then "afford" else "panel")
+	Screens.label(autoButton, "AutoText").Text = if auto then "AUTO: ON" else "AUTO: OFF"
 
 	local pastNext = false
 	Screens.syncRows(cards, keys, function(card: GuiObject, foodId: string, _, isNew: boolean)
@@ -102,8 +125,11 @@ function FoodShop.render(state: any)
 				press(foodId)
 			end)
 		end
-		-- the worlds reached, and the next one as a teaser
-		card.Visible = food.Zone <= best + 1
+		-- the worlds reached, and the next one as a teaser; only the chosen category
+		local inCategory = filter == "All"
+			or (filter == "Owned" and state.foods[foodId] == true)
+			or food.Role == filter
+		card.Visible = food.Zone <= best + 1 and inCategory
 		-- its luck where the next throw goes: half past its own world
 		local stale = Foods.isStale(food, target)
 		Screens.label(card, "LuckText").Text = "LUCK "
@@ -199,19 +225,19 @@ function FoodShop.init(context: Types.Ctx)
 	for _, food in Config.Foods do
 		table.insert(keys, food.Id)
 	end
-	for _, name in FILTERS do
-		local button = Screens.button(gui, "Filter" .. name)
-		-- the flavour filters went with the flavours (plan 13): the whole row is hidden
-		local row = button.Parent and button.Parent.Parent
-		if row and row:IsA("GuiObject") then
-			row.Visible = false
-		end
-		if name ~= "All" then
-			continue
-		end
+	for _, name in CATEGORIES do
+		local button = Screens.button(gui, "Cat" .. name)
 		filterButtons[name] = button
+		local dish = CATEGORY_ICON[name]
+		if dish then
+			Screens.setIcon(Screens.image(button, "CatIcon"), FoodLook.iconKey(dish))
+		end
 		button.Activated:Connect(function()
+			if filter == name then
+				return
+			end
 			filter = name
+			Screens.sound("ui_click")
 			scroller.CanvasPosition = Vector2.zero
 			local state = ctx.state()
 			if state then
@@ -219,6 +245,22 @@ function FoodShop.init(context: Types.Ctx)
 			end
 		end)
 	end
+	autoButton = Screens.button(gui, "AutoPick")
+	autoButton.Activated:Connect(function()
+		local state = ctx.state()
+		if not state then
+			return
+		end
+		if state.autoFood == false then
+			ctx.fire("FoodEquip", "auto")
+		else
+			-- off: the food in use now stays in the hands, whatever the aim
+			local inUse = FoodLook.current(state)
+			if inUse then
+				ctx.fire("FoodEquip", inUse.Id)
+			end
+		end
+	end)
 end
 
 return FoodShop

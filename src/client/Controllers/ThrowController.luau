@@ -37,6 +37,7 @@ local ThrowSequence = require(script.Parent.Parent.Fx.ThrowSequence)
 local FoodFx = require(script.Parent.Parent.Fx.FoodFx)
 local FoodHold = require(script.Parent.Parent.Fx.FoodHold)
 local Vfx = require(script.Parent.Parent.Fx.Vfx)
+local ScreenFade = require(script.Parent.Parent.Fx.ScreenFade)
 local FoodLook = require(script.Parent.Parent.Ui.FoodLook)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 local Theme = require(script.Parent.Parent.Ui.Theme)
@@ -105,6 +106,7 @@ local ThrowController = Knit.CreateController({
 	_carryToastAt = 0,
 	_landedAt = nil :: number?,
 	_gliding = false,
+	_snapCamera = false,
 	_ghosts = {} :: { [Model]: boolean },
 	_leaving = false,
 	_padRemote = nil :: RemoteEvent?,
@@ -394,6 +396,32 @@ function ThrowController:_bindUi()
 		self._auto = not self._auto
 		self:_refreshUi()
 	end)
+	-- STOP AUTO (UI v5.8, owner 2026-11-28: "how to auto off throw, i cant do it"): the meter's AUTO
+	-- toggle is up only for a moment between auto throws, so while Auto Throw runs a STOP AUTO button
+	-- stays on the top layer (HudFx), over the throw's cinematic and the reveal too
+	local fx = Screens.get("HudFx")
+	local stop = Screens.button(fx, "AutoStop")
+	-- (the cell carries the button's lip: show and hide the cell)
+	local stopCell = cellOf(fx, "AutoStop")
+	stopCell.Visible = false
+	self._autoStop = stopCell
+	stop.Activated:Connect(function()
+		self:_stopAuto()
+	end)
+end
+
+-- Auto Throw off: the throw in the air still lands, no new one starts
+function ThrowController:_stopAuto()
+	if not self._auto then
+		return
+	end
+	self._auto = false
+	Sound:Play("ui_close")
+	local hud = self._hud :: any
+	if hud and hud.Toast then
+		hud:Toast("Auto Throw is OFF", "info")
+	end
+	self:_refreshUi()
 end
 
 -- the toggles and the food follow the state
@@ -632,7 +660,12 @@ function ThrowController:_enter()
 	local from = root.CFrame
 	local at = Vector3.new(x, from.Position.Y, z)
 	local to = CFrame.lookAt(at, at + Vector3.zAxis)
-	local seconds = math.clamp((from.Position - at).Magnitude / 70, 0.25, 0.8)
+	-- (UI v5.8, owner 2026-11-28: "it should fade in and put me into the center spot smoothly") the
+	-- screen fades out as the glide starts and back in on the spot, the camera already behind the
+	-- shoulder: the glide ends under the cover
+	local seconds = 0.32
+	ScreenFade.dip(0.22, 0.2, 0.45)
+	self._snapCamera = true
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.Anchored = true
 	task.spawn(function()
@@ -667,6 +700,9 @@ function ThrowController:GoThrow()
 		return
 	end
 	self._leaving = false
+	-- the server moves the character there: under a fade, the camera set behind the shoulder
+	ScreenFade.dip(0.2, 0.25, 0.45)
+	self._snapCamera = true
 	self:_lock(true, "go")
 end
 
@@ -756,6 +792,13 @@ end
 
 -- Leave the throw spot: the server sets the character down just behind the pad, facing the plot.
 function ThrowController:_exitPad()
+	-- X / Backspace while Auto Throw runs: that stops it first
+	if self._auto then
+		self:_stopAuto()
+		if self._playing then
+			return
+		end
+	end
 	if not self._locked or self._playing then
 		return
 	end
@@ -1244,7 +1287,7 @@ function ThrowController:KnitStart()
 		if
 			not processed
 			and self._locked
-			and not self._playing
+			and (not self._playing or self._auto)
 			and (input.KeyCode == Enum.KeyCode.Backspace or input.KeyCode == Enum.KeyCode.X)
 		then
 			self:_exitPad()
@@ -1357,6 +1400,11 @@ function ThrowController:KnitStart()
 		if gui.Enabled ~= shown then
 			gui.Enabled = shown
 		end
+		local stop = self._autoStop
+		local stopShown = self._auto and (self._locked or self._playing)
+		if stop and stop.Visible ~= stopShown then
+			stop.Visible = stopShown
+		end
 		if mode ~= "throw" then
 			return
 		end
@@ -1365,7 +1413,13 @@ function ThrowController:KnitStart()
 		if root then
 			-- ease in behind the shoulder, and follow small steps on the pad
 			local camera = workspace.CurrentCamera
-			camera.CFrame = camera.CFrame:Lerp(shoulderCamera(root), 1 - math.exp(-7 * dt))
+			if self._snapCamera then
+				-- arrived under a fade: start already behind the shoulder
+				self._snapCamera = false
+				camera.CFrame = shoulderCamera(root)
+			else
+				camera.CFrame = camera.CFrame:Lerp(shoulderCamera(root), 1 - math.exp(-7 * dt))
+			end
 		end
 		-- Auto Throw pass: tap just under the perfect band, so throwing by hand
 		-- is still worth a little more

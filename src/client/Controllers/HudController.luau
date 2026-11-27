@@ -48,6 +48,24 @@ local MAPS = Lookup.of(Config)
 local TOAST_SECONDS = 3.2
 local TOAST_MAX = 3 -- on screen at once; an older one makes room
 local ANNOUNCE_SECONDS = 5
+
+-- UI v5.8: an announcement and every toast carry a thin TimerBar whose Fill runs from full to empty
+-- over the time it stays up (owner, 2026-11-28, after the reference's "NEW EQUIPMENT!" card)
+local function drain(holder: Instance, seconds: number)
+	local bar = holder:FindFirstChild("TimerBar", true)
+	local fill = bar and bar:FindFirstChild("Fill")
+	if not fill or not fill:IsA("GuiObject") then
+		return
+	end
+	fill.Size = UDim2.fromScale(1, 1)
+	TweenService
+		:Create(
+			fill,
+			TweenInfo.new(seconds, Enum.EasingStyle.Linear),
+			{ Size = UDim2.fromScale(0, 1) }
+		)
+		:Play()
+end
 local NOTICE_SECONDS = 12 -- a notice nobody answers steps aside by itself
 local CINEMATIC_FADE = 0.35
 -- the HUD groups a cinematic fades (never the toasts, the announcement or the
@@ -184,6 +202,7 @@ function HudController:Toast(text: string, kind: string?)
 			local again = self._toastCount
 			live:SetAttribute("Stamp", again)
 			Screens.pop(live, 1.12)
+			drain(live, TOAST_SECONDS)
 			task.delay(TOAST_SECONDS, function()
 				if live:GetAttribute("Stamp") == again then
 					self:_retire(live)
@@ -209,6 +228,7 @@ function HudController:Toast(text: string, kind: string?)
 	toast.Visible = true
 	table.insert(self._toastsLive, toast)
 	HudMoments.toastIn(toast, HudMoments.toastKind(text, kind))
+	drain(toast, TOAST_SECONDS)
 	task.delay(TOAST_SECONDS, function()
 		-- the same instance may already be showing a newer toast
 		if toast:GetAttribute("Stamp") == stamp then
@@ -639,6 +659,7 @@ function HudController:_showAnnouncement(payload: any)
 	self._announcing = true
 	self:_layout()
 	HudMoments.announceIn(banner)
+	drain(banner, ANNOUNCE_SECONDS)
 	task.delay(ANNOUNCE_SECONDS, function()
 		if self._announceId == id then
 			HudMoments.announceOut(banner, function()

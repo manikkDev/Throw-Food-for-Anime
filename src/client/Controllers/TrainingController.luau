@@ -60,6 +60,7 @@ local MISS = Color3.fromHex("FF7A7A")
 local DIM = Color3.fromHex("2A2F78")
 local SEGS = 20 -- the Focus ring's segments (UI v5.7)
 local TAP_GREEN = Color3.fromHex("46F08A")
+local TRACK_INK = Color3.fromHex("0B0D2B") -- the Focus ring's track as the tree ships it
 local FOV = 70
 
 type Live = {
@@ -1294,10 +1295,19 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 				-- (the gradient holds the whole colour: a coloured face under it darkens it twice)
 				face.BackgroundColor3 = WHITE
 			end
-			local green = not awake and sweet and (holding or not live.hold)
-			if green ~= (face:GetAttribute("Green") == true) then
-				face:SetAttribute("Green", green)
-				if green then
+			-- (UI v5.8, owner 2026-11-28: the Perfect colour must stay longer and glow) green across the
+			-- whole Perfect window, a lime "almost" in the Good window just before it, gold otherwise
+			local armed = not awake and (holding or not live.hold) and upcoming > live.judged
+			local look = if armed and sweet
+				then "green"
+				elseif armed and gap < 0 and -gap <= BEAT.GoodWindow then "near"
+				else "gold"
+			if look ~= face:GetAttribute("Look") then
+				face:SetAttribute("Look", look)
+				if look == "gold" then
+					gradient.Color = shipped
+				else
+					local tint = if look == "green" then TAP_GREEN else GOLD:Lerp(TAP_GREEN, 0.55)
 					local points = {}
 					for _, point in shipped.Keypoints do
 						-- (gold's red channel is its brightness: 1 at the top of the gloss)
@@ -1306,14 +1316,35 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 							points,
 							ColorSequenceKeypoint.new(
 								point.Time,
-								Color3.new(TAP_GREEN.R * k, TAP_GREEN.G * k, TAP_GREEN.B * k)
+								Color3.new(tint.R * k, tint.G * k, tint.B * k)
 							)
 						)
 					end
 					gradient.Color = ColorSequence.new(points)
-				else
-					gradient.Color = shipped
 				end
+			end
+			-- the Focus ring's dark track round the button lights up with it: the glow the player sees
+			-- (a soft sprite behind the button is hidden by the button and the track)
+			local track = child(find("FocusRing"), "FocusTrack")
+			local trackStroke = track and track:FindFirstChildOfClass("UIStroke")
+			if trackStroke then
+				local pulse = 0.5 + 0.5 * math.sin(now * 16)
+				trackStroke.Color = if look == "green"
+					then TAP_GREEN:Lerp(WHITE, 0.25 * pulse)
+					elseif look == "near" then DIM:Lerp(GOLD:Lerp(TAP_GREEN, 0.55), 0.6)
+					else TRACK_INK
+				trackStroke.Thickness = if look == "green" then 16 + 3 * pulse else 14
+			end
+			-- the glow behind the button: bright and breathing while green, faint while almost
+			local glow = child(ring, "TapGlow")
+			if glow and glow:IsA("ImageLabel") then
+				glow.Visible = look ~= "gold"
+				local pulse = 0.5 + 0.5 * math.sin(now * 16)
+				glow.ImageTransparency = if look == "green" then 0.05 + 0.2 * pulse else 0.6
+				-- (wide enough to show past the Focus ring's dark track round the button)
+				local side = if look == "green" then 2.3 + 0.2 * pulse else 1.9
+				glow.Size = UDim2.fromScale(side, side)
+				glow.ImageColor3 = if look == "green" then TAP_GREEN else GOLD:Lerp(TAP_GREEN, 0.55)
 			end
 		end
 	end

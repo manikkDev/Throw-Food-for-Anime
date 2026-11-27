@@ -208,11 +208,18 @@ function Schema.upgrade(data: any, cfg: any): Profile
 	return data
 end
 
---- A new hero record and its uid. Advances `nextUid`.
-function Schema.newHero(profile: any, id: string, mut: string?, size: string?): (string, any)
+--- A new hero record and its uid. Advances `nextUid`. `src` is where it came from ("throw",
+--- "summon", "store", "gift", "dev", ...): the hotbar shows the thrown ones only.
+function Schema.newHero(
+	profile: any,
+	id: string,
+	mut: string?,
+	size: string?,
+	src: string?
+): (string, any)
 	local uid = "h" .. tostring(profile.nextUid)
 	profile.nextUid += 1
-	local hero = { id = id, mut = mut, size = size, stars = 0, slot = 0 }
+	local hero = { id = id, mut = mut, size = size, stars = 0, slot = 0, src = src }
 	profile.heroes[uid] = hero
 	return uid, hero
 end

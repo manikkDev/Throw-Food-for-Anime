@@ -84,7 +84,8 @@ function SquadService:Grant(
 	id: string,
 	mut: string?,
 	size: string?,
-	arriveIn: number?
+	arriveIn: number?,
+	source: string?
 ): Grant?
 	local profile = self._data:Get(player)
 	if not profile then
@@ -136,7 +137,7 @@ function SquadService:Grant(
 		if placement.benched and profile.heroes[placement.benched] then
 			profile.heroes[placement.benched].slot = 0
 		end
-		local newUid, hero = Schema.newHero(profile, id, mut, size)
+		local newUid, hero = Schema.newHero(profile, id, mut, size, source or "throw")
 		hero.slot = placement.slot
 		uid = newUid
 		if placement.slot > 0 and arriveIn and arriveIn > 0 then
@@ -170,7 +171,7 @@ function SquadService:GrantAndShow(
 	size: string?,
 	reason: string
 ): Grant?
-	local grant = self:Grant(player, id, mut, size, nil)
+	local grant = self:Grant(player, id, mut, size, nil, reason)
 	if grant then
 		local character = MAPS.character[id]
 		self._granted:FireClient(player, {

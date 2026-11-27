@@ -197,6 +197,15 @@ function HudMoments.toastIn(toast: GuiObject, kind: string)
 		rim.Color = look.color:Lerp(TOAST_NAVY, 0.25)
 	end
 	UiFx.level(toast)
+	-- the draining timer bar under the pill (UI v5.8) takes the kind's colour; HudController runs it
+	local bar = toast:FindFirstChild("TimerBar")
+	local barFill = bar and bar:FindFirstChild("Fill")
+	if bar and bar:IsA("GuiObject") then
+		bar.Visible = true
+	end
+	if barFill and barFill:IsA("GuiObject") then
+		barFill.BackgroundColor3 = look.color
+	end
 	local at = home(face)
 	fadeTree(face, false, 0)
 	face.Position = at - UDim2.fromOffset(0, TOAST_DROP)
@@ -209,6 +218,10 @@ end
 function HudMoments.toastOut(toast: GuiObject, done: () -> ())
 	local face = faceOf(toast)
 	local at = home(face)
+	local bar = toast:FindFirstChild("TimerBar")
+	if bar and bar:IsA("GuiObject") then
+		bar.Visible = false
+	end
 	fadeTree(face, false, 0.2)
 	tween(
 		face,
@@ -249,7 +262,7 @@ function HudMoments.dressAnnouncement(banner: GuiObject, kind: string, rarity: s
 	if kind == "catch" and rarity == "Secret" then
 		color = Color3.fromHex("E9E6FF") -- the secret colour is black: a pale moonlight accent on the dark bar
 	end
-	for _, name in { "AccentLeft", "AccentRight", "RarityWash" } do
+	for _, name in { "AccentLeft", "AccentRight", "RarityWash", "Fill" } do
 		local part = banner:FindFirstChild(name, true)
 		if part and part:IsA("GuiObject") then
 			part.BackgroundColor3 = color

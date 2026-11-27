@@ -129,6 +129,61 @@
       }
      ],
      "strokePx": 3
+    },
+    {
+     "type": "frame",
+     "name": "TimerBar",
+     "colour": [
+      "#0B0D29",
+      "#0B0D29"
+     ],
+     "alpha": 0.25,
+     "corner": 2,
+     "outline": false,
+     "size": [
+      1,
+      -36,
+      0,
+      4
+     ],
+     "pos": [
+      0,
+      18,
+      1,
+      0
+     ],
+     "anchor": [
+      0,
+      1
+     ],
+     "z": 7,
+     "overhang": true,
+     "children": [
+      {
+       "type": "frame",
+       "name": "Fill",
+       "colour": [
+        "#FFD66D",
+        "#FFC93C"
+       ],
+       "corner": 2,
+       "outline": false,
+       "size": [
+        1,
+        0,
+        1,
+        0
+       ],
+       "pos": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [],
+       "overhang": true
+      }
+     ]
     }
    ],
    "pos": [

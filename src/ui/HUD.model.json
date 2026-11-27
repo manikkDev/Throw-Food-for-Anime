@@ -13278,6 +13278,181 @@
          ]
         }
        ]
+      },
+      {
+       "className": "Frame",
+       "name": "TimerBar",
+       "properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -40
+          ],
+          [
+           0,
+           6
+          ]
+         ]
+        },
+        "Position": {
+         "UDim2": [
+          [
+           0.5,
+           0
+          ],
+          [
+           1,
+           -5
+          ]
+         ]
+        },
+        "AnchorPoint": {
+         "Vector2": [
+          0.5,
+          1
+         ]
+        },
+        "ZIndex": 7,
+        "BackgroundColor3": {
+         "Color3": [
+          1.0,
+          1.0,
+          1.0
+         ]
+        },
+        "BackgroundTransparency": 0.25
+       },
+       "children": [
+        {
+         "className": "UICorner",
+         "name": "Corner",
+         "properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            3
+           ]
+          }
+         }
+        },
+        {
+         "className": "UIGradient",
+         "name": "Gradient",
+         "properties": {
+          "Rotation": -90,
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               0.0431,
+               0.051,
+               0.1608
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               0.0431,
+               0.051,
+               0.1608
+              ]
+             }
+            ]
+           }
+          }
+         }
+        },
+        {
+         "className": "Frame",
+         "name": "Fill",
+         "properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "Position": {
+           "UDim2": [
+            [
+             0,
+             0
+            ],
+            [
+             0,
+             0
+            ]
+           ]
+          },
+          "AnchorPoint": {
+           "Vector2": [
+            0,
+            0
+           ]
+          },
+          "ZIndex": 0,
+          "BackgroundColor3": {
+           "Color3": [
+            1.0,
+            1.0,
+            1.0
+           ]
+          }
+         },
+         "children": [
+          {
+           "className": "UICorner",
+           "name": "Corner",
+           "properties": {
+            "CornerRadius": {
+             "UDim": [
+              0,
+              3
+             ]
+            }
+           }
+          },
+          {
+           "className": "UIGradient",
+           "name": "Gradient",
+           "properties": {
+            "Rotation": -90,
+            "Color": {
+             "ColorSequence": {
+              "keypoints": [
+               {
+                "time": 0,
+                "color": [
+                 1.0,
+                 0.7882,
+                 0.2353
+                ]
+               },
+               {
+                "time": 1,
+                "color": [
+                 1.0,
+                 0.8392,
+                 0.4275
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -19429,11 +19604,11 @@
        "UDim2": [
         [
          0,
-         210
+         176
         ],
         [
          0,
-         68
+         56
         ]
        ]
       },
@@ -19471,7 +19646,7 @@
           ],
           [
            1,
-           -11
+           -10
           ]
          ]
         },
@@ -19483,7 +19658,7 @@
           ],
           [
            0,
-           8
+           7
           ]
          ]
         },
@@ -19505,7 +19680,7 @@
           "CornerRadius": {
            "UDim": [
             0,
-            23
+            19
            ]
           }
          }
@@ -19524,7 +19699,7 @@
           ],
           [
            1,
-           -11
+           -10
           ]
          ]
         },
@@ -19567,7 +19742,7 @@
           "CornerRadius": {
            "UDim": [
             0,
-            23
+            19
            ]
           }
          }
@@ -19640,7 +19815,7 @@
           "Padding": {
            "UDim": [
             0,
-            10
+            8
            ]
           },
           "SortOrder": "LayoutOrder",
@@ -19656,11 +19831,11 @@
            "UDim2": [
             [
              0,
-             39
+             32
             ],
             [
              0,
-             39
+             32
             ]
            ]
           },
@@ -19705,7 +19880,7 @@
             ],
             [
              0,
-             47
+             38
             ]
            ]
           },
@@ -19746,7 +19921,7 @@
            ]
           },
           "TextXAlignment": "Center",
-          "TextSize": 30,
+          "TextSize": 26,
           "AutomaticSize": "X",
           "LayoutOrder": 1
          },
@@ -19755,7 +19930,7 @@
            "className": "UIStroke",
            "name": "Stroke",
            "properties": {
-            "Thickness": 3,
+            "Thickness": 2.5,
             "ApplyStrokeMode": "Contextual",
             "Color": {
              "Color3": [
@@ -19773,7 +19948,7 @@
            "properties": {
             "MaxSize": {
              "Vector2": [
-              139,
+              114,
               1000
              ]
             }
@@ -19786,7 +19961,7 @@
             "PaddingTop": {
              "UDim": [
               0,
-              7
+              6
              ]
             }
            }
@@ -19830,7 +20005,7 @@
           }
          ],
          "attributes": {
-          "FitText": 30
+          "FitText": 26
          }
         },
         {
@@ -19885,7 +20060,7 @@
       }
      ],
      "attributes": {
-      "PressLip": 5,
+      "PressLip": 4,
       "AutoShine": true
      }
     },
@@ -19897,11 +20072,11 @@
        "UDim2": [
         [
          0,
-         332
+         281
         ],
         [
          0,
-         68
+         56
         ]
        ]
       },
@@ -19940,7 +20115,7 @@
           ],
           [
            1,
-           -11
+           -10
           ]
          ]
         },
@@ -19952,7 +20127,7 @@
           ],
           [
            0,
-           8
+           7
           ]
          ]
         },
@@ -19974,7 +20149,7 @@
           "CornerRadius": {
            "UDim": [
             0,
-            23
+            19
            ]
           }
          }
@@ -19993,7 +20168,7 @@
           ],
           [
            1,
-           -11
+           -10
           ]
          ]
         },
@@ -20036,7 +20211,7 @@
           "CornerRadius": {
            "UDim": [
             0,
-            23
+            19
            ]
           }
          }
@@ -20109,7 +20284,7 @@
           "Padding": {
            "UDim": [
             0,
-            10
+            8
            ]
           },
           "SortOrder": "LayoutOrder",
@@ -20125,11 +20300,11 @@
            "UDim2": [
             [
              0,
-             39
+             32
             ],
             [
              0,
-             39
+             32
             ]
            ]
           },
@@ -20174,7 +20349,7 @@
             ],
             [
              0,
-             47
+             38
             ]
            ]
           },
@@ -20215,7 +20390,7 @@
            ]
           },
           "TextXAlignment": "Center",
-          "TextSize": 30,
+          "TextSize": 26,
           "AutomaticSize": "X",
           "LayoutOrder": 1
          },
@@ -20224,7 +20399,7 @@
            "className": "UIStroke",
            "name": "Stroke",
            "properties": {
-            "Thickness": 3,
+            "Thickness": 2.5,
             "ApplyStrokeMode": "Contextual",
             "Color": {
              "Color3": [
@@ -20242,7 +20417,7 @@
            "properties": {
             "MaxSize": {
              "Vector2": [
-              261,
+              219,
               1000
              ]
             }
@@ -20255,7 +20430,7 @@
             "PaddingTop": {
              "UDim": [
               0,
-              7
+              6
              ]
             }
            }
@@ -20299,7 +20474,7 @@
           }
          ],
          "attributes": {
-          "FitText": 30
+          "FitText": 26
          }
         },
         {
@@ -20354,7 +20529,7 @@
       }
      ],
      "attributes": {
-      "PressLip": 5
+      "PressLip": 4
      }
     }
    ]
