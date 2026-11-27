@@ -15,7 +15,7 @@
     "#2C3280",
     "#161944"
    ],
-   "keyline": "#5B64C9",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "corner": 26,
    "size": [
@@ -105,7 +105,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "FromTo",
        "samples": [
         "SLOT 23 -> 24",
@@ -161,7 +161,7 @@
        "textColour": "yen",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "Price",
        "samples": [
         "999.99Qi",
@@ -201,7 +201,7 @@
      "textColour": "soft",
      "align": "center",
      "textScale": 0.7895,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "BuyPrompt",
      "samples": [
       "Buy this slot here!",
@@ -221,7 +221,8 @@
      "maxText": 30
     }
    ],
-   "stroke": 3
+   "stroke": 3,
+   "rim": "#5B64C9"
   }
  ],
  "rootProps": {

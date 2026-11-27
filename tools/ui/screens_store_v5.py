@@ -495,7 +495,7 @@ PASS_DESC = {
     "Vip": "+15% luck on every throw and +2 hero slots.",
     "AutoThrow": "Adds AUTO to your throw pad: it throws for you.",
     "LuckyAura": "x1.5 luck on every throw, forever.",
-    "BigBench": "Your bench holds 60 heroes instead of 30.",
+    "BigBench": "Your backpack holds 60 heroes instead of 30.",
 }
 
 

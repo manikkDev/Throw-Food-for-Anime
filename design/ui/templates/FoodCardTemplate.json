@@ -11,7 +11,7 @@
    "type": "panel",
    "name": "FoodCardTemplate",
    "colour": "cream",
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "size": [
     0,
     220,
@@ -48,7 +48,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8182,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "TierText",
        "samples": [
         "T3",
@@ -75,11 +75,11 @@
       10
      ],
      "stroke": 2,
-     "keyline": "#FFFFFF"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "icon",
-     "icon": "IconFlavorSeafood",
+     "icon": "IconFlavorSpicy",
      "name": "FlavorIcon",
      "size": [
       0,
@@ -102,10 +102,10 @@
      "type": "frame",
      "name": "ArtTile",
      "colour": [
-      "#2EC4B6",
-      "#2EC4B6"
+      "#FF6A3D",
+      "#FF6A3D"
      ],
-     "paint": "#2EC4B6",
+     "paint": "#FF6A3D",
      "size": [
       0,
       196,
@@ -123,7 +123,7 @@
       0
      ],
      "corner": 14,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "props": {
       "ClipsDescendants": true
      },
@@ -202,7 +202,7 @@
        ],
        "children": [],
        "attrs": {
-        "FoodId": "sushi"
+        "FoodId": "legend_ramen"
        },
        "z": 2
       }
@@ -232,7 +232,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7826,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "CraveHint",
        "samples": [
         "+11 heroes",
@@ -262,7 +262,7 @@
      "z": 4,
      "overhang": true,
      "stroke": 2,
-     "keyline": "#FFFFFF"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "label",
@@ -279,7 +279,7 @@
      "textStroke": 0,
      "name": "FoodName",
      "samples": [
-      "Sushi",
+      "Legendary Ramen",
       "Festival Cake"
      ],
      "font": "display",
@@ -357,7 +357,7 @@
          "textStroke": 0,
          "name": "PowerText",
          "samples": [
-          "POWER x1.3",
+          "POWER x1.5",
           "POWER x5.00"
          ],
          "font": "display",
@@ -418,7 +418,7 @@
          "textStroke": 0,
          "name": "LuckText",
          "samples": [
-          "LUCK x1.25",
+          "LUCK x2",
           "LUCK x5.50"
          ],
          "font": "display",
@@ -479,10 +479,10 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.6842,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "PriceText",
        "samples": [
-        "85K",
+        "1.3K",
         "999.99Qi"
        ],
        "font": "display",
@@ -524,8 +524,7 @@
      ],
      "attrs": {
       "PressLip": 4,
-      "AutoShine": true,
-      "Rim": 0.5
+      "AutoShine": true
      },
      "pos": [
       0.5,
@@ -538,7 +537,7 @@
       1
      ],
      "stroke": 3,
-     "keyline": "#A4EAC3"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "panel",
@@ -552,7 +551,7 @@
      ],
      "corner": 15,
      "depth": 0,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "selfFace": true,
      "paintable": true,
      "pos": [
@@ -580,7 +579,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.75,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "NextTagText",
        "font": "display",
        "pos": [
@@ -627,6 +626,7 @@
     }
    ],
    "stroke": 3,
+   "rim": "#FFFFFF",
    "pos": [
     0,
     12,

@@ -255,7 +255,7 @@ def reveal():
                                      dyn("IncomeLabel", ["+999.99Qi/s", "+24/s"], 190, 28, px=24, colour="yen",
                                          font="display", stroke=3, align="left")], layout=row(8, "start"),
               pos=[0.5, -8, 0, 654], anchor=[1, 0], centre=False),
-        dyn("SoldLabel", ["sold for 999.99Qi yen", "sent to your bench"], 300, 30, px=17, colour="soft", stroke=2,
+        dyn("SoldLabel", ["sold for 999.99Qi yen", "sent to your backpack"], 300, 30, px=17, colour="soft", stroke=2,
             align="left", pos=[0.5, 8, 0, 654], centre=False),
         lbl("SkipHint", "tap to continue", 260, 20, px=14, colour="soft", stroke=2, pos=[0.5, 0, 0, 692],
             anchor=[0.5, 0]),

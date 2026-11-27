@@ -276,12 +276,81 @@
           "ApplyStrokeMode": "Border",
           "Color": {
            "Color3": [
-            1.0,
-            1.0,
-            1.0
+            0.0431,
+            0.051,
+            0.1686
            ]
           }
          }
+        },
+        {
+         "className": "Frame",
+         "name": "Rim",
+         "properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             -4
+            ],
+            [
+             1,
+             -4
+            ]
+           ]
+          },
+          "Position": {
+           "UDim2": [
+            [
+             0.5,
+             0
+            ],
+            [
+             0.5,
+             0
+            ]
+           ]
+          },
+          "AnchorPoint": {
+           "Vector2": [
+            0.5,
+            0.5
+           ]
+          },
+          "BackgroundTransparency": 1,
+          "BorderSizePixel": 0,
+          "ZIndex": 1
+         },
+         "children": [
+          {
+           "className": "UICorner",
+           "name": "Corner",
+           "properties": {
+            "CornerRadius": {
+             "UDim": [
+              0,
+              20
+             ]
+            }
+           }
+          },
+          {
+           "className": "UIStroke",
+           "name": "Stroke",
+           "properties": {
+            "Thickness": 2,
+            "ApplyStrokeMode": "Border",
+            "Transparency": 0.15,
+            "Color": {
+             "Color3": [
+              0.5569,
+              0.5922,
+              0.9412
+             ]
+            }
+           }
+          }
+         ]
         },
         {
          "className": "ImageLabel",
@@ -881,7 +950,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2,
+                    "Thickness": 2.5,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -989,8 +1058,7 @@
             "PressScale": 0.94,
             "PressTime": 0.08,
             "ClosesPage": true,
-            "PressLip": 3,
-            "Rim": 0.5
+            "PressLip": 3
            },
            "children": [
             {
@@ -1149,9 +1217,9 @@
                 "ApplyStrokeMode": "Border",
                 "Color": {
                  "Color3": [
-                  0.9725,
-                  0.6706,
-                  0.651
+                  0.0431,
+                  0.051,
+                  0.1686
                  ]
                 }
                }
@@ -1301,7 +1369,7 @@
                "className": "UIStroke",
                "name": "Stroke",
                "properties": {
-                "Thickness": 1.5,
+                "Thickness": 2.0,
                 "ApplyStrokeMode": "Contextual",
                 "Color": {
                  "Color3": [
@@ -1503,12 +1571,81 @@
                     "ApplyStrokeMode": "Border",
                     "Color": {
                      "Color3": [
-                      0.3569,
-                      0.3922,
-                      0.7882
+                      0.0431,
+                      0.051,
+                      0.1686
                      ]
                     }
                    }
+                  },
+                  {
+                   "className": "Frame",
+                   "name": "Rim",
+                   "properties": {
+                    "Size": {
+                     "UDim2": [
+                      [
+                       1,
+                       -4
+                      ],
+                      [
+                       1,
+                       -4
+                      ]
+                     ]
+                    },
+                    "Position": {
+                     "UDim2": [
+                      [
+                       0.5,
+                       0
+                      ],
+                      [
+                       0.5,
+                       0
+                      ]
+                     ]
+                    },
+                    "AnchorPoint": {
+                     "Vector2": [
+                      0.5,
+                      0.5
+                     ]
+                    },
+                    "BackgroundTransparency": 1,
+                    "BorderSizePixel": 0,
+                    "ZIndex": 1
+                   },
+                   "children": [
+                    {
+                     "className": "UICorner",
+                     "name": "Corner",
+                     "properties": {
+                      "CornerRadius": {
+                       "UDim": [
+                        0,
+                        14
+                       ]
+                      }
+                     }
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Stroke",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "Transparency": 0.15,
+                      "Color": {
+                       "Color3": [
+                        0.3569,
+                        0.3922,
+                        0.7882
+                       ]
+                      }
+                     }
+                    }
+                   ]
                   },
                   {
                    "className": "ImageLabel",
@@ -1622,7 +1759,7 @@
                      "className": "UIStroke",
                      "name": "Stroke",
                      "properties": {
-                      "Thickness": 2,
+                      "Thickness": 2.5,
                       "ApplyStrokeMode": "Contextual",
                       "Color": {
                        "Color3": [
@@ -1708,8 +1845,7 @@
                 "PressScale": 0.94,
                 "PressTime": 0.08,
                 "PressLip": 4,
-                "AutoShine": true,
-                "Rim": 0.5
+                "AutoShine": true
                },
                "children": [
                 {
@@ -1868,9 +2004,9 @@
                     "ApplyStrokeMode": "Border",
                     "Color": {
                      "Color3": [
-                      0.6431,
-                      0.9176,
-                      0.7647
+                      0.0431,
+                      0.051,
+                      0.1686
                      ]
                     }
                    }
@@ -1998,7 +2134,7 @@
                      "className": "UIStroke",
                      "name": "Stroke",
                      "properties": {
-                      "Thickness": 2,
+                      "Thickness": 2.5,
                       "ApplyStrokeMode": "Contextual",
                       "Color": {
                        "Color3": [
@@ -2104,7 +2240,7 @@
                "className": "UIStroke",
                "name": "Stroke",
                "properties": {
-                "Thickness": 1.5,
+                "Thickness": 2.0,
                 "ApplyStrokeMode": "Contextual",
                 "Color": {
                  "Color3": [

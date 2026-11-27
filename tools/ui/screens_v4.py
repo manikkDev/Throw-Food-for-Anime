@@ -167,7 +167,7 @@ def hero_row_template(name="HeroRowTemplate", hero="Heavenly String King", rarit
     ])
     acts = [inc,
             vbtn("PlaceButton", "info" if on_plot else "confirm", "S", icon="IconBench" if on_plot else "IconPlace",
-                 samples=["BENCH" if on_plot else "PLACE", "PLACE"], text_name="PlaceText"),
+                 samples=["BACKPACK" if on_plot else "PLACE", "PLACE"], text_name="PlaceText"),
             vbtn("FuseButton", "buy", "S", icon="IconFuse", text="FUSE", self_face=False,
                  **({} if fuse else {"mockHide": True})),
             vbtn("SellButton", "danger", "S", icon="IconSell", text="SELL", self_face=False)]
@@ -181,7 +181,7 @@ def hero_row_template(name="HeroRowTemplate", hero="Heavenly String King", rarit
 def squad():
     top = frame("TopBar", 1064, 44, [
         vbtn("TabPlot", "info", "S", icon="IconPlace", samples=["PLOT 9/9", "PLOT 24/24"], text_name="SlotCount"),
-        vbtn("TabBench", "panelHi", "S", icon="IconBench", samples=["BENCH 5/30", "BENCH 60/60"],
+        vbtn("TabBench", "panelHi", "S", icon="IconBench", samples=["BACKPACK 5/30", "BACKPACK 60/60"],
              text_name="BenchCount"),
     ], layout=row(10, "start"), pos=[0, 0, 0, 0])
     rows = [sample(hero_row_template(hero="Sun God Captain", rarity="Mythic", size="TITAN", mut="Galaxy", stars=3,
@@ -191,7 +191,7 @@ def squad():
             sample(hero_row_template(hero="Heavenly String King", rarity="Epic", size=None, mut="Lightning", stars=0,
                                      income="+1.25B/s", where="ON PLOT 3"), 3),
             sample(hero_row_template(hero="Copy Ninja", rarity="Rare", size="BIG", mut=None, stars=0,
-                                     income="+880K/s", where="ON BENCH", on_plot=False, fuse=False), 4)]
+                                     income="+880K/s", where="IN BACKPACK", on_plot=False, fuse=False), 4)]
     lst = mp3_vscroll("HeroList", 1064, 412, rows, col(10, "start"), pos=[0, 0, 0, 56])
     sell_lbl = T("AutoSellLabel", "AUTO-SELL:", 150, 22, font="display", colour="soft", align="left")
     bottom = frame("BottomBar", 1064, 44, [

@@ -15,7 +15,7 @@
     "#353C93",
     "#1A1E52"
    ],
-   "keyline": "#8D96F0",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "corner": 24,
    "size": [
@@ -583,7 +583,7 @@
       "#D9DEF5"
      ],
      "paintable": true,
-     "keyline": "#AEB6E8",
+     "keyline": "#0B0D2B",
      "depth": 0,
      "corner": 16,
      "size": [
@@ -663,7 +663,8 @@
        "z": 5
       }
      ],
-     "stroke": 3
+     "stroke": 3,
+     "rim": "#AEB6E8"
     },
     {
      "type": "label",
@@ -677,7 +678,7 @@
      "textColour": "onDark",
      "align": "left",
      "textScale": 0.8,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "ActionText",
      "samples": [
       "Upgrade gear",
@@ -706,7 +707,7 @@
      "textColour": "soft",
      "align": "left",
      "textScale": 0.7826,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "ObjectText",
      "samples": [
       "Dragon Shrine 28B",
@@ -722,7 +723,8 @@
      "z": 4
     }
    ],
-   "stroke": 3
+   "stroke": 3,
+   "rim": "#8D96F0"
   }
  ],
  "rootProps": {

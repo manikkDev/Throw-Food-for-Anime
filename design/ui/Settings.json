@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 22,
@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -285,11 +285,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -317,7 +316,7 @@
          "type": "panel",
          "name": "MusicRow",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -360,7 +359,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -389,7 +388,7 @@
             18
            ],
            "corner": 9,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "children": [
             {
              "type": "frame",
@@ -516,11 +515,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 3,
-              "Rim": 0.5
+              "PressLip": 3
              },
              "stroke": 3,
-             "keyline": "#FFFFFF"
+             "keyline": "#0B0D2B"
             }
            ],
            "pos": [
@@ -547,7 +545,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "MusicValue",
            "samples": [
             "70%",
@@ -567,13 +565,14 @@
            "maxText": 20
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "SfxRow",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -616,7 +615,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -645,7 +644,7 @@
             18
            ],
            "corner": 9,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "children": [
             {
              "type": "frame",
@@ -772,11 +771,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 3,
-              "Rim": 0.5
+              "PressLip": 3
              },
              "stroke": 3,
-             "keyline": "#FFFFFF"
+             "keyline": "#0B0D2B"
             }
            ],
            "pos": [
@@ -803,7 +801,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "SfxValue",
            "samples": [
             "100%",
@@ -823,13 +821,14 @@
            "maxText": 20
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "FastRevealRow",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -872,7 +871,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -920,7 +919,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "FastRevealState",
              "samples": [
               "ON",
@@ -975,20 +974,20 @@
            ],
            "attrs": {
             "PressLip": 4,
-            "AutoShine": true,
-            "Rim": 0.5
+            "AutoShine": true
            },
            "stroke": 3,
-           "keyline": "#A4EAC3"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "LowDetailRow",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -1031,7 +1030,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -1079,7 +1078,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "LowDetailState",
              "samples": [
               "OFF",
@@ -1133,20 +1132,20 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "stroke": 3,
-           "keyline": "#AEB0C2"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "HideOthersRow",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -1189,7 +1188,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -1237,7 +1236,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "HideOtherPlotsState",
              "samples": [
               "OFF",
@@ -1291,20 +1290,20 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "stroke": 3,
-           "keyline": "#AEB0C2"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "AutoSellRow",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -1347,7 +1346,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -1395,7 +1394,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "Label",
              "font": "display",
              "maxText": 24,
@@ -1446,11 +1445,10 @@
            ],
            "attrs": {
             "PressLip": 4,
-            "AutoShine": true,
-            "Rim": 0.5
+            "AutoShine": true
            },
            "stroke": 3,
-           "keyline": "#A4EAC3"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "button",
@@ -1485,7 +1483,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "Label",
              "font": "display",
              "maxText": 24,
@@ -1535,20 +1533,20 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "stroke": 3,
-           "keyline": "#AEB0C2"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "CodesRow",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -1591,7 +1589,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -1639,7 +1637,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "Label",
              "font": "display",
              "maxText": 24,
@@ -1689,14 +1687,14 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "stroke": 3,
-           "keyline": "#A6E2FC"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         }
        ],
        "layout": {
@@ -1728,7 +1726,8 @@
       0
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ]
 }

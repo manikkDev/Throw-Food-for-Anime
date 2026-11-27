@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 22,
@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -285,11 +285,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "button",
@@ -324,7 +323,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.75,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "GiftTargetText",
        "samples": [
         "GIFT A FRIEND",
@@ -376,11 +375,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 4,
-      "Rim": 0.5
+      "PressLip": 4
      },
      "stroke": 3,
-     "keyline": "#A6E2FC"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -400,7 +398,7 @@
         "#3A1786",
         "#12062E"
        ],
-       "keyline": "#D6C2FF",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 20,
        "size": [
@@ -487,7 +485,7 @@
          "textColour": "buy",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "SummonTitle",
          "font": "display",
          "pos": [
@@ -588,7 +586,7 @@
           "#05020F"
          ],
          "corner": 16,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           400,
@@ -1354,7 +1352,7 @@
            ],
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "frame",
@@ -1863,7 +1861,7 @@
              "textColour": "buy",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "SummonChanceText",
              "samples": [
               "1%",
@@ -1985,11 +1983,10 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "stroke": 3,
-           "keyline": "#A6E2FC"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "frame",
@@ -2032,7 +2029,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "SummonHeroName",
              "samples": [
               "Illusion Overlord",
@@ -2161,7 +2158,7 @@
             "#3A1F86",
             "#1C0D4A"
            ],
-           "keyline": "#9C7BFF",
+           "keyline": "#0B0D2B",
            "depth": 0,
            "corner": 16,
            "size": [
@@ -2209,7 +2206,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7879,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "ScrollCount",
              "samples": [
               "x1",
@@ -2294,7 +2291,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "Price",
                "samples": [
                 "79",
@@ -2349,14 +2346,14 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             }
            ],
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#9C7BFF"
           },
           {
            "type": "panel",
@@ -2365,7 +2362,7 @@
             "#3A1F86",
             "#1C0D4A"
            ],
-           "keyline": "#9C7BFF",
+           "keyline": "#0B0D2B",
            "depth": 0,
            "corner": 16,
            "size": [
@@ -2413,7 +2410,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7879,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "ScrollCount",
              "samples": [
               "x3",
@@ -2498,7 +2495,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "Price",
                "samples": [
                 "199",
@@ -2553,14 +2550,14 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             }
            ],
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#9C7BFF"
           },
           {
            "type": "panel",
@@ -2617,7 +2614,7 @@
              "textColour": "buy",
              "align": "center",
              "textScale": 0.7879,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "ScrollCount",
              "samples": [
               "x10",
@@ -2702,7 +2699,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "Price",
                "samples": [
                 "599",
@@ -2757,11 +2754,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -2775,7 +2771,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -2868,7 +2864,8 @@
          ]
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#D6C2FF"
       },
       {
        "type": "frame",
@@ -2920,7 +2917,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "FeaturedHeaderText",
            "font": "display",
            "pos": [
@@ -3062,7 +3059,8 @@
           }
          ],
          "stroke": 3,
-         "keyline": "#FFFFFF"
+         "keyline": "#0B0D2B",
+         "rim": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -3094,7 +3092,7 @@
             "#B3262E",
             "#3A0610"
            ],
-           "keyline": "#FFD45C",
+           "keyline": "#0B0D2B",
            "depth": 0,
            "corner": 18,
            "size": [
@@ -4851,7 +4849,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "StarterTitle",
              "samples": [
               "STARTER PACK"
@@ -5286,7 +5284,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.6842,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "StarterPrice",
                "samples": [
                 "49",
@@ -5343,11 +5341,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -5361,7 +5358,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -5439,7 +5436,8 @@
              "stroke": 2
             }
            ],
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#FFD45C"
           },
           {
            "type": "panel",
@@ -5448,7 +5446,7 @@
             "#C2304A",
             "#3A0816"
            ],
-           "keyline": "#FFB38A",
+           "keyline": "#0B0D2B",
            "depth": 0,
            "corner": 18,
            "size": [
@@ -6570,7 +6568,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "LimitedHeroName",
              "samples": [
               "FIRST SUN SWORDSMAN",
@@ -7004,7 +7002,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.6842,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "LimitedHeroPrice",
                "samples": [
                 "399",
@@ -7061,11 +7059,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -7079,7 +7076,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -7157,7 +7154,8 @@
              "stroke": 2
             }
            ],
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#FFB38A"
           }
          ],
          "layout": {
@@ -7197,7 +7195,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "PassesHeaderText",
            "font": "display",
            "pos": [
@@ -7339,7 +7337,8 @@
           }
          ],
          "stroke": 3,
-         "keyline": "#FFFFFF"
+         "keyline": "#0B0D2B",
+         "rim": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -7371,7 +7370,7 @@
             "#8B5CF6",
             "#3F1F99"
            ],
-           "keyline": "#D3C2FF",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -7496,7 +7495,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassName",
                "samples": [
                 "2x Yen",
@@ -7679,7 +7678,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.8,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "PassPrice",
                "samples": [
                 "OWNED"
@@ -7701,7 +7700,8 @@
               1
              ],
              "stroke": 3,
-             "keyline": "#FFFFFF"
+             "keyline": "#0B0D2B",
+             "rim": "#FFFFFF"
             },
             {
              "type": "panel",
@@ -7715,7 +7715,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -7798,7 +7798,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -7807,7 +7808,7 @@
             "#8B5CF6",
             "#3F1F99"
            ],
-           "keyline": "#D3C2FF",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -7932,7 +7933,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassName",
                "samples": [
                 "2x Training",
@@ -8103,7 +8104,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassPrice",
                "samples": [
                 "149",
@@ -8149,8 +8150,7 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "pos": [
               1,
@@ -8163,7 +8163,7 @@
               1
              ],
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -8177,7 +8177,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -8260,7 +8260,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -8269,7 +8270,7 @@
             "#8B5CF6",
             "#3F1F99"
            ],
-           "keyline": "#D3C2FF",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -8394,7 +8395,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassName",
                "samples": [
                 "VIP",
@@ -8565,7 +8566,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassPrice",
                "samples": [
                 "249",
@@ -8611,8 +8612,7 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "pos": [
               1,
@@ -8625,7 +8625,7 @@
               1
              ],
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -8639,7 +8639,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -8722,7 +8722,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -8731,7 +8732,7 @@
             "#8B5CF6",
             "#3F1F99"
            ],
-           "keyline": "#D3C2FF",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -8856,7 +8857,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassName",
                "samples": [
                 "Auto Throw",
@@ -9027,7 +9028,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassPrice",
                "samples": [
                 "199",
@@ -9073,8 +9074,7 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "pos": [
               1,
@@ -9087,7 +9087,7 @@
               1
              ],
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -9101,7 +9101,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -9184,7 +9184,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -9193,7 +9194,7 @@
             "#8B5CF6",
             "#3F1F99"
            ],
-           "keyline": "#D3C2FF",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -9318,7 +9319,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassName",
                "samples": [
                 "Lucky Aura",
@@ -9489,7 +9490,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassPrice",
                "samples": [
                 "299",
@@ -9535,8 +9536,7 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "pos": [
               1,
@@ -9549,7 +9549,7 @@
               1
              ],
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -9563,7 +9563,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -9646,7 +9646,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -9655,7 +9656,7 @@
             "#8B5CF6",
             "#3F1F99"
            ],
-           "keyline": "#D3C2FF",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -9780,10 +9781,10 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassName",
                "samples": [
-                "Big Bench",
+                "Big Backpack",
                 "2x Training"
                ],
                "font": "display",
@@ -9906,7 +9907,7 @@
              "name": "PassDesc",
              "samples": [
               "Every hero earns double yen, forever.",
-              "Your bench holds 60 heroes instead of 30."
+              "Your backpack holds 60 heroes instead of 30."
              ],
              "wrap": true,
              "pos": [
@@ -9951,7 +9952,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "PassPrice",
                "samples": [
                 "79",
@@ -9997,8 +9998,7 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "pos": [
               1,
@@ -10011,7 +10011,7 @@
               1
              ],
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -10025,7 +10025,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -10108,7 +10108,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#D3C2FF"
           }
          ],
          "layout": {
@@ -10154,7 +10155,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "BoostsHeaderText",
            "font": "display",
            "pos": [
@@ -10296,7 +10297,8 @@
           }
          ],
          "stroke": 3,
-         "keyline": "#FFFFFF"
+         "keyline": "#0B0D2B",
+         "rim": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -10328,7 +10330,7 @@
             "#34D399",
             "#0F7A5C"
            ],
-           "keyline": "#B9F5DD",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -10633,7 +10635,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "9",
@@ -10688,11 +10690,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -10706,7 +10707,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -10789,7 +10790,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -10798,7 +10800,7 @@
             "#34D399",
             "#0F7A5C"
            ],
-           "keyline": "#B9F5DD",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -11103,7 +11105,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "39",
@@ -11158,11 +11160,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -11176,7 +11177,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -11257,7 +11258,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -11266,7 +11268,7 @@
             "#34D399",
             "#0F7A5C"
            ],
-           "keyline": "#B9F5DD",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -11571,7 +11573,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "149",
@@ -11626,11 +11628,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -11644,7 +11645,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -11725,7 +11726,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -11734,7 +11736,7 @@
             "#34D399",
             "#0F7A5C"
            ],
-           "keyline": "#B9F5DD",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -12039,7 +12041,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "29",
@@ -12094,11 +12096,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -12112,7 +12113,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -12195,7 +12196,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -12204,7 +12206,7 @@
             "#34D399",
             "#0F7A5C"
            ],
-           "keyline": "#B9F5DD",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -12509,7 +12511,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "39",
@@ -12564,11 +12566,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -12582,7 +12583,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -12665,7 +12666,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -12674,7 +12676,7 @@
             "#34D399",
             "#0F7A5C"
            ],
-           "keyline": "#B9F5DD",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -12979,7 +12981,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "149",
@@ -13034,11 +13036,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -13052,7 +13053,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -13135,7 +13136,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#B9F5DD"
           }
          ],
          "layout": {
@@ -13181,7 +13183,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "YenHeaderText",
            "font": "display",
            "pos": [
@@ -13323,7 +13325,8 @@
           }
          ],
          "stroke": 3,
-         "keyline": "#FFFFFF"
+         "keyline": "#0B0D2B",
+         "rim": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -13355,7 +13358,7 @@
             "#FFCB47",
             "#E07A12"
            ],
-           "keyline": "#FFEFB8",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -13660,7 +13663,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "29",
@@ -13715,11 +13718,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -13733,7 +13735,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -13816,7 +13818,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#FFEFB8"
           },
           {
            "type": "panel",
@@ -13825,7 +13828,7 @@
             "#FFCB47",
             "#E07A12"
            ],
-           "keyline": "#FFEFB8",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -14130,7 +14133,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "99",
@@ -14185,11 +14188,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -14203,7 +14205,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -14286,7 +14288,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#FFEFB8"
           },
           {
            "type": "panel",
@@ -14295,7 +14298,7 @@
             "#FFCB47",
             "#E07A12"
            ],
-           "keyline": "#FFEFB8",
+           "keyline": "#0B0D2B",
            "paintable": true,
            "depth": 0,
            "corner": 16,
@@ -14600,7 +14603,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "ProductPrice",
                "samples": [
                 "299",
@@ -14655,11 +14658,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "panel",
@@ -14673,7 +14675,7 @@
              ],
              "corner": 12,
              "depth": 0,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "selfFace": true,
              "paintable": true,
              "pos": [
@@ -14754,7 +14756,8 @@
             }
            ],
            "visible": false,
-           "stroke": 3
+           "stroke": 3,
+           "rim": "#FFEFB8"
           }
          ],
          "layout": {
@@ -14798,7 +14801,8 @@
       0
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ]
 }

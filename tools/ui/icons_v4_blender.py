@@ -463,15 +463,19 @@ def b_fuse():
 
 
 def b_bench():
-    seat = M(RED)
-    wood = M(BROWN)
-    prim("cube", seat, loc=(0, 0, -0.05), scale=(1.0, 0.36, 0.11), bevel=0.08)
-    prim("cube", seat, loc=(0, 0.3, 0.38), scale=(1.0, 0.09, 0.33), rot=(-12, 0, 0), bevel=0.07)
-    for x in (-0.82, 0.82):
-        prim("cube", wood, loc=(x, -0.18, -0.42), scale=(0.07, 0.07, 0.3), bevel=0.02)
-        prim("cube", wood, loc=(x, 0.22, -0.2), scale=(0.07, 0.07, 0.55), bevel=0.02)
-        prim("cube", wood, loc=(x, 0.02, 0.08), scale=(0.08, 0.3, 0.05), bevel=0.02)
-    return (24, 8, 0)
+    # the BACKPACK (owner, 2026-11-27: "rename bench to backpack"): the key stays IconBench, the picture is
+    # a chunky school backpack: body, lid, front pocket with a gold clasp, a grab loop and two straps
+    body = M(RED)
+    dark = M(RED, col="#D81E3A", dark="#7A0820", light="#FF4A4A")
+    prim("cube", body, loc=(0, 0, -0.1), scale=(0.78, 0.42, 0.82), bevel=0.3)
+    prim("cube", dark, loc=(0, -0.06, 0.52), scale=(0.8, 0.44, 0.3), bevel=0.22)
+    prim("cube", M(SKY), loc=(0, -0.4, -0.38), scale=(0.52, 0.16, 0.36), bevel=0.14)
+    prim("cube", M(GOLD), loc=(0, -0.58, -0.12), scale=(0.13, 0.05, 0.1), bevel=0.04)
+    prim("cube", M(GOLD), loc=(0, -0.5, 0.34), scale=(0.16, 0.05, 0.12), bevel=0.04)
+    prim("torus", M(BROWN), loc=(0, 0.05, 0.86), rot=(90, 0, 0), major=0.24, minor=0.07)
+    for x in (-0.86, 0.86):
+        prim("cube", M(BROWN), loc=(x, 0.1, -0.05), scale=(0.07, 0.2, 0.62), bevel=0.05)
+    return (-24, 6, 0)
 
 
 def b_place():

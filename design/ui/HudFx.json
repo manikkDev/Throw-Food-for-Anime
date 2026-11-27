@@ -105,7 +105,7 @@
       "#FF9F1A"
      ],
      "paintable": true,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "depth": 0,
      "corner": 28,
      "size": [
@@ -166,7 +166,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "LevelTitle",
        "samples": [
         "NEW GEAR!",
@@ -200,7 +200,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7907,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "LevelSub",
        "samples": [
         "Dragon Shrine",
@@ -223,7 +223,8 @@
        "centre": false
       }
      ],
-     "stroke": 3
+     "stroke": 3,
+     "rim": "#FFFFFF"
     },
     {
      "type": "frame",
@@ -233,7 +234,7 @@
       "#FFE7A8"
      ],
      "corner": 1,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "size": [
       0,
       76,
@@ -466,7 +467,7 @@
       "#E8358F"
      ],
      "paintable": true,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "depth": 0,
      "corner": 22,
      "size": [
@@ -527,7 +528,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "ZoneGhost",
        "samples": [
         "Sakura Schoolyard",
@@ -560,7 +561,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "ZoneTitle",
        "samples": [
         "Sakura Schoolyard",
@@ -582,7 +583,8 @@
        "overhang": true
       }
      ],
-     "stroke": 3
+     "stroke": 3,
+     "rim": "#FFFFFF"
     },
     {
      "type": "panel",
@@ -644,7 +646,7 @@
      "z": 6,
      "overhang": true,
      "stroke": 2,
-     "keyline": "#FFFFFF"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "icon",
@@ -890,7 +892,7 @@
       "#2C3280",
       "#181B4C"
      ],
-     "keyline": "#6F79D8",
+     "keyline": "#0B0D2B",
      "depth": 0,
      "corner": 26,
      "size": [
@@ -947,7 +949,7 @@
         "#1FA862"
        ],
        "paintable": true,
-       "keyline": "#FFFFFF",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 24,
        "size": [
@@ -1009,7 +1011,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.7895,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "RewardTitle",
          "samples": [
           "NEW GEAR!",
@@ -1031,7 +1033,8 @@
          "z": 10
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#FFFFFF"
       },
       {
        "type": "label",
@@ -1045,7 +1048,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "RewardName",
        "samples": [
         "Dragon Shrine",
@@ -1135,7 +1138,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "RewardChipText1",
              "samples": [
               "+2.4K Power per rep",
@@ -1207,7 +1210,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "RewardChipText2",
              "samples": [
               "Slot 11 of 28",
@@ -1279,7 +1282,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "RewardChipText3",
              "samples": [
               "SWEET",
@@ -1324,7 +1327,7 @@
        "textColour": "yen",
        "align": "center",
        "textScale": 0.7857,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "RewardSub",
        "samples": [
         "One more hero on your plot",
@@ -1375,7 +1378,8 @@
        "z": 8
       }
      ],
-     "stroke": 3
+     "stroke": 3,
+     "rim": "#6F79D8"
     },
     {
      "type": "icon",
@@ -1548,7 +1552,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#8D96F0",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "corner": 22,
    "size": [
@@ -1613,7 +1617,7 @@
       "#7B3FF2"
      ],
      "paintable": true,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "depth": 0,
      "corner": 18,
      "size": [
@@ -1674,7 +1678,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7895,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "StatTitle",
        "samples": [
         "REBIRTH 12",
@@ -1695,7 +1699,8 @@
        "z": 4
       }
      ],
-     "stroke": 3
+     "stroke": 3,
+     "rim": "#FFFFFF"
     },
     {
      "type": "frame",
@@ -1715,7 +1720,7 @@
         "#2F367F",
         "#1E2360"
        ],
-       "keyline": "#4C55B8",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 16,
        "size": [
@@ -1758,7 +1763,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -1789,7 +1794,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -1843,7 +1848,7 @@
          "textColour": "luck",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "StatTo",
          "samples": [
           "x2.00",
@@ -1863,7 +1868,8 @@
          "maxText": 24
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#4C55B8"
       },
       {
        "type": "panel",
@@ -1872,7 +1878,7 @@
         "#2F367F",
         "#1E2360"
        ],
-       "keyline": "#4C55B8",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 16,
        "size": [
@@ -1915,7 +1921,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -1946,7 +1952,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2000,7 +2006,7 @@
          "textColour": "luck",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "StatTo",
          "samples": [
           "x2.00",
@@ -2020,7 +2026,8 @@
          "maxText": 24
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#4C55B8"
       },
       {
        "type": "panel",
@@ -2029,7 +2036,7 @@
         "#2F367F",
         "#1E2360"
        ],
-       "keyline": "#4C55B8",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 16,
        "size": [
@@ -2072,7 +2079,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -2103,7 +2110,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2157,7 +2164,7 @@
          "textColour": "luck",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "StatTo",
          "samples": [
           "x2.00",
@@ -2177,7 +2184,8 @@
          "maxText": 24
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#4C55B8"
       },
       {
        "type": "panel",
@@ -2186,7 +2194,7 @@
         "#2F367F",
         "#1E2360"
        ],
-       "keyline": "#4C55B8",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 16,
        "size": [
@@ -2229,7 +2237,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -2260,7 +2268,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2314,7 +2322,7 @@
          "textColour": "luck",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "StatTo",
          "samples": [
           "x2.00",
@@ -2334,7 +2342,8 @@
          "maxText": 24
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#4C55B8"
       },
       {
        "type": "panel",
@@ -2343,7 +2352,7 @@
         "#2F367F",
         "#1E2360"
        ],
-       "keyline": "#4C55B8",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 16,
        "size": [
@@ -2386,7 +2395,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -2417,7 +2426,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2471,7 +2480,7 @@
          "textColour": "luck",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "StatTo",
          "samples": [
           "x2.00",
@@ -2491,7 +2500,8 @@
          "maxText": 24
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#4C55B8"
       },
       {
        "type": "panel",
@@ -2500,7 +2510,7 @@
         "#2F367F",
         "#1E2360"
        ],
-       "keyline": "#4C55B8",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 16,
        "size": [
@@ -2543,7 +2553,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -2574,7 +2584,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2628,7 +2638,7 @@
          "textColour": "luck",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "StatTo",
          "samples": [
           "x2.00",
@@ -2648,7 +2658,8 @@
          "maxText": 24
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#4C55B8"
       }
      ],
      "layout": {
@@ -2669,7 +2680,8 @@
      ]
     }
    ],
-   "stroke": 3
+   "stroke": 3,
+   "rim": "#8D96F0"
   }
  ],
  "displayOrder": 15

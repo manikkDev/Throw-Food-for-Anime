@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 22,
@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -285,11 +285,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -314,7 +313,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.7857,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "Timer",
        "samples": [
         "Played today: 59:59",
@@ -348,7 +347,7 @@
          "type": "panel",
          "name": "GiftCell1",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -418,7 +417,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "GiftTitle",
            "font": "display",
            "pos": [
@@ -441,7 +440,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -496,7 +495,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "GiftState",
              "samples": [
               "CLAIMED"
@@ -518,16 +517,18 @@
             1
            ],
            "stroke": 3,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B",
+           "rim": "#FFFFFF"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "GiftCell2",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -597,7 +598,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "GiftTitle",
            "font": "display",
            "pos": [
@@ -620,7 +621,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -675,7 +676,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "GiftState",
              "samples": [
               "CLAIMED"
@@ -697,16 +698,18 @@
             1
            ],
            "stroke": 3,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B",
+           "rim": "#FFFFFF"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "GiftCell3",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -776,7 +779,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "GiftTitle",
            "font": "display",
            "pos": [
@@ -799,7 +802,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -842,7 +845,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "GiftState",
              "samples": [
               "CLAIM!",
@@ -887,8 +890,7 @@
            ],
            "attrs": {
             "PressLip": 4,
-            "AutoShine": true,
-            "Rim": 0.5
+            "AutoShine": true
            },
            "pos": [
             0,
@@ -901,16 +903,17 @@
             1
            ],
            "stroke": 3,
-           "keyline": "#A4EAC3"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "GiftCell4",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -980,7 +983,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "GiftTitle",
            "font": "display",
            "pos": [
@@ -1003,7 +1006,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -1046,7 +1049,7 @@
              "textColour": "soft",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "GiftState",
              "samples": [
               "24:59",
@@ -1090,8 +1093,7 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "pos": [
             0,
@@ -1104,16 +1106,17 @@
             1
            ],
            "stroke": 3,
-           "keyline": "#AEB0C2"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "GiftCell5",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -1183,7 +1186,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "GiftTitle",
            "font": "display",
            "pos": [
@@ -1206,7 +1209,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -1249,7 +1252,7 @@
              "textColour": "soft",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "GiftState",
              "samples": [
               "39:59",
@@ -1293,8 +1296,7 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "pos": [
             0,
@@ -1307,16 +1309,17 @@
             1
            ],
            "stroke": 3,
-           "keyline": "#AEB0C2"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "GiftCell6",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -1386,7 +1389,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "GiftTitle",
            "font": "display",
            "pos": [
@@ -1409,7 +1412,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -1452,7 +1455,7 @@
              "textColour": "soft",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "GiftState",
              "samples": [
               "59:59",
@@ -1496,8 +1499,7 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "pos": [
             0,
@@ -1510,10 +1512,11 @@
             1
            ],
            "stroke": 3,
-           "keyline": "#AEB0C2"
+           "keyline": "#0B0D2B"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         }
        ],
        "layout": {
@@ -1548,7 +1551,8 @@
       0
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ]
 }

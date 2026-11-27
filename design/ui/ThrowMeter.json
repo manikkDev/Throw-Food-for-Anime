@@ -41,7 +41,7 @@
    "textColour": "onDark",
    "align": "center",
    "textScale": 0.7778,
-   "textStroke": 2,
+   "textStroke": 2.5,
    "name": "ZonePreviewLabel",
    "samples": [
     "Lands in: Planet of the Gods",
@@ -422,7 +422,7 @@
        "textColour": "buy",
        "align": "right",
        "textScale": 0.7692,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "PerfectLabel",
        "font": "display",
        "pos": [
@@ -472,7 +472,7 @@
          "textColour": "onDark",
          "align": "right",
          "textScale": 0.7692,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "ZoneMarkName",
          "pos": [
           0,
@@ -533,7 +533,7 @@
          "textColour": "onDark",
          "align": "right",
          "textScale": 0.7692,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "ZoneMarkName",
          "pos": [
           0,
@@ -594,7 +594,7 @@
          "textColour": "onDark",
          "align": "right",
          "textScale": 0.7692,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "ZoneMarkName",
          "pos": [
           0,
@@ -655,7 +655,7 @@
          "textColour": "onDark",
          "align": "right",
          "textScale": 0.7692,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "ZoneMarkName",
          "pos": [
           0,
@@ -736,7 +736,7 @@
        "textColour": "buy",
        "align": "left",
        "textScale": 0.8,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "BonusLabel",
        "samples": [
         "+25% LUCK",
@@ -758,7 +758,7 @@
       }
      ],
      "stroke": 2,
-     "keyline": "#FFFFFF"
+     "keyline": "#0B0D2B"
     }
    ]
   },
@@ -791,7 +791,7 @@
    "textColour": "onDark",
    "align": "center",
    "textScale": 0.8,
-   "textStroke": 2,
+   "textStroke": 2.5,
    "name": "TapLabel",
    "font": "display",
    "pos": [
@@ -839,7 +839,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.6383,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "Label",
      "font": "display",
      "maxText": 30,
@@ -890,11 +890,10 @@
    ],
    "attrs": {
     "PressLip": 5,
-    "AutoShine": true,
-    "Rim": 0.5
+    "AutoShine": true
    },
    "stroke": 3,
-   "keyline": "#FFB4B7"
+   "keyline": "#0B0D2B"
   },
   {
    "type": "button",
@@ -927,7 +926,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.9,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "Title",
      "font": "display",
      "maxText": 18
@@ -966,7 +965,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8387,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "LuckyCount",
        "samples": [
         "x99",
@@ -1020,12 +1019,11 @@
     ]
    ],
    "attrs": {
-    "PressLip": 5,
-    "Rim": 0.5
+    "PressLip": 5
    },
    "selfFace": true,
    "stroke": 3,
-   "keyline": "#D8B2FC"
+   "keyline": "#0B0D2B"
   },
   {
    "type": "button",
@@ -1058,7 +1056,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.9,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "Title",
      "font": "display",
      "maxText": 18
@@ -1097,7 +1095,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8387,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "AutoState",
        "samples": [
         "OFF",
@@ -1151,12 +1149,11 @@
     ]
    ],
    "attrs": {
-    "PressLip": 5,
-    "Rim": 0.5
+    "PressLip": 5
    },
    "selfFace": true,
    "stroke": 3,
-   "keyline": "#BCBED1"
+   "keyline": "#0B0D2B"
   },
   {
    "type": "button",
@@ -1222,11 +1219,10 @@
     ]
    ],
    "attrs": {
-    "PressLip": 3,
-    "Rim": 0.5
+    "PressLip": 3
    },
    "stroke": 3,
-   "keyline": "#F8ABA6"
+   "keyline": "#0B0D2B"
   },
   {
    "type": "button",
@@ -1250,7 +1246,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.9375,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "Label",
      "font": "display",
      "maxText": 30,
@@ -1301,11 +1297,10 @@
     ]
    ],
    "attrs": {
-    "PressLip": 4,
-    "Rim": 0.5
+    "PressLip": 4
    },
    "stroke": 3,
-   "keyline": "#D8B2FC"
+   "keyline": "#0B0D2B"
   },
   {
    "type": "button",
@@ -1329,7 +1324,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.9375,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "Label",
      "font": "display",
      "maxText": 30,
@@ -1380,11 +1375,10 @@
     ]
    ],
    "attrs": {
-    "PressLip": 4,
-    "Rim": 0.5
+    "PressLip": 4
    },
    "stroke": 3,
-   "keyline": "#D8B2FC"
+   "keyline": "#0B0D2B"
   },
   {
    "type": "button",
@@ -1419,7 +1413,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.75,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "Label",
      "font": "display",
      "maxText": 24,
@@ -1470,11 +1464,10 @@
     ]
    ],
    "attrs": {
-    "PressLip": 4,
-    "Rim": 0.5
+    "PressLip": 4
    },
    "stroke": 3,
-   "keyline": "#D8B2FC"
+   "keyline": "#0B0D2B"
   }
  ],
  "enabled": false,

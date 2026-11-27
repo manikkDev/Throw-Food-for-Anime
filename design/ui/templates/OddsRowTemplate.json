@@ -14,7 +14,7 @@
     "#FC6289",
     "#9C2542"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "corner": 16,
    "size": [
@@ -121,7 +121,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.4255,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "HeroName",
      "wrap": true,
      "font": "display",
@@ -195,7 +195,7 @@
       0
      ],
      "stroke": 2,
-     "keyline": "#FFFFFF"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "label",
@@ -209,7 +209,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.7826,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "OddsEarn",
      "font": "display",
      "pos": [
@@ -251,7 +251,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7647,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "OddsPercent",
        "font": "display",
        "pos": [
@@ -267,7 +267,7 @@
        "maxText": 26
       }
      ],
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "pos": [
       0.5,
       0,
@@ -280,7 +280,8 @@
      ],
      "z": 8,
      "overhang": true,
-     "stroke": 3
+     "stroke": 3,
+     "rim": "#FFFFFF"
     },
     {
      "type": "icon",
@@ -363,6 +364,7 @@
    ],
    "strokeW": 4,
    "stroke": 3,
+   "rim": "#FFFFFF",
    "pos": [
     0,
     12,

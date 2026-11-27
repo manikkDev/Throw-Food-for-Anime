@@ -15,7 +15,7 @@
     "#2C3280",
     "#161944"
    ],
-   "keyline": "#5B64C9",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "corner": 30,
    "size": [
@@ -50,7 +50,7 @@
      ],
      "paint": "#FFB13D",
      "corner": 22,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "size": [
       0,
       740,
@@ -162,7 +162,7 @@
        "textColour": "onDark",
        "align": "left",
        "textScale": 0.8438,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "BoardTitle",
        "samples": [
         "RAREST CATCH",
@@ -315,7 +315,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -335,7 +335,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "1",
@@ -365,7 +365,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -374,7 +375,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -429,7 +430,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "Builderman",
@@ -459,7 +460,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "999.99Qi",
@@ -510,7 +511,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -530,7 +531,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "2",
@@ -560,7 +561,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -569,7 +571,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -624,7 +626,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "SakuraNinja77",
@@ -654,7 +656,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "512.4Qi",
@@ -705,7 +707,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -725,7 +727,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "3",
@@ -755,7 +757,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -764,7 +767,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -819,7 +822,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "xX_SuperLongName_Xx",
@@ -849,7 +852,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "88.1Qi",
@@ -880,7 +883,7 @@
        ],
        "paintable": true,
        "depth": 0,
-       "keyline": "#5B64C9",
+       "keyline": "#0B0D2B",
        "corner": 16,
        "size": [
         0,
@@ -900,7 +903,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -920,7 +923,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "4",
@@ -950,7 +953,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "frame",
@@ -959,7 +963,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1014,7 +1018,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "RamenLord",
@@ -1044,7 +1048,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "3.2Qa",
@@ -1064,7 +1068,8 @@
          "maxText": 28
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#5B64C9"
       },
       {
        "type": "panel",
@@ -1075,7 +1080,7 @@
        ],
        "paintable": true,
        "depth": 0,
-       "keyline": "#5B64C9",
+       "keyline": "#0B0D2B",
        "corner": 16,
        "size": [
         0,
@@ -1095,7 +1100,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1115,7 +1120,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "5",
@@ -1145,7 +1150,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "frame",
@@ -1154,7 +1160,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1209,7 +1215,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "TitanTosser",
@@ -1239,7 +1245,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "940T",
@@ -1259,7 +1265,8 @@
          "maxText": 28
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#5B64C9"
       },
       {
        "type": "panel",
@@ -1270,7 +1277,7 @@
        ],
        "paintable": true,
        "depth": 0,
-       "keyline": "#5B64C9",
+       "keyline": "#0B0D2B",
        "corner": 16,
        "size": [
         0,
@@ -1290,7 +1297,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1310,7 +1317,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "6",
@@ -1340,7 +1347,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "frame",
@@ -1349,7 +1357,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1404,7 +1412,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "LuckyCatFan",
@@ -1434,7 +1442,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "201T",
@@ -1454,7 +1462,8 @@
          "maxText": 28
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#5B64C9"
       },
       {
        "type": "panel",
@@ -1465,7 +1474,7 @@
        ],
        "paintable": true,
        "depth": 0,
-       "keyline": "#5B64C9",
+       "keyline": "#0B0D2B",
        "corner": 16,
        "size": [
         0,
@@ -1485,7 +1494,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1505,7 +1514,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "7",
@@ -1535,7 +1544,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "frame",
@@ -1544,7 +1554,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1599,7 +1609,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "OnigiriKid",
@@ -1629,7 +1639,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "48T",
@@ -1649,7 +1659,8 @@
          "maxText": 28
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#5B64C9"
       },
       {
        "type": "panel",
@@ -1660,7 +1671,7 @@
        ],
        "paintable": true,
        "depth": 0,
-       "keyline": "#5B64C9",
+       "keyline": "#0B0D2B",
        "corner": 16,
        "size": [
         0,
@@ -1680,7 +1691,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1700,7 +1711,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "8",
@@ -1730,7 +1741,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "frame",
@@ -1739,7 +1751,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1794,7 +1806,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "ZoneRunner",
@@ -1824,7 +1836,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "9.9T",
@@ -1844,7 +1856,8 @@
          "maxText": 28
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#5B64C9"
       },
       {
        "type": "panel",
@@ -1855,7 +1868,7 @@
        ],
        "paintable": true,
        "depth": 0,
-       "keyline": "#5B64C9",
+       "keyline": "#0B0D2B",
        "corner": 16,
        "size": [
         0,
@@ -1875,7 +1888,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1895,7 +1908,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "9",
@@ -1925,7 +1938,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "frame",
@@ -1934,7 +1948,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -1989,7 +2003,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "PirateCook",
@@ -2019,7 +2033,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "1.2T",
@@ -2039,7 +2053,8 @@
          "maxText": 28
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#5B64C9"
       },
       {
        "type": "panel",
@@ -2050,7 +2065,7 @@
        ],
        "paintable": true,
        "depth": 0,
-       "keyline": "#5B64C9",
+       "keyline": "#0B0D2B",
        "corner": 16,
        "size": [
         0,
@@ -2070,7 +2085,7 @@
          "paintable": true,
          "depth": 0,
          "corner": 26,
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -2090,7 +2105,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "RankText",
            "samples": [
             "10",
@@ -2120,7 +2135,8 @@
           0,
           0.5
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "frame",
@@ -2129,7 +2145,7 @@
           "#12153A",
           "#12153A"
          ],
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "size": [
           0,
           52,
@@ -2184,7 +2200,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlayerName",
          "samples": [
           "NewbieNoob",
@@ -2214,7 +2230,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Score",
          "samples": [
           "800B",
@@ -2234,7 +2250,8 @@
          "maxText": 28
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#5B64C9"
       }
      ],
      "layout": {
@@ -2266,7 +2283,7 @@
      "textColour": "soft",
      "align": "center",
      "textScale": 0.7879,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "Footer",
      "font": "display",
      "pos": [
@@ -2282,7 +2299,8 @@
      "maxText": 26
     }
    ],
-   "stroke": 3
+   "stroke": 3,
+   "rim": "#5B64C9"
   }
  ],
  "rootProps": {

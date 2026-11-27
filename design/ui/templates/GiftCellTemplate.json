@@ -11,7 +11,7 @@
    "type": "panel",
    "name": "GiftCellTemplate",
    "colour": "panelHi",
-   "keyline": "#5B64C9",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "corner": 16,
    "size": [
@@ -81,7 +81,7 @@
      "textColour": "onDark",
      "align": "left",
      "textScale": 0.8,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "GiftTitle",
      "font": "display",
      "pos": [
@@ -104,7 +104,7 @@
      "textColour": "soft",
      "align": "left",
      "textScale": 0.8,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "GiftWhen",
      "pos": [
       0,
@@ -147,7 +147,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.75,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "GiftState",
        "samples": [
         "59:59",
@@ -191,8 +191,7 @@
       ]
      ],
      "attrs": {
-      "PressLip": 4,
-      "Rim": 0.5
+      "PressLip": 4
      },
      "pos": [
       0,
@@ -205,10 +204,11 @@
       1
      ],
      "stroke": 3,
-     "keyline": "#AEB0C2"
+     "keyline": "#0B0D2B"
     }
    ],
    "stroke": 3,
+   "rim": "#5B64C9",
    "pos": [
     0,
     12,

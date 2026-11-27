@@ -46,7 +46,7 @@ CAP_PADX, CAP_PADY = 0.28, 0.09
 MIN_TEXT = 9
 # labels that are MEANT to sit outside their parent (named, so the list is reviewable)
 ALLOW_OUTSIDE = {"Caption", "BonusLabel", "PerfectLabel", "ZoneMarkName", "FoodName", "FlavorRow",
-                 "FoodFlavor"}
+                 "FoodFlavor", "Earn"}   # Earn: a hotbar tile's income, 3 px wider than its tile (v5.6)
 
 
 def em(spec):

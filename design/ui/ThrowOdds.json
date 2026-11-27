@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 22,
@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -285,11 +285,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -325,7 +324,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.7879,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "OddsZone",
          "samples": [
           "Planet of the Gods",
@@ -356,7 +355,7 @@
          "textColour": "luck",
          "align": "right",
          "textScale": 0.7857,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "OddsLuck",
          "samples": [
           "Your luck x999.9",
@@ -416,7 +415,7 @@
          ],
          "paintable": true,
          "depth": 0,
-         "keyline": "#3A4196",
+         "keyline": "#0B0D2B",
          "corner": 12,
          "size": [
           0,
@@ -434,7 +433,7 @@
            ],
            "paintable": true,
            "depth": 0,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "corner": 11,
            "size": [
             0,
@@ -469,7 +468,7 @@
            "textColour": "gold",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Name",
            "samples": [
             "HEROES IN THIS ZONE",
@@ -500,7 +499,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Percent",
            "samples": [
             "",
@@ -531,7 +530,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7826,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "OneIn",
            "samples": [
             "",
@@ -554,7 +553,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#3A4196"
         },
         {
          "type": "panel",
@@ -565,7 +565,7 @@
          ],
          "paintable": true,
          "depth": 0,
-         "keyline": "#3A4196",
+         "keyline": "#0B0D2B",
          "corner": 12,
          "size": [
           0,
@@ -583,7 +583,7 @@
            ],
            "paintable": true,
            "depth": 0,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "corner": 11,
            "size": [
             0,
@@ -616,7 +616,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Name",
            "samples": [
             "Common",
@@ -647,7 +647,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Percent",
            "samples": [
             "49.20%",
@@ -678,7 +678,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7826,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "OneIn",
            "samples": [
             "1 in 2.0",
@@ -701,7 +701,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#3A4196"
         },
         {
          "type": "panel",
@@ -712,7 +713,7 @@
          ],
          "paintable": true,
          "depth": 0,
-         "keyline": "#3A4196",
+         "keyline": "#0B0D2B",
          "corner": 12,
          "size": [
           0,
@@ -730,7 +731,7 @@
            ],
            "paintable": true,
            "depth": 0,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "corner": 11,
            "size": [
             0,
@@ -763,7 +764,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Name",
            "samples": [
             "Uncommon",
@@ -794,7 +795,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Percent",
            "samples": [
             "26.49%",
@@ -825,7 +826,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7826,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "OneIn",
            "samples": [
             "1 in 3.8",
@@ -848,7 +849,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#3A4196"
         },
         {
          "type": "panel",
@@ -859,7 +861,7 @@
          ],
          "paintable": true,
          "depth": 0,
-         "keyline": "#3A4196",
+         "keyline": "#0B0D2B",
          "corner": 12,
          "size": [
           0,
@@ -877,7 +879,7 @@
            ],
            "paintable": true,
            "depth": 0,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "corner": 11,
            "size": [
             0,
@@ -910,7 +912,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Name",
            "samples": [
             "Rare",
@@ -941,7 +943,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Percent",
            "samples": [
             "18.36%",
@@ -972,7 +974,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7826,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "OneIn",
            "samples": [
             "1 in 5.4",
@@ -995,7 +997,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#3A4196"
         },
         {
          "type": "panel",
@@ -1006,7 +1009,7 @@
          ],
          "paintable": true,
          "depth": 0,
-         "keyline": "#3A4196",
+         "keyline": "#0B0D2B",
          "corner": 12,
          "size": [
           0,
@@ -1024,7 +1027,7 @@
            ],
            "paintable": true,
            "depth": 0,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "corner": 11,
            "size": [
             0,
@@ -1057,7 +1060,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Name",
            "samples": [
             "Epic",
@@ -1088,7 +1091,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Percent",
            "samples": [
             "5.00%",
@@ -1119,7 +1122,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7826,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "OneIn",
            "samples": [
             "1 in 20",
@@ -1142,7 +1145,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#3A4196"
         },
         {
          "type": "panel",
@@ -1153,7 +1157,7 @@
          ],
          "paintable": true,
          "depth": 0,
-         "keyline": "#3A4196",
+         "keyline": "#0B0D2B",
          "corner": 12,
          "size": [
           0,
@@ -1171,7 +1175,7 @@
            ],
            "paintable": true,
            "depth": 0,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "corner": 11,
            "size": [
             0,
@@ -1204,7 +1208,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Name",
            "samples": [
             "Legendary",
@@ -1235,7 +1239,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Percent",
            "samples": [
             "0.63%",
@@ -1266,7 +1270,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7826,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "OneIn",
            "samples": [
             "1 in 160",
@@ -1289,7 +1293,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#3A4196"
         },
         {
          "type": "panel",
@@ -1300,7 +1305,7 @@
          ],
          "paintable": true,
          "depth": 0,
-         "keyline": "#3A4196",
+         "keyline": "#0B0D2B",
          "corner": 12,
          "size": [
           0,
@@ -1318,7 +1323,7 @@
            ],
            "paintable": true,
            "depth": 0,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "corner": 11,
            "size": [
             0,
@@ -1351,7 +1356,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Name",
            "samples": [
             "Mythic",
@@ -1382,7 +1387,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Percent",
            "samples": [
             "0.03%",
@@ -1413,7 +1418,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7826,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "OneIn",
            "samples": [
             "1 in 4,000",
@@ -1436,7 +1441,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#3A4196"
         },
         {
          "type": "panel",
@@ -1447,7 +1453,7 @@
          ],
          "paintable": true,
          "depth": 0,
-         "keyline": "#3A4196",
+         "keyline": "#0B0D2B",
          "corner": 12,
          "size": [
           0,
@@ -1465,7 +1471,7 @@
            ],
            "paintable": true,
            "depth": 0,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "corner": 11,
            "size": [
             0,
@@ -1500,7 +1506,7 @@
            "textColour": "gold",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Name",
            "samples": [
             "MUTATIONS",
@@ -1531,7 +1537,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "Percent",
            "samples": [
             "",
@@ -1562,7 +1568,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7826,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "OneIn",
            "samples": [
             "",
@@ -1585,7 +1591,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#3A4196"
         }
        ],
        "props": {
@@ -1615,7 +1622,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.7826,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "OddsNote",
        "samples": [
         "A Lucky Throw: x12 luck, never below Epic",
@@ -1645,7 +1652,8 @@
       0
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ],
  "displayOrder": 12

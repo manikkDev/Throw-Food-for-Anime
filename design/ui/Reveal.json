@@ -66,7 +66,7 @@
    "textColour": "luck",
    "align": "center",
    "textScale": 0.7742,
-   "textStroke": 2,
+   "textStroke": 2.5,
    "name": "LuckLabel",
    "samples": [
     "999.9x LUCK",
@@ -101,7 +101,7 @@
     40
    ],
    "rotation": 0,
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "pattern": {
     "name": "dots",
     "colour": "#FFFFFF",
@@ -121,7 +121,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.67,
-     "textStroke": 1.5,
+     "textStroke": 2,
      "name": "ZoneBannerText",
      "samples": [
       "Realm of Legends",
@@ -154,7 +154,8 @@
    "z": 2,
    "overhang": true,
    "corner": 14,
-   "stroke": 3
+   "stroke": 3,
+   "rim": "#FFFFFF"
   },
   {
    "type": "icon",
@@ -201,7 +202,7 @@
    "textColour": "onDark",
    "align": "center",
    "textScale": 0.9286,
-   "textStroke": 2,
+   "textStroke": 2.5,
    "name": "OddsLabel",
    "samples": [
     "1 in 48,400,000",
@@ -232,7 +233,7 @@
    "textColour": "onDark",
    "align": "center",
    "textScale": 0.9231,
-   "textStroke": 2,
+   "textStroke": 2.5,
    "name": "NameLabel",
    "samples": [
     "HEAVENLY STRING KING",
@@ -263,7 +264,7 @@
    "textColour": "soft",
    "align": "center",
    "textScale": 0.7826,
-   "textStroke": 1.5,
+   "textStroke": 2,
    "name": "SkipHint",
    "pos": [
     0.5,
@@ -378,7 +379,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.7945,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "FinalOddsText",
      "samples": [
       "1 IN 999.99Qi",
@@ -455,7 +456,7 @@
      ],
      "z": 6,
      "stroke": 2,
-     "keyline": "#FFFFFF"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "icon",
@@ -567,7 +568,7 @@
       "#2C3280",
       "#181B4C"
      ],
-     "keyline": "#6F79D8",
+     "keyline": "#0B0D2B",
      "depth": 0,
      "corner": 20,
      "size": [
@@ -677,7 +678,7 @@
        "z": 8,
        "overhang": true,
        "stroke": 2,
-       "keyline": "#FFFFFF"
+       "keyline": "#0B0D2B"
       },
       {
        "type": "panel",
@@ -691,7 +692,7 @@
        ],
        "corner": 13,
        "depth": 0,
-       "keyline": "#FFFFFF",
+       "keyline": "#0B0D2B",
        "selfFace": true,
        "paintable": true,
        "pos": [
@@ -780,7 +781,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7879,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "CardName",
        "samples": [
         "Heavenly String King",
@@ -1141,7 +1142,7 @@
            "textColour": "luck",
            "align": "center",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "IncomeLabel",
            "samples": [
             "+999.99Qi/s",
@@ -1187,7 +1188,7 @@
        "colour": "#1B1F4B",
        "size": [
         0,
-        167,
+        178,
         0,
         24
        ],
@@ -1201,7 +1202,7 @@
          "text": "<unbound>",
          "size": [
           0,
-          157,
+          168,
           0,
           20
          ],
@@ -1212,7 +1213,7 @@
          "name": "SoldLabel",
          "samples": [
           "sold for 999.99Qi yen",
-          "sent to your bench"
+          "sent to your backpack"
          ],
          "font": "display",
          "pos": [
@@ -1241,10 +1242,11 @@
        "z": 8,
        "overhang": true,
        "stroke": 2,
-       "keyline": "#FFFFFF"
+       "keyline": "#0B0D2B"
       }
      ],
-     "stroke": 3
+     "stroke": 3,
+     "rim": "#6F79D8"
     },
     {
      "type": "icon",

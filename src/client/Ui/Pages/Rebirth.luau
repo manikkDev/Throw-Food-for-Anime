@@ -50,8 +50,9 @@ function Rebirth.render(state: any)
 		Screens.label(gui, "NextTier").Text = "MAX REBIRTH"
 		Screens.label(gui, "PowerReqText").Text = "MAX"
 		Screens.label(gui, "YenReqText").Text = "MAX"
-		Screens.label(gui, "RewardIncome").Text = "MAX REBIRTH"
-		Screens.label(gui, "RewardLuck").Text = ""
+		for _, name in { "RewardIncome", "RewardTrain", "RewardLuck", "RewardThrows" } do
+			Screens.label(gui, name).Text = "MAX"
+		end
 		Screens.image(gui, "PowerDone").Visible = true
 		Screens.image(gui, "YenDone").Visible = true
 		Screens.fill(Screens.frame(powerBar, "Fill"), 1)
@@ -85,10 +86,11 @@ function Rebirth.render(state: any)
 	-- a tick by each requirement that is met
 	Screens.image(gui, "PowerDone").Visible = reach >= tier.PowerReq
 	Screens.image(gui, "YenDone").Visible = state.yen >= tier.YenCost
-	Screens.label(gui, "RewardIncome").Text =
-		`+{percent(tier.IncomeBonus)}% YEN  +{percent(tier.TrainBonus)}% TRAIN`
-	Screens.label(gui, "RewardLuck").Text =
-		`+{percent(tier.LuckBonus)}% LUCK  +{tier.LuckyThrows} THROWS`
+	-- the four reward tiles (UI v5.6)
+	Screens.label(gui, "RewardIncome").Text = `+{percent(tier.IncomeBonus)}%`
+	Screens.label(gui, "RewardTrain").Text = `+{percent(tier.TrainBonus)}%`
+	Screens.label(gui, "RewardLuck").Text = `+{percent(tier.LuckBonus)}%`
+	Screens.label(gui, "RewardThrows").Text = `+{tier.LuckyThrows}`
 	Screens.setButtonState(
 		confirm,
 		if Progress.canRebirth(Config, state.rebirth, state.power, state.yen)

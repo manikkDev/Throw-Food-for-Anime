@@ -55,6 +55,8 @@ local PALE = Color3.fromHex("BFE9FF")
 local JADE = Color3.fromHex("5CF0B4")
 local GREY = Color3.fromHex("8A8FB8")
 local MISS = Color3.fromHex("FF7A7A")
+local DIM = Color3.fromHex("2A2F78")
+local TAP_GREEN = Color3.fromHex("46F08A")
 local FOV = 70
 
 type Live = {
@@ -92,6 +94,7 @@ local TrainingController = Knit.CreateController({
 	-- the lens of the shot the camera is on (or moving to)
 	_fov = FOV,
 	_warned = false,
+	_tapGloss = nil :: ColorSequence?,
 })
 
 local function character(): (Model?, Humanoid?, BasePart?)
@@ -324,9 +327,10 @@ function TrainingController:_begin(session: any)
 		math.max(0, Beat.nearest(live.beat, self._state:ServerNow() - live.start, live.seed) - 1)
 	self._live = live
 	ProximityPromptService.Enabled = false
-	-- nothing on screen but the game (owner, 2026-11-27: the shop and the rest hid the ground)
-	if self._hud and self._hud.SetCinematic then
-		self._hud:SetCinematic("training", true)
+	-- the HUD stays (owner, 2026-11-27, second review: the shop and the rest are wanted while
+	-- training); only the hero bar and THROW step aside for the level bar and STOP
+	if self._hud and self._hud.SetTraining then
+		self._hud:SetTraining(true)
 	end
 	self:_frameCamera(live, false, 0.5)
 	self:_loop(live)
@@ -450,8 +454,8 @@ function TrainingController:_end()
 		return
 	end
 	self._live = nil
-	if self._hud and self._hud.SetCinematic then
-		self._hud:SetCinematic("training", false)
+	if self._hud and self._hud.SetTraining then
+		self._hud:SetTraining(false)
 	end
 	for _, c in live.marks do
 		c:Disconnect()
@@ -572,31 +576,43 @@ end
 
 -- ----------------------------------------------------------------- juice --
 
--- Every rep: the power icon and "+N" come up, drift and fade (owner, 2026-11-27: the number
--- "should smoothly come and go and also with the icon").
+-- Every rep: the power icon and "+N" rise beside the trainee and fade (owner, 2026-11-27: the
+-- number "should smoothly come and go and also with the icon"). RepPop is a hidden template: each
+-- rep floats its own copy, so two reps close together never cut each other off.
 function TrainingController:_repPop(text: string)
-	local pop, label, icon = find("RepPop"), find("RepPower"), find("RepIcon")
-	if not pop or not label or not label:IsA("TextLabel") then
+	local template = find("RepPop")
+	local holder = template and template.Parent
+	if not template or not holder then
 		return
 	end
-	local home = pop:GetAttribute("Home")
-	if typeof(home) ~= "UDim2" then
-		home = pop.Position
-		pop:SetAttribute("Home", home)
+	local pop = template:Clone()
+	pop.Name = "RepPopLive"
+	local label = pop:FindFirstChild("RepPower", true)
+	local icon = pop:FindFirstChild("RepIcon", true)
+	if not label or not label:IsA("TextLabel") then
+		pop:Destroy()
+		return
 	end
 	label.Text = text
 	local stroke = label:FindFirstChildOfClass("UIStroke")
-	pop.Position = home + UDim2.fromOffset(0, 12)
-	label.TextTransparency = 0
-	if stroke then
-		stroke.Transparency = 0
-	end
-	if icon and icon:IsA("ImageLabel") then
-		icon.ImageTransparency = 0
-	end
-	local rise = TweenInfo.new(0.85, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	local fade = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.45)
-	TweenService:Create(pop, rise, { Position = home - UDim2.fromOffset(0, 26) }):Play()
+	local home = template.Position + UDim2.fromOffset(math.random(-36, 36), math.random(-14, 14))
+	pop.Position = home + UDim2.fromOffset(0, 18)
+	pop.Visible = true
+	local scale = Instance.new("UIScale")
+	scale.Scale = 0.5
+	scale.Parent = pop
+	pop.Parent = holder
+	TweenService:Create(
+		scale,
+		TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{ Scale = 1 }
+	):Play()
+	TweenService:Create(
+		pop,
+		TweenInfo.new(1.0, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Position = home - UDim2.fromOffset(0, 54) }
+	):Play()
+	local fade = TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.6)
 	TweenService:Create(label, fade, { TextTransparency = 1 }):Play()
 	if stroke then
 		TweenService:Create(stroke, fade, { Transparency = 1 }):Play()
@@ -604,6 +620,9 @@ function TrainingController:_repPop(text: string)
 	if icon and icon:IsA("ImageLabel") then
 		TweenService:Create(icon, fade, { ImageTransparency = 1 }):Play()
 	end
+	task.delay(1.05, function()
+		pop:Destroy()
+	end)
 end
 
 -- A burst of stars out of the game's picture: gold for a Perfect, green for a Good.
@@ -728,6 +747,10 @@ function TrainingController:_press(lane: number?)
 	local now = self._state:ServerNow()
 	if not live or now < live.awake then
 		return
+	end
+	local face = child(find("TimingRing"), "TapFace")
+	if face and face.Visible then
+		Screens.pop(face, 0.86)
 	end
 	if live.lanes then
 		local row = live.row
@@ -899,7 +922,7 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 		if fill then
 			local s = if awake then targetScale else targetScale * (0.16 + 0.84 * progress)
 			fill.Size = UDim2.fromScale(s, s)
-			fill.BackgroundTransparency = if awake then 0.1 elseif holding then 0.15 else 0.55
+			fill.BackgroundTransparency = if awake then 1 elseif holding then 0.25 else 1
 			paint(
 				fill,
 				if awake
@@ -957,6 +980,12 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 			local stroke = shrink:FindFirstChildOfClass("UIStroke")
 			if stroke then
 				stroke.Color = if awake then GOLD elseif sweet then GREEN else WHITE
+				-- a new ring fades in from the outside; an answered one is gone until the next
+				stroke.Transparency = if awake
+					then 0
+					elseif upcoming <= live.judged then 1
+					else math.clamp(1 - progress / 0.18, 0, 1)
+				stroke.Thickness = if sweet and not awake then 9 else 6
 			end
 		end
 	end
@@ -975,19 +1004,73 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 	-- Focus: fills with every good beat; awake, it is the time left, running down
 	self._ground:Focus(live.piece, if awake then 1 else live.focus / BEAT.FocusFull)
 	local bar = find("FocusBar")
-	local fill, text = child(bar, "Fill"), bar and bar:FindFirstChild("FocusText", true)
+	local text = find("FocusText")
 	local fraction = if awake
 		then math.clamp((live.awake - now) / BEAT.AwakeningSeconds, 0, 1)
 		else math.clamp(live.focus / BEAT.FocusFull, 0, 1)
-	if fill then
-		fill.Visible = fraction > 0.01
-		fill.Size = UDim2.new(fraction, -6 * fraction, 1, -6)
-		paint(fill, if awake then GOLD:Lerp(WHITE, 0.3 + 0.3 * math.sin(now * 12)) else GOLD)
+	-- five stars: each lights as Focus passes its fifth (the one being earned glows in part);
+	-- awake, they all blaze and go out one by one with the seconds
+	for i = 1, 5 do
+		local star = child(bar, "Star" .. i)
+		if star and star:IsA("ImageLabel") then
+			local part = math.clamp(fraction * 5 - (i - 1), 0, 1)
+			local lit = part >= 1
+			star.ImageColor3 = if lit
+				then (if awake then WHITE:Lerp(GOLD, 0.5 + 0.5 * math.sin(now * 12 + i)) else WHITE)
+				else DIM:Lerp(WHITE, part * 0.6)
+			star.ImageTransparency = if lit then 0 else 0.12
+			if lit and star:GetAttribute("Lit") ~= true then
+				Screens.pop(star, 1.6)
+			end
+			star:SetAttribute("Lit", lit)
+		end
 	end
 	if text and text:IsA("TextLabel") then
-		text.Text = if awake
-			then `AWAKENED!  {math.max(1, math.ceil(live.awake - now))}s`
-			else `FOCUS {math.floor(fraction * 100 + 0.5)}%`
+		text.Visible = awake
+		text.Text = `AWAKENED!  {math.max(1, math.ceil(live.awake - now))}s`
+	end
+	-- the button: its word and colour say what to do right now
+	local face, word = child(ring, "TapFace"), child(ring, "TapWord")
+	if face then
+		-- the face ships a gold gloss gradient: the same gloss in green on the beat
+		local gradient = face:FindFirstChildOfClass("UIGradient")
+		if gradient then
+			local shipped = self._tapGloss
+			if not shipped then
+				shipped = gradient.Color
+				self._tapGloss = shipped
+				-- (the gradient holds the whole colour: a coloured face under it darkens it twice)
+				face.BackgroundColor3 = WHITE
+			end
+			local green = not awake and sweet and (holding or not live.hold)
+			if green ~= (face:GetAttribute("Green") == true) then
+				face:SetAttribute("Green", green)
+				if green then
+					local points = {}
+					for _, point in shipped.Keypoints do
+						-- (gold's red channel is its brightness: 1 at the top of the gloss)
+						local k = point.Value.R
+						table.insert(
+							points,
+							ColorSequenceKeypoint.new(
+								point.Time,
+								Color3.new(TAP_GREEN.R * k, TAP_GREEN.G * k, TAP_GREEN.B * k)
+							)
+						)
+					end
+					gradient.Color = ColorSequence.new(points)
+				else
+					gradient.Color = shipped
+				end
+			end
+		end
+	end
+	if word and word:IsA("TextLabel") then
+		word.Text = if awake
+			then "MAX!"
+			elseif not live.hold then "TAP!"
+			elseif holding then "LET GO"
+			else "HOLD"
 	end
 end
 

@@ -14,7 +14,7 @@
    "depth": 0,
    "corner": 16,
    "colour": "panelHi",
-   "keyline": "#5B64C9",
+   "keyline": "#0B0D2B",
    "size": [
     0,
     130,
@@ -66,7 +66,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.7857,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "DayLabel",
      "font": "display",
      "pos": [
@@ -140,7 +140,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.4186,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "RewardText",
      "samples": [
       "60 min yen +5 Lucky",
@@ -187,6 +187,7 @@
     }
    ],
    "stroke": 3,
+   "rim": "#5B64C9",
    "pos": [
     0,
     12,

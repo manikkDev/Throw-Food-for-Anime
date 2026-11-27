@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 22,
@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -285,11 +285,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -419,7 +418,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -438,7 +437,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -587,7 +586,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -596,8 +595,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "pirate_harbor",
-          "Rim": 0.5
+          "ZoneId": "pirate_harbor"
          },
          "children": [
           {
@@ -676,7 +674,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -695,7 +693,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -844,7 +842,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -853,8 +851,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "ninja_village",
-          "Rim": 0.5
+          "ZoneId": "ninja_village"
          },
          "children": [
           {
@@ -933,7 +930,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -952,7 +949,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -1101,7 +1098,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -1110,8 +1107,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "samurai_castle",
-          "Rim": 0.5
+          "ZoneId": "samurai_castle"
          },
          "children": [
           {
@@ -1190,7 +1186,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -1209,7 +1205,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -1357,7 +1353,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -1366,8 +1362,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "hero_city",
-          "Rim": 0.5
+          "ZoneId": "hero_city"
          },
          "children": [
           {
@@ -1446,7 +1441,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -1465,7 +1460,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -1613,7 +1608,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -1622,8 +1617,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "realm_of_legends",
-          "Rim": 0.5
+          "ZoneId": "realm_of_legends"
          },
          "children": [
           {
@@ -1702,7 +1696,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -1721,7 +1715,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -1869,7 +1863,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -1878,8 +1872,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "hunter_exam",
-          "Rim": 0.5
+          "ZoneId": "hunter_exam"
          },
          "children": [
           {
@@ -1958,7 +1951,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -1977,7 +1970,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -2125,7 +2118,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -2134,8 +2127,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "isekai_crossroads",
-          "Rim": 0.5
+          "ZoneId": "isekai_crossroads"
          },
          "children": [
           {
@@ -2214,7 +2206,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -2233,7 +2225,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -2381,7 +2373,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -2390,8 +2382,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "wall_maria",
-          "Rim": 0.5
+          "ZoneId": "wall_maria"
          },
          "children": [
           {
@@ -2470,7 +2461,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -2489,7 +2480,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -2637,7 +2628,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -2646,8 +2637,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "public_safety",
-          "Rim": 0.5
+          "ZoneId": "public_safety"
          },
          "children": [
           {
@@ -2726,7 +2716,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -2745,7 +2735,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -2893,7 +2883,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -2902,8 +2892,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "bizarre_streets",
-          "Rim": 0.5
+          "ZoneId": "bizarre_streets"
          },
          "children": [
           {
@@ -2982,7 +2971,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -3001,7 +2990,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -3149,7 +3138,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -3158,8 +3147,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "shadow_council",
-          "Rim": 0.5
+          "ZoneId": "shadow_council"
          },
          "children": [
           {
@@ -3238,7 +3226,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -3257,7 +3245,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -3405,7 +3393,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -3414,8 +3402,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "city_z",
-          "Rim": 0.5
+          "ZoneId": "city_z"
          },
          "children": [
           {
@@ -3494,7 +3481,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -3513,7 +3500,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -3661,7 +3648,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -3670,8 +3657,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "soul_society",
-          "Rim": 0.5
+          "ZoneId": "soul_society"
          },
          "children": [
           {
@@ -3750,7 +3736,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -3769,7 +3755,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -3917,7 +3903,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -3926,8 +3912,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "gate_of_shadows",
-          "Rim": 0.5
+          "ZoneId": "gate_of_shadows"
          },
          "children": [
           {
@@ -4006,7 +3991,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -4025,7 +4010,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -4173,7 +4158,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -4182,8 +4167,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "shibuya",
-          "Rim": 0.5
+          "ZoneId": "shibuya"
          },
          "children": [
           {
@@ -4262,7 +4246,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -4281,7 +4265,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -4429,7 +4413,7 @@
          "sizeClass": "Z",
          "depth": 4,
          "corner": 16,
-         "keyline": "#9598BA",
+         "keyline": "#0B0D2B",
          "keepKeyline": false,
          "size": [
           0,
@@ -4438,8 +4422,7 @@
           96
          ],
          "attrs": {
-          "ZoneId": "planet_of_gods",
-          "Rim": 0.5
+          "ZoneId": "planet_of_gods"
          },
          "children": [
           {
@@ -4518,7 +4501,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7857,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ZoneName",
              "font": "display",
              "maxText": 22
@@ -4537,7 +4520,7 @@
               24
              ],
              "corner": 12,
-             "keyline": "#FFFFFF",
+             "keyline": "#0B0D2B",
              "children": [
               {
                "type": "frame",
@@ -4711,7 +4694,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "ZoneTitle",
          "samples": [
           "Realm of Legends",
@@ -4747,7 +4730,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7143,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "TotalText",
            "samples": [
             "TOTAL 43/51",
@@ -4768,7 +4751,7 @@
           }
          ],
          "stroke": 2,
-         "keyline": "#FFFFFF"
+         "keyline": "#0B0D2B"
         },
         {
          "type": "label",
@@ -4782,7 +4765,7 @@
          "textColour": "luck",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "LuckNote",
          "samples": [
           "Luck x999.9",
@@ -4824,7 +4807,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.75,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "ClaimText",
            "samples": [
             "CLAIM!",
@@ -4870,11 +4853,10 @@
          ],
          "attrs": {
           "PressLip": 4,
-          "AutoShine": true,
-          "Rim": 0.5
+          "AutoShine": true
          },
          "stroke": 3,
-         "keyline": "#A4EAC3"
+         "keyline": "#0B0D2B"
         }
        ],
        "layout": {
@@ -4919,7 +4901,7 @@
          "colour": "#B8C0CC",
          "paintable": true,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -4943,7 +4925,7 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -5025,7 +5007,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -5116,7 +5098,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -5185,7 +5167,7 @@
            "children": [
             {
              "type": "icon",
-             "icon": "IconFlavorSpicy",
+             "icon": "IconFlavorSavory",
              "name": "CraveIcon",
              "size": [
               0,
@@ -5206,7 +5188,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
               "41.20%",
@@ -5223,7 +5205,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -5231,7 +5214,7 @@
          "colour": "#4ADE80",
          "paintable": true,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -5255,7 +5238,7 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -5337,7 +5320,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -5428,7 +5411,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -5518,7 +5501,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
               "28.80%",
@@ -5535,7 +5518,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -5543,7 +5527,7 @@
          "colour": "#4ADE80",
          "paintable": true,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -5567,7 +5551,7 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -5649,7 +5633,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -5740,7 +5724,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -5809,7 +5793,7 @@
            "children": [
             {
              "type": "icon",
-             "icon": "IconFlavorSavory",
+             "icon": "IconFlavorSpicy",
              "name": "CraveIcon",
              "size": [
               0,
@@ -5830,7 +5814,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
               "14.10%",
@@ -5847,7 +5831,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -5855,7 +5840,7 @@
          "colour": "#38BDF8",
          "paintable": true,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -5879,7 +5864,7 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -5961,7 +5946,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -6052,7 +6037,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -6142,7 +6127,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
               "6.200%",
@@ -6159,7 +6144,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -6167,7 +6153,7 @@
          "colour": "#23264F",
          "paintable": true,
          "depth": 0,
-         "keyline": "#6F79D8",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -6191,7 +6177,7 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -6273,7 +6259,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -6362,7 +6348,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -6431,7 +6417,7 @@
            "children": [
             {
              "type": "icon",
-             "icon": "IconFlavorSeafood",
+             "icon": "IconFlavorSavory",
              "name": "CraveIcon",
              "size": [
               0,
@@ -6452,7 +6438,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
               "6.200%",
@@ -6469,7 +6455,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#6F79D8"
         },
         {
          "type": "panel",
@@ -6477,7 +6464,7 @@
          "colour": "#A855F7",
          "paintable": true,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -6501,7 +6488,7 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -6583,7 +6570,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -6674,7 +6661,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -6743,7 +6730,7 @@
            "children": [
             {
              "type": "icon",
-             "icon": "IconFlavorSavory",
+             "icon": "IconFlavorSweet",
              "name": "CraveIcon",
              "size": [
               0,
@@ -6764,7 +6751,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
               "1.420%",
@@ -6781,7 +6768,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -6789,7 +6777,7 @@
          "colour": "#23264F",
          "paintable": true,
          "depth": 0,
-         "keyline": "#6F79D8",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -6813,7 +6801,7 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -6895,7 +6883,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -6984,317 +6972,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
-          },
-          {
-           "type": "label",
-           "text": "<unbound>",
-           "size": [
-            0,
-            134,
-            0,
-            40
-           ],
-           "textColour": "onDark",
-           "align": "center",
-           "textScale": 0.425,
-           "textStroke": 1.5,
-           "name": "HeroName",
-           "samples": [
-            "???",
-            "Heavenly String King"
-           ],
-           "wrap": true,
-           "font": "display",
-           "pos": [
-            0.5,
-            0,
-            0,
-            130
-           ],
-           "anchor": [
-            0.5,
-            0
-           ],
-           "maxText": 17
-          },
-          {
-           "type": "frame",
-           "name": "BottomRow",
-           "colour": [
-            "#12153A",
-            "#12153A"
-           ],
-           "alpha": 0.25,
-           "outline": false,
-           "corner": 13,
-           "size": [
-            0,
-            130,
-            0,
-            28
-           ],
-           "pos": [
-            0.5,
-            0,
-            1,
-            -8
-           ],
-           "anchor": [
-            0.5,
-            1
-           ],
-           "layout": {
-            "type": "list",
-            "dir": "x",
-            "gap": 8,
-            "align": "center"
-           },
-           "children": [
-            {
-             "type": "icon",
-             "icon": "IconFlavorSeafood",
-             "name": "CraveIcon",
-             "size": [
-              0,
-              20,
-              0,
-              20
-             ]
-            },
-            {
-             "type": "label",
-             "text": "<unbound>",
-             "size": [
-              0,
-              72,
-              0,
-              23
-             ],
-             "textColour": "onDark",
-             "align": "center",
-             "textScale": 0.7826,
-             "textStroke": 1.5,
-             "name": "ChanceText",
-             "samples": [
-              "1.420%",
-              "0.0012%"
-             ],
-             "font": "display",
-             "maxText": 18,
-             "autoX": true
-            }
-           ]
-          }
-         ],
-         "visible": false,
-         "attrs": {
-          "Sample": true
-         },
-         "stroke": 3
-        },
-        {
-         "type": "panel",
-         "name": "HeroTileSample8",
-         "colour": "#23264F",
-         "paintable": true,
-         "depth": 0,
-         "keyline": "#6F79D8",
-         "corner": 16,
-         "size": [
-          0,
-          146,
-          0,
-          214
-         ],
-         "aspect": 0.6822,
-         "pattern": {
-          "name": "dots",
-          "colour": "#FFFFFF",
-          "opacity": 0.12,
-          "tile": 22
-         },
-         "children": [
-          {
-           "type": "frame",
-           "name": "PortraitWell",
-           "colour": [
-            "#232866",
-            "#12153A"
-           ],
-           "corner": 12,
-           "keyline": "#FFFFFF",
-           "size": [
-            0,
-            130,
-            0,
-            104
-           ],
-           "pos": [
-            0.5,
-            0,
-            0,
-            8
-           ],
-           "anchor": [
-            0.5,
-            0
-           ],
-           "props": {
-            "ClipsDescendants": true
-           },
-           "children": [
-            {
-             "type": "icon",
-             "icon": "FxSunburst",
-             "name": "Sunburst",
-             "size": [
-              0,
-              150,
-              0,
-              150
-             ],
-             "pos": [
-              0.5,
-              0,
-              0.5,
-              0
-             ],
-             "anchor": [
-              0.5,
-              0.5
-             ],
-             "z": 1,
-             "tint": "#3A3F6B",
-             "alphaImg": 0.0,
-             "overhang": true
-            },
-            {
-             "type": "frame",
-             "name": "Portrait",
-             "transparent": true,
-             "cls": "ViewportFrame",
-             "size": [
-              0,
-              126,
-              0,
-              100
-             ],
-             "pos": [
-              0.5,
-              0,
-              0.5,
-              0
-             ],
-             "anchor": [
-              0.5,
-              0.5
-             ],
-             "z": 2,
-             "children": []
-            },
-            {
-             "type": "label",
-             "text": "?",
-             "size": [
-              0,
-              60,
-              0,
-              60
-             ],
-             "textColour": "onDark",
-             "align": "center",
-             "textScale": 0.8,
-             "textStroke": 2,
-             "name": "UnknownMark",
-             "font": "display",
-             "pos": [
-              0.5,
-              0,
-              0.5,
-              0
-             ],
-             "anchor": [
-              0.5,
-              0.5
-             ],
-             "z": 4,
-             "maxText": 48,
-             "overhang": true,
-             "props": {
-              "TextColor3": {
-               "Color3": [
-                0.9803921568627451,
-                0.8,
-                0.08235294117647059
-               ]
-              }
-             }
-            }
-           ],
-           "strokePx": 3
-          },
-          {
-           "type": "panel",
-           "name": "RarityTag",
-           "colour": "#FACC15",
-           "size": [
-            0,
-            105,
-            0,
-            26
-           ],
-           "selfFace": true,
-           "paintable": true,
-           "depth": 0,
-           "corner": 13,
-           "children": [
-            {
-             "type": "label",
-             "text": "<unbound>",
-             "size": [
-              0,
-              95,
-              0,
-              20
-             ],
-             "textColour": "onDark",
-             "align": "center",
-             "textScale": 0.8,
-             "textStroke": 1.5,
-             "name": "RarityText",
-             "samples": [
-              "LEGENDARY",
-              "LEGENDARY"
-             ],
-             "font": "display",
-             "pos": [
-              0.5,
-              0,
-              0.5,
-              0
-             ],
-             "anchor": [
-              0.5,
-              0.5
-             ],
-             "maxText": 16
-            }
-           ],
-           "pos": [
-            0.5,
-            0,
-            0,
-            99
-           ],
-           "anchor": [
-            0.5,
-            0
-           ],
-           "z": 5,
-           "overhang": true,
-           "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -7384,10 +7062,10 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
-              "0.0012%",
+              "1.420%",
               "0.0012%"
              ],
              "font": "display",
@@ -7401,15 +7079,16 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#6F79D8"
         },
         {
          "type": "panel",
-         "name": "HeroTileSample9",
-         "colour": "#FACC15",
+         "name": "HeroTileSample8",
+         "colour": "#23264F",
          "paintable": true,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -7433,7 +7112,318 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
+           "size": [
+            0,
+            130,
+            0,
+            104
+           ],
+           "pos": [
+            0.5,
+            0,
+            0,
+            8
+           ],
+           "anchor": [
+            0.5,
+            0
+           ],
+           "props": {
+            "ClipsDescendants": true
+           },
+           "children": [
+            {
+             "type": "icon",
+             "icon": "FxSunburst",
+             "name": "Sunburst",
+             "size": [
+              0,
+              150,
+              0,
+              150
+             ],
+             "pos": [
+              0.5,
+              0,
+              0.5,
+              0
+             ],
+             "anchor": [
+              0.5,
+              0.5
+             ],
+             "z": 1,
+             "tint": "#3A3F6B",
+             "alphaImg": 0.0,
+             "overhang": true
+            },
+            {
+             "type": "frame",
+             "name": "Portrait",
+             "transparent": true,
+             "cls": "ViewportFrame",
+             "size": [
+              0,
+              126,
+              0,
+              100
+             ],
+             "pos": [
+              0.5,
+              0,
+              0.5,
+              0
+             ],
+             "anchor": [
+              0.5,
+              0.5
+             ],
+             "z": 2,
+             "children": []
+            },
+            {
+             "type": "label",
+             "text": "?",
+             "size": [
+              0,
+              60,
+              0,
+              60
+             ],
+             "textColour": "onDark",
+             "align": "center",
+             "textScale": 0.8,
+             "textStroke": 2.5,
+             "name": "UnknownMark",
+             "font": "display",
+             "pos": [
+              0.5,
+              0,
+              0.5,
+              0
+             ],
+             "anchor": [
+              0.5,
+              0.5
+             ],
+             "z": 4,
+             "maxText": 48,
+             "overhang": true,
+             "props": {
+              "TextColor3": {
+               "Color3": [
+                0.9803921568627451,
+                0.8,
+                0.08235294117647059
+               ]
+              }
+             }
+            }
+           ],
+           "strokePx": 3
+          },
+          {
+           "type": "panel",
+           "name": "RarityTag",
+           "colour": "#FACC15",
+           "size": [
+            0,
+            105,
+            0,
+            26
+           ],
+           "selfFace": true,
+           "paintable": true,
+           "depth": 0,
+           "corner": 13,
+           "children": [
+            {
+             "type": "label",
+             "text": "<unbound>",
+             "size": [
+              0,
+              95,
+              0,
+              20
+             ],
+             "textColour": "onDark",
+             "align": "center",
+             "textScale": 0.8,
+             "textStroke": 1.5,
+             "name": "RarityText",
+             "samples": [
+              "LEGENDARY",
+              "LEGENDARY"
+             ],
+             "font": "display",
+             "pos": [
+              0.5,
+              0,
+              0.5,
+              0
+             ],
+             "anchor": [
+              0.5,
+              0.5
+             ],
+             "maxText": 16
+            }
+           ],
+           "pos": [
+            0.5,
+            0,
+            0,
+            99
+           ],
+           "anchor": [
+            0.5,
+            0
+           ],
+           "z": 5,
+           "overhang": true,
+           "stroke": 2,
+           "keyline": "#0B0D2B"
+          },
+          {
+           "type": "label",
+           "text": "<unbound>",
+           "size": [
+            0,
+            134,
+            0,
+            40
+           ],
+           "textColour": "onDark",
+           "align": "center",
+           "textScale": 0.425,
+           "textStroke": 1.5,
+           "name": "HeroName",
+           "samples": [
+            "???",
+            "Heavenly String King"
+           ],
+           "wrap": true,
+           "font": "display",
+           "pos": [
+            0.5,
+            0,
+            0,
+            130
+           ],
+           "anchor": [
+            0.5,
+            0
+           ],
+           "maxText": 17
+          },
+          {
+           "type": "frame",
+           "name": "BottomRow",
+           "colour": [
+            "#12153A",
+            "#12153A"
+           ],
+           "alpha": 0.25,
+           "outline": false,
+           "corner": 13,
+           "size": [
+            0,
+            130,
+            0,
+            28
+           ],
+           "pos": [
+            0.5,
+            0,
+            1,
+            -8
+           ],
+           "anchor": [
+            0.5,
+            1
+           ],
+           "layout": {
+            "type": "list",
+            "dir": "x",
+            "gap": 8,
+            "align": "center"
+           },
+           "children": [
+            {
+             "type": "icon",
+             "icon": "IconFlavorSeafood",
+             "name": "CraveIcon",
+             "size": [
+              0,
+              20,
+              0,
+              20
+             ]
+            },
+            {
+             "type": "label",
+             "text": "<unbound>",
+             "size": [
+              0,
+              72,
+              0,
+              23
+             ],
+             "textColour": "onDark",
+             "align": "center",
+             "textScale": 0.7826,
+             "textStroke": 2.0,
+             "name": "ChanceText",
+             "samples": [
+              "0.0012%",
+              "0.0012%"
+             ],
+             "font": "display",
+             "maxText": 18,
+             "autoX": true
+            }
+           ]
+          }
+         ],
+         "visible": false,
+         "attrs": {
+          "Sample": true
+         },
+         "stroke": 3,
+         "rim": "#6F79D8"
+        },
+        {
+         "type": "panel",
+         "name": "HeroTileSample9",
+         "colour": "#FACC15",
+         "paintable": true,
+         "depth": 0,
+         "keyline": "#0B0D2B",
+         "corner": 16,
+         "size": [
+          0,
+          146,
+          0,
+          214
+         ],
+         "aspect": 0.6822,
+         "pattern": {
+          "name": "dots",
+          "colour": "#FFFFFF",
+          "opacity": 0.12,
+          "tile": 22
+         },
+         "children": [
+          {
+           "type": "frame",
+           "name": "PortraitWell",
+           "colour": [
+            "#232866",
+            "#12153A"
+           ],
+           "corner": 12,
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -7515,7 +7505,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -7606,7 +7596,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -7696,7 +7686,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
               "0.40%",
@@ -7713,7 +7703,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -7721,7 +7712,7 @@
          "colour": "#23264F",
          "paintable": true,
          "depth": 0,
-         "keyline": "#6F79D8",
+         "keyline": "#0B0D2B",
          "corner": 16,
          "size": [
           0,
@@ -7745,7 +7736,7 @@
             "#12153A"
            ],
            "corner": 12,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             130,
@@ -7827,7 +7818,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "UnknownMark",
              "font": "display",
              "pos": [
@@ -7916,7 +7907,7 @@
            "z": 5,
            "overhang": true,
            "stroke": 2,
-           "keyline": "#FFFFFF"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "label",
@@ -7985,7 +7976,7 @@
            "children": [
             {
              "type": "icon",
-             "icon": "IconFlavorSavory",
+             "icon": "IconFlavorSweet",
              "name": "CraveIcon",
              "size": [
               0,
@@ -8006,7 +7997,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "ChanceText",
              "samples": [
               "0.10%",
@@ -8023,7 +8014,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#6F79D8"
         }
        ],
        "props": {
@@ -8049,7 +8041,8 @@
       0
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ]
 }

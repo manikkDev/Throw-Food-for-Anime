@@ -1,14 +1,16 @@
 --!strict
--- HeroBarController - the hero bar at the bottom of the HUD (UI v5.5, owner 2026-11-27: "we should be
--- able to see below the characters that we get, equip and unequip them properly", and a way to
--- STORE a catch instead of placing it).
+-- HeroBarController - the hotbar at the bottom of the HUD (UI v5.6, owner 2026-11-27: "we should be
+-- able to see below the characters that we get, equip and unequip them properly", a way to keep a
+-- catch instead of placing it, and "a simple one" like the reference's hotbar).
 --
---   HeroBar      five portrait tiles and two page buttons: every hero the player owns, the stored
---                ones first (they are the ones waiting for a place), then the placed ones, best
---                earners first. A placed hero wears the green tick. A tap stores a placed hero or
---                places a stored one (on a free pedestal, else in the weakest hero's place).
+--   HeroBar      five square tiles and two page buttons: every hero the player owns, the ones in
+--                the BACKPACK first (they are the ones waiting for a place), then the placed ones,
+--                best earners first. A tile shows the hero, what it earns a second, its key (1 to
+--                5) and where it is: a green tick on the base, the backpack in the backpack. A tap
+--                (or its number key) puts a placed hero in the backpack or places one from it (on
+--                a free pedestal, else in the weakest hero's place).
 --   ThrowButton  to the throw spot from anywhere (ThrowController:GoThrow).
---   StoreButton  shown instead of THROW while a hero is in the hands: it goes to storage.
+--   StoreButton  shown instead of THROW while a hero is in the hands: it goes to the backpack.
 --
 -- The server decides everything (SquadService: the same "place" / "bench" the Squad page sends);
 -- HudController shows and hides the three pieces with the rest of the HUD.
@@ -16,10 +18,12 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Net = require(ReplicatedStorage.Shared.Net)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
+local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Income = require(ReplicatedStorage.Shared.Core.Income)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local SquadRules = require(ReplicatedStorage.Shared.Core.Squad)
@@ -82,16 +86,10 @@ function HeroBarController:_render()
 	end
 	local earn = incomeOf(state)
 	local order: { string } = {}
-	local placed, stored = 0, 0
 	local worth: { [string]: number } = {}
 	for uid, hero in state.heroes do
 		table.insert(order, uid)
 		worth[uid] = earn(hero)
-		if hero.slot > 0 then
-			placed += 1
-		else
-			stored += 1
-		end
 	end
 	table.sort(order, function(a: string, b: string): boolean
 		local ha, hb = state.heroes[a], state.heroes[b]
@@ -116,9 +114,19 @@ function HeroBarController:_render()
 		if hero then
 			local character = MAPS.character[hero.id] or MAPS.premium[hero.id]
 			local rarity = if character and character.Rarity then character.Rarity else "Premium"
-			Screens.tint(tile, Theme.rarity(rarity))
+			-- a dark tile in a rim of the hero's rarity colour (the tile's own face stays navy, so
+			-- the green income reads on every rarity)
+			local rim = tile:FindFirstChild("TileRim", true)
+			local stroke = rim and rim:FindFirstChildOfClass("UIStroke")
+			if stroke then
+				stroke.Color = Theme.rarity(rarity)
+			end
 			Viewports.hero(Screens.viewport(tile, "Thumb"), hero.id)
-			Screens.frame(tile, "OnPlot").Visible = hero.slot > 0
+			local onPlot = hero.slot > 0
+			Screens.frame(tile, "OnPlot").Visible = onPlot
+			Screens.image(tile, "InBag").Visible = not onPlot
+			-- what it earns a second (what it WOULD earn, for one in the backpack)
+			Screens.label(tile, "Earn").Text = `{Format.short(worth[uid])}/s`
 		end
 	end
 	-- the page buttons only when there is more than one page
@@ -127,8 +135,6 @@ function HeroBarController:_render()
 	nextButton.Visible = pages > 1
 	Screens.setButtonState(prev, if self._page > 1 then "normal" else "off")
 	Screens.setButtonState(nextButton, if self._page < pages then "normal" else "off")
-	Screens.label(bar, "BarCount").Text =
-		`{placed} PLACED   {stored}/{state.benchSlots or Config.Plot.BenchSlots} STORED`
 	local hudController = Knit.GetController("HudController") :: any
 	if hudController.SetBarEmpty then
 		hudController:SetBarEmpty(#order == 0)
@@ -156,6 +162,26 @@ function HeroBarController:KnitStart()
 			end
 		end)
 	end
+	-- the number keys 1 to 5 are the tiles (only while the bar is on screen and nothing is typed)
+	local keys = {
+		[Enum.KeyCode.One] = 1,
+		[Enum.KeyCode.Two] = 2,
+		[Enum.KeyCode.Three] = 3,
+		[Enum.KeyCode.Four] = 4,
+		[Enum.KeyCode.Five] = 5,
+	}
+	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
+		local index = keys[input.KeyCode]
+		if processed or not index or not bar.Visible then
+			return
+		end
+		local tile = Screens.button(bar, "HeroTile" .. index)
+		local uid = tile:GetAttribute("Uid")
+		if tile.Visible and typeof(uid) == "string" then
+			Screens.pop(tile, 1.15)
+			self:_toggle(uid)
+		end
+	end)
 	Screens.button(bar, "PagePrev").Activated:Connect(function()
 		self._page -= 1
 		self:_render()

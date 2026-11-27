@@ -16,7 +16,7 @@
    ],
    "paintable": true,
    "depth": 0,
-   "keyline": "#3A4196",
+   "keyline": "#0B0D2B",
    "corner": 12,
    "size": [
     0,
@@ -34,7 +34,7 @@
      ],
      "paintable": true,
      "depth": 0,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "corner": 11,
      "size": [
       0,
@@ -67,7 +67,7 @@
      "textColour": "onDark",
      "align": "left",
      "textScale": 0.8,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "Name",
      "samples": [
       "Legendary",
@@ -98,7 +98,7 @@
      "textColour": "onDark",
      "align": "right",
      "textScale": 0.8,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "Percent",
      "samples": [
       "0.75%",
@@ -129,7 +129,7 @@
      "textColour": "soft",
      "align": "right",
      "textScale": 0.7826,
-     "textStroke": 1.5,
+     "textStroke": 2.0,
      "name": "OneIn",
      "samples": [
       "1 in 133",
@@ -149,6 +149,7 @@
     }
    ],
    "stroke": 3,
+   "rim": "#3A4196",
    "pos": [
     0,
     12,

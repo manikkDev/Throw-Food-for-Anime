@@ -222,7 +222,7 @@ def reveal():
                 align="left"),
             chip("OneInNChip", "OneInN", ["1 in 48,400,000", "1 in 40"], 268, 46, "panelDeep", px=26),
         ], layout=row(12), pos=[0.5, 0, 0, 154], anchor=[0.5, 0]),
-        dyn("RevealAction", ["sold for 999.99Qi yen", "joins your plot", "sent to your bench"], 600, 32,
+        dyn("RevealAction", ["sold for 999.99Qi yen", "joins your plot", "sent to your backpack"], 600, 32,
             px=24, colour="soft", pos=[0.5, 0, 0, 218], anchor=[0.5, 0]),
         chip("NewStamp", "NewText", None, 150, 58, "danger", px=36, static="NEW!", rotation=-14,
              pos=[0, -26, 0, -24], overhang=True, z=5, visible=False),
@@ -331,7 +331,7 @@ def hero_row_template(name="HeroRowTemplate", hero="Heavenly String King", rarit
                 ]),
                 ibtn("PlaceButton", "info" if on_plot else "confirm", 136, 60,
                      "IconBench" if on_plot else "IconPlace",
-                     samples=["BENCH" if on_plot else "PLACE", "PLACE"], text_name="PlaceText", px=24,
+                     samples=["BACKPACK" if on_plot else "PLACE", "PLACE"], text_name="PlaceText", px=24,
                      icon_side=30, paint=True),
                 ibtn("FuseButton", "buy", 116, 60, "IconFuse", "FUSE", px=24, icon_side=28,
                      **({} if fuse else {"mockHide": True})),
@@ -343,7 +343,7 @@ def squad():
     top = frame("TopBar", 1112, 64, [
         ibtn("TabPlot", "info", 196, 64, "IconPlace", samples=["PLOT 8/24", "PLOT 24/24"],
              text_name="SlotCount", paint=True, px=24, icon_side=32),
-        ibtn("TabBench", "panelHi", 222, 64, "IconBench", samples=["BENCH 12/30", "BENCH 60/60"],
+        ibtn("TabBench", "panelHi", 222, 64, "IconBench", samples=["BACKPACK 12/30", "BACKPACK 60/60"],
              text_name="BenchCount", paint=True, px=24, icon_side=32),
         ibtn("AutoSellCommon", "confirm", 196, 64, "IconSell", "AUTO-SELL COMMON", paint=True, px=22,
              icon_side=30, lines=2),
@@ -359,7 +359,7 @@ def squad():
         sample(hero_row_template(hero="Heavenly String King", rarity="Epic", size=None, mut="Lightning",
                                  stars=1, income="+1.25B/s", where="ON PLOT 3"), 3),
         sample(hero_row_template(hero="Copy Ninja", rarity="Rare", size="BIG", mut=None, stars=0,
-                                 income="+880K/s", where="ON BENCH", on_plot=False, fuse=False), 4),
+                                 income="+880K/s", where="IN BACKPACK", on_plot=False, fuse=False), 4),
     ]
     # tags a hero does not have are hidden at runtime; the mockup shows them hidden too
     for r, (has_size, has_mut) in zip(rows, [(1, 1), (1, 1), (0, 1), (1, 0)]):
@@ -432,7 +432,7 @@ def hero_index():
 
 PASS_NAMES = {"DoubleYen": ("2x Yen", "IconYen"), "DoubleTraining": ("2x Training", "IconTrain"),
               "Vip": ("VIP", "IconCrown"), "AutoThrow": ("Auto Throw", "IconAuto"),
-              "LuckyAura": ("Lucky Aura", "IconLuck"), "BigBench": ("Big Bench", "IconBench")}
+              "LuckyAura": ("Lucky Aura", "IconLuck"), "BigBench": ("Big Backpack", "IconBench")}
 PRODUCT_NAMES = {"LuckyThrow1": ("1 Lucky Throw", "IconLuckyThrow"), "LuckyThrow5": ("5 Lucky Throws", "IconLuckyThrow"),
                  "LuckyThrow25": ("25 Lucky Throws", "IconLuckyThrow"), "ServerLuck": ("Server Luck", "IconLuck"),
                  "YenPack15m": ("15 min Yen", "IconYen"), "YenPack2h": ("2 hour Yen", "IconYen"),

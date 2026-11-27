@@ -11,7 +11,7 @@
    "type": "panel",
    "name": "HeroRowTemplate",
    "colour": "panelHi",
-   "keyline": "#5B64C9",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "corner": 16,
    "size": [
@@ -30,7 +30,7 @@
      ],
      "paint": "#A855F7",
      "corner": 16,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "size": [
       0,
       78,
@@ -132,7 +132,7 @@
        "textColour": "onDark",
        "align": "left",
        "textScale": 0.7879,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "HeroName",
        "samples": [
         "Heavenly String King",
@@ -185,7 +185,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8182,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RarityText",
            "samples": [
             "EPIC",
@@ -206,7 +206,7 @@
           }
          ],
          "stroke": 2,
-         "keyline": "#FFFFFF"
+         "keyline": "#0B0D2B"
         },
         {
          "type": "panel",
@@ -235,7 +235,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8182,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "SizeText",
            "samples": [
             "TITAN",
@@ -256,7 +256,7 @@
           }
          ],
          "stroke": 2,
-         "keyline": "#FFFFFF"
+         "keyline": "#0B0D2B"
         },
         {
          "type": "panel",
@@ -285,7 +285,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8182,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "MutationText",
            "samples": [
             "LIGHTNING",
@@ -306,7 +306,7 @@
           }
          ],
          "stroke": 2,
-         "keyline": "#FFFFFF"
+         "keyline": "#0B0D2B"
         }
        ],
        "layout": {
@@ -368,7 +368,7 @@
          "textColour": "yen",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "IncomeText",
          "samples": [
           "+999.99Qi/s",
@@ -395,7 +395,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.7826,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "LocationText",
          "samples": [
           "ON PLOT 12",
@@ -417,7 +417,7 @@
        "name": "PlaceButton",
        "size": [
         0,
-        141,
+        183,
         0,
         48
        ],
@@ -438,23 +438,23 @@
          "text": "<unbound>",
          "size": [
           0,
-          74,
+          116,
           0,
           32
          ],
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.75,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "PlaceText",
          "samples": [
-          "BENCH",
+          "BACKPACK",
           "PLACE"
          ],
          "font": "display",
          "maxText": 24,
          "autoX": true,
-         "capW": 84
+         "capW": 126
         }
        ],
        "layout": {
@@ -489,11 +489,10 @@
         ]
        ],
        "attrs": {
-        "PressLip": 4,
-        "Rim": 0.5
+        "PressLip": 4
        },
        "stroke": 3,
-       "keyline": "#A6E2FC"
+       "keyline": "#0B0D2B"
       },
       {
        "type": "button",
@@ -528,7 +527,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.75,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Label",
          "font": "display",
          "maxText": 24,
@@ -568,11 +567,10 @@
        ],
        "attrs": {
         "PressLip": 4,
-        "AutoShine": true,
-        "Rim": 0.5
+        "AutoShine": true
        },
        "stroke": 3,
-       "keyline": "#FFE6A8"
+       "keyline": "#0B0D2B"
       },
       {
        "type": "button",
@@ -607,7 +605,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.75,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Label",
          "font": "display",
          "maxText": 24,
@@ -646,11 +644,10 @@
         ]
        ],
        "attrs": {
-        "PressLip": 4,
-        "Rim": 0.5
+        "PressLip": 4
        },
        "stroke": 3,
-       "keyline": "#F8ABA6"
+       "keyline": "#0B0D2B"
       }
      ],
      "layout": {
@@ -741,7 +738,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7826,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "FuseCount",
        "samples": [
         "3",
@@ -773,6 +770,7 @@
     }
    ],
    "stroke": 3,
+   "rim": "#5B64C9",
    "pos": [
     0,
     12,

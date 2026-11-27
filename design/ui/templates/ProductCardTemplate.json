@@ -14,7 +14,7 @@
     "#34D399",
     "#0F7A5C"
    ],
-   "keyline": "#B9F5DD",
+   "keyline": "#0B0D2B",
    "paintable": true,
    "depth": 0,
    "corner": 16,
@@ -318,7 +318,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.625,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "ProductPrice",
        "samples": [
         "149",
@@ -373,11 +373,10 @@
      ],
      "attrs": {
       "PressLip": 4,
-      "AutoShine": true,
-      "Rim": 0.5
+      "AutoShine": true
      },
      "stroke": 3,
-     "keyline": "#A4EAC3"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "panel",
@@ -391,7 +390,7 @@
      ],
      "corner": 12,
      "depth": 0,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "selfFace": true,
      "paintable": true,
      "pos": [
@@ -474,6 +473,7 @@
     }
    ],
    "stroke": 3,
+   "rim": "#B9F5DD",
    "pos": [
     0,
     12,

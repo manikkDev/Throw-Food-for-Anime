@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 24,
@@ -132,7 +132,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "ConfirmTitle",
        "samples": [
         "UPGRADE GEAR",
@@ -223,11 +223,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -237,7 +236,7 @@
       "#12153A"
      ],
      "corner": 20,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "size": [
       0,
       224,
@@ -416,7 +415,7 @@
        "textColour": "onDark",
        "align": "left",
        "textScale": 0.7895,
-       "textStroke": 2,
+       "textStroke": 2.5,
        "name": "ConfirmName",
        "samples": [
         "Dragon Shrine",
@@ -486,7 +485,7 @@
         44
        ],
        "stroke": 2,
-       "keyline": "#FFFFFF"
+       "keyline": "#0B0D2B"
       },
       {
        "type": "frame",
@@ -506,7 +505,7 @@
           "#2F367F",
           "#1E2360"
          ],
-         "keyline": "#4C55B8",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 14,
          "size": [
@@ -524,7 +523,7 @@
             "#262C70"
            ],
            "corner": 1,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             34,
@@ -610,7 +609,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7917,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowFrom",
            "samples": [
             "+560",
@@ -664,7 +663,7 @@
            "textColour": "luck",
            "align": "right",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowTo",
            "samples": [
             "+2.4K",
@@ -684,7 +683,8 @@
            "maxText": 22
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#4C55B8"
         },
         {
          "type": "panel",
@@ -693,7 +693,7 @@
           "#2F367F",
           "#1E2360"
          ],
-         "keyline": "#4C55B8",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 14,
          "size": [
@@ -711,7 +711,7 @@
             "#262C70"
            ],
            "corner": 1,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             34,
@@ -797,7 +797,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7917,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowFrom",
            "samples": [
             "+560",
@@ -851,7 +851,7 @@
            "textColour": "luck",
            "align": "right",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowTo",
            "samples": [
             "+2.4K",
@@ -871,7 +871,8 @@
            "maxText": 22
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#4C55B8"
         },
         {
          "type": "panel",
@@ -880,7 +881,7 @@
           "#2F367F",
           "#1E2360"
          ],
-         "keyline": "#4C55B8",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 14,
          "size": [
@@ -898,7 +899,7 @@
             "#262C70"
            ],
            "corner": 1,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             34,
@@ -984,7 +985,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7917,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowFrom",
            "samples": [
             "+560",
@@ -1038,7 +1039,7 @@
            "textColour": "luck",
            "align": "right",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "RowTo",
            "samples": [
             "+2.4K",
@@ -1058,7 +1059,8 @@
            "maxText": 22
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#4C55B8"
         }
        ],
        "layout": {
@@ -1093,7 +1095,7 @@
       "#12153A",
       "#0B0D29"
      ],
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "corner": 18,
      "size": [
       0,
@@ -1120,7 +1122,7 @@
         "#FFA41B"
        ],
        "corner": 1,
-       "keyline": "#FFFFFF",
+       "keyline": "#0B0D2B",
        "size": [
         0,
         38,
@@ -1174,7 +1176,7 @@
        "textColour": "soft",
        "align": "left",
        "textScale": 0.8,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "CostLabel",
        "font": "display",
        "pos": [
@@ -1223,7 +1225,7 @@
          "textColour": "yen",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "CostText",
          "samples": [
           "999.99Qi",
@@ -1298,7 +1300,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.6383,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Label",
          "font": "display",
          "maxText": 30,
@@ -1337,11 +1339,10 @@
         ]
        ],
        "attrs": {
-        "PressLip": 5,
-        "Rim": 0.5
+        "PressLip": 5
        },
        "stroke": 3,
-       "keyline": "#AEB0C2"
+       "keyline": "#0B0D2B"
       },
       {
        "type": "button",
@@ -1376,7 +1377,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.6383,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "YesText",
          "samples": [
           "CONFIRM",
@@ -1422,11 +1423,10 @@
        ],
        "attrs": {
         "PressLip": 5,
-        "AutoShine": true,
-        "Rim": 0.5
+        "AutoShine": true
        },
        "stroke": 3,
-       "keyline": "#A4EAC3"
+       "keyline": "#0B0D2B"
       }
      ],
      "layout": {
@@ -1446,7 +1446,8 @@
       1
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ],
  "enabled": false,

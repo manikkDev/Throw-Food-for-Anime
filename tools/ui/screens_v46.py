@@ -45,7 +45,7 @@ def hero_card():
                                           auto_label("IncomeLabel", ["+999.99Qi/s", "+1.2K/s"], 28, colour="luck")],
                    layout=row(6, "center"), pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5])
     stats = frame("StatsRow", CARD_W - 40, 36, [income], pos=[0.5, 0, 0, 84], anchor=[0.5, 0])
-    sold = {**v4.rchip("SoldTag", "SoldLabel", ["sold for 999.99Qi yen", "sent to your bench"], "#1B1F4B", px=14,
+    sold = {**v4.rchip("SoldTag", "SoldLabel", ["sold for 999.99Qi yen", "sent to your backpack"], "#1B1F4B", px=14,
                        h=24), "pos": [0.5, 0, 1, -8], "anchor": [0.5, 0], "z": 8, "overhang": True}
     panel = {"type": "panel", "name": "CardPanel", "colour": NAVY, "keyline": WHITE, "depth": 0, "corner": 20,
              "size": [0, CARD_W, 0, CARD_H], "pos": [0.5, 0, 1, 0], "anchor": [0.5, 1], "z": 3,

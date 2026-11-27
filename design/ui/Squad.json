@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 22,
@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -285,11 +285,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -346,7 +345,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.75,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "SlotCount",
            "samples": [
             "PLOT 9/9",
@@ -390,18 +389,17 @@
           ]
          ],
          "attrs": {
-          "PressLip": 4,
-          "Rim": 0.5
+          "PressLip": 4
          },
          "stroke": 3,
-         "keyline": "#A6E2FC"
+         "keyline": "#0B0D2B"
         },
         {
          "type": "button",
          "name": "TabBench",
          "size": [
           0,
-          216,
+          258,
           0,
           48
          ],
@@ -422,23 +420,23 @@
            "text": "<unbound>",
            "size": [
             0,
-            149,
+            191,
             0,
             32
            ],
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.75,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "BenchCount",
            "samples": [
-            "BENCH 5/30",
-            "BENCH 60/60"
+            "BACKPACK 5/30",
+            "BACKPACK 60/60"
            ],
            "font": "display",
            "maxText": 24,
            "autoX": true,
-           "capW": 159
+           "capW": 201
           }
          ],
          "layout": {
@@ -473,11 +471,10 @@
           ]
          ],
          "attrs": {
-          "PressLip": 4,
-          "Rim": 0.5
+          "PressLip": 4
          },
          "stroke": 3,
-         "keyline": "#A0A2C1"
+         "keyline": "#0B0D2B"
         }
        ],
        "layout": {
@@ -517,7 +514,7 @@
          "type": "panel",
          "name": "HeroRowSample1",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -536,7 +533,7 @@
            ],
            "paint": "#FB3B6B",
            "corner": 16,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             78,
@@ -638,7 +635,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7879,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "HeroName",
              "samples": [
               "Sun God Captain",
@@ -691,7 +688,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "RarityText",
                  "samples": [
                   "MYTHIC",
@@ -712,7 +709,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               },
               {
                "type": "panel",
@@ -741,7 +738,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "SizeText",
                  "samples": [
                   "TITAN",
@@ -762,7 +759,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               },
               {
                "type": "panel",
@@ -791,7 +788,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "MutationText",
                  "samples": [
                   "GALAXY",
@@ -812,7 +809,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               }
              ],
              "layout": {
@@ -874,7 +871,7 @@
                "textColour": "yen",
                "align": "right",
                "textScale": 0.8,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "IncomeText",
                "samples": [
                 "+999.99Qi/s",
@@ -901,7 +898,7 @@
                "textColour": "soft",
                "align": "right",
                "textScale": 0.7826,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "LocationText",
                "samples": [
                 "ON PLOT 1",
@@ -923,7 +920,7 @@
              "name": "PlaceButton",
              "size": [
               0,
-              141,
+              183,
               0,
               48
              ],
@@ -944,23 +941,23 @@
                "text": "<unbound>",
                "size": [
                 0,
-                74,
+                116,
                 0,
                 32
                ],
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "PlaceText",
                "samples": [
-                "BENCH",
+                "BACKPACK",
                 "PLACE"
                ],
                "font": "display",
                "maxText": 24,
                "autoX": true,
-               "capW": 84
+               "capW": 126
               }
              ],
              "layout": {
@@ -995,11 +992,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 4,
-              "Rim": 0.5
+              "PressLip": 4
              },
              "stroke": 3,
-             "keyline": "#A6E2FC"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "button",
@@ -1034,7 +1030,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "Label",
                "font": "display",
                "maxText": 24,
@@ -1074,11 +1070,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#FFE6A8"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "button",
@@ -1113,7 +1108,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "Label",
                "font": "display",
                "maxText": 24,
@@ -1152,11 +1147,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 4,
-              "Rim": 0.5
+              "PressLip": 4
              },
              "stroke": 3,
-             "keyline": "#F8ABA6"
+             "keyline": "#0B0D2B"
             }
            ],
            "layout": {
@@ -1247,7 +1241,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "FuseCount",
              "samples": [
               "3",
@@ -1282,13 +1276,14 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "HeroRowSample2",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -1307,7 +1302,7 @@
            ],
            "paint": "#FACC15",
            "corner": 16,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             78,
@@ -1409,7 +1404,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7879,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "HeroName",
              "samples": [
               "Bald Cape Hero",
@@ -1462,7 +1457,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "RarityText",
                  "samples": [
                   "LEGENDARY",
@@ -1483,7 +1478,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               },
               {
                "type": "panel",
@@ -1512,7 +1507,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "SizeText",
                  "samples": [
                   "HUGE",
@@ -1533,7 +1528,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               },
               {
                "type": "panel",
@@ -1562,7 +1557,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "MutationText",
                  "samples": [
                   "GOLDEN",
@@ -1583,7 +1578,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               }
              ],
              "layout": {
@@ -1645,7 +1640,7 @@
                "textColour": "yen",
                "align": "right",
                "textScale": 0.8,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "IncomeText",
                "samples": [
                 "+48.2T/s",
@@ -1672,7 +1667,7 @@
                "textColour": "soft",
                "align": "right",
                "textScale": 0.7826,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "LocationText",
                "samples": [
                 "ON PLOT 2",
@@ -1694,7 +1689,7 @@
              "name": "PlaceButton",
              "size": [
               0,
-              141,
+              183,
               0,
               48
              ],
@@ -1715,23 +1710,23 @@
                "text": "<unbound>",
                "size": [
                 0,
-                74,
+                116,
                 0,
                 32
                ],
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "PlaceText",
                "samples": [
-                "BENCH",
+                "BACKPACK",
                 "PLACE"
                ],
                "font": "display",
                "maxText": 24,
                "autoX": true,
-               "capW": 84
+               "capW": 126
               }
              ],
              "layout": {
@@ -1766,11 +1761,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 4,
-              "Rim": 0.5
+              "PressLip": 4
              },
              "stroke": 3,
-             "keyline": "#A6E2FC"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "button",
@@ -1805,7 +1799,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "Label",
                "font": "display",
                "maxText": 24,
@@ -1846,11 +1840,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#FFE6A8"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "button",
@@ -1885,7 +1878,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "Label",
                "font": "display",
                "maxText": 24,
@@ -1924,11 +1917,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 4,
-              "Rim": 0.5
+              "PressLip": 4
              },
              "stroke": 3,
-             "keyline": "#F8ABA6"
+             "keyline": "#0B0D2B"
             }
            ],
            "layout": {
@@ -2019,7 +2011,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "FuseCount",
              "samples": [
               "1",
@@ -2055,13 +2047,14 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "HeroRowSample3",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -2080,7 +2073,7 @@
            ],
            "paint": "#A855F7",
            "corner": 16,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             78,
@@ -2182,7 +2175,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7879,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "HeroName",
              "samples": [
               "Heavenly String King",
@@ -2235,7 +2228,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "RarityText",
                  "samples": [
                   "EPIC",
@@ -2256,7 +2249,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               },
               {
                "type": "panel",
@@ -2285,7 +2278,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "SizeText",
                  "samples": [
                   "BIG",
@@ -2307,7 +2300,7 @@
                ],
                "mockHide": true,
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               },
               {
                "type": "panel",
@@ -2336,7 +2329,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "MutationText",
                  "samples": [
                   "LIGHTNING",
@@ -2357,7 +2350,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               }
              ],
              "layout": {
@@ -2419,7 +2412,7 @@
                "textColour": "yen",
                "align": "right",
                "textScale": 0.8,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "IncomeText",
                "samples": [
                 "+1.25B/s",
@@ -2446,7 +2439,7 @@
                "textColour": "soft",
                "align": "right",
                "textScale": 0.7826,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "LocationText",
                "samples": [
                 "ON PLOT 3",
@@ -2468,7 +2461,7 @@
              "name": "PlaceButton",
              "size": [
               0,
-              141,
+              183,
               0,
               48
              ],
@@ -2489,23 +2482,23 @@
                "text": "<unbound>",
                "size": [
                 0,
-                74,
+                116,
                 0,
                 32
                ],
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "PlaceText",
                "samples": [
-                "BENCH",
+                "BACKPACK",
                 "PLACE"
                ],
                "font": "display",
                "maxText": 24,
                "autoX": true,
-               "capW": 84
+               "capW": 126
               }
              ],
              "layout": {
@@ -2540,11 +2533,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 4,
-              "Rim": 0.5
+              "PressLip": 4
              },
              "stroke": 3,
-             "keyline": "#A6E2FC"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "button",
@@ -2579,7 +2571,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "Label",
                "font": "display",
                "maxText": 24,
@@ -2619,11 +2611,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#FFE6A8"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "button",
@@ -2658,7 +2649,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "Label",
                "font": "display",
                "maxText": 24,
@@ -2697,11 +2688,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 4,
-              "Rim": 0.5
+              "PressLip": 4
              },
              "stroke": 3,
-             "keyline": "#F8ABA6"
+             "keyline": "#0B0D2B"
             }
            ],
            "layout": {
@@ -2792,7 +2782,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "FuseCount",
              "samples": [
               "0",
@@ -2830,13 +2820,14 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "panel",
          "name": "HeroRowSample4",
          "colour": "panelHi",
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -2855,7 +2846,7 @@
            ],
            "paint": "#38BDF8",
            "corner": 16,
-           "keyline": "#FFFFFF",
+           "keyline": "#0B0D2B",
            "size": [
             0,
             78,
@@ -2957,7 +2948,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7879,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "HeroName",
              "samples": [
               "Copy Ninja",
@@ -3010,7 +3001,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "RarityText",
                  "samples": [
                   "RARE",
@@ -3031,7 +3022,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               },
               {
                "type": "panel",
@@ -3060,7 +3051,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "SizeText",
                  "samples": [
                   "BIG",
@@ -3081,7 +3072,7 @@
                 }
                ],
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               },
               {
                "type": "panel",
@@ -3110,7 +3101,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 1.5,
+                 "textStroke": 2.0,
                  "name": "MutationText",
                  "samples": [
                   "GOLDEN",
@@ -3132,7 +3123,7 @@
                ],
                "mockHide": true,
                "stroke": 2,
-               "keyline": "#FFFFFF"
+               "keyline": "#0B0D2B"
               }
              ],
              "layout": {
@@ -3194,7 +3185,7 @@
                "textColour": "yen",
                "align": "right",
                "textScale": 0.8,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "IncomeText",
                "samples": [
                 "+880K/s",
@@ -3221,10 +3212,10 @@
                "textColour": "soft",
                "align": "right",
                "textScale": 0.7826,
-               "textStroke": 1.5,
+               "textStroke": 2.0,
                "name": "LocationText",
                "samples": [
-                "ON BENCH",
+                "IN BACKPACK",
                 "ON PLOT 24"
                ],
                "font": "display",
@@ -3271,7 +3262,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "PlaceText",
                "samples": [
                 "PLACE",
@@ -3316,11 +3307,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#A4EAC3"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "button",
@@ -3355,7 +3345,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "Label",
                "font": "display",
                "maxText": 24,
@@ -3396,11 +3386,10 @@
              ],
              "attrs": {
               "PressLip": 4,
-              "AutoShine": true,
-              "Rim": 0.5
+              "AutoShine": true
              },
              "stroke": 3,
-             "keyline": "#FFE6A8"
+             "keyline": "#0B0D2B"
             },
             {
              "type": "button",
@@ -3435,7 +3424,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.75,
-               "textStroke": 2,
+               "textStroke": 2.5,
                "name": "Label",
                "font": "display",
                "maxText": 24,
@@ -3474,11 +3463,10 @@
               ]
              ],
              "attrs": {
-              "PressLip": 4,
-              "Rim": 0.5
+              "PressLip": 4
              },
              "stroke": 3,
-             "keyline": "#F8ABA6"
+             "keyline": "#0B0D2B"
             }
            ],
            "layout": {
@@ -3569,7 +3557,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 1.5,
+             "textStroke": 2.0,
              "name": "FuseCount",
              "samples": [
               "0",
@@ -3607,7 +3595,8 @@
          "attrs": {
           "Sample": true
          },
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         }
        ],
        "props": {
@@ -3655,7 +3644,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 1.5,
+           "textStroke": 2.0,
            "name": "AutoSellLabel",
            "font": "display",
            "maxText": 22
@@ -3693,7 +3682,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "Label",
              "font": "display",
              "maxText": 24,
@@ -3734,11 +3723,10 @@
            ],
            "attrs": {
             "PressLip": 4,
-            "AutoShine": true,
-            "Rim": 0.5
+            "AutoShine": true
            },
            "stroke": 3,
-           "keyline": "#A4EAC3"
+           "keyline": "#0B0D2B"
           },
           {
            "type": "button",
@@ -3773,7 +3761,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2,
+             "textStroke": 2.5,
              "name": "Label",
              "font": "display",
              "maxText": 24,
@@ -3813,11 +3801,10 @@
             ]
            ],
            "attrs": {
-            "PressLip": 4,
-            "Rim": 0.5
+            "PressLip": 4
            },
            "stroke": 3,
-           "keyline": "#A0A2C1"
+           "keyline": "#0B0D2B"
           }
          ],
          "layout": {
@@ -3866,7 +3853,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.75,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "Label",
            "font": "display",
            "maxText": 24,
@@ -3916,11 +3903,10 @@
          ],
          "attrs": {
           "PressLip": 4,
-          "AutoShine": true,
-          "Rim": 0.5
+          "AutoShine": true
          },
          "stroke": 3,
-         "keyline": "#FFE6A8"
+         "keyline": "#0B0D2B"
         }
        ],
        "pos": [
@@ -3942,7 +3928,8 @@
       0
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ]
 }

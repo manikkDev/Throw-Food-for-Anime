@@ -240,7 +240,7 @@ def hero_row_template(name="HeroRowTemplate", hero="Heavenly String King", rarit
                 ]),
                 vbtn("PlaceButton", "info" if on_plot else "confirm", "S",
                      icon="IconBench" if on_plot else "IconPlace",
-                     samples=["BENCH" if on_plot else "PLACE", "PLACE"], text_name="PlaceText"),
+                     samples=["BACKPACK" if on_plot else "PLACE", "PLACE"], text_name="PlaceText"),
                 vbtn("FuseButton", "buy", "S", icon="IconFuse", text="FUSE", self_face=False,
                      **({} if fuse else {"mockHide": True})),
                 vbtn("SellButton", "danger", "S", icon="IconSell", text="SELL", self_face=False),
@@ -250,7 +250,7 @@ def hero_row_template(name="HeroRowTemplate", hero="Heavenly String King", rarit
 def squad():
     top = frame("TopBar", 900, 34, [
         vbtn("TabPlot", "info", "S", icon="IconPlace", samples=["PLOT 9/9", "PLOT 24/24"], text_name="SlotCount"),
-        vbtn("TabBench", "panelHi", "S", icon="IconBench", samples=["BENCH 5/30", "BENCH 60/60"],
+        vbtn("TabBench", "panelHi", "S", icon="IconBench", samples=["BACKPACK 5/30", "BACKPACK 60/60"],
              text_name="BenchCount"),
         vbtn("AutoSellCommon", "confirm", "S", icon="IconSell", text="SELL COMMON"),
         vbtn("AutoSellUncommon", "panelHi", "S", icon="IconSell", text="SELL UNCOMMON"),
@@ -263,7 +263,7 @@ def squad():
             sample(hero_row_template(hero="Heavenly String King", rarity="Epic", size=None, mut="Lightning", stars=1,
                                      income="+1.25B/s", where="ON PLOT 3"), 3),
             sample(hero_row_template(hero="Copy Ninja", rarity="Rare", size="BIG", mut=None, stars=0,
-                                     income="+880K/s", where="ON BENCH", on_plot=False, fuse=False), 4)]
+                                     income="+880K/s", where="IN BACKPACK", on_plot=False, fuse=False), 4)]
     lst = vscroll("HeroList", 900, 300, rows, col(8, "start"), pos=[0, 0, 0, 42])
     return page("Squad", win("MY SQUAD", 900, 342, [top, lst]))
 

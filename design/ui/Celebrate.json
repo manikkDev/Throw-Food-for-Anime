@@ -377,7 +377,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.7879,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "CelebrateTitle",
      "samples": [
       "PURCHASE COMPLETE!",
@@ -520,7 +520,7 @@
     "#1C2163",
     "#0E1142"
    ],
-   "keyline": "#E9C46A",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "corner": 20,
    "size": [
@@ -557,7 +557,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.8,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "ItemName",
      "samples": [
       "First Sun Swordsman",
@@ -627,7 +627,7 @@
        "maxText": 17
       }
      ],
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "pos": [
       0.5,
       0,
@@ -715,7 +715,7 @@
         "#2C3496",
         "#1E2470"
        ],
-       "keyline": "#6872E0",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 12,
        "size": [
@@ -729,7 +729,7 @@
          "type": "panel",
          "name": "PerkBadge",
          "colour": "confirm",
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 15,
          "size": [
@@ -809,7 +809,8 @@
          "z": 1
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#6872E0"
       },
       {
        "type": "panel",
@@ -818,7 +819,7 @@
         "#2C3496",
         "#1E2470"
        ],
-       "keyline": "#6872E0",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 12,
        "size": [
@@ -832,7 +833,7 @@
          "type": "panel",
          "name": "PerkBadge",
          "colour": "confirm",
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 15,
          "size": [
@@ -912,7 +913,8 @@
          "z": 1
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#6872E0"
       },
       {
        "type": "panel",
@@ -921,7 +923,7 @@
         "#2C3496",
         "#1E2470"
        ],
-       "keyline": "#6872E0",
+       "keyline": "#0B0D2B",
        "depth": 0,
        "corner": 12,
        "size": [
@@ -935,7 +937,7 @@
          "type": "panel",
          "name": "PerkBadge",
          "colour": "confirm",
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 15,
          "size": [
@@ -1015,7 +1017,8 @@
          "z": 1
         }
        ],
-       "stroke": 3
+       "stroke": 3,
+       "rim": "#6872E0"
       }
      ],
      "layout": {
@@ -1037,7 +1040,8 @@
      "z": 2
     }
    ],
-   "stroke": 3
+   "stroke": 3,
+   "rim": "#E9C46A"
   },
   {
    "type": "frame",
@@ -1327,7 +1331,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.7826,
-         "textStroke": 1.5,
+         "textStroke": 2.0,
          "name": "RevealTierText",
          "samples": [
           "LEGENDARY",
@@ -1362,7 +1366,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.4186,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "RevealName",
        "samples": [
         "First Sun Swordsman",
@@ -1415,7 +1419,7 @@
        ],
        "corner": 13,
        "depth": 0,
-       "keyline": "#FFFFFF",
+       "keyline": "#0B0D2B",
        "selfFace": true,
        "paintable": true,
        "pos": [
@@ -1523,7 +1527,7 @@
    "textColour": "gold",
    "align": "center",
    "textScale": 0.8,
-   "textStroke": 2,
+   "textStroke": 2.5,
    "name": "TapHint",
    "font": "display",
    "pos": [
@@ -1559,7 +1563,7 @@
    "textColour": "onDark",
    "align": "left",
    "textScale": 0.8,
-   "textStroke": 2,
+   "textStroke": 2.5,
    "name": "RevealCounter",
    "samples": [
     "1 / 10",
@@ -1607,7 +1611,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.75,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "Label",
      "font": "display",
      "maxText": 24,
@@ -1657,8 +1661,7 @@
     ]
    ],
    "attrs": {
-    "PressLip": 4,
-    "Rim": 0.5
+    "PressLip": 4
    },
    "z": 9,
    "visible": false,
@@ -1667,7 +1670,7 @@
    },
    "mockHide": true,
    "stroke": 3,
-   "keyline": "#AEB0C2"
+   "keyline": "#0B0D2B"
   },
   {
    "type": "frame",
@@ -1966,7 +1969,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -2333,7 +2336,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -2700,7 +2703,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -3067,7 +3070,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -3434,7 +3437,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -3801,7 +3804,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -4168,7 +4171,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -4535,7 +4538,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -4902,7 +4905,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -5269,7 +5272,7 @@
          ],
          "corner": 13,
          "depth": 0,
-         "keyline": "#FFFFFF",
+         "keyline": "#0B0D2B",
          "selfFace": true,
          "paintable": true,
          "pos": [
@@ -5410,7 +5413,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.6842,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "Label",
      "font": "display",
      "maxText": 26,
@@ -5461,12 +5464,11 @@
    ],
    "attrs": {
     "PressLip": 4,
-    "AutoShine": true,
-    "Rim": 0.5
+    "AutoShine": true
    },
    "z": 7,
    "stroke": 3,
-   "keyline": "#A4EAC3"
+   "keyline": "#0B0D2B"
   },
   {
    "type": "label",

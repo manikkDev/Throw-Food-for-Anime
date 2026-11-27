@@ -235,7 +235,7 @@ function SquadService:_bench(player: Player, profile: any, uid: string)
 	end
 	local _, onBench = Squad.counts(profile.heroes)
 	if onBench >= self:BenchSlots(player) then
-		self._state:Toast(player, "Your bench is full", "bad")
+		self._state:Toast(player, "Your backpack is full", "bad")
 		return
 	end
 	hero.slot = 0

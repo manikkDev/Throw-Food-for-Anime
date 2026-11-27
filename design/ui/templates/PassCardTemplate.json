@@ -14,7 +14,7 @@
     "#8B5CF6",
     "#3F1F99"
    ],
-   "keyline": "#D3C2FF",
+   "keyline": "#0B0D2B",
    "paintable": true,
    "depth": 0,
    "corner": 16,
@@ -138,7 +138,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7857,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "PassName",
        "samples": [
         "2x Training",
@@ -309,7 +309,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.625,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "PassPrice",
        "samples": [
         "149",
@@ -355,8 +355,7 @@
      ],
      "attrs": {
       "PressLip": 4,
-      "AutoShine": true,
-      "Rim": 0.5
+      "AutoShine": true
      },
      "pos": [
       1,
@@ -369,7 +368,7 @@
       1
      ],
      "stroke": 3,
-     "keyline": "#A4EAC3"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "panel",
@@ -383,7 +382,7 @@
      ],
      "corner": 12,
      "depth": 0,
-     "keyline": "#FFFFFF",
+     "keyline": "#0B0D2B",
      "selfFace": true,
      "paintable": true,
      "pos": [
@@ -466,6 +465,7 @@
     }
    ],
    "stroke": 3,
+   "rim": "#D3C2FF",
    "pos": [
     0,
     12,

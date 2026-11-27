@@ -106,6 +106,7 @@ local HudController = Knit.CreateController({
 	_cinHidden = false,
 	_carrying = false,
 	_barEmpty = true,
+	_training = false,
 	_cinStamp = 0,
 	_fade = HudMoments.newFade(),
 	_announceQueue = {} :: { any },
@@ -329,7 +330,7 @@ function HudController:_layout()
 	self:_setVisible("TutorialHint", open and self._objective ~= "")
 	-- the hero bar (UI v5.5) belongs to the normal HUD and steps aside for a page; while a hero is
 	-- in the hands STORE HERO stands where THROW does
-	local bar = open and not Screens.isOpen()
+	local bar = open and not Screens.isOpen() and not self._training
 	self:_setVisible("HeroBar", bar and not self._barEmpty)
 	self:_setVisible("ThrowButton", bar and not self._carrying)
 	self:_setVisible("StoreButton", bar and self._carrying)
@@ -803,6 +804,15 @@ end
 function HudController:SetBarEmpty(empty: boolean)
 	if self._barEmpty ~= empty then
 		self._barEmpty = empty
+		self:_layout()
+	end
+end
+
+--- While the player trains the hero bar, THROW and STORE step aside (the level bar and STOP stand
+--- there); the rest of the HUD stays.
+function HudController:SetTraining(on: boolean)
+	if self._training ~= on then
+		self._training = on
 		self:_layout()
 	end
 end

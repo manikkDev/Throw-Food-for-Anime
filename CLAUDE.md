@@ -392,6 +392,17 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   `tools/studio/final_polish_world.luau` (rerunnable: archives the spots and the hub's cherry trees with their beds
   to `MapArchive.HubSakura_v1`, and gives every pedestal ONE body: 15 to 28 had two, 29 to 42 none). The bases
   were NOT moved closer: the THROW button and the trip home replace the walk.
+- UI V5.6 (owner's second polish review, 2026-11-27; NOT yet approved or saved). THE LOOK is mp4's: every button,
+  card, window, bar and tile has ONE dark ink outline (`mp4.INK`), cards and windows a light rim just inside it (`Rim`
+  frame, never under a layout), text strokes half a pixel heavier; buttons no longer carry the `Rim` attribute.
+  Screens are `tools/ui/screens_v56.py`: the hotbar (five dark tiles in a rim of the rarity colour: `Earn`, `Key`,
+  `OnPlot` / `InBag`; keys 1 to 5; no box, no count), THROW centred over it; the training screen after the owner's
+  reference (`LevelBar` + `StopButton` + `TitleChip` + `RepChip`; the HUD STAYS while training, only the hotbar and
+  THROW hide: `HudController:SetTraining`); the game picture is ONE glossy `TapFace` button the `Shrink` ring closes
+  onto, Focus is five stars (`FocusBar.Star1..5`), with NO card behind them (the owner rejected a panel there);
+  `RepPop` is a hidden template the client clones per rep. LEVELS (`Core/Levels`, display only): ten to a title, a
+  square curve inside each rank. "Bench" is BACKPACK in everything the player reads (keys, remotes and `IconBench`
+  keep their names; the icon's picture is a backpack; the game pass on Roblox is still named Big Bench).
 - Driving a playtest over MCP: move the character on the SERVER datamodel (a client-side teleport does not
   replicate; the throw is then refused "not on own throw pad", printed only with workspace attribute `TFADebug`),
   then fire the remotes from the Client datamodel in a `task.spawn` and log into a StringValue (output from a

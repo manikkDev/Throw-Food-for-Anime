@@ -312,7 +312,7 @@ def hero_card():
                "outline": False, "corner": 2, "size": [0, 3, 0, 36], "pos": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
                "children": []}
     stats = frame("StatsRow", CARD_W - 40, 48, [income, divider, odds], pos=[0.5, 0, 0, 126], anchor=[0.5, 0])
-    sold = {**v4.rchip("SoldTag", "SoldLabel", ["sold for 999.99Qi yen", "sent to your bench"], "#1B1F4B", px=16,
+    sold = {**v4.rchip("SoldTag", "SoldLabel", ["sold for 999.99Qi yen", "sent to your backpack"], "#1B1F4B", px=16,
                        h=28), "pos": [0.5, 0, 1, -14], "anchor": [0.5, 0], "z": 8, "overhang": True}
     panel = {"type": "panel", "name": "CardPanel", "colour": NAVY, "keyline": WHITE, "depth": 0, "corner": 26,
              "size": [0, CARD_W, 0, CARD_H], "pos": [0.5, 0, 1, 0], "anchor": [0.5, 1], "z": 3,

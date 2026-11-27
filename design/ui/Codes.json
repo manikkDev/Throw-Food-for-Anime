@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 22,
@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -285,11 +285,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -314,7 +313,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "CodesHint",
        "pos": [
         0.5,
@@ -346,7 +345,7 @@
           "#12153A",
           "#0B0D29"
          ],
-         "keyline": "#5B64C9",
+         "keyline": "#0B0D2B",
          "depth": 0,
          "corner": 16,
          "size": [
@@ -389,7 +388,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "CodeBox",
            "font": "display",
            "pos": [
@@ -406,7 +405,8 @@
            "cls": "TextBox"
           }
          ],
-         "stroke": 3
+         "stroke": 3,
+         "rim": "#5B64C9"
         },
         {
          "type": "button",
@@ -441,7 +441,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.6842,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "Label",
            "font": "display",
            "maxText": 26,
@@ -481,11 +481,10 @@
          ],
          "attrs": {
           "PressLip": 4,
-          "AutoShine": true,
-          "Rim": 0.5
+          "AutoShine": true
          },
          "stroke": 3,
-         "keyline": "#A4EAC3"
+         "keyline": "#0B0D2B"
         }
        ],
        "layout": {
@@ -517,7 +516,7 @@
        "textColour": "confirm",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "ResultLabel",
        "samples": [
         "Code redeemed! +3 Lucky Throws",
@@ -548,7 +547,8 @@
       0
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ],
  "displayOrder": 12

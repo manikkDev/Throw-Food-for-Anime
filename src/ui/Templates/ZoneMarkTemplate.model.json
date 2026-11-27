@@ -156,7 +156,7 @@
      "className": "UIStroke",
      "name": "Stroke",
      "properties": {
-      "Thickness": 1.5,
+      "Thickness": 2.0,
       "ApplyStrokeMode": "Contextual",
       "Color": {
        "Color3": [

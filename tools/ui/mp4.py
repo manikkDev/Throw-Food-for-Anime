@@ -32,6 +32,12 @@ STROKE = 3
 WINDOW_STROKE = 4
 CHIP_STROKE = 2
 KEYLINE = "#FFFFFF"
+# v5.6 (owner, 2026-11-27: "see how they have added borders ... make it look even more premium"): every button,
+# card, window, bar and tile is cut out by ONE dark ink outline, like a sticker; what used to be its keyline
+# colour becomes a thin light RIM just inside that outline on cards and windows (the double border of the
+# reference). Buttons keep their gloss and take the ink outline alone.
+INK = "#0B0D2B"
+WINDOW_RIM = "#8E97F0"
 # keylines that MEAN something keep their colour (the NEXT food's gold, the leaderboard medals)
 KEEP_KEYLINE = {"#FFC93C", "#C9D3E3", "#E8893A"}
 # Luckiest Guy sits high in its line box (ascent 1440 / descent 608 of 2048: caps centre 0.145 em above the box
@@ -420,6 +426,12 @@ def normalize(node):
             else:
                 # windows, chips, ribbons, stickers, toasts and banners over the world, rarity tiles: white
                 node["keyline"] = _keyline(node)
+            # v5.6: the ink outline outside, the old keyline as the rim inside it
+            kl = node["keyline"]
+            if not (node.get("keepKeyline") or (isinstance(kl, str) and kl.upper() in KEEP_KEYLINE)):
+                if h > 34:
+                    node["rim"] = WINDOW_RIM if node.get("stroke") == WINDOW_STROKE else kl
+                node["keyline"] = INK
     if kind == "button":
         node["stroke"] = CHIP_STROKE if h <= 34 else STROKE
         node["depth"] = min(node.get("depth", 3), 5)
@@ -429,10 +441,12 @@ def normalize(node):
         # Screens.tint keeps the rim matching when the client repaints the face (afford / cannot / robux ...).
         base = _face_hex(node)
         if base and not node.get("keepKeyline"):
-            node["keyline"] = light(base, RIM_TINT)
-            node["attrs"] = {**node.get("attrs", {}), "Rim": RIM_TINT}
+            # v5.6: the ink outline (no Rim attribute: a repaint leaves the outline alone)
+            node["keyline"] = INK
     if kind == "frame" and node.get("keyline") and node.get("outline", True) is not False:
-        node["keyline"] = _keyline(node)
+        kl = node["keyline"]
+        if not (node.get("keepKeyline") or (isinstance(kl, str) and kl.upper() in KEEP_KEYLINE)):
+            node["keyline"] = INK
         node["strokePx"] = 2 if h <= 30 else STROKE
     if kind == "label":
         cap = node.get("maxText") or int(node["size"][3] * node.get("textScale", 0.62))
@@ -445,7 +459,7 @@ def normalize(node):
             cap = MIN_TEXT
         ts = node.get("textStroke", 2)
         if ts:
-            node["textStroke"] = min(ts, 2 if cap >= 24 else 1.5)
+            node["textStroke"] = min(ts + 0.5, 2.5 if cap >= 24 else 2 if cap >= 18 else 1.5)
     for c in node.get("children") or []:
         normalize(c)
     return node
@@ -715,6 +729,24 @@ def _post4(spec, top, palette):
                 thick = spec.get("strokePx") if kind == "frame" else spec.get("stroke")
                 if thick:
                     c["properties"]["Thickness"] = thick
+        # v5.6: the light rim just inside the ink outline (never under a layout: it would be laid out)
+        kids = face.get("children", [])
+        if spec.get("rim") and kind == "panel" and not any(
+                c.get("className") in ("UIListLayout", "UIGridLayout") for c in kids):
+            cr = spec.get("corner", 12)
+            cr = max(2, int(cr) - 2) if cr > 1 else cr
+            rim = ub.instance("Rim", "Frame", {
+                "Size": {"UDim2": [[1, -4], [1, -4]]}, "Position": {"UDim2": [[0.5, 0], [0.5, 0]]},
+                "AnchorPoint": {"Vector2": [0.5, 0.5]}, "BackgroundTransparency": 1, "BorderSizePixel": 0,
+                "ZIndex": 1}, [
+                _corner(cr),
+                ub.instance("Stroke", "UIStroke", {"Thickness": 2, "ApplyStrokeMode": "Border",
+                                                   "Transparency": 0.15,
+                                                   "Color": ub.col3(_rgb(spec["rim"]))})])
+            at = next((i for i, c in enumerate(kids) if c.get("className") not in (
+                "UICorner", "UIGradient", "UIStroke", "UIPadding")), len(kids))
+            kids.insert(at, rim)
+            face["children"] = kids
 
 
 ub.to_instances = _to_instances4

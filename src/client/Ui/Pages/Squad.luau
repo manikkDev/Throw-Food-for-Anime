@@ -65,7 +65,7 @@ local function confirmSell(uid: string)
 			{
 				label = "Income",
 				from = if hero.slot > 0 then `+{Format.short(earn)}/s` else nil,
-				to = if hero.slot > 0 then "+0/s" else "on the bench",
+				to = if hero.slot > 0 then "+0/s" else "in your backpack",
 				icon = "IconPower",
 			},
 		},
@@ -276,7 +276,7 @@ function Squad.render(state: any)
 	local income = incomeOf(state)
 	local onPlot, onBench = SquadRules.counts(state.heroes)
 	Screens.label(gui, "SlotCount").Text = `PLOT {onPlot}/{state.slots}`
-	Screens.label(gui, "BenchCount").Text = `BENCH {onBench}/{state.benchSlots}`
+	Screens.label(gui, "BenchCount").Text = `BACKPACK {onBench}/{state.benchSlots}`
 	Screens.setButtonState(Screens.button(gui, "TabPlot"), if showBench then "idle" else "neutral")
 	Screens.setButtonState(Screens.button(gui, "TabBench"), if showBench then "neutral" else "idle")
 	local settings = state.settings
@@ -353,9 +353,9 @@ function Squad.render(state: any)
 		count.Visible = hero.stars > 1
 		Screens.label(row, "IncomeText").Text = `+{Format.short(earns[uid])}/s`
 		Screens.label(row, "LocationText").Text = if benched
-			then "ON BENCH"
+			then "IN BACKPACK"
 			else `ON PLOT {hero.slot}`
-		Screens.label(placeButton, "PlaceText").Text = if benched then "PLACE" else "BENCH"
+		Screens.label(placeButton, "PlaceText").Text = if benched then "PLACE" else "BACKPACK"
 		Screens.setButtonState(
 			placeButton,
 			if benched then "afford" else "neutral",

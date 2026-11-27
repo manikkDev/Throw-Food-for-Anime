@@ -46,6 +46,9 @@ function StoreText.passName(key: string): string
 	if key == "Vip" then
 		return "VIP"
 	end
+	if key == "BigBench" then
+		return "Big Backpack" -- (the key keeps its old name: it is saved and sold under it)
+	end
 	local spaced = key:gsub("(%l)(%u)", "%1 %2")
 	return (spaced:gsub("^Double ", "2x "))
 end
@@ -64,7 +67,7 @@ function StoreText.passDesc(pass: any): string
 	elseif key == "LuckyAura" then
 		return `x{StoreText.fmt(pass.Luck or 1)} luck on every throw, forever.`
 	elseif key == "BigBench" then
-		return `Your bench holds {pass.BenchSlots} heroes instead of {C.Plot.BenchSlots}.`
+		return `Your backpack holds {pass.BenchSlots} heroes instead of {C.Plot.BenchSlots}.`
 	end
 	return ""
 end

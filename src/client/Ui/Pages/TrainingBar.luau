@@ -1,12 +1,13 @@
 --!strict
--- TrainingBar - shown while the player trains on a ground: rank, progress,
--- power per rep, the exit X. A HUD overlay, not a page. The ground's own name
--- is NOT repeated here (its board in the world shows it; TrainingController
--- hides the StationTitle).
+-- TrainingBar - shown while the player trains on a ground (UI v5.6): the LEVEL bar across the
+-- bottom, STOP over it, the title (the rank) and the power per rep on its ends. A HUD overlay, not
+-- a page. The ground's own name is NOT repeated here (its board in the world shows it;
+-- TrainingController hides the StationTitle).
 --
--- Every rep slides the bar to its new fill and flashes the bar's frame (the rep's own "+N" is
--- TrainingController's RepPop); a new rank pops its name and
--- raises the top banner (ctx.levelUp). When the next gear tier is affordable a
+-- A LEVEL (Core/Levels) is Power shown in short steps: ten levels to a title, the first ones a
+-- few reps each. Every rep slides the bar to its new fill and flashes its frame (the rep's own
+-- "+N" is TrainingController's RepPop); a new level empties the bar, pops the number and rings; a
+-- new title raises the top banner (ctx.levelUp). When the next gear tier is affordable a
 -- pulsing gold UPGRADE READY chip says where to buy it (the ground's board, F),
 -- with a chime the first time; a new piece of gear (bought anywhere) is an
 -- unboxing reward (ctx.reward) with its model, never a banner or a toast.
@@ -16,6 +17,7 @@ local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
+local Levels = require(ReplicatedStorage.Shared.Core.Levels)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
 local Screens = require(script.Parent.Parent.Screens)
 local GroundLook = require(script.Parent.Parent.GroundLook)
@@ -32,6 +34,7 @@ local ctx: Types.Ctx
 local gui: ScreenGui
 local lastPower: number? = nil
 local lastRank: number? = nil
+local lastLevel: number? = nil
 local lastGear: number? = nil
 local fillTween: Tween? = nil
 local barStroke: UIStroke? = nil
@@ -73,7 +76,7 @@ local function showReady(on: boolean)
 end
 -- the bar slides to its new fill (Screens.fill's geometry, tweened)
 local function slideFill(fraction: number)
-	local fill = Screens.frame(Screens.frame(gui, "ProgressBar"), "Fill")
+	local fill = Screens.frame(Screens.frame(gui, "LevelBar"), "Fill")
 	local f = math.clamp(fraction, 0, 1)
 	fill.Visible = f > 0.005
 	if fillTween then
@@ -90,14 +93,24 @@ local function slideFill(fraction: number)
 end
 
 -- the bar's white frame flashes power blue and settles back
-local function glow()
+local function glow(colour: Color3?)
 	local stroke = barStroke
 	if not stroke then
 		return
 	end
-	stroke.Color = POWER_BLUE
+	stroke.Color = colour or POWER_BLUE
 	stroke.Thickness = barStrokeThick + 2
 	TweenService:Create(stroke, GLOW, { Color = barStrokeColor, Thickness = barStrokeThick }):Play()
+end
+
+-- the bar, from the newest Power known (the tick's runs ahead of the state snapshot: reading one
+-- for the number and the other for the fill showed a level the bar had not reached)
+local function showLevel(power: number)
+	local level = Levels.of(Config, power)
+	Screens.label(gui, "TitleName").Text = level.title:upper()
+	slideFill(level.progress)
+	Screens.label(gui, "LevelText").Text = `LEVEL {level.level}`
+	Screens.label(gui, "LevelCount").Text = `{Format.short(power)} / {Format.short(level.to)}`
 end
 
 -- every server tick: a rep landed if power went up while training
@@ -107,15 +120,31 @@ local function onTick(_yen: number, power: number)
 	if state and state.training == true and lastPower and power > lastPower then
 		-- (the "+N" of the rep is TrainingController's RepPop; the strip only glows)
 		glow()
+		local level = Levels.of(Config, power)
+		if lastLevel and level.level > lastLevel then
+			-- a new level: the bar starts again from empty, the number pops, a bright ring
+			local fill = Screens.frame(Screens.frame(gui, "LevelBar"), "Fill")
+			if fillTween then
+				fillTween:Cancel()
+			end
+			fill.Size = UDim2.new(0, 0, 1, -6)
+			Screens.pop(Screens.label(gui, "LevelText"), 1.45)
+			glow(GEAR_GOLD)
+			if not (lastRank and rank > lastRank) then
+				Screens.sound("stat_tick")
+			end
+		end
 		if lastRank and rank > lastRank then
 			local name = Config.Training.Ranks[rank].Name:upper()
-			Screens.label(gui, "RankName").Text = name
-			Screens.pop(Screens.label(gui, "RankName"), 1.35)
-			ctx.levelUp("RANK UP!", name, POWER_BLUE)
+			Screens.label(gui, "TitleName").Text = name
+			Screens.pop(Screens.frame(gui, "TitleChip"), 1.35)
+			ctx.levelUp("NEW TITLE!", name, POWER_BLUE)
 		end
+		showLevel(power)
 	end
 	lastPower = power
 	lastRank = rank
+	lastLevel = Levels.of(Config, power).level
 end
 
 function TrainingBar.render(state: any)
@@ -151,14 +180,8 @@ function TrainingBar.render(state: any)
 	if not training then
 		return
 	end
-	local rank = Progress.rank(Config, state.power)
-	local nextRank = Config.Training.Ranks[rank.index + 1]
 	local double = state.passes ~= nil and state.passes.DoubleTraining == true
-	Screens.label(gui, "RankName").Text = rank.name:upper()
-	slideFill(rank.progress)
-	Screens.label(gui, "ProgressText").Text = if rank.nextPower and nextRank
-		then `{Format.short(state.power)} / {Format.short(rank.nextPower)}  ->  {nextRank.Name:upper()}`
-		else `{Format.short(state.power)}  -  TOP RANK`
+	showLevel(math.max(state.power, lastPower or 0))
 	-- muscle memory: x4 while below the player's own record (after a rebirth)
 	local catchingUp = Progress.catchingUp(state.power, state.powerRecord or state.power)
 	local perRep = Progress.powerPerRep(Config, state.gear, double, state.rebirth or 0, catchingUp)
@@ -182,7 +205,7 @@ function TrainingBar.init(context: Types.Ctx)
 	ctx = context
 	gui = Screens.get("TrainingBar")
 	gui.Enabled = false
-	for _, name in { "RankName", "ProgressText", "PowerPerRep" } do
+	for _, name in { "TitleName", "LevelText", "LevelCount", "PowerPerRep" } do
 		Screens.label(gui, name).Text = ""
 	end
 	-- the training mini-game HUD (UI v4): the station's controller fills these in;
@@ -192,15 +215,15 @@ function TrainingBar.init(context: Types.Ctx)
 	Screens.label(gui, "Combo").Text = ""
 	Screens.label(gui, "Combo").Visible = false
 	Screens.label(gui, "PerfectLabel").Visible = false
-	local bar = Screens.frame(gui, "ProgressBar")
+	local bar = Screens.frame(gui, "LevelBar")
 	barStroke = bar:FindFirstChildOfClass("UIStroke")
 	if barStroke then
 		barStrokeColor = barStroke.Color
 		barStrokeThick = barStroke.Thickness
 	end
 	Screens.frame(gui, "UpgradeReady").Visible = false
-	-- the round red X leaves the station (UI v4: replaces the STOP button)
-	Screens.button(gui, "ExitButton").Activated:Connect(function()
+	-- STOP leaves the ground (UI v5.6: the round X is gone)
+	Screens.button(gui, "StopButton").Activated:Connect(function()
 		ctx.fire("TrainSet", false)
 	end)
 	ctx.ticked(onTick)

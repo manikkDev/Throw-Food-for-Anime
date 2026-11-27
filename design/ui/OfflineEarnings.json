@@ -33,7 +33,7 @@
     "#2C3280",
     "#181B4C"
    ],
-   "keyline": "#FFFFFF",
+   "keyline": "#0B0D2B",
    "depth": 0,
    "stroke": 4,
    "corner": 22,
@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2,
+         "textStroke": 2.5,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -285,11 +285,10 @@
       ]
      ],
      "attrs": {
-      "PressLip": 3,
-      "Rim": 0.5
+      "PressLip": 3
      },
      "stroke": 3,
-     "keyline": "#F8ABA6"
+     "keyline": "#0B0D2B"
     },
     {
      "type": "frame",
@@ -314,7 +313,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7857,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "AwayTime",
        "samples": [
         "You were away 7h 59m",
@@ -340,7 +339,7 @@
         "#12153A",
         "#0B0D29"
        ],
-       "keyline": "#FFFFFF",
+       "keyline": "#0B0D2B",
        "corner": 20,
        "size": [
         0,
@@ -442,7 +441,7 @@
            "textColour": "yen",
            "align": "center",
            "textScale": 0.8,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "EarnedAmount",
            "samples": [
             "+999.99Qi",
@@ -486,7 +485,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.7826,
-       "textStroke": 1.5,
+       "textStroke": 2.0,
        "name": "CapNote",
        "pos": [
         0.5,
@@ -544,7 +543,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.6383,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "Label",
            "font": "display",
            "maxText": 30,
@@ -584,11 +583,10 @@
          ],
          "attrs": {
           "PressLip": 5,
-          "AutoShine": true,
-          "Rim": 0.5
+          "AutoShine": true
          },
          "stroke": 3,
-         "keyline": "#A4EAC3"
+         "keyline": "#0B0D2B"
         },
         {
          "type": "button",
@@ -621,7 +619,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.6364,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "Label",
            "font": "display",
            "maxText": 28
@@ -649,7 +647,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.6364,
-           "textStroke": 2,
+           "textStroke": 2.5,
            "name": "DoublePrice",
            "samples": [
             "39",
@@ -681,11 +679,10 @@
           ]
          ],
          "attrs": {
-          "PressLip": 4,
-          "Rim": 0.5
+          "PressLip": 4
          },
          "stroke": 3,
-         "keyline": "#FFB0D6"
+         "keyline": "#0B0D2B"
         }
        ],
        "layout": {
@@ -717,7 +714,8 @@
       0
      ]
     }
-   ]
+   ],
+   "rim": "#8E97F0"
   }
  ]
 }
