@@ -115,7 +115,7 @@ return {
 				local x = World.landingX(W, plot, COUNT, jitter)
 				local track = World.trackX(W, plot, COUNT)
 				assert(
-					math.abs(x - track) <= W.LanePitch / 2 - 4,
+					math.abs(x - track) <= W.LaneWidth / 2 - 10,
 					`plot {plot} landing leaves its track`
 				)
 				assert(
@@ -165,10 +165,14 @@ return {
 				z > W.PlotFrontZ + 40 and z < W.LaneStartZ,
 				`plot {plot} spot (z = {z}) is not at the lane mouth`
 			)
-			if plot > 1 then
-				local before = World.throwSpot(W, plot - 1, COUNT)
-				assert(x - before >= 2 * W.ThrowPadRadius, "two throwers would stand in each other")
-			end
+			-- ONE spot for everyone since 2026-11-27 (clients hide whoever else stands on it)
+			assert(x == 0, `plot {plot} does not throw from the middle of the stage`)
+			assert(World.onStage(W, x, z), "the spot is not on the stage")
+			-- set down behind the stage, the player is off it and does not glide straight back
+			assert(not World.onStage(W, x, z - (W.StageBack + 6), 3), "the exit lands on the stage")
+			local hx, hz = World.home(W, plot, COUNT)
+			assert(hx == World.plotX(W, plot, COUNT) and hz > W.PlotFrontZ and hz < W.CourtZ)
+			assert(not World.onStage(W, hx, hz, 3), "home is on the stage")
 		end
 	end,
 

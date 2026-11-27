@@ -377,6 +377,21 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   made the anchors). Effects `assets/vfx/builders/build_train.py`, judged with `tools/studio/grounds/fx_judge.luau`;
   sounds measured with `python tools/studio/sfx_probe.py <candidates.json>` (play session). `python tools/ui/build_ui.py
   --only TrainingBar` rebuilds one screen (a full run rewrites every screen's sample text from today's config).
+- FINAL POLISH (owner, 2026-11-27, after playing; NOT yet approved or saved). ONE throw spot for everyone in the
+  middle of the open stage (config `World.PlotTrack` all 1.5; the five spots, rings and signs are in
+  `MapArchive.ThrowSpots_v1`): stepping onto the stage (`World.onStage`) glides the player there
+  (`ThrowController:_enter`), the HUD's THROW button brings them from anywhere (`ThrowController:GoThrow`, remote
+  ThrowPad "go"), whoever stands on the spot is hidden from the others (character attribute `OnThrowSpot`,
+  `_tickGhosts`), and after a catch the server sets the player down in front of their own base (ThrowPad "home",
+  `World.home`) with the hero in their hands. Flight 3.2 to 5.6 s; a reveal can be skipped only
+  `Throw.SkipAfterLandSeconds` after the food lands (`deps.landed`). UI v5.5 (`tools/ui/screens_v55.py`): the hero
+  bar (`Controllers/HeroBarController`: five tiles + page buttons, a tap stores a placed hero or places a stored
+  one; NO sideways scrollers, the fit gate forbids them), THROW, and STORE HERO while a hero is carried; the
+  training screen hides the HUD (`SetCinematic("training")`), has a slim strip, a small UPGRADE READY pill, a
+  floating "+N" with the power icon (`_repPop`) and star bursts on a grade (`_burst`). World:
+  `tools/studio/final_polish_world.luau` (rerunnable: archives the spots and the hub's cherry trees with their beds
+  to `MapArchive.HubSakura_v1`, and gives every pedestal ONE body: 15 to 28 had two, 29 to 42 none). The bases
+  were NOT moved closer: the THROW button and the trip home replace the walk.
 - Driving a playtest over MCP: move the character on the SERVER datamodel (a client-side teleport does not
   replicate; the throw is then refused "not on own throw pad", printed only with workspace attribute `TFADebug`),
   then fire the remotes from the Client datamodel in a `task.spawn` and log into a StringValue (output from a

@@ -3442,6 +3442,904 @@
     0.5,
     0
    ]
+  },
+  {
+   "type": "panel",
+   "name": "HeroBar",
+   "colour": [
+    "#262B6E",
+    "#161A48"
+   ],
+   "keyline": "#5A63C8",
+   "depth": 0,
+   "corner": 20,
+   "size": [
+    0,
+    474,
+    0,
+    102
+   ],
+   "pos": [
+    0.5,
+    0,
+    1,
+    -10
+   ],
+   "anchor": [
+    0.5,
+    1
+   ],
+   "children": [
+    {
+     "type": "frame",
+     "name": "BarTiles",
+     "transparent": true,
+     "size": [
+      0,
+      446,
+      0,
+      58
+     ],
+     "children": [
+      {
+       "type": "button",
+       "name": "PagePrev",
+       "colour": "grey",
+       "size": [
+        0,
+        36,
+        0,
+        58
+       ],
+       "corner": 12,
+       "depth": 3,
+       "sizeClass": "HUD",
+       "centre": false,
+       "children": [
+        {
+         "type": "label",
+         "text": "<",
+         "size": [
+          0,
+          24,
+          0,
+          33
+         ],
+         "textColour": "onDark",
+         "align": "center",
+         "textScale": 0.7879,
+         "textStroke": 2,
+         "name": "Glyph",
+         "font": "display",
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          0
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "maxText": 26,
+         "z": 3
+        }
+       ],
+       "stroke": 3,
+       "keyline": "#B5B8CC",
+       "attrs": {
+        "Rim": 0.5
+       }
+      },
+      {
+       "type": "button",
+       "name": "HeroTile1",
+       "colour": "info",
+       "size": [
+        0,
+        58,
+        0,
+        58
+       ],
+       "corner": 14,
+       "depth": 3,
+       "sizeClass": "HUD",
+       "centre": false,
+       "children": [
+        {
+         "type": "frame",
+         "name": "Thumb",
+         "transparent": true,
+         "cls": "ViewportFrame",
+         "size": [
+          1,
+          -8,
+          1,
+          -10
+         ],
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          -2
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "children": [],
+         "z": 2
+        },
+        {
+         "type": "frame",
+         "name": "OnPlot",
+         "colour": [
+          "#7BF0A8",
+          "#1FB866"
+         ],
+         "keyline": "#FFFFFF",
+         "corner": 9,
+         "size": [
+          0,
+          18,
+          0,
+          18
+         ],
+         "pos": [
+          1,
+          -2,
+          0,
+          2
+         ],
+         "anchor": [
+          1,
+          0
+         ],
+         "z": 4,
+         "overhang": true,
+         "children": [
+          {
+           "type": "icon",
+           "icon": "IconTick",
+           "name": "Icon",
+           "size": [
+            0,
+            12,
+            0,
+            12
+           ],
+           "pos": [
+            0.5,
+            0,
+            0.5,
+            0
+           ],
+           "anchor": [
+            0.5,
+            0.5
+           ],
+           "z": 5
+          }
+         ],
+         "strokePx": 2
+        }
+       ],
+       "stroke": 3,
+       "keyline": "#9CDEFC",
+       "attrs": {
+        "Rim": 0.5
+       }
+      },
+      {
+       "type": "button",
+       "name": "HeroTile2",
+       "colour": "info",
+       "size": [
+        0,
+        58,
+        0,
+        58
+       ],
+       "corner": 14,
+       "depth": 3,
+       "sizeClass": "HUD",
+       "centre": false,
+       "children": [
+        {
+         "type": "frame",
+         "name": "Thumb",
+         "transparent": true,
+         "cls": "ViewportFrame",
+         "size": [
+          1,
+          -8,
+          1,
+          -10
+         ],
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          -2
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "children": [],
+         "z": 2
+        },
+        {
+         "type": "frame",
+         "name": "OnPlot",
+         "colour": [
+          "#7BF0A8",
+          "#1FB866"
+         ],
+         "keyline": "#FFFFFF",
+         "corner": 9,
+         "size": [
+          0,
+          18,
+          0,
+          18
+         ],
+         "pos": [
+          1,
+          -2,
+          0,
+          2
+         ],
+         "anchor": [
+          1,
+          0
+         ],
+         "z": 4,
+         "overhang": true,
+         "children": [
+          {
+           "type": "icon",
+           "icon": "IconTick",
+           "name": "Icon",
+           "size": [
+            0,
+            12,
+            0,
+            12
+           ],
+           "pos": [
+            0.5,
+            0,
+            0.5,
+            0
+           ],
+           "anchor": [
+            0.5,
+            0.5
+           ],
+           "z": 5
+          }
+         ],
+         "strokePx": 2
+        }
+       ],
+       "stroke": 3,
+       "keyline": "#9CDEFC",
+       "attrs": {
+        "Rim": 0.5
+       }
+      },
+      {
+       "type": "button",
+       "name": "HeroTile3",
+       "colour": "info",
+       "size": [
+        0,
+        58,
+        0,
+        58
+       ],
+       "corner": 14,
+       "depth": 3,
+       "sizeClass": "HUD",
+       "centre": false,
+       "children": [
+        {
+         "type": "frame",
+         "name": "Thumb",
+         "transparent": true,
+         "cls": "ViewportFrame",
+         "size": [
+          1,
+          -8,
+          1,
+          -10
+         ],
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          -2
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "children": [],
+         "z": 2
+        },
+        {
+         "type": "frame",
+         "name": "OnPlot",
+         "colour": [
+          "#7BF0A8",
+          "#1FB866"
+         ],
+         "keyline": "#FFFFFF",
+         "corner": 9,
+         "size": [
+          0,
+          18,
+          0,
+          18
+         ],
+         "pos": [
+          1,
+          -2,
+          0,
+          2
+         ],
+         "anchor": [
+          1,
+          0
+         ],
+         "z": 4,
+         "overhang": true,
+         "children": [
+          {
+           "type": "icon",
+           "icon": "IconTick",
+           "name": "Icon",
+           "size": [
+            0,
+            12,
+            0,
+            12
+           ],
+           "pos": [
+            0.5,
+            0,
+            0.5,
+            0
+           ],
+           "anchor": [
+            0.5,
+            0.5
+           ],
+           "z": 5
+          }
+         ],
+         "strokePx": 2
+        }
+       ],
+       "stroke": 3,
+       "keyline": "#9CDEFC",
+       "attrs": {
+        "Rim": 0.5
+       }
+      },
+      {
+       "type": "button",
+       "name": "HeroTile4",
+       "colour": "info",
+       "size": [
+        0,
+        58,
+        0,
+        58
+       ],
+       "corner": 14,
+       "depth": 3,
+       "sizeClass": "HUD",
+       "centre": false,
+       "children": [
+        {
+         "type": "frame",
+         "name": "Thumb",
+         "transparent": true,
+         "cls": "ViewportFrame",
+         "size": [
+          1,
+          -8,
+          1,
+          -10
+         ],
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          -2
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "children": [],
+         "z": 2
+        },
+        {
+         "type": "frame",
+         "name": "OnPlot",
+         "colour": [
+          "#7BF0A8",
+          "#1FB866"
+         ],
+         "keyline": "#FFFFFF",
+         "corner": 9,
+         "size": [
+          0,
+          18,
+          0,
+          18
+         ],
+         "pos": [
+          1,
+          -2,
+          0,
+          2
+         ],
+         "anchor": [
+          1,
+          0
+         ],
+         "z": 4,
+         "overhang": true,
+         "children": [
+          {
+           "type": "icon",
+           "icon": "IconTick",
+           "name": "Icon",
+           "size": [
+            0,
+            12,
+            0,
+            12
+           ],
+           "pos": [
+            0.5,
+            0,
+            0.5,
+            0
+           ],
+           "anchor": [
+            0.5,
+            0.5
+           ],
+           "z": 5
+          }
+         ],
+         "strokePx": 2
+        }
+       ],
+       "stroke": 3,
+       "keyline": "#9CDEFC",
+       "attrs": {
+        "Rim": 0.5
+       }
+      },
+      {
+       "type": "button",
+       "name": "HeroTile5",
+       "colour": "info",
+       "size": [
+        0,
+        58,
+        0,
+        58
+       ],
+       "corner": 14,
+       "depth": 3,
+       "sizeClass": "HUD",
+       "centre": false,
+       "children": [
+        {
+         "type": "frame",
+         "name": "Thumb",
+         "transparent": true,
+         "cls": "ViewportFrame",
+         "size": [
+          1,
+          -8,
+          1,
+          -10
+         ],
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          -2
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "children": [],
+         "z": 2
+        },
+        {
+         "type": "frame",
+         "name": "OnPlot",
+         "colour": [
+          "#7BF0A8",
+          "#1FB866"
+         ],
+         "keyline": "#FFFFFF",
+         "corner": 9,
+         "size": [
+          0,
+          18,
+          0,
+          18
+         ],
+         "pos": [
+          1,
+          -2,
+          0,
+          2
+         ],
+         "anchor": [
+          1,
+          0
+         ],
+         "z": 4,
+         "overhang": true,
+         "children": [
+          {
+           "type": "icon",
+           "icon": "IconTick",
+           "name": "Icon",
+           "size": [
+            0,
+            12,
+            0,
+            12
+           ],
+           "pos": [
+            0.5,
+            0,
+            0.5,
+            0
+           ],
+           "anchor": [
+            0.5,
+            0.5
+           ],
+           "z": 5
+          }
+         ],
+         "strokePx": 2
+        }
+       ],
+       "stroke": 3,
+       "keyline": "#9CDEFC",
+       "attrs": {
+        "Rim": 0.5
+       }
+      },
+      {
+       "type": "button",
+       "name": "PageNext",
+       "colour": "grey",
+       "size": [
+        0,
+        36,
+        0,
+        58
+       ],
+       "corner": 12,
+       "depth": 3,
+       "sizeClass": "HUD",
+       "centre": false,
+       "children": [
+        {
+         "type": "label",
+         "text": ">",
+         "size": [
+          0,
+          24,
+          0,
+          33
+         ],
+         "textColour": "onDark",
+         "align": "center",
+         "textScale": 0.7879,
+         "textStroke": 2,
+         "name": "Glyph",
+         "font": "display",
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          0
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "maxText": 26,
+         "z": 3
+        }
+       ],
+       "stroke": 3,
+       "keyline": "#B5B8CC",
+       "attrs": {
+        "Rim": 0.5
+       }
+      }
+     ],
+     "layout": {
+      "type": "list",
+      "dir": "x",
+      "gap": 14,
+      "align": "center"
+     },
+     "pos": [
+      0.5,
+      0,
+      1,
+      -9
+     ],
+     "anchor": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "BarCountChip",
+     "colour": [
+      "#3A4196",
+      "#262B6E"
+     ],
+     "keyline": "#FFFFFF",
+     "corner": 11,
+     "size": [
+      0,
+      190,
+      0,
+      22
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      6
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "z": 3,
+     "children": [
+      {
+       "type": "label",
+       "text": "<unbound>",
+       "size": [
+        0,
+        176,
+        0,
+        20
+       ],
+       "textColour": "onDark",
+       "align": "center",
+       "textScale": 0.8,
+       "textStroke": 1.5,
+       "name": "BarCount",
+       "samples": [
+        "HEROES  42 + 12 STORED",
+        "NO HEROES YET"
+       ],
+       "font": "display",
+       "pos": [
+        0.5,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "maxText": 16
+      }
+     ],
+     "strokePx": 2
+    }
+   ],
+   "stroke": 3
+  },
+  {
+   "type": "button",
+   "name": "ThrowButton",
+   "size": [
+    0,
+    196,
+    0,
+    68
+   ],
+   "children": [
+    {
+     "type": "icon",
+     "icon": "IconThrow",
+     "name": "Icon",
+     "size": [
+      0,
+      39,
+      0,
+      39
+     ]
+    },
+    {
+     "type": "label",
+     "text": "THROW",
+     "size": [
+      0,
+      103,
+      0,
+      47
+     ],
+     "textColour": "onDark",
+     "align": "center",
+     "textScale": 0.6383,
+     "textStroke": 2,
+     "name": "Label",
+     "font": "display",
+     "maxText": 30,
+     "autoX": true,
+     "capW": 125
+    }
+   ],
+   "layout": {
+    "type": "list",
+    "dir": "x",
+    "gap": 10,
+    "align": "center"
+   },
+   "sizeClass": "L",
+   "depth": 5,
+   "corner": 23,
+   "pos": [
+    0.5,
+    237,
+    1,
+    -120
+   ],
+   "anchor": [
+    1,
+    1
+   ],
+   "z": 3,
+   "selfFace": true,
+   "colour": "#FF6A6F",
+   "paintable": true,
+   "gloss": true,
+   "stops": [
+    [
+     0.0,
+     "#FF6A6F"
+    ],
+    [
+     0.49,
+     "#FF6A6F"
+    ],
+    [
+     0.5,
+     "#DB5B5F"
+    ],
+    [
+     1.0,
+     "#BD4E52"
+    ]
+   ],
+   "attrs": {
+    "PressLip": 5,
+    "AutoShine": true,
+    "Rim": 0.5
+   },
+   "stroke": 3,
+   "keyline": "#FFB4B7"
+  },
+  {
+   "type": "button",
+   "name": "StoreButton",
+   "size": [
+    0,
+    256,
+    0,
+    68
+   ],
+   "children": [
+    {
+     "type": "icon",
+     "icon": "IconBench",
+     "name": "Icon",
+     "size": [
+      0,
+      39,
+      0,
+      39
+     ]
+    },
+    {
+     "type": "label",
+     "text": "STORE HERO",
+     "size": [
+      0,
+      163,
+      0,
+      47
+     ],
+     "textColour": "onDark",
+     "align": "center",
+     "textScale": 0.6383,
+     "textStroke": 2,
+     "name": "Label",
+     "font": "display",
+     "maxText": 30,
+     "autoX": true,
+     "capW": 185
+    }
+   ],
+   "layout": {
+    "type": "list",
+    "dir": "x",
+    "gap": 10,
+    "align": "center"
+   },
+   "sizeClass": "L",
+   "depth": 5,
+   "corner": 23,
+   "pos": [
+    0.5,
+    -237,
+    1,
+    -120
+   ],
+   "anchor": [
+    0,
+    1
+   ],
+   "z": 3,
+   "selfFace": true,
+   "colour": "#4CC4F9",
+   "paintable": true,
+   "gloss": true,
+   "stops": [
+    [
+     0.0,
+     "#4CC4F9"
+    ],
+    [
+     0.49,
+     "#4CC4F9"
+    ],
+    [
+     0.5,
+     "#41A9D6"
+    ],
+    [
+     1.0,
+     "#3891B8"
+    ]
+   ],
+   "attrs": {
+    "PressLip": 5,
+    "Rim": 0.5
+   },
+   "visible": false,
+   "mockHide": true,
+   "stroke": 3,
+   "keyline": "#A6E2FC"
   }
  ],
  "coreGui": {

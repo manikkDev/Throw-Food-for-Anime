@@ -103,6 +103,9 @@ local ThrowController = Knit.CreateController({
 	_locked = false,
 	_lockedAt = 0,
 	_carryToastAt = 0,
+	_landedAt = nil :: number?,
+	_gliding = false,
+	_ghosts = {} :: { [Model]: boolean },
 	_leaving = false,
 	_padRemote = nil :: RemoteEvent?,
 	_sentAt = 0,
@@ -232,7 +235,15 @@ end
 function ThrowController:_tap()
 	local now = os.clock()
 	if self._playing then
-		if now - self._playStart > T.RevealSkipSeconds and now - self._tapAt > 0.2 then
+		-- a skip counts only once the food has landed and a moment has passed (owner, 2026-11-27:
+		-- a skip in the wind-up or the flight sometimes broke the sequence)
+		local landedAt = self._landedAt
+		if
+			landedAt
+			and now - landedAt > (T.SkipAfterLandSeconds or 0)
+			and now - self._playStart > T.RevealSkipSeconds
+			and now - self._tapAt > 0.2
+		then
 			self._tapAt = now
 			self._taps += 1
 		end
@@ -531,7 +542,7 @@ end
 -- and the camera is throw mode's. Released by the Exit button (or X) only. Found in play
 -- 2026-11-16: the client-only hold leaked (the player still walked off the pad), and the old exit
 -- walked the character away with Humanoid:MoveTo, which could resume seconds later on its own.
-function ThrowController:_lock(on: boolean)
+function ThrowController:_lock(on: boolean, how: string?)
 	if on == self._locked then
 		return
 	end
@@ -558,11 +569,11 @@ function ThrowController:_lock(on: boolean)
 	end
 	if self._padRemote then
 		local remote = self._padRemote
-		remote:FireServer(on)
+		remote:FireServer(if how then how else on)
 		if on then
 			task.delay(0.5, function()
 				if self._locked then
-					remote:FireServer(true)
+					remote:FireServer(if how then how else true)
 				end
 			end)
 		end
@@ -596,6 +607,98 @@ function ThrowController:_lock(on: boolean)
 	local hud = self._hud :: any
 	if hud and hud.SetCinematic then
 		hud:SetCinematic("throwpad", on)
+	end
+end
+
+-- Stepping onto the stage anywhere takes the player to the spot in the middle: a short glide
+-- (anchored here, so nothing pushes back), then the lock (owner, 2026-11-27: "when we go to throw
+-- it should take us to the centre automatically smoothly").
+function ThrowController:_enter()
+	local root = rootPart()
+	local state = self._state.State
+	if self._gliding or self._locked or not root or not state or not state.plot then
+		return
+	end
+	self._gliding = true
+	local c = getControls()
+	if c then
+		c:Disable()
+	end
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid:Move(Vector3.zero)
+	end
+	local x, z = World.throwSpot(W, state.plot, COUNT)
+	local from = root.CFrame
+	local at = Vector3.new(x, from.Position.Y, z)
+	local to = CFrame.lookAt(at, at + Vector3.zAxis)
+	local seconds = math.clamp((from.Position - at).Magnitude / 70, 0.25, 0.8)
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.Anchored = true
+	task.spawn(function()
+		local t0 = os.clock()
+		while root.Parent do
+			local u = math.clamp((os.clock() - t0) / seconds, 0, 1)
+			root.CFrame = from:Lerp(to, u * u * (3 - 2 * u))
+			if u >= 1 then
+				break
+			end
+			RunService.RenderStepped:Wait()
+		end
+		self._gliding = false
+		if root.Parent then
+			-- (the glide was this client's alone: the server's copy still stands where the player
+			-- stepped on, so it is asked to bring it, like the THROW button)
+			self:_lock(true, "go")
+		end
+	end)
+end
+
+--- The HUD's THROW button: to the spot from anywhere (the server brings the character).
+function ThrowController:GoThrow()
+	if self._locked or self._gliding or self._playing then
+		return
+	end
+	if player:GetAttribute("Carrying") ~= nil then
+		local hud = self._hud :: any
+		if hud and hud.Toast then
+			hud:Toast("Place or store your hero first!", "bad")
+		end
+		return
+	end
+	self._leaving = false
+	self:_lock(true, "go")
+end
+
+-- Everyone throws from the same spot, so whoever stands on it is hidden from everyone else
+-- (the server marks the character OnThrowSpot): only here, only how it is drawn.
+function ThrowController:_tickGhosts()
+	for _, other in Players:GetPlayers() do
+		local character = other.Character
+		if other ~= player and character then
+			local hidden = character:GetAttribute("OnThrowSpot") == true
+			if hidden or self._ghosts[character] then
+				for _, d in character:GetDescendants() do
+					if d:IsA("BasePart") or d:IsA("Decal") then
+						d.LocalTransparencyModifier = if hidden then 1 else 0
+					elseif d:IsA("BillboardGui") then
+						d.Enabled = not hidden
+					end
+				end
+				local humanoid = character:FindFirstChildOfClass("Humanoid")
+				if humanoid then
+					humanoid.DisplayDistanceType = if hidden
+						then Enum.HumanoidDisplayDistanceType.None
+						else Enum.HumanoidDisplayDistanceType.Viewer
+				end
+				self._ghosts[character] = if hidden then true else nil
+			end
+		end
+	end
+	for character in self._ghosts do
+		if not character.Parent then
+			self._ghosts[character] = nil
+		end
 	end
 end
 
@@ -843,6 +946,7 @@ function ThrowController:_play(result: any)
 	self._busy = true
 	self._abort = false
 	self._taps = 0
+	self._landedAt = nil
 	self._playStart = os.clock()
 	self:_setMode("cinematic")
 	self._hud:HoldIncome(true)
@@ -862,6 +966,9 @@ function ThrowController:_play(result: any)
 			sentAt = self._sentAt,
 			taps = function(): number
 				return self._taps
+			end,
+			landed = function()
+				self._landedAt = os.clock()
 			end,
 			aborted = function(): boolean
 				return self._abort
@@ -911,10 +1018,22 @@ function ThrowController:_play(result: any)
 	self._bestZone = math.max(self._bestZone, result.zone or 0)
 	-- a hand-thrown catch comes to the hands: the throw is over, the player steps off the pad
 	-- holding it and walks to a pedestal (owner's review 3). Auto Throw seats its catches itself.
+	-- (owner, 2026-11-27: "after we get them we should be there in our base": the server sets the
+	-- player down in front of their own base, the pedestals right there)
 	local carrying = result.uid ~= nil and player:GetAttribute("Carrying") ~= nil
 	if carrying and self._locked then
 		self._leaving = true
-		self:_lock(false)
+		self:_lock(false, "home")
+		-- the camera comes round behind the player, looking at their pedestals
+		task.delay(0.35, function()
+			local root = rootPart()
+			local camera = workspace.CurrentCamera
+			if root and not self._locked and camera.CameraType == Enum.CameraType.Custom then
+				local at = root.Position
+				camera.CFrame =
+					CFrame.lookAt(at + Vector3.new(0, 9, 16), at + Vector3.new(0, 2, -12))
+			end
+		end)
 	end
 	pcall(self._afterCatch, self, result, carrying)
 	pcall(self._sealHint, self, result)
@@ -1038,7 +1157,7 @@ function ThrowController:_wantedMode(): string
 	if self._playing then
 		return "cinematic"
 	end
-	return if self._onPad and not self._leaving and not Screens.isOpen() then "throw" else "normal"
+	return if self._locked and not self._leaving and not Screens.isOpen() then "throw" else "normal"
 end
 
 function ThrowController:KnitStart()
@@ -1162,6 +1281,7 @@ function ThrowController:KnitStart()
 
 	local lastAuto = 0
 	local lastHint = 0
+	local lastGhost = 0
 	RunService.RenderStepped:Connect(function(dt: number)
 		local state = self._state.State
 		local root = rootPart()
@@ -1181,8 +1301,12 @@ function ThrowController:KnitStart()
 			local held = World.distance(root.Position.X, root.Position.Z, sx, sz)
 			-- locked, the player IS on the pad (the server holds them there); unlocked, stepping
 			-- well onto it locks them
-			self._onPad = self._locked or distance <= W.ThrowPadRadius + 1.5
-			if self._leaving and distance > W.ThrowPadRadius + 4 then
+			local stageOn = World.onStage(W, root.Position.X, root.Position.Z)
+			self._onPad = self._locked
+				or self._gliding
+				or stageOn
+				or distance <= W.ThrowPadRadius + 1.5
+			if self._leaving and not World.onStage(W, root.Position.X, root.Position.Z, 3) then
 				-- set down off the stage: the next step onto it locks again
 				self._leaving = false
 			end
@@ -1201,8 +1325,8 @@ function ThrowController:KnitStart()
 					self._carryToastAt = os.clock()
 					hud:Toast("Place your hero on a pedestal first!", "bad")
 				end
-			elseif self._onPad and not self._leaving and not self._locked then
-				self:_lock(true)
+			elseif self._onPad and not self._leaving and not self._locked and not self._gliding then
+				self:_enter()
 			elseif
 				self._locked
 				and held > W.ThrowPadRadius + 8
@@ -1215,6 +1339,10 @@ function ThrowController:KnitStart()
 			self._onPad = false
 		end
 		self:_tickHeld()
+		if os.clock() - lastGhost > 0.25 then
+			lastGhost = os.clock()
+			self:_tickGhosts()
+		end
 		local mode = self:_wantedMode()
 		if mode ~= self._mode then
 			self:_setMode(mode)

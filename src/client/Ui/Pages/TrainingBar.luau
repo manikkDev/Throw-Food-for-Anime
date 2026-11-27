@@ -4,18 +4,15 @@
 -- is NOT repeated here (its board in the world shows it; TrainingController
 -- hides the StationTitle).
 --
--- Every rep pops a "+N" over the character, slides the bar to its new fill,
--- flashes the bar's frame and pops the numbers; a new rank pops its name and
+-- Every rep slides the bar to its new fill and flashes the bar's frame (the rep's own "+N" is
+-- TrainingController's RepPop); a new rank pops its name and
 -- raises the top banner (ctx.levelUp). When the next gear tier is affordable a
 -- pulsing gold UPGRADE READY chip says where to buy it (the ground's board, F),
 -- with a chime the first time; a new piece of gear (bought anywhere) is an
 -- unboxing reward (ctx.reward) with its model, never a banner or a toast.
 
-local Debris = game:GetService("Debris")
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
-local UserInputService = game:GetService("UserInputService")
 
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
@@ -28,7 +25,6 @@ local TrainingBar = { name = "TrainingBar", overlay = true } :: Types.Page
 
 local POWER_BLUE = Color3.fromHex("5CC8FF")
 local GEAR_GOLD = Color3.fromHex("FFC83D")
-local RISE = TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local FILL = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local GLOW = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
@@ -104,45 +100,12 @@ local function glow()
 	TweenService:Create(stroke, GLOW, { Color = barStrokeColor, Thickness = barStrokeThick }):Play()
 end
 
--- "+N" that rises from the character's head and fades. Built in code: it is
--- a moment in the world, not a screen (the authored effect comes in section 4).
-local function popOver(text: string)
-	local character = Players.LocalPlayer.Character
-	local head = character and character:FindFirstChild("Head")
-	if not head or not head:IsA("BasePart") then
-		return
-	end
-	local board = Instance.new("BillboardGui")
-	board.Name = "RepPop"
-	board.Size = UDim2.fromScale(5, 1.5)
-	board.StudsOffsetWorldSpace = Vector3.new(math.random(-10, 10) / 10, 2.2, 0)
-	board.AlwaysOnTop = true
-	board.Adornee = head
-	local label = Instance.new("TextLabel")
-	label.BackgroundTransparency = 1
-	label.Size = UDim2.fromScale(1, 1)
-	label.Font = Enum.Font.FredokaOne
-	label.TextScaled = true
-	label.TextColor3 = POWER_BLUE
-	label.TextStrokeTransparency = 0
-	label.Text = text
-	label.Parent = board
-	board.Parent = head
-	TweenService:Create(board, RISE, {
-		StudsOffsetWorldSpace = board.StudsOffsetWorldSpace + Vector3.new(0, 2.6, 0),
-	}):Play()
-	TweenService:Create(label, RISE, { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
-	Debris:AddItem(board, 0.9)
-end
-
 -- every server tick: a rep landed if power went up while training
 local function onTick(_yen: number, power: number)
 	local state = ctx.state()
 	local rank = Progress.rank(Config, power).index
 	if state and state.training == true and lastPower and power > lastPower then
-		popOver(`+{Format.short(power - lastPower)}`)
-		Screens.pop(Screens.label(gui, "PowerPerRep"), 1.12)
-		Screens.pop(Screens.label(gui, "ProgressText"), 1.15)
+		-- (the "+N" of the rep is TrainingController's RepPop; the strip only glows)
 		glow()
 		if lastRank and rank > lastRank then
 			local name = Config.Training.Ranks[rank].Name:upper()
@@ -200,15 +163,11 @@ function TrainingBar.render(state: any)
 	local catchingUp = Progress.catchingUp(state.power, state.powerRecord or state.power)
 	local perRep = Progress.powerPerRep(Config, state.gear, double, state.rebirth or 0, catchingUp)
 	Screens.label(gui, "PowerPerRep").Text = if catchingUp
-		then `+{Format.short(perRep)} power per rep  (MUSCLE MEMORY x{Config.Training.MuscleMemory})`
-		else `+{Format.short(perRep)} power per rep`
+		then `+{Format.short(perRep)} / REP  X{Config.Training.MuscleMemory}`
+		else `+{Format.short(perRep)} / REP`
 
 	local cost = Progress.nextGearCost(Config, state.gear)
 	local ready = cost ~= nil and state.yen >= cost
-	local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
-	Screens.label(gui, "UpgradeText").Text = if touch
-		then "Leave training, tap the notice board"
-		else "Leave training, press F at the board"
 	showReady(ready)
 	if ready and readyFor ~= state.gear then
 		readyFor = state.gear
@@ -223,7 +182,7 @@ function TrainingBar.init(context: Types.Ctx)
 	ctx = context
 	gui = Screens.get("TrainingBar")
 	gui.Enabled = false
-	for _, name in { "RankName", "ProgressText", "PowerPerRep", "UpgradeText" } do
+	for _, name in { "RankName", "ProgressText", "PowerPerRep" } do
 		Screens.label(gui, name).Text = ""
 	end
 	-- the training mini-game HUD (UI v4): the station's controller fills these in;

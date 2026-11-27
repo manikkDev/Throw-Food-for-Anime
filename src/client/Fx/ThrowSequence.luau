@@ -155,6 +155,8 @@ export type Deps = {
 	fast: boolean,
 	--- os.clock() when the request was sent (to end no later than the server).
 	sentAt: number,
+	--- Called once when the food has landed (a skip press counts only some time after it).
+	landed: (() -> ())?,
 	--- Skip presses counted since the sequence began.
 	taps: () -> number,
 	--- True when the sequence must end at once (a newer result is waiting).
@@ -539,6 +541,9 @@ function ThrowSequence.play(deps: Deps): boolean
 			end)
 		end
 		thrown.stop()
+		if deps.landed then
+			deps.landed()
+		end
 		RevealUi.endFlight()
 		if flightSound then
 			Sound:Stop(flightSound, 0.2)

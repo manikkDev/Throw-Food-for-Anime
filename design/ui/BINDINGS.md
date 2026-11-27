@@ -2275,3 +2275,12 @@ Root: `ToastTemplate` (Frame), file `src/ui/ToastTemplate.model.json`
 
 Root: `ZoneMarkTemplate` (Frame), file `src/ui/ZoneMarkTemplate.model.json`
 
+## UI v5.5 additions (2026-11-27)
+
+| Name | What |
+|---|---|
+| `HUD.HeroBar` | the hero bar: `HeroTile1` .. `HeroTile5` (TextButton; `Thumb` ViewportFrame, `OnPlot` tick), `PagePrev` / `PageNext`, `BarCount` |
+| `HUD.ThrowButton` | to the throw spot from anywhere |
+| `HUD.StoreButton` | shown while a hero is carried: store it |
+| `TrainingBar.RepPop` | `RepIcon` + `RepPower`: the rep's "+N", floated and faded by code |
+| `TrainingBar.UpgradeReady` | a small pill (`ReadyIcon`, `ReadyTitle`); `UpgradeText` is gone |

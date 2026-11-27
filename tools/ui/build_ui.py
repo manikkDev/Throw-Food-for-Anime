@@ -25,7 +25,7 @@ import mangapop as mp  # noqa: E402  (applies the patches)
 from mangapop import ub  # noqa: E402
 import mp3  # noqa: E402,F401  (v3 system: emitter additions)
 import mp4  # noqa: E402,F401  (v4 system: thin strokes, lip only on buttons, type scale)
-import screens_v54 as screens  # noqa: E402  (UI v5.4: v5.3 + the beat track and the charge gauge of grounds 5 and 6)
+import screens_v55 as screens  # noqa: E402  (UI v5.5: v5.4 + the hero bar, THROW and STORE, the slim training strip)
 import verify_ui as vu  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 

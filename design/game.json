@@ -230,8 +230,8 @@
       "PerfectWindow": 0.08,
       "PerfectLuckBonus": 0.1,
       "DepthLuckBonus": 0.25,
-      "FlightSecondsMin": 2.4,
-      "FlightSecondsMax": 4.4,
+      "FlightSecondsMin": 3.2,
+      "FlightSecondsMax": 5.6,
       "LuckyThrowLuck": 12,
       "CravingWeightMult": 3,
       "RevealSkipSeconds": 0.35,
@@ -241,7 +241,8 @@
       "LuckyFloor": "Epic",
       "DryStreakPerThrow": 0.01,
       "DryStreakMax": 0.5,
-      "DryStreakResetRarity": "Epic"
+      "DryStreakResetRarity": "Epic",
+      "SkipAfterLandSeconds": 1.5
     },
     "Training": {
       "StartPower": 10,
@@ -3699,22 +3700,22 @@
       "LanePitch": 56,
       "TrackCount": 2,
       "PlotTrack": [
-        1,
-        1,
         1.5,
-        2,
-        2
+        1.5,
+        1.5,
+        1.5,
+        1.5
       ],
       "PlotTrackSide": [
-        -1,
-        1,
         0,
-        -1,
-        1
+        0,
+        0,
+        0,
+        0
       ],
       "TrackSideOffset": 12,
       "StageZ": 148,
-      "LandingJitterX": 6,
+      "LandingJitterX": 14,
       "PlotPitch": 92,
       "PlotWidth": 65,
       "PlotBackZ": -4,
@@ -3736,7 +3737,11 @@
       "CourtZ": 85,
       "CourtWidth": 18,
       "CourtDepth": 22,
-      "StationRadius": 4
+      "StationRadius": 4,
+      "StageHalfWidth": 70,
+      "StageBack": 11,
+      "StageFront": 13,
+      "HomeZ": 66
     },
     "RevealLines": {
       "_note": "What a caught hero says during its reveal (shown from Rare up, over the hero's own point of view). Per hero: add \"Line\" to its row in config.Characters / PremiumCharacters and it wins over these.",

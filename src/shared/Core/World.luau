@@ -88,6 +88,21 @@ function World.throwSpot(world: any, plotIndex: number, count: number): (number,
 	return World.laneX(world, plotIndex, count), world.StageZ
 end
 
+--- True when (x, z) is on the throw stage: stepping onto it anywhere takes the player to the spot.
+--- `margin` grows the stage (to tell when a player has really left it).
+function World.onStage(world: any, x: number, z: number, margin: number?): boolean
+	local m = margin or 0
+	return math.abs(x) <= (world.StageHalfWidth or 0) + m
+		and z >= world.StageZ - (world.StageBack or 0) - m
+		and z <= world.StageZ + (world.StageFront or 0) + m
+end
+
+--- World (x, z) where a player is set down in front of their own base (after a catch: the hero
+--- is in their hands and the pedestals are right there), facing the base (-Z).
+function World.home(world: any, plotIndex: number, count: number): (number, number)
+	return World.plotX(world, plotIndex, count), world.HomeZ or (world.PlotFrontZ + 5)
+end
+
 --- World (x, z) of the slot sign.
 function World.slotSign(world: any, plotIndex: number, count: number): (number, number)
 	return World.plotX(world, plotIndex, count) + world.SlotSignX, world.SlotSignZ

@@ -31,7 +31,7 @@ function TutorialController:KnitStart()
 
 	local steps: { Step } = {
 		{
-			text = "Walk to YOUR SPOT on the throw stage",
+			text = "Press THROW to go and throw food!",
 			done = function(): boolean
 				return throw:OnPad()
 			end,
@@ -55,7 +55,7 @@ function TutorialController:KnitStart()
 			end,
 		},
 		{
-			text = "Train on the DOJO PAD to throw further",
+			text = "Train at your base to throw further",
 			done = function(s: any): boolean
 				return s.power >= Config.Training.StartPower + 10
 			end,

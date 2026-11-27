@@ -54,6 +54,7 @@ local CYAN = Color3.fromHex("5FD8FF")
 local PALE = Color3.fromHex("BFE9FF")
 local JADE = Color3.fromHex("5CF0B4")
 local GREY = Color3.fromHex("8A8FB8")
+local MISS = Color3.fromHex("FF7A7A")
 local FOV = 70
 
 type Live = {
@@ -323,6 +324,10 @@ function TrainingController:_begin(session: any)
 		math.max(0, Beat.nearest(live.beat, self._state:ServerNow() - live.start, live.seed) - 1)
 	self._live = live
 	ProximityPromptService.Enabled = false
+	-- nothing on screen but the game (owner, 2026-11-27: the shop and the rest hid the ground)
+	if self._hud and self._hud.SetCinematic then
+		self._hud:SetCinematic("training", true)
+	end
 	self:_frameCamera(live, false, 0.5)
 	self:_loop(live)
 	-- Space / gamepad A would jump (the server has already zeroed the jump): they play instead
@@ -445,6 +450,9 @@ function TrainingController:_end()
 		return
 	end
 	self._live = nil
+	if self._hud and self._hud.SetCinematic then
+		self._hud:SetCinematic("training", false)
+	end
 	for _, c in live.marks do
 		c:Disconnect()
 	end
@@ -562,14 +570,93 @@ function TrainingController:_calm(live: Live)
 	end
 end
 
+-- ----------------------------------------------------------------- juice --
+
+-- Every rep: the power icon and "+N" come up, drift and fade (owner, 2026-11-27: the number
+-- "should smoothly come and go and also with the icon").
+function TrainingController:_repPop(text: string)
+	local pop, label, icon = find("RepPop"), find("RepPower"), find("RepIcon")
+	if not pop or not label or not label:IsA("TextLabel") then
+		return
+	end
+	local home = pop:GetAttribute("Home")
+	if typeof(home) ~= "UDim2" then
+		home = pop.Position
+		pop:SetAttribute("Home", home)
+	end
+	label.Text = text
+	local stroke = label:FindFirstChildOfClass("UIStroke")
+	pop.Position = home + UDim2.fromOffset(0, 12)
+	label.TextTransparency = 0
+	if stroke then
+		stroke.Transparency = 0
+	end
+	if icon and icon:IsA("ImageLabel") then
+		icon.ImageTransparency = 0
+	end
+	local rise = TweenInfo.new(0.85, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local fade = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.45)
+	TweenService:Create(pop, rise, { Position = home - UDim2.fromOffset(0, 26) }):Play()
+	TweenService:Create(label, fade, { TextTransparency = 1 }):Play()
+	if stroke then
+		TweenService:Create(stroke, fade, { Transparency = 1 }):Play()
+	end
+	if icon and icon:IsA("ImageLabel") then
+		TweenService:Create(icon, fade, { ImageTransparency = 1 }):Play()
+	end
+end
+
+-- A burst of stars out of the game's picture: gold for a Perfect, green for a Good.
+function TrainingController:_burst(colour: Color3, count: number)
+	local picture: GuiObject? = nil
+	for _, name in { "TimingRing", "SweepMeter", "Rods", "BeatTrack", "ChargeMeter" } do
+		local found = find(name)
+		if found and found.Visible then
+			picture = found
+		end
+	end
+	local holder = picture and picture.Parent
+	if not picture or not holder then
+		return
+	end
+	local image = Screens.icon("IconStar")
+	for i = 1, count do
+		local star = Instance.new("ImageLabel")
+		star.Name = "BurstStar"
+		star.BackgroundTransparency = 1
+		star.Image = image
+		star.ImageColor3 = colour
+		star.AnchorPoint = Vector2.new(0.5, 0.5)
+		star.Size = UDim2.fromOffset(30, 30)
+		star.Position = picture.Position
+		star.ZIndex = 8
+		star.Rotation = math.random(0, 360)
+		star.Parent = holder
+		local angle = (i / count + math.random() * 0.12) * math.pi * 2
+		local reach = 80 + math.random() * 60
+		local info = TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+		TweenService:Create(star, info, {
+			Position = picture.Position
+				+ UDim2.fromOffset(math.cos(angle) * reach, math.sin(angle) * reach),
+			Size = UDim2.fromOffset(8, 8),
+			Rotation = star.Rotation + 220,
+			ImageTransparency = 1,
+		}):Play()
+		task.delay(0.6, function()
+			star:Destroy()
+		end)
+	end
+end
+
 -- ---------------------------------------------------------------- input --
 
-function TrainingController:_flash(text: string, hold: number)
+function TrainingController:_flash(text: string, hold: number, colour: Color3?)
 	local label = find("PerfectLabel")
 	if label and label:IsA("TextLabel") then
 		label.Text = text
+		label.TextColor3 = colour or WHITE
 		label.Visible = true
-		Screens.pop(label, 1.3)
+		Screens.pop(label, if colour then 1.6 else 1.3)
 		task.delay(hold, function()
 			if label.Text == text then
 				label.Visible = false
@@ -598,7 +685,8 @@ function TrainingController:_grade(
 				then (if live.lanes then "WRONG ROD" else "HOLD LONGER")
 				elseif gap < 0 then "TOO EARLY"
 				else "TOO LATE",
-			0.4
+			0.4,
+			MISS
 		)
 		return
 	end
@@ -616,11 +704,21 @@ function TrainingController:_grade(
 			{ pitchVary = 0.04, volume = if grade == "perfect" then 1 else 0.6 }
 		)
 	end
-	self:_flash(if grade == "perfect" then "PERFECT!" else "GOOD", 0.5)
+	self:_flash(
+		if grade == "perfect" then "PERFECT!" else "GOOD",
+		0.5,
+		if grade == "perfect" then GOLD else GREEN
+	)
+	self:_burst(if grade == "perfect" then GOLD else GREEN, if grade == "perfect" then 10 else 5)
 	if combo and combo:IsA("TextLabel") and live.combo >= 2 then
 		combo.Text = `x{live.combo} COMBO`
 		combo.Visible = true
-		Screens.pop(combo, 1.2)
+		-- every fifth in a row lands bigger
+		local big = live.combo % 5 == 0
+		Screens.pop(combo, if big then 1.7 else 1.2)
+		if big then
+			self:_burst(WHITE, 8)
+		end
 	end
 end
 
@@ -679,7 +777,7 @@ function TrainingController:_press(lane: number?)
 		if combo then
 			combo.Visible = false
 		end
-		self:_flash("REST!", 0.4)
+		self:_flash("REST!", 0.4, MISS)
 		return
 	end
 	self:_grade(live, n, Beat.grade(BEAT, gap), gap, false)
@@ -935,6 +1033,7 @@ end
 function TrainingController:KnitStart()
 	self._state = Knit.GetController("StateController")
 	self._ground = Knit.GetController("GroundController")
+	self._hud = Knit.GetController("HudController")
 	-- the grounds' clips, fetched now: a clip's first play otherwise waits for its download
 	local clips = {}
 	for _, row in TR.Grounds do
@@ -980,11 +1079,7 @@ function TrainingController:KnitStart()
 	local lastPower: number? = nil
 	self._state.Ticked:Connect(function(_yen: number, power: number)
 		if self._live and lastPower and power > lastPower then
-			local label = find("RepPower")
-			if label and label:IsA("TextLabel") then
-				label.Text = `+{Format.short(power - lastPower)} POWER`
-				Screens.pop(label, 1.15)
-			end
+			self:_repPop(`+{Format.short(power - lastPower)}`)
 		end
 		lastPower = power
 	end)

@@ -351,7 +351,9 @@ end
 --- down the lane, anchored, no walking or jumping) or let them off it (set down just behind the
 --- stage, facing their plot). There is no pad at the bases since 2026-11-23: the spot is the pad.
 --- The client asks; the server does it, so nothing on the client can drift the character off.
-function ThrowService:SetPad(player: Player, on: boolean)
+--- `how`: "go" = brought to the spot from anywhere (the HUD's THROW button), "home" = let go and
+--- set down in front of their own base (after a catch, the hero in their hands).
+function ThrowService:SetPad(player: Player, on: boolean, how: string?)
 	local index = self._plots:IndexOf(player)
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -363,7 +365,10 @@ function ThrowService:SetPad(player: Player, on: boolean)
 	local x, z = World.throwPad(Config.World, index, COUNT)
 	local lift = humanoid.HipHeight + root.Size.Y / 2
 	if on then
-		if self._pad[player] or humanoid.Health <= 0 or not self._plots:OnThrowPad(player) then
+		if self._pad[player] or humanoid.Health <= 0 then
+			return
+		end
+		if how ~= "go" and not self._plots:OnThrowPad(player) then
 			return
 		end
 		if self._plots:Carrying(player) then
@@ -385,14 +390,20 @@ function ThrowService:SetPad(player: Player, on: boolean)
 		root.AssemblyLinearVelocity = Vector3.zero
 		root.CFrame = CFrame.lookAt(Vector3.new(sx, y, sz), Vector3.new(sx, y, sz + 10))
 		root.Anchored = true
+		-- everyone stands on the same spot: clients hide the others who are on it
+		character:SetAttribute("OnThrowSpot", true)
 	else
 		local saved = self._pad[player]
 		if not saved then
 			return
 		end
 		self._pad[player] = nil
-		local backZ = z - (Config.World.ThrowPadRadius + 9) -- off the stage's back edge, on the lawn
-		local y = floorAt(x, backZ, root.Position.Y, character) + lift
+		character:SetAttribute("OnThrowSpot", nil)
+		local backZ = z - ((Config.World.StageBack or Config.World.ThrowPadRadius) + 6) -- off the stage's back edge
+		if how == "home" then
+			x, backZ = World.home(Config.World, index, COUNT)
+		end
+		local y = floorAt(x, backZ, 12, character) + lift
 		root.Anchored = false
 		root.AssemblyLinearVelocity = Vector3.zero
 		root.CFrame = CFrame.lookAt(Vector3.new(x, y, backZ), Vector3.new(x, y, backZ - 10))
@@ -441,10 +452,16 @@ function ThrowService:KnitStart()
 	)
 	self._padRemote = Net.server("ThrowPad")
 	self._padRemote.OnServerEvent:Connect(function(player: Player, on: unknown)
-		if typeof(on) ~= "boolean" or not Guard.allow(player, "ThrowPad", 4, 4) then
+		if not Guard.allow(player, "ThrowPad", 4, 4) then
 			return
 		end
-		self:SetPad(player, on)
+		if typeof(on) == "boolean" then
+			self:SetPad(player, on)
+		elseif on == "go" then
+			self:SetPad(player, true, "go")
+		elseif on == "home" then
+			self:SetPad(player, false, "home")
+		end
 	end)
 	local function watch(player: Player)
 		player.CharacterAdded:Connect(function()

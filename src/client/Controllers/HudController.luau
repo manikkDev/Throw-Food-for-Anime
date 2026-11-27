@@ -53,6 +53,9 @@ local CINEMATIC_FADE = 0.35
 -- the HUD groups a cinematic fades (never the toasts, the announcement or the
 -- flash line)
 local CINEMATIC_GROUPS = {
+	"HeroBar",
+	"ThrowButton",
+	"StoreButton",
 	"LeftColumn",
 	"RightColumn",
 	"BtnSettings",
@@ -101,6 +104,8 @@ local HudController = Knit.CreateController({
 	_fx = nil :: ScreenGui?,
 	_cinematic = {} :: { [string]: boolean },
 	_cinHidden = false,
+	_carrying = false,
+	_barEmpty = true,
 	_cinStamp = 0,
 	_fade = HudMoments.newFade(),
 	_announceQueue = {} :: { any },
@@ -322,6 +327,12 @@ function HudController:_layout()
 	self:_setVisible("BuffTray", open and self._buffCount > 0)
 	-- the hint belongs to the normal HUD: not in throw mode, not in a sequence
 	self:_setVisible("TutorialHint", open and self._objective ~= "")
+	-- the hero bar (UI v5.5) belongs to the normal HUD and steps aside for a page; while a hero is
+	-- in the hands STORE HERO stands where THROW does
+	local bar = open and not Screens.isOpen()
+	self:_setVisible("HeroBar", bar and not self._barEmpty)
+	self:_setVisible("ThrowButton", bar and not self._carrying)
+	self:_setVisible("StoreButton", bar and self._carrying)
 	self:_placeToasts()
 end
 
@@ -785,6 +796,22 @@ function HudController:SetCinematic(reason: string, on: boolean)
 		end
 		self:_layout()
 		HudMoments.fadeIn(self._fade, groups, CINEMATIC_FADE)
+	end
+end
+
+--- The hero bar has no hero to show (a new player): it stays away until there is one.
+function HudController:SetBarEmpty(empty: boolean)
+	if self._barEmpty ~= empty then
+		self._barEmpty = empty
+		self:_layout()
+	end
+end
+
+--- A hero is (or is no longer) in the player's hands: STORE HERO takes THROW's place.
+function HudController:SetCarrying(on: boolean)
+	if self._carrying ~= on then
+		self._carrying = on
+		self:_layout()
 	end
 end
 
