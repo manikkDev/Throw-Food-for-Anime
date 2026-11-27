@@ -5,7 +5,8 @@
 --
 --   HeroBar      five square tiles and two page buttons: every hero the player CAUGHT WITH A THROW
 --                (owner, 2026-11-28: "only keep those which i obtain from the throwing, not all":
---                summons, store, gifts and test grants stay on the Squad page), the ones in
+--                summons, store, gifts and test grants stay on the Squad page; heroes from before
+--                `src` existed are kept, owner 2026-11-28), the ones in
 --                the BACKPACK first (they are the ones waiting for a place), then the placed ones,
 --                best earners first. A tile shows the hero, what it earns a second, its key (1 to
 --                5) and where it is: a green tick on the base, the backpack in the backpack. A tap
@@ -90,7 +91,8 @@ function HeroBarController:_render()
 	local order: { string } = {}
 	local worth: { [string]: number } = {}
 	for uid, hero in state.heroes do
-		if hero.src == "throw" then
+		-- (a hero from before heroes recorded where they came from has no `src`: it stays on the bar)
+		if hero.src == nil or hero.src == "throw" then
 			table.insert(order, uid)
 			worth[uid] = earn(hero)
 		end

@@ -412,7 +412,7 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   `LevelBurst`, `PowerUp_Burst`). Hotbar tiles: slate, `Earn` / `Key` / `Tag` (mutation or rarity from Rare).
 - UI V5.8 (owner's third review, 2026-11-28; NOT yet approved or saved): screens are `tools/ui/screens_v58.py`.
   The hotbar shows only heroes CAUGHT BY A THROW: hero records carry `src` ("throw", "summon", "store", "gift",
-  "dev", from `SquadService:Grant`'s `source`); heroes from before have none and are not on the bar. STOP AUTO
+  "dev", from `SquadService:Grant`'s `source`); heroes from before have none and stay on the bar. STOP AUTO
   (`HudFx.AutoStop`, its CELL is shown/hidden) stays up while Auto Throw runs, also over the cinematic; X /
   Backspace stops auto too. Stepping on the stage or THROW fades the screen (`Fx/ScreenFade`, its own ScreenGui)
   and starts on the spot behind the shoulder (`_snapCamera`). Training: FocusFull 20 (was 40), PerfectWindow 0.16,
