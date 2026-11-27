@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -313,7 +313,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.7857,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "Timer",
        "samples": [
         "Played today: 59:59",
@@ -440,7 +440,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -518,11 +518,11 @@
            ],
            "stroke": 3,
            "keyline": "#0B0D2B",
-           "rim": "#FFFFFF"
+           "bevel": "#FFFFFF"
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -621,7 +621,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -699,11 +699,11 @@
            ],
            "stroke": 3,
            "keyline": "#0B0D2B",
-           "rim": "#FFFFFF"
+           "bevel": "#FFFFFF"
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -802,7 +802,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -907,7 +907,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1006,7 +1006,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -1110,7 +1110,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1209,7 +1209,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -1313,7 +1313,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1412,7 +1412,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.8,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "GiftWhen",
            "pos": [
             0,
@@ -1516,7 +1516,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         }
        ],
        "layout": {
@@ -1552,7 +1552,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ]
 }

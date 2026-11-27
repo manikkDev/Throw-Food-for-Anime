@@ -664,7 +664,7 @@
       }
      ],
      "stroke": 3,
-     "rim": "#AEB6E8"
+     "bevel": "#AEB6E8"
     },
     {
      "type": "label",
@@ -678,7 +678,7 @@
      "textColour": "onDark",
      "align": "left",
      "textScale": 0.8,
-     "textStroke": 2.5,
+     "textStroke": 3,
      "name": "ActionText",
      "samples": [
       "Upgrade gear",
@@ -707,7 +707,7 @@
      "textColour": "soft",
      "align": "left",
      "textScale": 0.7826,
-     "textStroke": 2.0,
+     "textStroke": 2,
      "name": "ObjectText",
      "samples": [
       "Dragon Shrine 28B",
@@ -724,7 +724,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#8D96F0"
+   "bevel": "#8D96F0"
   }
  ],
  "rootProps": {

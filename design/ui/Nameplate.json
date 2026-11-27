@@ -20,7 +20,7 @@
    "textColour": "onDark",
    "align": "center",
    "textScale": 0.7857,
-   "textStroke": 2.0,
+   "textStroke": 2.5,
    "name": "RarityText",
    "samples": [
     "LEGENDARY",
@@ -51,7 +51,7 @@
    "textColour": "onDark",
    "align": "center",
    "textScale": 0.8,
-   "textStroke": 2.5,
+   "textStroke": 3,
    "name": "HeroName",
    "samples": [
     "Heavenly String King",
@@ -128,7 +128,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "SizeText",
          "samples": [
           "TITAN",
@@ -199,7 +199,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "MutationText",
          "samples": [
           "LIGHTNING",
@@ -328,7 +328,7 @@
      "textColour": "luck",
      "align": "center",
      "textScale": 0.8,
-     "textStroke": 2.5,
+     "textStroke": 3,
      "name": "YenPerSecond",
      "samples": [
       "+999.99Qi/s",

@@ -403,6 +403,13 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   `RepPop` is a hidden template the client clones per rep. LEVELS (`Core/Levels`, display only): ten to a title, a
   square curve inside each rank. "Bench" is BACKPACK in everything the player reads (keys, remotes and `IconBench`
   keep their names; the icon's picture is a backpack; the game pass on Roblox is still named Big Bench).
+- UI V5.7 (plan `design/plan/14-ui-polish-v57.md`, 2026-11-27; NOT yet approved or saved): every button and card
+  face has TWO strokes, the ink `Stroke` and an inner `Bevel` (`BorderStrokePosition` Inner + `BorderOffset`, a
+  white top-lit gradient on buttons, a pale ring with a gap on cards); code that recolours a face's outline must
+  skip the stroke named `Bevel`. Display text of 18 px and up carries a `TextShade` gradient. Training: Focus is
+  `FocusRing.Seg1..20` round the TAP button (beside the picture, scaled, round `FocusDial` in the other games);
+  `TrainingController:_shock` (Perfect / Good), `_screenFlash` (every 5th combo), `_levelUp` (zoom, flash,
+  `LevelBurst`, `PowerUp_Burst`). Hotbar tiles: slate, `Earn` / `Key` / `Tag` (mutation or rarity from Rare).
 - Driving a playtest over MCP: move the character on the SERVER datamodel (a client-side teleport does not
   replicate; the throw is then refused "not on own throw pad", printed only with workspace attribute `TFADebug`),
   then fire the remotes from the Client datamodel in a `task.spawn` and log into a StringValue (output from a

@@ -138,7 +138,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7857,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "PassName",
        "samples": [
         "2x Training",
@@ -309,7 +309,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.625,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "PassPrice",
        "samples": [
         "149",
@@ -465,7 +465,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#D3C2FF",
+   "bevel": "#D3C2FF",
    "pos": [
     0,
     12,

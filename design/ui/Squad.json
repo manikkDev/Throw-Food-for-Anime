@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -688,7 +688,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "RarityText",
                  "samples": [
                   "MYTHIC",
@@ -738,7 +738,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "SizeText",
                  "samples": [
                   "TITAN",
@@ -788,7 +788,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "MutationText",
                  "samples": [
                   "GALAXY",
@@ -898,7 +898,7 @@
                "textColour": "soft",
                "align": "right",
                "textScale": 0.7826,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "LocationText",
                "samples": [
                 "ON PLOT 1",
@@ -1241,7 +1241,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "FuseCount",
              "samples": [
               "3",
@@ -1277,7 +1277,7 @@
           "Sample": true
          },
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1457,7 +1457,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "RarityText",
                  "samples": [
                   "LEGENDARY",
@@ -1507,7 +1507,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "SizeText",
                  "samples": [
                   "HUGE",
@@ -1557,7 +1557,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "MutationText",
                  "samples": [
                   "GOLDEN",
@@ -1667,7 +1667,7 @@
                "textColour": "soft",
                "align": "right",
                "textScale": 0.7826,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "LocationText",
                "samples": [
                 "ON PLOT 2",
@@ -2011,7 +2011,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "FuseCount",
              "samples": [
               "1",
@@ -2048,7 +2048,7 @@
           "Sample": true
          },
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -2228,7 +2228,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "RarityText",
                  "samples": [
                   "EPIC",
@@ -2278,7 +2278,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "SizeText",
                  "samples": [
                   "BIG",
@@ -2329,7 +2329,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "MutationText",
                  "samples": [
                   "LIGHTNING",
@@ -2439,7 +2439,7 @@
                "textColour": "soft",
                "align": "right",
                "textScale": 0.7826,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "LocationText",
                "samples": [
                 "ON PLOT 3",
@@ -2782,7 +2782,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "FuseCount",
              "samples": [
               "0",
@@ -2821,7 +2821,7 @@
           "Sample": true
          },
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -3001,7 +3001,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "RarityText",
                  "samples": [
                   "RARE",
@@ -3051,7 +3051,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "SizeText",
                  "samples": [
                   "BIG",
@@ -3101,7 +3101,7 @@
                  "textColour": "onDark",
                  "align": "center",
                  "textScale": 0.8182,
-                 "textStroke": 2.0,
+                 "textStroke": 2,
                  "name": "MutationText",
                  "samples": [
                   "GOLDEN",
@@ -3212,7 +3212,7 @@
                "textColour": "soft",
                "align": "right",
                "textScale": 0.7826,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "LocationText",
                "samples": [
                 "IN BACKPACK",
@@ -3557,7 +3557,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "FuseCount",
              "samples": [
               "0",
@@ -3596,7 +3596,7 @@
           "Sample": true
          },
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         }
        ],
        "props": {
@@ -3644,7 +3644,7 @@
            "textColour": "soft",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "AutoSellLabel",
            "font": "display",
            "maxText": 22
@@ -3929,7 +3929,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ]
 }

@@ -20,6 +20,8 @@ three things the owner named, after his reference shots:
 
 from __future__ import annotations
 
+import math
+
 import mangapop as mp
 import mp4
 import screens_v4 as v4
@@ -30,7 +32,7 @@ from mp4 import T
 from screens_v4 import WHITE, frame, ico, row
 
 CX, CY = v55.CX, v55.CY
-TILE = 64
+TILE = 72
 TILES = 5
 GAP = 14
 PAGER = 34
@@ -40,26 +42,30 @@ BAR_W = TILES * TILE + 2 * PAGER + (TILES + 1) * GAP
 # =================================================================== HUD: the hotbar
 
 def hero_tile(index):
-    node = {"type": "button", "name": f"HeroTile{index}", "colour": "panelDeep", "size": [0, TILE, 0, TILE],
-            "corner": 14, "depth": 3, "sizeClass": "HUD", "centre": False, "children": [
-                # a pale rim just inside the ink outline (the reference's double border)
-                {**mp4.ring("TileRim", TILE - 12, WHITE, 3, pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5], z=1),
-                 "size": [1, -6, 1, -6], "overhang": True},
+    # v5.7, after the owner's reference: a translucent slate tile in an ink outline with a pale bevel, the hero
+    # filling it, the income in green on the top edge, the key bottom-left, the mutation (or the rarity from Rare
+    # up) bottom-right. On the base: a small green tick badge; in the backpack: a small backpack badge and the
+    # hero dimmed.
+    node = {"type": "button", "name": f"HeroTile{index}", "colour": ["#6E7486", "#3C404C"],
+            "size": [0, TILE, 0, TILE], "corner": 14, "depth": 3, "sizeClass": "HUD", "centre": False,
+            "children": [
                 {"type": "frame", "name": "Thumb", "transparent": True, "cls": "ViewportFrame",
-                 "size": [1, -6, 1, -6], "pos": [0.5, 0, 0.5, 2], "anchor": [0.5, 0.5], "children": [], "z": 2,
+                 "size": [1, 0, 1, 0], "pos": [0.5, 0, 0.5, 4], "anchor": [0.5, 0.5], "children": [], "z": 2,
                  "overhang": True},
-                {**T("Earn", None, TILE + 6, 16, colour="confirm", font="display",
-                     samples=["999.9Qi/s", "720K/s"], pos=[0.5, 0, 0, 1], anchor=[0.5, 0]), "z": 5,
+                {**T("Earn", None, TILE + 10, 20, colour="confirm", font="display",
+                     samples=["999.9Qi/s", "720K/s"], pos=[0.5, 0, 0, 2], anchor=[0.5, 0]), "z": 5,
                  "overhang": True},
-                {**T("Key", str(index), 16, 16, font="display", align="left", pos=[0, 5, 1, -1], anchor=[0, 1]),
+                {**T("Key", str(index), 20, 22, font="display", align="left", pos=[0, 5, 1, 0], anchor=[0, 1]),
                  "z": 5, "overhang": True},
-                {"type": "frame", "name": "OnPlot", "colour": ["#7BF0A8", "#1FB866"], "keyline": WHITE, "corner": 9,
-                 "size": [0, 18, 0, 18], "pos": [1, -1, 1, -1], "anchor": [1, 1], "z": 4, "overhang": True,
-                 "children": [{**ico("IconTick", 12, pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 5}]},
-                {**ico("IconBench", 22, name="InBag", pos=[1, 0, 1, 0], anchor=[1, 1]), "z": 4, "overhang": True,
+                {**T("Tag", None, TILE - 24, 14, colour="buy", font="display", align="right",
+                     samples=["GALAXY", "EPIC"], pos=[1, -5, 1, -2], anchor=[1, 1]), "z": 5, "overhang": True},
+                {"type": "frame", "name": "OnPlot", "colour": ["#7BF0A8", "#1FB866"], "keyline": "#0B0D2B",
+                 "corner": 1, "size": [0, 20, 0, 20], "pos": [1, 5, 0, -5], "anchor": [1, 0], "z": 6,
+                 "overhang": True, "noBevel": True,
+                 "children": [{**ico("IconTick", 13, pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 7}]},
+                {**ico("IconBench", 24, name="InBag", pos=[1, 6, 0, -6], anchor=[1, 0]), "z": 6, "overhang": True,
                  "visible": False, "mockHide": True},
             ]}
-    mp4.mp3.gloss(node, "#2A2F78")
     node["attrs"] = {**node.get("attrs", {}), "PressLip": 3}
     return node
 
@@ -126,12 +132,29 @@ def training():
     #               FocusText only counts the awakening down.
     hint = T("TapHint", "TAP AS THE RING LANDS", 360, 20, font="display", pos=[0, CX, 0, CY - 150],
              anchor=[0.5, 0])
-    star, sgap = 30, 6
-    focus = frame("FocusBar", 5 * star + 4 * sgap, star,
-                  [ico("IconStar", star, name=f"Star{i}") for i in range(1, 6)],
-                  layout=row(sgap, "center"), pos=[0, CX, 0, CY + 120], anchor=[0.5, 0])
-    focus_text = {**T("FocusText", None, 260, 20, colour="buy", font="display", samples=["AWAKENED! 8s"],
-                      pos=[0, CX, 0, CY + 156], anchor=[0.5, 0]), "visible": False, "mockHide": True}
+    # Focus: twenty segments on a dark track round the TAP button's rim (owner: show the progress round the
+    # button's border); the client lights them. For the games without the button the same ring is moved beside
+    # the picture, scaled down, round the FocusDial.
+    box, r, n = 220, 79, 20
+    segs = []
+    for i in range(n):
+        th = 2 * math.pi * i / n
+        segs.append({"type": "frame", "name": f"Seg{i + 1}", "colour": ["#FFFFFF", "#FFFFFF"], "outline": False,
+                     "corner": 4, "size": [0, 17, 0, 9],
+                     "pos": [round(0.5 + r * math.sin(th) / box, 4), 0, round(0.5 - r * math.cos(th) / box, 4), 0],
+                     "anchor": [0.5, 0.5], "rotation": round(math.degrees(th), 2), "z": 3, "overhang": True,
+                     "children": []})
+    dial = {"type": "frame", "name": "FocusDial", "colour": ["#2C3280", "#161A48"], "keyline": "#0B0D2B",
+            "corner": 1, "size": [0, 136, 0, 136], "pos": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "z": 1,
+            "overhang": True, "visible": False, "mockHide": True, "children": [
+                {**T("DialWord", "FOCUS", 120, 26, font="display", colour="buy", pos=[0.5, 0, 0.5, 0],
+                     anchor=[0.5, 0.5]), "z": 2}]}
+    track = {**mp4.ring("FocusTrack", 2 * (r - 7), "#0B0D2B", 14, pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5], z=2),
+             "overhang": True}
+    focus = {**frame("FocusRing", box, box, [dial, track] + segs, pos=[0, CX, 0, CY], anchor=[0.5, 0.5]),
+             "z": 1}
+    focus_text = {**T("FocusText", None, 260, 22, colour="buy", font="display", samples=["AWAKENED! 8s"],
+                      pos=[0, CX, 0, CY + 98], anchor=[0.5, 0]), "visible": False, "mockHide": True}
     combo = {**T("Combo", None, 260, 32, colour="buy", font="display", samples=["x3 COMBO", "x12 COMBO"],
                  pos=[0, CX, 0, CY - 158], anchor=[0.5, 1], z=5), "visible": False}
     ring = v4.find(root, "TimingRing")
@@ -151,7 +174,18 @@ def training():
         mp4.auto_label("RepPower", ["+999.99Qi", "+120"], 34, colour="power"),
     ], layout=row(6, "start"), pos=[0, CX - 600, 0, CY - 96]), "autoW": 0, "z": 5, "visible": False,
         "mockHide": True}
-    spec["children"] = kids + [hint, focus, focus_text, combo, pop, ready, level, title, rep, stop]
+    # the level-up moment (client: TrainingController:_levelUp): a white screen flash, LEVEL UP! slammed in over a
+    # turning sunburst with the new level under it
+    flash = {"type": "frame", "name": "ScreenFlash", "colour": ["#FFFFFF", "#FFFFFF"], "outline": False, "alpha": 1,
+             "size": [1, 0, 1, 0], "z": 9, "children": [], "visible": False, "mockHide": True}
+    burst = {**frame("LevelBurst", 420, 220, [
+        {**mp4.sunburst(360, "#FFE066", 0.35, name="BurstRays", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 10},
+        {**T("LevelUpTitle", "LEVEL UP!", 420, 72, colour="buy", font="display", pos=[0.5, 0, 0.5, -14],
+             anchor=[0.5, 0.5]), "z": 11, "overhang": True},
+        {**T("LevelUpNum", None, 300, 34, font="display", samples=["LEVEL 170", "LEVEL 18"],
+             pos=[0.5, 0, 0.5, 48], anchor=[0.5, 0.5]), "z": 11, "overhang": True},
+    ], pos=[0.4, 0, 0.3, 0], anchor=[0.5, 0.5]), "z": 10, "visible": False, "mockHide": True}
+    spec["children"] = [focus] + kids + [flash, burst, hint, focus_text, combo, pop, ready, level, title, rep, stop]
     return spec
 
 

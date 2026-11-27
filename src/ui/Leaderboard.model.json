@@ -196,75 +196,6 @@
          }
         },
         {
-         "className": "Frame",
-         "name": "Rim",
-         "properties": {
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             -4
-            ],
-            [
-             1,
-             -4
-            ]
-           ]
-          },
-          "Position": {
-           "UDim2": [
-            [
-             0.5,
-             0
-            ],
-            [
-             0.5,
-             0
-            ]
-           ]
-          },
-          "AnchorPoint": {
-           "Vector2": [
-            0.5,
-            0.5
-           ]
-          },
-          "BackgroundTransparency": 1,
-          "BorderSizePixel": 0,
-          "ZIndex": 1
-         },
-         "children": [
-          {
-           "className": "UICorner",
-           "name": "Corner",
-           "properties": {
-            "CornerRadius": {
-             "UDim": [
-              0,
-              28
-             ]
-            }
-           }
-          },
-          {
-           "className": "UIStroke",
-           "name": "Stroke",
-           "properties": {
-            "Thickness": 2,
-            "ApplyStrokeMode": "Border",
-            "Transparency": 0.15,
-            "Color": {
-             "Color3": [
-              0.3569,
-              0.3922,
-              0.7882
-             ]
-            }
-           }
-          }
-         ]
-        },
-        {
          "className": "ImageLabel",
          "name": "Pattern",
          "properties": {
@@ -782,7 +713,7 @@
                  "className": "UIStroke",
                  "name": "Stroke",
                  "properties": {
-                  "Thickness": 2.5,
+                  "Thickness": 3,
                   "ApplyStrokeMode": "Contextual",
                   "Color": {
                    "Color3": [
@@ -811,6 +742,43 @@
                     0,
                     13
                    ]
+                  }
+                 }
+                },
+                {
+                 "className": "UIGradient",
+                 "name": "TextShade",
+                 "properties": {
+                  "Rotation": 90,
+                  "Color": {
+                   "ColorSequence": {
+                    "keypoints": [
+                     {
+                      "time": 0,
+                      "color": [
+                       1,
+                       1,
+                       1
+                      ]
+                     },
+                     {
+                      "time": 0.55,
+                      "color": [
+                       1,
+                       1,
+                       1
+                      ]
+                     },
+                     {
+                      "time": 1,
+                      "color": [
+                       0.78,
+                       0.82,
+                       0.9
+                      ]
+                     }
+                    ]
+                   }
                   }
                  }
                 }
@@ -888,6 +856,43 @@
                     0,
                     7
                    ]
+                  }
+                 }
+                },
+                {
+                 "className": "UIGradient",
+                 "name": "TextShade",
+                 "properties": {
+                  "Rotation": 90,
+                  "Color": {
+                   "ColorSequence": {
+                    "keypoints": [
+                     {
+                      "time": 0,
+                      "color": [
+                       1,
+                       1,
+                       1
+                      ]
+                     },
+                     {
+                      "time": 0.55,
+                      "color": [
+                       1,
+                       1,
+                       1
+                      ]
+                     },
+                     {
+                      "time": 1,
+                      "color": [
+                       0.78,
+                       0.82,
+                       0.9
+                      ]
+                     }
+                    ]
+                   }
                   }
                  }
                 }
@@ -1349,75 +1354,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          1.0,
-                          1.0,
-                          1.0
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -1476,7 +1412,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -1505,6 +1441,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        1.0,
+                        1.0,
+                        1.0
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -1719,7 +1740,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -1800,7 +1821,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -1829,6 +1850,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    1.0,
+                    1.0,
+                    1.0
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -2104,75 +2210,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          1.0,
-                          1.0,
-                          1.0
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -2231,7 +2268,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -2260,6 +2297,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        1.0,
+                        1.0,
+                        1.0
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -2474,7 +2596,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -2555,7 +2677,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -2584,6 +2706,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    1.0,
+                    1.0,
+                    1.0
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -2859,75 +3066,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          1.0,
-                          1.0,
-                          1.0
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -2986,7 +3124,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -3015,6 +3153,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        1.0,
+                        1.0,
+                        1.0
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -3229,7 +3452,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -3310,7 +3533,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -3339,6 +3562,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    1.0,
+                    1.0,
+                    1.0
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -3483,75 +3791,6 @@
                 },
                 {
                  "className": "Frame",
-                 "name": "Rim",
-                 "properties": {
-                  "Size": {
-                   "UDim2": [
-                    [
-                     1,
-                     -4
-                    ],
-                    [
-                     1,
-                     -4
-                    ]
-                   ]
-                  },
-                  "Position": {
-                   "UDim2": [
-                    [
-                     0.5,
-                     0
-                    ],
-                    [
-                     0.5,
-                     0
-                    ]
-                   ]
-                  },
-                  "AnchorPoint": {
-                   "Vector2": [
-                    0.5,
-                    0.5
-                   ]
-                  },
-                  "BackgroundTransparency": 1,
-                  "BorderSizePixel": 0,
-                  "ZIndex": 1
-                 },
-                 "children": [
-                  {
-                   "className": "UICorner",
-                   "name": "Corner",
-                   "properties": {
-                    "CornerRadius": {
-                     "UDim": [
-                      0,
-                      14
-                     ]
-                    }
-                   }
-                  },
-                  {
-                   "className": "UIStroke",
-                   "name": "Stroke",
-                   "properties": {
-                    "Thickness": 2,
-                    "ApplyStrokeMode": "Border",
-                    "Transparency": 0.15,
-                    "Color": {
-                     "Color3": [
-                      0.3569,
-                      0.3922,
-                      0.7882
-                     ]
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "className": "Frame",
                  "name": "RankBadgeCell",
                  "properties": {
                   "Size": {
@@ -3683,75 +3922,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          0.3569,
-                          0.3922,
-                          0.7882
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -3810,7 +3980,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -3839,6 +4009,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        0.3569,
+                        0.3922,
+                        0.7882
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -4053,7 +4308,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -4134,7 +4389,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -4163,6 +4418,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    0.3569,
+                    0.3922,
+                    0.7882
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -4307,75 +4647,6 @@
                 },
                 {
                  "className": "Frame",
-                 "name": "Rim",
-                 "properties": {
-                  "Size": {
-                   "UDim2": [
-                    [
-                     1,
-                     -4
-                    ],
-                    [
-                     1,
-                     -4
-                    ]
-                   ]
-                  },
-                  "Position": {
-                   "UDim2": [
-                    [
-                     0.5,
-                     0
-                    ],
-                    [
-                     0.5,
-                     0
-                    ]
-                   ]
-                  },
-                  "AnchorPoint": {
-                   "Vector2": [
-                    0.5,
-                    0.5
-                   ]
-                  },
-                  "BackgroundTransparency": 1,
-                  "BorderSizePixel": 0,
-                  "ZIndex": 1
-                 },
-                 "children": [
-                  {
-                   "className": "UICorner",
-                   "name": "Corner",
-                   "properties": {
-                    "CornerRadius": {
-                     "UDim": [
-                      0,
-                      14
-                     ]
-                    }
-                   }
-                  },
-                  {
-                   "className": "UIStroke",
-                   "name": "Stroke",
-                   "properties": {
-                    "Thickness": 2,
-                    "ApplyStrokeMode": "Border",
-                    "Transparency": 0.15,
-                    "Color": {
-                     "Color3": [
-                      0.3569,
-                      0.3922,
-                      0.7882
-                     ]
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "className": "Frame",
                  "name": "RankBadgeCell",
                  "properties": {
                   "Size": {
@@ -4507,75 +4778,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          0.3569,
-                          0.3922,
-                          0.7882
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -4634,7 +4836,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -4663,6 +4865,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        0.3569,
+                        0.3922,
+                        0.7882
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -4877,7 +5164,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -4958,7 +5245,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -4987,6 +5274,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    0.3569,
+                    0.3922,
+                    0.7882
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -5131,75 +5503,6 @@
                 },
                 {
                  "className": "Frame",
-                 "name": "Rim",
-                 "properties": {
-                  "Size": {
-                   "UDim2": [
-                    [
-                     1,
-                     -4
-                    ],
-                    [
-                     1,
-                     -4
-                    ]
-                   ]
-                  },
-                  "Position": {
-                   "UDim2": [
-                    [
-                     0.5,
-                     0
-                    ],
-                    [
-                     0.5,
-                     0
-                    ]
-                   ]
-                  },
-                  "AnchorPoint": {
-                   "Vector2": [
-                    0.5,
-                    0.5
-                   ]
-                  },
-                  "BackgroundTransparency": 1,
-                  "BorderSizePixel": 0,
-                  "ZIndex": 1
-                 },
-                 "children": [
-                  {
-                   "className": "UICorner",
-                   "name": "Corner",
-                   "properties": {
-                    "CornerRadius": {
-                     "UDim": [
-                      0,
-                      14
-                     ]
-                    }
-                   }
-                  },
-                  {
-                   "className": "UIStroke",
-                   "name": "Stroke",
-                   "properties": {
-                    "Thickness": 2,
-                    "ApplyStrokeMode": "Border",
-                    "Transparency": 0.15,
-                    "Color": {
-                     "Color3": [
-                      0.3569,
-                      0.3922,
-                      0.7882
-                     ]
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "className": "Frame",
                  "name": "RankBadgeCell",
                  "properties": {
                   "Size": {
@@ -5331,75 +5634,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          0.3569,
-                          0.3922,
-                          0.7882
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -5458,7 +5692,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -5487,6 +5721,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        0.3569,
+                        0.3922,
+                        0.7882
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -5701,7 +6020,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -5782,7 +6101,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -5811,6 +6130,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    0.3569,
+                    0.3922,
+                    0.7882
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -5955,75 +6359,6 @@
                 },
                 {
                  "className": "Frame",
-                 "name": "Rim",
-                 "properties": {
-                  "Size": {
-                   "UDim2": [
-                    [
-                     1,
-                     -4
-                    ],
-                    [
-                     1,
-                     -4
-                    ]
-                   ]
-                  },
-                  "Position": {
-                   "UDim2": [
-                    [
-                     0.5,
-                     0
-                    ],
-                    [
-                     0.5,
-                     0
-                    ]
-                   ]
-                  },
-                  "AnchorPoint": {
-                   "Vector2": [
-                    0.5,
-                    0.5
-                   ]
-                  },
-                  "BackgroundTransparency": 1,
-                  "BorderSizePixel": 0,
-                  "ZIndex": 1
-                 },
-                 "children": [
-                  {
-                   "className": "UICorner",
-                   "name": "Corner",
-                   "properties": {
-                    "CornerRadius": {
-                     "UDim": [
-                      0,
-                      14
-                     ]
-                    }
-                   }
-                  },
-                  {
-                   "className": "UIStroke",
-                   "name": "Stroke",
-                   "properties": {
-                    "Thickness": 2,
-                    "ApplyStrokeMode": "Border",
-                    "Transparency": 0.15,
-                    "Color": {
-                     "Color3": [
-                      0.3569,
-                      0.3922,
-                      0.7882
-                     ]
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "className": "Frame",
                  "name": "RankBadgeCell",
                  "properties": {
                   "Size": {
@@ -6155,75 +6490,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          0.3569,
-                          0.3922,
-                          0.7882
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -6282,7 +6548,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -6311,6 +6577,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        0.3569,
+                        0.3922,
+                        0.7882
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -6525,7 +6876,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -6606,7 +6957,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -6635,6 +6986,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    0.3569,
+                    0.3922,
+                    0.7882
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -6779,75 +7215,6 @@
                 },
                 {
                  "className": "Frame",
-                 "name": "Rim",
-                 "properties": {
-                  "Size": {
-                   "UDim2": [
-                    [
-                     1,
-                     -4
-                    ],
-                    [
-                     1,
-                     -4
-                    ]
-                   ]
-                  },
-                  "Position": {
-                   "UDim2": [
-                    [
-                     0.5,
-                     0
-                    ],
-                    [
-                     0.5,
-                     0
-                    ]
-                   ]
-                  },
-                  "AnchorPoint": {
-                   "Vector2": [
-                    0.5,
-                    0.5
-                   ]
-                  },
-                  "BackgroundTransparency": 1,
-                  "BorderSizePixel": 0,
-                  "ZIndex": 1
-                 },
-                 "children": [
-                  {
-                   "className": "UICorner",
-                   "name": "Corner",
-                   "properties": {
-                    "CornerRadius": {
-                     "UDim": [
-                      0,
-                      14
-                     ]
-                    }
-                   }
-                  },
-                  {
-                   "className": "UIStroke",
-                   "name": "Stroke",
-                   "properties": {
-                    "Thickness": 2,
-                    "ApplyStrokeMode": "Border",
-                    "Transparency": 0.15,
-                    "Color": {
-                     "Color3": [
-                      0.3569,
-                      0.3922,
-                      0.7882
-                     ]
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "className": "Frame",
                  "name": "RankBadgeCell",
                  "properties": {
                   "Size": {
@@ -6979,75 +7346,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          0.3569,
-                          0.3922,
-                          0.7882
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -7106,7 +7404,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -7135,6 +7433,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        0.3569,
+                        0.3922,
+                        0.7882
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -7349,7 +7732,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -7430,7 +7813,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -7459,6 +7842,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    0.3569,
+                    0.3922,
+                    0.7882
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -7603,75 +8071,6 @@
                 },
                 {
                  "className": "Frame",
-                 "name": "Rim",
-                 "properties": {
-                  "Size": {
-                   "UDim2": [
-                    [
-                     1,
-                     -4
-                    ],
-                    [
-                     1,
-                     -4
-                    ]
-                   ]
-                  },
-                  "Position": {
-                   "UDim2": [
-                    [
-                     0.5,
-                     0
-                    ],
-                    [
-                     0.5,
-                     0
-                    ]
-                   ]
-                  },
-                  "AnchorPoint": {
-                   "Vector2": [
-                    0.5,
-                    0.5
-                   ]
-                  },
-                  "BackgroundTransparency": 1,
-                  "BorderSizePixel": 0,
-                  "ZIndex": 1
-                 },
-                 "children": [
-                  {
-                   "className": "UICorner",
-                   "name": "Corner",
-                   "properties": {
-                    "CornerRadius": {
-                     "UDim": [
-                      0,
-                      14
-                     ]
-                    }
-                   }
-                  },
-                  {
-                   "className": "UIStroke",
-                   "name": "Stroke",
-                   "properties": {
-                    "Thickness": 2,
-                    "ApplyStrokeMode": "Border",
-                    "Transparency": 0.15,
-                    "Color": {
-                     "Color3": [
-                      0.3569,
-                      0.3922,
-                      0.7882
-                     ]
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "className": "Frame",
                  "name": "RankBadgeCell",
                  "properties": {
                   "Size": {
@@ -7803,75 +8202,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          0.3569,
-                          0.3922,
-                          0.7882
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -7930,7 +8260,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -7959,6 +8289,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        0.3569,
+                        0.3922,
+                        0.7882
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -8173,7 +8588,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -8254,7 +8669,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -8283,6 +8698,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    0.3569,
+                    0.3922,
+                    0.7882
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -8427,75 +8927,6 @@
                 },
                 {
                  "className": "Frame",
-                 "name": "Rim",
-                 "properties": {
-                  "Size": {
-                   "UDim2": [
-                    [
-                     1,
-                     -4
-                    ],
-                    [
-                     1,
-                     -4
-                    ]
-                   ]
-                  },
-                  "Position": {
-                   "UDim2": [
-                    [
-                     0.5,
-                     0
-                    ],
-                    [
-                     0.5,
-                     0
-                    ]
-                   ]
-                  },
-                  "AnchorPoint": {
-                   "Vector2": [
-                    0.5,
-                    0.5
-                   ]
-                  },
-                  "BackgroundTransparency": 1,
-                  "BorderSizePixel": 0,
-                  "ZIndex": 1
-                 },
-                 "children": [
-                  {
-                   "className": "UICorner",
-                   "name": "Corner",
-                   "properties": {
-                    "CornerRadius": {
-                     "UDim": [
-                      0,
-                      14
-                     ]
-                    }
-                   }
-                  },
-                  {
-                   "className": "UIStroke",
-                   "name": "Stroke",
-                   "properties": {
-                    "Thickness": 2,
-                    "ApplyStrokeMode": "Border",
-                    "Transparency": 0.15,
-                    "Color": {
-                     "Color3": [
-                      0.3569,
-                      0.3922,
-                      0.7882
-                     ]
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "className": "Frame",
                  "name": "RankBadgeCell",
                  "properties": {
                   "Size": {
@@ -8627,75 +9058,6 @@
                      }
                     },
                     {
-                     "className": "Frame",
-                     "name": "Rim",
-                     "properties": {
-                      "Size": {
-                       "UDim2": [
-                        [
-                         1,
-                         -4
-                        ],
-                        [
-                         1,
-                         -4
-                        ]
-                       ]
-                      },
-                      "Position": {
-                       "UDim2": [
-                        [
-                         0.5,
-                         0
-                        ],
-                        [
-                         0.5,
-                         0
-                        ]
-                       ]
-                      },
-                      "AnchorPoint": {
-                       "Vector2": [
-                        0.5,
-                        0.5
-                       ]
-                      },
-                      "BackgroundTransparency": 1,
-                      "BorderSizePixel": 0,
-                      "ZIndex": 1
-                     },
-                     "children": [
-                      {
-                       "className": "UICorner",
-                       "name": "Corner",
-                       "properties": {
-                        "CornerRadius": {
-                         "UDim": [
-                          0,
-                          24
-                         ]
-                        }
-                       }
-                      },
-                      {
-                       "className": "UIStroke",
-                       "name": "Stroke",
-                       "properties": {
-                        "Thickness": 2,
-                        "ApplyStrokeMode": "Border",
-                        "Transparency": 0.15,
-                        "Color": {
-                         "Color3": [
-                          0.3569,
-                          0.3922,
-                          0.7882
-                         ]
-                        }
-                       }
-                      }
-                     ]
-                    },
-                    {
                      "className": "TextLabel",
                      "name": "RankText",
                      "properties": {
@@ -8754,7 +9116,7 @@
                        "className": "UIStroke",
                        "name": "Stroke",
                        "properties": {
-                        "Thickness": 2.5,
+                        "Thickness": 3,
                         "ApplyStrokeMode": "Contextual",
                         "Color": {
                          "Color3": [
@@ -8783,6 +9145,91 @@
                           0,
                           7
                          ]
+                        }
+                       }
+                      },
+                      {
+                       "className": "UIGradient",
+                       "name": "TextShade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Color": {
+                         "ColorSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 0.55,
+                            "color": [
+                             1,
+                             1,
+                             1
+                            ]
+                           },
+                           {
+                            "time": 1,
+                            "color": [
+                             0.78,
+                             0.82,
+                             0.9
+                            ]
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "className": "UIStroke",
+                     "name": "Bevel",
+                     "properties": {
+                      "Thickness": 2,
+                      "ApplyStrokeMode": "Border",
+                      "BorderStrokePosition": "Inner",
+                      "BorderOffset": {
+                       "UDim": [
+                        0,
+                        -4
+                       ]
+                      },
+                      "ZIndex": 2,
+                      "Color": {
+                       "Color3": [
+                        0.3569,
+                        0.3922,
+                        0.7882
+                       ]
+                      }
+                     },
+                     "children": [
+                      {
+                       "className": "UIGradient",
+                       "name": "Shade",
+                       "properties": {
+                        "Rotation": 90,
+                        "Transparency": {
+                         "NumberSequence": {
+                          "keypoints": [
+                           {
+                            "time": 0,
+                            "value": 0.3,
+                            "envelope": 0
+                           },
+                           {
+                            "time": 1,
+                            "value": 0.55,
+                            "envelope": 0
+                           }
+                          ]
+                         }
                         }
                        }
                       }
@@ -8997,7 +9444,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -9078,7 +9525,7 @@
                    "className": "UIStroke",
                    "name": "Stroke",
                    "properties": {
-                    "Thickness": 2.5,
+                    "Thickness": 3,
                     "ApplyStrokeMode": "Contextual",
                     "Color": {
                      "Color3": [
@@ -9107,6 +9554,91 @@
                       0,
                       7
                      ]
+                    }
+                   }
+                  },
+                  {
+                   "className": "UIGradient",
+                   "name": "TextShade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Color": {
+                     "ColorSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 0.55,
+                        "color": [
+                         1,
+                         1,
+                         1
+                        ]
+                       },
+                       {
+                        "time": 1,
+                        "color": [
+                         0.78,
+                         0.82,
+                         0.9
+                        ]
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -4
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    0.3569,
+                    0.3922,
+                    0.7882
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
                     }
                    }
                   }
@@ -9208,8 +9740,93 @@
                ]
               }
              }
+            },
+            {
+             "className": "UIGradient",
+             "name": "TextShade",
+             "properties": {
+              "Rotation": 90,
+              "Color": {
+               "ColorSequence": {
+                "keypoints": [
+                 {
+                  "time": 0,
+                  "color": [
+                   1,
+                   1,
+                   1
+                  ]
+                 },
+                 {
+                  "time": 0.55,
+                  "color": [
+                   1,
+                   1,
+                   1
+                  ]
+                 },
+                 {
+                  "time": 1,
+                  "color": [
+                   0.78,
+                   0.82,
+                   0.9
+                  ]
+                 }
+                ]
+               }
+              }
+             }
             }
            ]
+          }
+         ]
+        },
+        {
+         "className": "UIStroke",
+         "name": "Bevel",
+         "properties": {
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "BorderStrokePosition": "Inner",
+          "BorderOffset": {
+           "UDim": [
+            0,
+            -4
+           ]
+          },
+          "ZIndex": 2,
+          "Color": {
+           "Color3": [
+            0.3569,
+            0.3922,
+            0.7882
+           ]
+          }
+         },
+         "children": [
+          {
+           "className": "UIGradient",
+           "name": "Shade",
+           "properties": {
+            "Rotation": 90,
+            "Transparency": {
+             "NumberSequence": {
+              "keypoints": [
+               {
+                "time": 0,
+                "value": 0.3,
+                "envelope": 0
+               },
+               {
+                "time": 1,
+                "value": 0.55,
+                "envelope": 0
+               }
+              ]
+             }
+            }
+           }
           }
          ]
         }

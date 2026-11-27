@@ -132,7 +132,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "ConfirmTitle",
        "samples": [
         "UPGRADE GEAR",
@@ -415,7 +415,7 @@
        "textColour": "onDark",
        "align": "left",
        "textScale": 0.7895,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "ConfirmName",
        "samples": [
         "Dragon Shrine",
@@ -609,7 +609,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7917,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RowFrom",
            "samples": [
             "+560",
@@ -663,7 +663,7 @@
            "textColour": "luck",
            "align": "right",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowTo",
            "samples": [
             "+2.4K",
@@ -684,7 +684,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#4C55B8"
+         "bevel": "#4C55B8"
         },
         {
          "type": "panel",
@@ -797,7 +797,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7917,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RowFrom",
            "samples": [
             "+560",
@@ -851,7 +851,7 @@
            "textColour": "luck",
            "align": "right",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowTo",
            "samples": [
             "+2.4K",
@@ -872,7 +872,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#4C55B8"
+         "bevel": "#4C55B8"
         },
         {
          "type": "panel",
@@ -985,7 +985,7 @@
            "textColour": "soft",
            "align": "right",
            "textScale": 0.7917,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RowFrom",
            "samples": [
             "+560",
@@ -1039,7 +1039,7 @@
            "textColour": "luck",
            "align": "right",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowTo",
            "samples": [
             "+2.4K",
@@ -1060,7 +1060,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#4C55B8"
+         "bevel": "#4C55B8"
         }
        ],
        "layout": {
@@ -1176,7 +1176,7 @@
        "textColour": "soft",
        "align": "left",
        "textScale": 0.8,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "CostLabel",
        "font": "display",
        "pos": [
@@ -1225,7 +1225,7 @@
          "textColour": "yen",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "CostText",
          "samples": [
           "999.99Qi",
@@ -1300,7 +1300,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.6383,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Label",
          "font": "display",
          "maxText": 30,
@@ -1377,7 +1377,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.6383,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "YesText",
          "samples": [
           "CONFIRM",
@@ -1447,7 +1447,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ],
  "enabled": false,

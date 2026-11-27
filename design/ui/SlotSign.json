@@ -105,7 +105,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "FromTo",
        "samples": [
         "SLOT 23 -> 24",
@@ -161,7 +161,7 @@
        "textColour": "yen",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "Price",
        "samples": [
         "999.99Qi",
@@ -201,7 +201,7 @@
      "textColour": "soft",
      "align": "center",
      "textScale": 0.7895,
-     "textStroke": 2.5,
+     "textStroke": 3,
      "name": "BuyPrompt",
      "samples": [
       "Buy this slot here!",
@@ -222,7 +222,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#5B64C9"
+   "bevel": "#5B64C9"
   }
  ],
  "rootProps": {

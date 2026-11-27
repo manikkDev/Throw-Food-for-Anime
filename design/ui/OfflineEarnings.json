@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -313,7 +313,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7857,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "AwayTime",
        "samples": [
         "You were away 7h 59m",
@@ -441,7 +441,7 @@
            "textColour": "yen",
            "align": "center",
            "textScale": 0.8,
-           "textStroke": 2.5,
+           "textStroke": 3,
            "name": "EarnedAmount",
            "samples": [
             "+999.99Qi",
@@ -485,7 +485,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.7826,
-       "textStroke": 2.0,
+       "textStroke": 2,
        "name": "CapNote",
        "pos": [
         0.5,
@@ -543,7 +543,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.6383,
-           "textStroke": 2.5,
+           "textStroke": 3,
            "name": "Label",
            "font": "display",
            "maxText": 30,
@@ -619,7 +619,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.6364,
-           "textStroke": 2.5,
+           "textStroke": 3,
            "name": "Label",
            "font": "display",
            "maxText": 28
@@ -647,7 +647,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.6364,
-           "textStroke": 2.5,
+           "textStroke": 3,
            "name": "DoublePrice",
            "samples": [
             "39",
@@ -715,7 +715,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ]
 }

@@ -22,7 +22,7 @@
 --                                  (the breath's judge with a long hold, another picture)
 --     the grade is shown at once from the rule the server grades by; the server's answer
 --     (TrainTap: Focus, the awakening) follows
---   * FOCUS fills the FocusBar; full = AWAKENING: the awakening clip, the ground's own show and
+--   * FOCUS lights the FocusRing round the button; full = AWAKENING: the awakening clip, the ground's own show and
 --     the aura (Controllers/GroundController, for everyone), a closer camera, no input needed
 --   * Exit: the TrainingBar's ExitButton (bound by Pages/TrainingBar), Backspace or X
 
@@ -39,7 +39,9 @@ local Net = require(ReplicatedStorage.Shared.Net)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Beat = require(ReplicatedStorage.Shared.Core.Beat)
+local Levels = require(ReplicatedStorage.Shared.Core.Levels)
 local Motion = require(script.Parent.Parent.Fx.Motion)
+local Vfx = require(script.Parent.Parent.Fx.Vfx)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 local Sound = require(script.Parent.SoundController)
 
@@ -56,6 +58,7 @@ local JADE = Color3.fromHex("5CF0B4")
 local GREY = Color3.fromHex("8A8FB8")
 local MISS = Color3.fromHex("FF7A7A")
 local DIM = Color3.fromHex("2A2F78")
+local SEGS = 20 -- the Focus ring's segments (UI v5.7)
 local TAP_GREEN = Color3.fromHex("46F08A")
 local FOV = 70
 
@@ -95,6 +98,7 @@ local TrainingController = Knit.CreateController({
 	_fov = FOV,
 	_warned = false,
 	_tapGloss = nil :: ColorSequence?,
+	_levelStamp = 0,
 })
 
 local function character(): (Model?, Humanoid?, BasePart?)
@@ -426,6 +430,41 @@ function TrainingController:_begin(session: any)
 		hint.Text = row.Hint or "TAP AS THE RING LANDS"
 		hint.Visible = true
 	end
+	-- the Focus ring: round the TAP button, or (a game with another picture) beside that picture,
+	-- smaller, round its own FOCUS dial
+	local focusRing = find("FocusRing")
+	if focusRing then
+		local home = focusRing:GetAttribute("Home")
+		if typeof(home) ~= "UDim2" then
+			home = focusRing.Position
+			focusRing:SetAttribute("Home", home)
+		end
+		local onButton = live.game == "ring" or live.game == "breath"
+		local scale = focusRing:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
+		scale.Parent = focusRing
+		scale.Scale = if onButton then 1 else 0.62
+		local dial = child(focusRing, "FocusDial")
+		if dial then
+			dial.Visible = not onButton
+		end
+		local picture: GuiObject? = nil
+		for name, game in
+			{ SweepMeter = "sweep", Rods = "reflex", BeatTrack = "rhythm", ChargeMeter = "charge" }
+		do
+			if live.game == game then
+				picture = find(name)
+			end
+		end
+		focusRing.Position = if picture
+			then (home :: UDim2) + UDim2.fromOffset(picture.Size.X.Offset / 2 + 84, 0)
+			else home :: UDim2
+		for i = 1, SEGS do
+			local seg = child(focusRing, "Seg" .. i)
+			if seg then
+				seg:SetAttribute("Lit", false)
+			end
+		end
+	end
 	-- the grade flashes over the game's picture, except on the beat track: there it would hide the
 	-- notes on every beat, so it flashes under the track
 	local flash = find("PerfectLabel")
@@ -625,15 +664,215 @@ function TrainingController:_repPop(text: string)
 	end)
 end
 
--- A burst of stars out of the game's picture: gold for a Perfect, green for a Good.
-function TrainingController:_burst(colour: Color3, count: number)
-	local picture: GuiObject? = nil
+-- The game's centre on screen: the TAP button (ring and breath), else the game's picture.
+local function centreObject(): GuiObject?
 	for _, name in { "TimingRing", "SweepMeter", "Rods", "BeatTrack", "ChargeMeter" } do
 		local found = find(name)
 		if found and found.Visible then
-			picture = found
+			return found
 		end
 	end
+	return nil
+end
+
+-- Shockwaves out of the button (two on a Perfect, one on a Good) and, on a Perfect, a white flash
+-- on its face and a squash.
+function TrainingController:_shock(colour: Color3, perfect: boolean)
+	local picture = centreObject()
+	local holder = picture and picture.Parent
+	if not picture or not holder then
+		return
+	end
+	local face = child(find("TimingRing"), "TapFace")
+	local start = if face and face.Visible then face.AbsoluteSize.X else 120
+	for i = 1, if perfect then 2 else 1 do
+		local ring = Instance.new("Frame")
+		ring.Name = "Shockwave"
+		ring.BackgroundTransparency = 1
+		ring.AnchorPoint = Vector2.new(0.5, 0.5)
+		ring.Position = picture.Position
+		ring.Size = UDim2.fromOffset(start, start)
+		ring.ZIndex = 7
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = ring
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = if i == 1 then colour else WHITE
+		stroke.Thickness = if perfect then 10 else 6
+		stroke.Parent = ring
+		ring.Parent = holder
+		local reach = start * (if perfect then 2.4 else 1.7) + (i - 1) * 60
+		local info = TweenInfo.new(
+			0.45 + 0.1 * i,
+			Enum.EasingStyle.Quad,
+			Enum.EasingDirection.Out,
+			0,
+			false,
+			0.06 * (i - 1)
+		)
+		TweenService:Create(ring, info, { Size = UDim2.fromOffset(reach, reach) }):Play()
+		TweenService:Create(stroke, info, { Transparency = 1, Thickness = 1 }):Play()
+		task.delay(0.8, function()
+			ring:Destroy()
+		end)
+	end
+	if perfect and face and face.Visible then
+		local glare = Instance.new("Frame")
+		glare.Name = "Glare"
+		glare.BackgroundColor3 = WHITE
+		glare.BackgroundTransparency = 0.05
+		glare.Size = UDim2.fromScale(1, 1)
+		glare.ZIndex = face.ZIndex + 1
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = glare
+		glare.Parent = face
+		TweenService:Create(glare, TweenInfo.new(0.3), { BackgroundTransparency = 1 }):Play()
+		task.delay(0.35, function()
+			glare:Destroy()
+		end)
+		Screens.pop(face, 1.18)
+	end
+end
+
+-- A flash over the whole screen (ScreenFlash), from `alpha` to nothing in `seconds`.
+function TrainingController:_screenFlash(colour: Color3, alpha: number, seconds: number)
+	local flash = find("ScreenFlash")
+	if not flash then
+		return
+	end
+	flash.BackgroundColor3 = colour
+	flash.BackgroundTransparency = 1 - alpha
+	flash.Visible = true
+	local tween = TweenService:Create(
+		flash,
+		TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ BackgroundTransparency = 1 }
+	)
+	tween.Completed:Once(function()
+		if flash.BackgroundTransparency >= 0.99 then
+			flash.Visible = false
+		end
+	end)
+	tween:Play()
+end
+
+-- A new LEVEL while training (owner, 2026-11-27: "it should do something cool, zoom in and out,
+-- a flash"): the lens slams in and springs back, a white flash, LEVEL UP! over a turning sunburst
+-- with the new number, a ring of stars and the power-up burst on the hero. A new TITLE has the big
+-- banner as well (Pages/TrainingBar).
+function TrainingController:_levelUp(level: number)
+	local live = self._live
+	if not live then
+		return
+	end
+	self._levelStamp = (self._levelStamp or 0) + 1
+	local stamp = self._levelStamp
+	-- the lens: in hard, then out past the shot's own and back (a spring)
+	local camera = workspace.CurrentCamera
+	local rest = self._fov
+	camera.FieldOfView = rest - 16
+	local out = TweenService:Create(
+		camera,
+		TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{ FieldOfView = rest }
+	)
+	out:Play()
+	self:_screenFlash(WHITE, 0.75, 0.45)
+	Sound:Play("level_up")
+	local _, _, root = character()
+	if root then
+		Vfx.play("PowerUp_Burst", root)
+	end
+	local burst = find("LevelBurst")
+	if not burst then
+		return
+	end
+	local number = burst:FindFirstChild("LevelUpNum")
+	if number and number:IsA("TextLabel") then
+		number.Text = `LEVEL {level}`
+	end
+	local scale = burst:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
+	scale.Parent = burst
+	scale.Scale = 2.6
+	burst.Visible = true
+	for _, d in burst:GetDescendants() do
+		if d:IsA("TextLabel") then
+			d.TextTransparency = 0
+		elseif d:IsA("UIStroke") then
+			d.Transparency = 0
+		elseif d:IsA("ImageLabel") then
+			d.ImageTransparency = 0.35
+		end
+	end
+	TweenService:Create(
+		scale,
+		TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{ Scale = 1 }
+	):Play()
+	local rays = burst:FindFirstChild("BurstRays")
+	if rays and rays:IsA("ImageLabel") then
+		rays.Rotation = 0
+		TweenService:Create(rays, TweenInfo.new(1.6, Enum.EasingStyle.Linear), { Rotation = 120 })
+			:Play()
+	end
+	-- a ring of stars out of the words
+	local holder = burst.Parent
+	if holder then
+		local image = Screens.icon("IconStar")
+		for i = 1, 16 do
+			local star = Instance.new("ImageLabel")
+			star.Name = "BurstStar"
+			star.BackgroundTransparency = 1
+			star.Image = image
+			star.ImageColor3 = if i % 2 == 0 then GOLD else WHITE
+			star.AnchorPoint = Vector2.new(0.5, 0.5)
+			star.Size = UDim2.fromOffset(34, 34)
+			star.Position = burst.Position
+			star.ZIndex = 12
+			star.Parent = holder
+			local angle = i / 16 * math.pi * 2
+			TweenService
+				:Create(star, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+					Position = burst.Position
+						+ UDim2.fromOffset(math.cos(angle) * 260, math.sin(angle) * 150),
+					Size = UDim2.fromOffset(10, 10),
+					Rotation = 180,
+					ImageTransparency = 1,
+				})
+				:Play()
+			task.delay(0.75, function()
+				star:Destroy()
+			end)
+		end
+	end
+	-- hold, then up and away
+	task.delay(1.1, function()
+		if self._levelStamp ~= stamp then
+			return
+		end
+		local fade = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+		TweenService:Create(scale, fade, { Scale = 1.25 }):Play()
+		for _, d in burst:GetDescendants() do
+			if d:IsA("TextLabel") then
+				TweenService:Create(d, fade, { TextTransparency = 1 }):Play()
+			elseif d:IsA("UIStroke") then
+				TweenService:Create(d, fade, { Transparency = 1 }):Play()
+			elseif d:IsA("ImageLabel") then
+				TweenService:Create(d, fade, { ImageTransparency = 1 }):Play()
+			end
+		end
+		task.delay(0.32, function()
+			if self._levelStamp == stamp then
+				burst.Visible = false
+			end
+		end)
+	end)
+end
+
+-- A burst of stars out of the game's picture: gold for a Perfect, green for a Good.
+function TrainingController:_burst(colour: Color3, count: number)
+	local picture = centreObject()
 	local holder = picture and picture.Parent
 	if not picture or not holder then
 		return
@@ -676,6 +915,13 @@ function TrainingController:_flash(text: string, hold: number, colour: Color3?)
 		label.TextColor3 = colour or WHITE
 		label.Visible = true
 		Screens.pop(label, if colour then 1.6 else 1.3)
+		-- it lands with a tilt that rights itself
+		label.Rotation = math.random(-9, 9)
+		TweenService:Create(
+			label,
+			TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Rotation = 0 }
+		):Play()
 		task.delay(hold, function()
 			if label.Text == text then
 				label.Visible = false
@@ -717,26 +963,30 @@ function TrainingController:_grade(
 		self._ground:Contact(live.piece, live.id, grade, self:_laneOf(live, n))
 	end
 	if not live.hold and not live.lanes then
-		Sound:Play(
-			"perfect_ding",
-			nil,
-			{ pitchVary = 0.04, volume = if grade == "perfect" then 1 else 0.6 }
-		)
+		Sound:Play("perfect_ding", nil, {
+			-- the ding climbs with the combo
+			speed = 1 + 0.035 * math.min(live.combo, 12),
+			volume = if grade == "perfect" then 1 else 0.6,
+		})
 	end
-	self:_flash(
-		if grade == "perfect" then "PERFECT!" else "GOOD",
-		0.5,
-		if grade == "perfect" then GOLD else GREEN
-	)
-	self:_burst(if grade == "perfect" then GOLD else GREEN, if grade == "perfect" then 10 else 5)
+	local perfect = grade == "perfect"
+	self:_flash(if perfect then "PERFECT!" else "GOOD", 0.5, if perfect then GOLD else GREEN)
+	self:_burst(if perfect then GOLD else GREEN, if perfect then 14 else 5)
+	-- the moment (owner, 2026-11-27: "when i tap perfectly it should do something interesting"):
+	-- the button flashes and squashes, shockwaves run out of it, the camera kicks
+	self:_shock(if perfect then GOLD else GREEN, perfect)
+	if perfect then
+		self:_punch(3.5)
+	end
 	if combo and combo:IsA("TextLabel") and live.combo >= 2 then
 		combo.Text = `x{live.combo} COMBO`
 		combo.Visible = true
-		-- every fifth in a row lands bigger
+		-- every fifth in a row lands bigger, with a gold flash over the screen
 		local big = live.combo % 5 == 0
 		Screens.pop(combo, if big then 1.7 else 1.2)
 		if big then
-			self:_burst(WHITE, 8)
+			self:_burst(WHITE, 10)
+			self:_screenFlash(GOLD, 0.55, 0.35)
 		end
 	end
 end
@@ -1003,26 +1253,28 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 	end
 	-- Focus: fills with every good beat; awake, it is the time left, running down
 	self._ground:Focus(live.piece, if awake then 1 else live.focus / BEAT.FocusFull)
-	local bar = find("FocusBar")
 	local text = find("FocusText")
 	local fraction = if awake
 		then math.clamp((live.awake - now) / BEAT.AwakeningSeconds, 0, 1)
 		else math.clamp(live.focus / BEAT.FocusFull, 0, 1)
-	-- five stars: each lights as Focus passes its fifth (the one being earned glows in part);
-	-- awake, they all blaze and go out one by one with the seconds
-	for i = 1, 5 do
-		local star = child(bar, "Star" .. i)
-		if star and star:IsA("ImageLabel") then
-			local part = math.clamp(fraction * 5 - (i - 1), 0, 1)
+	-- the ring round the button: a segment lights as Focus passes it (the one being earned glows in
+	-- part); awake, they all blaze and go out one by one with the seconds
+	local focusRing = find("FocusRing")
+	for i = 1, SEGS do
+		local seg = child(focusRing, "Seg" .. i)
+		if seg then
+			local part = math.clamp(fraction * SEGS - (i - 1), 0, 1)
 			local lit = part >= 1
-			star.ImageColor3 = if lit
-				then (if awake then WHITE:Lerp(GOLD, 0.5 + 0.5 * math.sin(now * 12 + i)) else WHITE)
-				else DIM:Lerp(WHITE, part * 0.6)
-			star.ImageTransparency = if lit then 0 else 0.12
-			if lit and star:GetAttribute("Lit") ~= true then
-				Screens.pop(star, 1.6)
+			seg.BackgroundColor3 = if lit
+				then (if awake
+					then WHITE:Lerp(GOLD, 0.5 + 0.5 * math.sin(now * 14 + i * 0.6))
+					else GOLD)
+				else DIM:Lerp(GOLD, part * 0.5)
+			seg.BackgroundTransparency = if lit or part > 0 then 0 else 0.35
+			if lit and seg:GetAttribute("Lit") ~= true and not awake then
+				Screens.pop(seg, 1.8)
 			end
-			star:SetAttribute("Lit", lit)
+			seg:SetAttribute("Lit", lit)
 		end
 	end
 	if text and text:IsA("TextLabel") then
@@ -1163,6 +1415,11 @@ function TrainingController:KnitStart()
 	self._state.Ticked:Connect(function(_yen: number, power: number)
 		if self._live and lastPower and power > lastPower then
 			self:_repPop(`+{Format.short(power - lastPower)}`)
+			local was, now = Levels.of(Config, lastPower), Levels.of(Config, power)
+			-- a new level inside the same title (a new title raises the big banner instead)
+			if now.level > was.level and now.rank == was.rank then
+				self:_levelUp(now.level)
+			end
 		end
 		lastPower = power
 	end)

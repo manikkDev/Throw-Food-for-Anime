@@ -114,17 +114,25 @@ function HeroBarController:_render()
 		if hero then
 			local character = MAPS.character[hero.id] or MAPS.premium[hero.id]
 			local rarity = if character and character.Rarity then character.Rarity else "Premium"
-			-- a dark tile in a rim of the hero's rarity colour (the tile's own face stays navy, so
-			-- the green income reads on every rarity)
-			local rim = tile:FindFirstChild("TileRim", true)
-			local stroke = rim and rim:FindFirstChildOfClass("UIStroke")
-			if stroke then
-				stroke.Color = Theme.rarity(rarity)
-			end
-			Viewports.hero(Screens.viewport(tile, "Thumb"), hero.id)
+			local thumb = Screens.viewport(tile, "Thumb")
+			Viewports.hero(thumb, hero.id)
 			local onPlot = hero.slot > 0
 			Screens.frame(tile, "OnPlot").Visible = onPlot
 			Screens.image(tile, "InBag").Visible = not onPlot
+			-- one in the backpack is dimmed: it earns nothing until it is placed
+			thumb.ImageTransparency = if onPlot then 0 else 0.25
+			-- bottom-right: the mutation, else the rarity from Rare up, in its own colour
+			local tag = Screens.label(tile, "Tag")
+			local tier = if Config.Rarities[rarity] then Config.Rarities[rarity].Order else 99
+			if hero.mut then
+				tag.Text = string.upper(hero.mut)
+				tag.TextColor3 = Theme.mutation(hero.mut)
+			elseif tier >= 3 then
+				tag.Text = if rarity == "Legendary" then "LEGEND" else string.upper(rarity)
+				tag.TextColor3 = Theme.rarity(rarity)
+			else
+				tag.Text = ""
+			end
 			-- what it earns a second (what it WOULD earn, for one in the backpack)
 			Screens.label(tile, "Earn").Text = `{Format.short(worth[uid])}/s`
 		end

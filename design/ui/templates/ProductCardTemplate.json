@@ -318,7 +318,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.625,
-       "textStroke": 2.0,
+       "textStroke": 2,
        "name": "ProductPrice",
        "samples": [
         "149",
@@ -473,7 +473,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#B9F5DD",
+   "bevel": "#B9F5DD",
    "pos": [
     0,
     12,

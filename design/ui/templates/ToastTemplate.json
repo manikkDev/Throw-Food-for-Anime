@@ -106,7 +106,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7826,
-       "textStroke": 2.0,
+       "textStroke": 2,
        "name": "Text",
        "samples": [
         "Not enough yen for Festival Cake!"

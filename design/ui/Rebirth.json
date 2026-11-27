@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -327,7 +327,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "ReqTitle",
          "font": "display",
          "pos": [
@@ -588,7 +588,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.5625,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "PowerReqText",
              "samples": [
               "999.99Qi / 999.99Qi",
@@ -820,7 +820,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.5625,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "YenReqText",
              "samples": [
               "999.99Qi / 999.99Qi",
@@ -870,7 +870,7 @@
         0
        ],
        "stroke": 3,
-       "rim": "#5B64C9"
+       "bevel": "#5B64C9"
       },
       {
        "type": "panel",
@@ -968,7 +968,7 @@
          "textColour": "onDark",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "RewardTitle",
          "font": "display",
          "pos": [
@@ -1102,7 +1102,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RewardIncome",
            "samples": [
             "+150%",
@@ -1207,7 +1207,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RewardTrain",
            "samples": [
             "+150%",
@@ -1312,7 +1312,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RewardLuck",
            "samples": [
             "+30%",
@@ -1417,7 +1417,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RewardThrows",
            "samples": [
             "+12",
@@ -1466,7 +1466,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#FFF1B8"
+       "bevel": "#FFF1B8"
       },
       {
        "type": "panel",
@@ -1567,7 +1567,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2.0,
+             "textStroke": 2.5,
              "name": "Title",
              "font": "display",
              "maxText": 20,
@@ -1640,7 +1640,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "Text",
              "font": "display",
              "maxText": 18
@@ -1687,7 +1687,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "Text",
              "font": "display",
              "maxText": 18
@@ -1734,7 +1734,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "Text",
              "font": "display",
              "maxText": 18
@@ -1781,7 +1781,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "Text",
              "font": "display",
              "maxText": 18
@@ -1827,7 +1827,7 @@
         0
        ],
        "stroke": 3,
-       "rim": "#5B64C9"
+       "bevel": "#5B64C9"
       },
       {
        "type": "panel",
@@ -1928,7 +1928,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8,
-             "textStroke": 2.0,
+             "textStroke": 2.5,
              "name": "Title",
              "font": "display",
              "maxText": 20,
@@ -2001,7 +2001,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "Text",
              "font": "display",
              "maxText": 18
@@ -2048,7 +2048,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "Text",
              "font": "display",
              "maxText": 18
@@ -2095,7 +2095,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "Text",
              "font": "display",
              "maxText": 18
@@ -2142,7 +2142,7 @@
              "textColour": "onDark",
              "align": "left",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "Text",
              "font": "display",
              "maxText": 18
@@ -2188,7 +2188,7 @@
         0
        ],
        "stroke": 3,
-       "rim": "#5B64C9"
+       "bevel": "#5B64C9"
       },
       {
        "type": "frame",
@@ -2259,7 +2259,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "CurrentRebirth",
              "samples": [
               "You are at Rebirth 999",
@@ -2347,7 +2347,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.6383,
-           "textStroke": 2.5,
+           "textStroke": 3,
            "name": "Label",
            "font": "display",
            "maxText": 30,
@@ -2424,7 +2424,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ]
 }

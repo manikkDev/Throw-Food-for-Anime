@@ -67,7 +67,7 @@
      "textColour": "onDark",
      "align": "left",
      "textScale": 0.8,
-     "textStroke": 2.0,
+     "textStroke": 2.5,
      "name": "Name",
      "samples": [
       "Legendary",
@@ -98,7 +98,7 @@
      "textColour": "onDark",
      "align": "right",
      "textScale": 0.8,
-     "textStroke": 2.0,
+     "textStroke": 2.5,
      "name": "Percent",
      "samples": [
       "0.75%",
@@ -129,7 +129,7 @@
      "textColour": "soft",
      "align": "right",
      "textScale": 0.7826,
-     "textStroke": 2.0,
+     "textStroke": 2,
      "name": "OneIn",
      "samples": [
       "1 in 133",
@@ -149,7 +149,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#3A4196",
+   "bevel": "#3A4196",
    "pos": [
     0,
     12,

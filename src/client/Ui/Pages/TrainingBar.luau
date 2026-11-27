@@ -130,9 +130,7 @@ local function onTick(_yen: number, power: number)
 			fill.Size = UDim2.new(0, 0, 1, -6)
 			Screens.pop(Screens.label(gui, "LevelText"), 1.45)
 			glow(GEAR_GOLD)
-			if not (lastRank and rank > lastRank) then
-				Screens.sound("stat_tick")
-			end
+			-- (the sound, the flash and the zoom are TrainingController:_levelUp)
 		end
 		if lastRank and rank > lastRank then
 			local name = Config.Training.Ranks[rank].Name:upper()

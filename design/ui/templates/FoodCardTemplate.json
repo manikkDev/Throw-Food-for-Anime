@@ -48,7 +48,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8182,
-       "textStroke": 2.0,
+       "textStroke": 2,
        "name": "TierText",
        "samples": [
         "T3",
@@ -232,7 +232,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7826,
-       "textStroke": 2.0,
+       "textStroke": 2,
        "name": "CraveHint",
        "samples": [
         "+11 heroes",
@@ -579,7 +579,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.75,
-       "textStroke": 2.0,
+       "textStroke": 2,
        "name": "NextTagText",
        "font": "display",
        "pos": [
@@ -626,7 +626,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#FFFFFF",
+   "bevel": "#FFFFFF",
    "pos": [
     0,
     12,

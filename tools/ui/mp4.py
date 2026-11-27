@@ -430,7 +430,7 @@ def normalize(node):
             kl = node["keyline"]
             if not (node.get("keepKeyline") or (isinstance(kl, str) and kl.upper() in KEEP_KEYLINE)):
                 if h > 34:
-                    node["rim"] = WINDOW_RIM if node.get("stroke") == WINDOW_STROKE else kl
+                    node["bevel"] = WINDOW_RIM if node.get("stroke") == WINDOW_STROKE else kl
                 node["keyline"] = INK
     if kind == "button":
         node["stroke"] = CHIP_STROKE if h <= 34 else STROKE
@@ -459,7 +459,9 @@ def normalize(node):
             cap = MIN_TEXT
         ts = node.get("textStroke", 2)
         if ts:
-            node["textStroke"] = min(ts + 0.5, 2.5 if cap >= 24 else 2 if cap >= 18 else 1.5)
+            wide = node["size"][2] != 0 or node["size"][1] >= 40
+            node["textStroke"] = (3 if cap >= 28 and wide else 2.5 if cap >= 20 and wide else 2 if cap >= 18
+                                  else 1.5)
     for c in node.get("children") or []:
         normalize(c)
     return node
@@ -729,28 +731,42 @@ def _post4(spec, top, palette):
                 thick = spec.get("strokePx") if kind == "frame" else spec.get("stroke")
                 if thick:
                     c["properties"]["Thickness"] = thick
-        # v5.6: the light rim just inside the ink outline (never under a layout: it would be laid out)
-        kids = face.get("children", [])
-        if spec.get("rim") and kind == "panel" and not any(
-                c.get("className") in ("UIListLayout", "UIGridLayout") for c in kids):
-            cr = spec.get("corner", 12)
-            cr = max(2, int(cr) - 2) if cr > 1 else cr
-            rim = ub.instance("Rim", "Frame", {
-                "Size": {"UDim2": [[1, -4], [1, -4]]}, "Position": {"UDim2": [[0.5, 0], [0.5, 0]]},
-                "AnchorPoint": {"Vector2": [0.5, 0.5]}, "BackgroundTransparency": 1, "BorderSizePixel": 0,
-                "ZIndex": 1}, [
-                _corner(cr),
-                ub.instance("Stroke", "UIStroke", {"Thickness": 2, "ApplyStrokeMode": "Border",
-                                                   "Transparency": 0.15,
-                                                   "Color": ub.col3(_rgb(spec["rim"]))})])
-            at = next((i for i, c in enumerate(kids) if c.get("className") not in (
-                "UICorner", "UIGradient", "UIStroke", "UIPadding")), len(kids))
-            kids.insert(at, rim)
-            face["children"] = kids
+        # v5.7: the BEVEL, a second stroke inside the ink outline (two strokes on one face render, also under a
+        # UIListLayout, which a child frame could not). Buttons: a white gloss ring set a few px in, bright at the
+        # top and fading down. Cards and windows: a pale ring with a gap, the reference's frame in a frame.
+        # Appended AFTER the ink stroke, so FindFirstChildOfClass("UIStroke") still finds the ink one.
+        if kind in ("panel", "button") and not spec.get("noBevel"):
+            h = spec["size"][3] if spec["size"][2] == 0 else 60
+            if kind == "button":
+                thick = 3 if h >= 44 else 2
+                gap = max(1, min(4, round(h * 0.05)))
+                bevel_t = (0.05, 0.8)
+                colour = (255, 255, 255)
+            else:
+                thick = 2
+                gap = 6 if spec.get("stroke") == WINDOW_STROKE else (4 if h > 40 else 2)
+                bevel_t = (0.3, 0.55)
+                colour = _rgb(spec.get("bevel") or "#FFFFFF")
+            face.setdefault("children", []).append(ub.instance("Bevel", "UIStroke", {
+                "Thickness": thick, "ApplyStrokeMode": "Border", "BorderStrokePosition": "Inner",
+                "BorderOffset": {"UDim": [0, -gap]}, "ZIndex": 2, "Color": ub.col3(colour)}, [
+                ub.instance("Shade", "UIGradient", {
+                    "Rotation": 90,
+                    "Transparency": {"NumberSequence": {"keypoints": [
+                        {"time": 0, "value": bevel_t[0], "envelope": 0},
+                        {"time": 1, "value": bevel_t[1], "envelope": 0}]}}})]))
+    # v5.7: display text is shaded, white at the top to a cool grey at the bottom (multiplies any TextColor3)
+    if kind == "label" and spec.get("font") == "display" and (spec.get("maxText") or 0) >= 18 \
+            and not spec.get("noShade") \
+            and not any(c.get("className") == "UIGradient" for c in top.get("children", [])):
+        top.setdefault("children", []).append(ub.instance("TextShade", "UIGradient", {
+            "Rotation": 90, "Color": {"ColorSequence": {"keypoints": [
+                {"time": 0, "color": [1, 1, 1]}, {"time": 0.55, "color": [1, 1, 1]},
+                {"time": 1, "color": [0.78, 0.82, 0.9]}]}}}))
 
 
 ub.to_instances = _to_instances4
-ub.ENUM_PROPS |= {"AutomaticSize"}
+ub.ENUM_PROPS |= {"AutomaticSize", "BorderStrokePosition"}
 
 
 # ------------------------------------------------------------------ renderer: clip scrollers and clipping frames

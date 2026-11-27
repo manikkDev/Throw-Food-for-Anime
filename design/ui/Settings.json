@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -359,7 +359,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -545,7 +545,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "MusicValue",
            "samples": [
             "70%",
@@ -566,7 +566,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -615,7 +615,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -801,7 +801,7 @@
            "textColour": "onDark",
            "align": "right",
            "textScale": 0.8,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "SfxValue",
            "samples": [
             "100%",
@@ -822,7 +822,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -871,7 +871,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -981,7 +981,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1030,7 +1030,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -1139,7 +1139,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1188,7 +1188,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -1297,7 +1297,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1346,7 +1346,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -1540,7 +1540,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1589,7 +1589,7 @@
            "textColour": "onDark",
            "align": "left",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "RowLabel",
            "font": "display",
            "pos": [
@@ -1694,7 +1694,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         }
        ],
        "layout": {
@@ -1727,7 +1727,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ]
 }

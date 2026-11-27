@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -791,7 +791,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8182,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "TierText",
              "samples": [
               "T1",
@@ -975,7 +975,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "CraveHint",
              "samples": [
               "+11 heroes",
@@ -1257,7 +1257,7 @@
            ],
            "stroke": 3,
            "keyline": "#0B0D2B",
-           "rim": "#FFFFFF"
+           "bevel": "#FFFFFF"
           },
           {
            "type": "panel",
@@ -1299,7 +1299,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "NextTagText",
              "font": "display",
              "pos": [
@@ -1350,7 +1350,7 @@
           "Sample": true
          },
          "stroke": 3,
-         "rim": "#FFFFFF"
+         "bevel": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -1393,7 +1393,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8182,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "TierText",
              "samples": [
               "T2",
@@ -1577,7 +1577,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "CraveHint",
              "samples": [
               "+11 heroes",
@@ -1923,7 +1923,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "NextTagText",
              "font": "display",
              "pos": [
@@ -1974,7 +1974,7 @@
           "Sample": true
          },
          "stroke": 3,
-         "rim": "#FFFFFF"
+         "bevel": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -2017,7 +2017,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8182,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "TierText",
              "samples": [
               "T3",
@@ -2201,7 +2201,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "CraveHint",
              "samples": [
               "+11 heroes",
@@ -2548,7 +2548,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "NextTagText",
              "font": "display",
              "pos": [
@@ -2639,7 +2639,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.8182,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "TierText",
              "samples": [
               "T4",
@@ -2823,7 +2823,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "CraveHint",
              "samples": [
               "+11 heroes",
@@ -3169,7 +3169,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.75,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "NextTagText",
              "font": "display",
              "pos": [
@@ -3220,7 +3220,7 @@
           "Sample": true
          },
          "stroke": 3,
-         "rim": "#FFFFFF"
+         "bevel": "#FFFFFF"
         }
        ]
       }
@@ -3237,7 +3237,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ]
 }

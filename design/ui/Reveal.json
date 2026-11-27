@@ -121,7 +121,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.67,
-     "textStroke": 2,
+     "textStroke": 2.5,
      "name": "ZoneBannerText",
      "samples": [
       "Realm of Legends",
@@ -155,7 +155,7 @@
    "overhang": true,
    "corner": 14,
    "stroke": 3,
-   "rim": "#FFFFFF"
+   "bevel": "#FFFFFF"
   },
   {
    "type": "icon",
@@ -202,7 +202,7 @@
    "textColour": "onDark",
    "align": "center",
    "textScale": 0.9286,
-   "textStroke": 2.5,
+   "textStroke": 3,
    "name": "OddsLabel",
    "samples": [
     "1 in 48,400,000",
@@ -233,7 +233,7 @@
    "textColour": "onDark",
    "align": "center",
    "textScale": 0.9231,
-   "textStroke": 2.5,
+   "textStroke": 3,
    "name": "NameLabel",
    "samples": [
     "HEAVENLY STRING KING",
@@ -379,7 +379,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.7945,
-     "textStroke": 2.5,
+     "textStroke": 3,
      "name": "FinalOddsText",
      "samples": [
       "1 IN 999.99Qi",
@@ -1142,7 +1142,7 @@
            "textColour": "luck",
            "align": "center",
            "textScale": 0.8,
-           "textStroke": 2.5,
+           "textStroke": 3,
            "name": "IncomeLabel",
            "samples": [
             "+999.99Qi/s",
@@ -1246,7 +1246,7 @@
       }
      ],
      "stroke": 3,
-     "rim": "#6F79D8"
+     "bevel": "#6F79D8"
     },
     {
      "type": "icon",

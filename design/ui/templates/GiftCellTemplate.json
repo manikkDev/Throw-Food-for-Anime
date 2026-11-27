@@ -104,7 +104,7 @@
      "textColour": "soft",
      "align": "left",
      "textScale": 0.8,
-     "textStroke": 2.0,
+     "textStroke": 2.5,
      "name": "GiftWhen",
      "pos": [
       0,
@@ -208,7 +208,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#5B64C9",
+   "bevel": "#5B64C9",
    "pos": [
     0,
     12,

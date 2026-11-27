@@ -166,7 +166,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "LevelTitle",
        "samples": [
         "NEW GEAR!",
@@ -200,7 +200,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7907,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "LevelSub",
        "samples": [
         "Dragon Shrine",
@@ -224,7 +224,7 @@
       }
      ],
      "stroke": 3,
-     "rim": "#FFFFFF"
+     "bevel": "#FFFFFF"
     },
     {
      "type": "frame",
@@ -528,7 +528,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "ZoneGhost",
        "samples": [
         "Sakura Schoolyard",
@@ -561,7 +561,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "ZoneTitle",
        "samples": [
         "Sakura Schoolyard",
@@ -584,7 +584,7 @@
       }
      ],
      "stroke": 3,
-     "rim": "#FFFFFF"
+     "bevel": "#FFFFFF"
     },
     {
      "type": "panel",
@@ -1011,7 +1011,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.7895,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "RewardTitle",
          "samples": [
           "NEW GEAR!",
@@ -1034,7 +1034,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#FFFFFF"
+       "bevel": "#FFFFFF"
       },
       {
        "type": "label",
@@ -1048,7 +1048,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "RewardName",
        "samples": [
         "Dragon Shrine",
@@ -1138,7 +1138,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "RewardChipText1",
              "samples": [
               "+2.4K Power per rep",
@@ -1210,7 +1210,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "RewardChipText2",
              "samples": [
               "Slot 11 of 28",
@@ -1282,7 +1282,7 @@
              "textColour": "onDark",
              "align": "center",
              "textScale": 0.7826,
-             "textStroke": 2.0,
+             "textStroke": 2,
              "name": "RewardChipText3",
              "samples": [
               "SWEET",
@@ -1327,7 +1327,7 @@
        "textColour": "yen",
        "align": "center",
        "textScale": 0.7857,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "RewardSub",
        "samples": [
         "One more hero on your plot",
@@ -1379,7 +1379,7 @@
       }
      ],
      "stroke": 3,
-     "rim": "#6F79D8"
+     "bevel": "#6F79D8"
     },
     {
      "type": "icon",
@@ -1678,7 +1678,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7895,
-       "textStroke": 2.5,
+       "textStroke": 3,
        "name": "StatTitle",
        "samples": [
         "REBIRTH 12",
@@ -1700,7 +1700,7 @@
       }
      ],
      "stroke": 3,
-     "rim": "#FFFFFF"
+     "bevel": "#FFFFFF"
     },
     {
      "type": "frame",
@@ -1763,7 +1763,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -1794,7 +1794,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2.0,
+         "textStroke": 2.5,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -1869,7 +1869,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#4C55B8"
+       "bevel": "#4C55B8"
       },
       {
        "type": "panel",
@@ -1921,7 +1921,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -1952,7 +1952,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2.0,
+         "textStroke": 2.5,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2027,7 +2027,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#4C55B8"
+       "bevel": "#4C55B8"
       },
       {
        "type": "panel",
@@ -2079,7 +2079,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -2110,7 +2110,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2.0,
+         "textStroke": 2.5,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2185,7 +2185,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#4C55B8"
+       "bevel": "#4C55B8"
       },
       {
        "type": "panel",
@@ -2237,7 +2237,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -2268,7 +2268,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2.0,
+         "textStroke": 2.5,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2343,7 +2343,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#4C55B8"
+       "bevel": "#4C55B8"
       },
       {
        "type": "panel",
@@ -2395,7 +2395,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -2426,7 +2426,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2.0,
+         "textStroke": 2.5,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2501,7 +2501,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#4C55B8"
+       "bevel": "#4C55B8"
       },
       {
        "type": "panel",
@@ -2553,7 +2553,7 @@
          "textColour": "soft",
          "align": "left",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "StatLabel",
          "samples": [
           "Income",
@@ -2584,7 +2584,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.8,
-         "textStroke": 2.0,
+         "textStroke": 2.5,
          "name": "StatFrom",
          "samples": [
           "x1.50",
@@ -2659,7 +2659,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#4C55B8"
+       "bevel": "#4C55B8"
       }
      ],
      "layout": {
@@ -2681,7 +2681,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#8D96F0"
+   "bevel": "#8D96F0"
   }
  ],
  "displayOrder": 15

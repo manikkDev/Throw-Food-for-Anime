@@ -185,7 +185,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8182,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RarityText",
            "samples": [
             "EPIC",
@@ -235,7 +235,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8182,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "SizeText",
            "samples": [
             "TITAN",
@@ -285,7 +285,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.8182,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "MutationText",
            "samples": [
             "LIGHTNING",
@@ -395,7 +395,7 @@
          "textColour": "soft",
          "align": "right",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "LocationText",
          "samples": [
           "ON PLOT 12",
@@ -738,7 +738,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.7826,
-       "textStroke": 2.0,
+       "textStroke": 2,
        "name": "FuseCount",
        "samples": [
         "3",
@@ -770,7 +770,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#5B64C9",
+   "bevel": "#5B64C9",
    "pos": [
     0,
     12,

@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -485,7 +485,7 @@
          "textColour": "buy",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "SummonTitle",
          "font": "display",
          "pos": [
@@ -2291,7 +2291,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "Price",
                "samples": [
                 "79",
@@ -2353,7 +2353,7 @@
             }
            ],
            "stroke": 3,
-           "rim": "#9C7BFF"
+           "bevel": "#9C7BFF"
           },
           {
            "type": "panel",
@@ -2495,7 +2495,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "Price",
                "samples": [
                 "199",
@@ -2557,7 +2557,7 @@
             }
            ],
            "stroke": 3,
-           "rim": "#9C7BFF"
+           "bevel": "#9C7BFF"
           },
           {
            "type": "panel",
@@ -2699,7 +2699,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "Price",
                "samples": [
                 "599",
@@ -2865,7 +2865,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#D6C2FF"
+       "bevel": "#D6C2FF"
       },
       {
        "type": "frame",
@@ -3060,7 +3060,7 @@
          ],
          "stroke": 3,
          "keyline": "#0B0D2B",
-         "rim": "#FFFFFF"
+         "bevel": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -5437,7 +5437,7 @@
             }
            ],
            "stroke": 3,
-           "rim": "#FFD45C"
+           "bevel": "#FFD45C"
           },
           {
            "type": "panel",
@@ -7155,7 +7155,7 @@
             }
            ],
            "stroke": 3,
-           "rim": "#FFB38A"
+           "bevel": "#FFB38A"
           }
          ],
          "layout": {
@@ -7338,7 +7338,7 @@
          ],
          "stroke": 3,
          "keyline": "#0B0D2B",
-         "rim": "#FFFFFF"
+         "bevel": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -7495,7 +7495,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassName",
                "samples": [
                 "2x Yen",
@@ -7701,7 +7701,7 @@
              ],
              "stroke": 3,
              "keyline": "#0B0D2B",
-             "rim": "#FFFFFF"
+             "bevel": "#FFFFFF"
             },
             {
              "type": "panel",
@@ -7799,7 +7799,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#D3C2FF"
+           "bevel": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -7933,7 +7933,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassName",
                "samples": [
                 "2x Training",
@@ -8104,7 +8104,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassPrice",
                "samples": [
                 "149",
@@ -8261,7 +8261,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#D3C2FF"
+           "bevel": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -8395,7 +8395,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassName",
                "samples": [
                 "VIP",
@@ -8566,7 +8566,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassPrice",
                "samples": [
                 "249",
@@ -8723,7 +8723,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#D3C2FF"
+           "bevel": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -8857,7 +8857,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassName",
                "samples": [
                 "Auto Throw",
@@ -9028,7 +9028,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassPrice",
                "samples": [
                 "199",
@@ -9185,7 +9185,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#D3C2FF"
+           "bevel": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -9319,7 +9319,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassName",
                "samples": [
                 "Lucky Aura",
@@ -9490,7 +9490,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassPrice",
                "samples": [
                 "299",
@@ -9647,7 +9647,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#D3C2FF"
+           "bevel": "#D3C2FF"
           },
           {
            "type": "panel",
@@ -9781,7 +9781,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.7857,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassName",
                "samples": [
                 "Big Backpack",
@@ -9952,7 +9952,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2.5,
                "name": "PassPrice",
                "samples": [
                 "79",
@@ -10109,7 +10109,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#D3C2FF"
+           "bevel": "#D3C2FF"
           }
          ],
          "layout": {
@@ -10298,7 +10298,7 @@
          ],
          "stroke": 3,
          "keyline": "#0B0D2B",
-         "rim": "#FFFFFF"
+         "bevel": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -10635,7 +10635,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "9",
@@ -10791,7 +10791,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#B9F5DD"
+           "bevel": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -11105,7 +11105,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "39",
@@ -11259,7 +11259,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#B9F5DD"
+           "bevel": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -11573,7 +11573,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "149",
@@ -11727,7 +11727,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#B9F5DD"
+           "bevel": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -12041,7 +12041,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "29",
@@ -12197,7 +12197,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#B9F5DD"
+           "bevel": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -12511,7 +12511,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "39",
@@ -12667,7 +12667,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#B9F5DD"
+           "bevel": "#B9F5DD"
           },
           {
            "type": "panel",
@@ -12981,7 +12981,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "149",
@@ -13137,7 +13137,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#B9F5DD"
+           "bevel": "#B9F5DD"
           }
          ],
          "layout": {
@@ -13326,7 +13326,7 @@
          ],
          "stroke": 3,
          "keyline": "#0B0D2B",
-         "rim": "#FFFFFF"
+         "bevel": "#FFFFFF"
         },
         {
          "type": "frame",
@@ -13663,7 +13663,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "29",
@@ -13819,7 +13819,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#FFEFB8"
+           "bevel": "#FFEFB8"
           },
           {
            "type": "panel",
@@ -14133,7 +14133,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "99",
@@ -14289,7 +14289,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#FFEFB8"
+           "bevel": "#FFEFB8"
           },
           {
            "type": "panel",
@@ -14603,7 +14603,7 @@
                "textColour": "onDark",
                "align": "center",
                "textScale": 0.625,
-               "textStroke": 2.0,
+               "textStroke": 2,
                "name": "ProductPrice",
                "samples": [
                 "299",
@@ -14757,7 +14757,7 @@
            ],
            "visible": false,
            "stroke": 3,
-           "rim": "#FFEFB8"
+           "bevel": "#FFEFB8"
           }
          ],
          "layout": {
@@ -14802,7 +14802,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ]
 }

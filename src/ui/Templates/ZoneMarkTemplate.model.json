@@ -156,7 +156,7 @@
      "className": "UIStroke",
      "name": "Stroke",
      "properties": {
-      "Thickness": 2.0,
+      "Thickness": 2.5,
       "ApplyStrokeMode": "Contextual",
       "Color": {
        "Color3": [
@@ -185,6 +185,43 @@
         0,
         5
        ]
+      }
+     }
+    },
+    {
+     "className": "UIGradient",
+     "name": "TextShade",
+     "properties": {
+      "Rotation": 90,
+      "Color": {
+       "ColorSequence": {
+        "keypoints": [
+         {
+          "time": 0,
+          "color": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "time": 0.55,
+          "color": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "time": 1,
+          "color": [
+           0.78,
+           0.82,
+           0.9
+          ]
+         }
+        ]
+       }
       }
      }
     }

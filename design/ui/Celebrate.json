@@ -557,7 +557,7 @@
      "textColour": "onDark",
      "align": "center",
      "textScale": 0.8,
-     "textStroke": 2.5,
+     "textStroke": 3,
      "name": "ItemName",
      "samples": [
       "First Sun Swordsman",
@@ -810,7 +810,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#6872E0"
+       "bevel": "#6872E0"
       },
       {
        "type": "panel",
@@ -914,7 +914,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#6872E0"
+       "bevel": "#6872E0"
       },
       {
        "type": "panel",
@@ -1018,7 +1018,7 @@
         }
        ],
        "stroke": 3,
-       "rim": "#6872E0"
+       "bevel": "#6872E0"
       }
      ],
      "layout": {
@@ -1041,7 +1041,7 @@
     }
    ],
    "stroke": 3,
-   "rim": "#E9C46A"
+   "bevel": "#E9C46A"
   },
   {
    "type": "frame",
@@ -1331,7 +1331,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.7826,
-         "textStroke": 2.0,
+         "textStroke": 2,
          "name": "RevealTierText",
          "samples": [
           "LEGENDARY",
@@ -1366,7 +1366,7 @@
        "textColour": "onDark",
        "align": "center",
        "textScale": 0.4186,
-       "textStroke": 2.0,
+       "textStroke": 2,
        "name": "RevealName",
        "samples": [
         "First Sun Swordsman",
@@ -1527,7 +1527,7 @@
    "textColour": "gold",
    "align": "center",
    "textScale": 0.8,
-   "textStroke": 2.5,
+   "textStroke": 3,
    "name": "TapHint",
    "font": "display",
    "pos": [

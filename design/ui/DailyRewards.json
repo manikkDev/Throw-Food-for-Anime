@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -402,7 +402,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "DayLabel",
            "font": "display",
            "pos": [
@@ -476,7 +476,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.4186,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RewardText",
            "samples": [
             "5 min yen",
@@ -522,7 +522,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -583,7 +583,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "DayLabel",
            "font": "display",
            "pos": [
@@ -657,7 +657,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.4186,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RewardText",
            "samples": [
             "10 min yen",
@@ -703,7 +703,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -764,7 +764,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "DayLabel",
            "font": "display",
            "pos": [
@@ -838,7 +838,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.4186,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RewardText",
            "samples": [
             "15 min yen +1 Lucky",
@@ -884,7 +884,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -945,7 +945,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "DayLabel",
            "font": "display",
            "pos": [
@@ -1019,7 +1019,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.4186,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RewardText",
            "samples": [
             "20 min yen",
@@ -1065,7 +1065,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1126,7 +1126,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "DayLabel",
            "font": "display",
            "pos": [
@@ -1200,7 +1200,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.4186,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RewardText",
            "samples": [
             "30 min yen +2 Lucky",
@@ -1247,7 +1247,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#FFFFFF"
+         "bevel": "#FFFFFF"
         },
         {
          "type": "panel",
@@ -1308,7 +1308,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "DayLabel",
            "font": "display",
            "pos": [
@@ -1382,7 +1382,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.4186,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RewardText",
            "samples": [
             "45 min yen",
@@ -1429,7 +1429,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "panel",
@@ -1490,7 +1490,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.7857,
-           "textStroke": 2.0,
+           "textStroke": 2.5,
            "name": "DayLabel",
            "font": "display",
            "pos": [
@@ -1564,7 +1564,7 @@
            "textColour": "onDark",
            "align": "center",
            "textScale": 0.4186,
-           "textStroke": 2.0,
+           "textStroke": 2,
            "name": "RewardText",
            "samples": [
             "60 min yen +5 Lucky",
@@ -1611,7 +1611,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         }
        ],
        "layout": {
@@ -1664,7 +1664,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.6383,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "ClaimText",
          "samples": [
           "CLAIM DAY 5",
@@ -1736,7 +1736,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "NextIn",
        "samples": [
         "Next reward in 23:59:59",
@@ -1768,7 +1768,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ]
 }

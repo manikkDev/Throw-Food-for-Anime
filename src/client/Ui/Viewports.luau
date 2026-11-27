@@ -119,7 +119,12 @@ local function framePortrait(frame: ViewportFrame)
 	local corner = tile:FindFirstChildOfClass("UICorner")
 	local border: UIStroke? = nil
 	for _, child in tile:GetChildren() do
-		if child:IsA("UIStroke") and child.ApplyStrokeMode == Enum.ApplyStrokeMode.Border then
+		-- the outline, not the inner bevel (UI v5.7)
+		if
+			child:IsA("UIStroke")
+			and child.ApplyStrokeMode == Enum.ApplyStrokeMode.Border
+			and child.Name ~= "Bevel"
+		then
 			border = child
 		end
 	end
@@ -294,7 +299,8 @@ end
 --- ambient, so a hero's face and clothes read in full colour on a card (owner's review: the card
 --- portraits looked dark under the ViewportFrame defaults, ambient 200 / light 140 from the back left).
 function Viewports.bright(frame: ViewportFrame)
-	frame.Ambient = Color3.fromRGB(225, 225, 232)
+	-- (225 drew every hero flat and washed out on the hotbar: more shape from the light)
+	frame.Ambient = Color3.fromRGB(175, 175, 185)
 	frame.LightColor = Color3.fromRGB(255, 248, 238)
 	-- heroes face -Z and the camera sits on that side: the light travels toward +Z, down a little
 	frame.LightDirection = Vector3.new(0.35, -0.55, 1)

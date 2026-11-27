@@ -183,7 +183,7 @@
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8,
-         "textStroke": 2.5,
+         "textStroke": 3,
          "name": "Title",
          "font": "display",
          "maxText": 36,
@@ -313,7 +313,7 @@
        "textColour": "soft",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "CodesHint",
        "pos": [
         0.5,
@@ -406,7 +406,7 @@
           }
          ],
          "stroke": 3,
-         "rim": "#5B64C9"
+         "bevel": "#5B64C9"
         },
         {
          "type": "button",
@@ -516,7 +516,7 @@
        "textColour": "confirm",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.0,
+       "textStroke": 2.5,
        "name": "ResultLabel",
        "samples": [
         "Code redeemed! +3 Lucky Throws",
@@ -548,7 +548,7 @@
      ]
     }
    ],
-   "rim": "#8E97F0"
+   "bevel": "#8E97F0"
   }
  ],
  "displayOrder": 12
