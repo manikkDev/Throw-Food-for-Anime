@@ -3,15 +3,14 @@
 -- able to see below the characters that we get, equip and unequip them properly", a way to keep a
 -- catch instead of placing it, and "a simple one" like the reference's hotbar).
 --
---   HeroBar      five square tiles and two page buttons: every hero the player CAUGHT WITH A THROW
---                (owner, 2026-11-28: "only keep those which i obtain from the throwing, not all":
---                summons, store, gifts and test grants stay on the Squad page; heroes from before
---                `src` existed are kept, owner 2026-11-28), the ones in
---                the BACKPACK first (they are the ones waiting for a place), then the placed ones,
---                best earners first. A tile shows the hero, what it earns a second, its key (1 to
---                5) and where it is: a green tick on the base, the backpack in the backpack. A tap
---                (or its number key) puts a placed hero in the backpack or places one from it (on
---                a free pedestal, else in the weakest hero's place).
+--   HeroBar      five square tiles and two page buttons: the heroes IN THE BACKPACK (owner, 2026-11-28:
+--                "we should get them at the hotbar when we throw and catch, equip in hand and not
+--                equip, and place it"). A hand throw's catch lands here (ThrowService grants it to the
+--                backpack), newest first; summons, store, gifts and test grants stay on the Squad page
+--                (heroes from before `src` existed count as caught). A tap (or its number key) puts
+--                that hero IN THE HANDS (SquadAction "hold"; the one held before goes back), the same
+--                tap puts it away. Held, the pedestals light up with "Place hero" (CarryController):
+--                placed, it leaves the bar; a hero it replaces comes back to it. The held tile is gold.
 --   ThrowButton  to the throw spot from anywhere (ThrowController:GoThrow).
 --   StoreButton  shown instead of THROW while a hero is in the hands: it goes to the backpack.
 --
@@ -29,13 +28,13 @@ local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Income = require(ReplicatedStorage.Shared.Core.Income)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
-local SquadRules = require(ReplicatedStorage.Shared.Core.Squad)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 local Theme = require(script.Parent.Parent.Ui.Theme)
 local Viewports = require(script.Parent.Parent.Ui.Viewports)
 
 local MAPS = Lookup.of(Config)
 local TILES = 5
+local HELD_GOLD = Color3.fromHex("FFC93C")
 local player = Players.LocalPlayer
 
 local HeroBarController = Knit.CreateController({
@@ -43,6 +42,7 @@ local HeroBarController = Knit.CreateController({
 	_page = 1,
 	_order = {} :: { string },
 	_signature = "",
+	_newest = nil :: string?,
 })
 
 local function incomeOf(state: any): (any) -> number
@@ -61,24 +61,20 @@ local function carried(): string?
 	return string.split(value, "|")[1]
 end
 
+-- a tile: that hero into the hands, or (held already) back into the backpack
 function HeroBarController:_toggle(uid: string)
 	local state = self._state.State
 	local hero = state and state.heroes and state.heroes[uid]
 	if not hero or not self._action then
 		return
 	end
-	if hero.slot > 0 then
-		self._action:FireServer("bench", uid)
+	if carried() == uid then
+		self._action:FireServer("drop", uid)
 		Screens.sound("ui_close")
-		return
+	else
+		self._action:FireServer("hold", uid)
+		Screens.sound("ui_open")
 	end
-	local slot = SquadRules.freeSlot(state.heroes, state.slots)
-	if not slot then
-		local weakest = SquadRules.weakest(state.heroes, true, incomeOf(state))
-		slot = if weakest then state.heroes[weakest].slot else 1
-	end
-	self._action:FireServer("place", uid, slot)
-	Screens.sound("ui_open")
 end
 
 function HeroBarController:_render()
@@ -92,21 +88,26 @@ function HeroBarController:_render()
 	local worth: { [string]: number } = {}
 	for uid, hero in state.heroes do
 		-- (a hero from before heroes recorded where they came from has no `src`: it stays on the bar)
-		if hero.src == nil or hero.src == "throw" then
+		if hero.slot == 0 and (hero.src == nil or hero.src == "throw") then
 			table.insert(order, uid)
 			worth[uid] = earn(hero)
 		end
 	end
+	-- the newest catch first (uids count up: "h12" after "h11")
+	local function number(uid: string): number
+		return tonumber(uid:match("%d+")) or 0
+	end
 	table.sort(order, function(a: string, b: string): boolean
-		local ha, hb = state.heroes[a], state.heroes[b]
-		local sa, sb = ha.slot > 0, hb.slot > 0
-		if sa ~= sb then
-			return not sa -- the stored ones first
-		elseif worth[a] ~= worth[b] then
-			return worth[a] > worth[b]
-		end
-		return a < b
+		return number(a) > number(b)
 	end)
+	local held = carried()
+	-- a new catch: back to the first page, where it is, and its tile pops
+	local fresh = order[1]
+	local isNew = fresh ~= nil and self._newest ~= nil and number(fresh) > number(self._newest)
+	if isNew then
+		self._page = 1
+	end
+	self._newest = fresh or self._newest
 	self._order = order
 	local pages = math.max(1, math.ceil(#order / TILES))
 	self._page = math.clamp(self._page, 1, pages)
@@ -122,11 +123,31 @@ function HeroBarController:_render()
 			local rarity = if character and character.Rarity then character.Rarity else "Premium"
 			local thumb = Screens.viewport(tile, "Thumb")
 			Viewports.hero(thumb, hero.id)
-			local onPlot = hero.slot > 0
-			Screens.frame(tile, "OnPlot").Visible = onPlot
-			Screens.image(tile, "InBag").Visible = not onPlot
-			-- one in the backpack is dimmed: it earns nothing until it is placed
-			thumb.ImageTransparency = if onPlot then 0 else 0.25
+			-- the held one: a gold outline, a tick badge and a little bigger
+			local inHand = uid == held
+			Screens.frame(tile, "OnPlot").Visible = inHand
+			Screens.image(tile, "InBag").Visible = false
+			thumb.ImageTransparency = 0
+			local face = tile:FindFirstChild("Face")
+			local ink = face and face:FindFirstChild("Stroke")
+			if ink and ink:IsA("UIStroke") then
+				if ink:GetAttribute("Ink") == nil then
+					ink:SetAttribute("Ink", ink.Color)
+					ink:SetAttribute("Thick", ink.Thickness)
+				end
+				ink.Color = if inHand then HELD_GOLD else ink:GetAttribute("Ink") :: Color3
+				ink.Thickness = if inHand then 4 else ink:GetAttribute("Thick") :: number
+			end
+			local grow = tile:FindFirstChild("Held")
+			if not grow then
+				grow = Instance.new("UIScale")
+				grow.Name = "Held"
+				grow.Parent = tile
+			end
+			(grow :: UIScale).Scale = if inHand then 1.1 else 1
+			if isNew and i == 1 and self._page == 1 then
+				Screens.pop(tile, 1.25)
+			end
 			-- bottom-right: the mutation, else the rarity from Rare up, in its own colour
 			local tag = Screens.label(tile, "Tag")
 			local tier = if Config.Rarities[rarity] then Config.Rarities[rarity].Order else 99
@@ -228,6 +249,10 @@ function HeroBarController:KnitStart()
 		if hudController.SetCarrying then
 			hudController:SetCarrying(carried() ~= nil)
 		end
+		-- the held tile lights up (or goes back)
+		pcall(function()
+			self:_render()
+		end)
 	end
 	player:GetAttributeChangedSignal("Carrying"):Connect(carrying)
 	carrying()

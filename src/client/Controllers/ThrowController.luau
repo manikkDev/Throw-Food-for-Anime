@@ -692,13 +692,7 @@ function ThrowController:GoThrow()
 	if self._locked or self._gliding or self._playing then
 		return
 	end
-	if player:GetAttribute("Carrying") ~= nil then
-		local hud = self._hud :: any
-		if hud and hud.Toast then
-			hud:Toast("Place or store your hero first!", "bad")
-		end
-		return
-	end
+	-- (a hero in the hands goes back to the backpack on the server's side: nothing to refuse)
 	self._leaving = false
 	-- the server moves the character there: under a fade, the camera set behind the shoulder
 	ScreenFade.dip(0.2, 0.25, 0.45)
@@ -1129,6 +1123,13 @@ function ThrowController:_afterCatch(result: any, carrying: boolean?)
 	if humanoid and rarity and rarity.Order >= CELEBRATE_ORDER and not carrying then
 		Motion.play(humanoid, "Celebrate")
 	end
+	-- a hand throw's catch is in the hotbar now: say how to take it in hand
+	if result.action == "bench" and not self._autoThrown then
+		local hud = self._hud :: any
+		if hud and hud.Toast then
+			hud:Toast("In your hotbar! Tap it to hold, then place it", "good")
+		end
+	end
 	if typeof(result.soldYen) == "number" and result.soldYen > 0 and root then
 		Vfx.play("Coin_Pop", root.Position + Vector3.new(0, 2, 0))
 		Sound:Play("coin_tick")
@@ -1353,22 +1354,8 @@ function ThrowController:KnitStart()
 				-- set down off the stage: the next step onto it locks again
 				self._leaving = false
 			end
-			if
-				self._onPad
-				and not self._leaving
-				and not self._locked
-				and player:GetAttribute("Carrying") ~= nil
-				and not self._playing
-			then
-				-- a hero in the hands: no pad until it is set down (the server says so once);
-				-- walking on does not lock until the player steps off and back on
-				self._leaving = true
-				local hud = self._hud :: any
-				if hud and hud.Toast and os.clock() - self._carryToastAt > 4 then
-					self._carryToastAt = os.clock()
-					hud:Toast("Place your hero on a pedestal first!", "bad")
-				end
-			elseif self._onPad and not self._leaving and not self._locked and not self._gliding then
+			-- (a hero in the hands goes back to the backpack when the spot locks: the server's SetPad)
+			if self._onPad and not self._leaving and not self._locked and not self._gliding then
 				self:_enter()
 			elseif
 				self._locked

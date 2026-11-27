@@ -559,7 +559,7 @@ function RevealUi.final(result: any)
 	end
 	local sold = if result.action == "sold"
 		then `sold for {Format.short(result.soldYen or 0)} yen`
-		elseif result.action == "bench" then "sent to your backpack"
+		elseif result.action == "bench" then "added to your hotbar"
 		else nil
 	show("Sold", sold ~= nil)
 	if sold then

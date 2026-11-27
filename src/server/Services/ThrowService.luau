@@ -224,7 +224,16 @@ function ThrowService:_handle(
 	end
 	local arriveIn = flight + LAND_PAUSE + reveal + DASH_SECONDS
 
-	local grant = self._squad:Grant(player, roll.id, roll.mutation, roll.size, arriveIn, "throw")
+	-- a hand throw's catch goes to the backpack (the hotbar); Auto Throw seats its catches itself
+	local grant = self._squad:Grant(
+		player,
+		roll.id,
+		roll.mutation,
+		roll.size,
+		arriveIn,
+		"throw",
+		auto ~= true
+	)
 	if not grant then
 		return
 	end
@@ -238,11 +247,6 @@ function ThrowService:_handle(
 	local x = World.landingX(Config.World, index, COUNT, self._random:NextNumber(-1, 1))
 	local z = Throw.landingZ(Config.World, Config.Zones, zoneIndex, depth)
 	self:_focus(player, x, z, flight, flight + LAND_PAUSE + reveal + 1.5)
-	-- a hand throw: the catch comes back to the thrower's hands, to be set on a pedestal of their
-	-- choice (Auto Throw seats it as before). Its data is already saved in its slot.
-	if grant.uid and auto ~= true then
-		self._plots:SetCarry(player, grant.uid, 0)
-	end
 	self._result:FireClient(player, {
 		zone = zoneIndex,
 		x = x,
@@ -371,9 +375,9 @@ function ThrowService:SetPad(player: Player, on: boolean, how: string?)
 		if how ~= "go" and not self._plots:OnThrowPad(player) then
 			return
 		end
+		-- a hero in the hands goes back to the backpack (or its pedestal): nothing is lost
 		if self._plots:Carrying(player) then
-			self:_placeFirst(player)
-			return
+			self._plots:ClearCarry(player)
 		end
 		self._training:Stop(player)
 		self._pad[player] = {

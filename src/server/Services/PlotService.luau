@@ -87,7 +87,8 @@ end
 --- `seconds` from now, until they place it, drop it or CARRY_SECONDS pass. A hero already carried
 --- goes down on its own slot first.
 local CARRY_SECONDS = 150
-function PlotService:SetCarry(player: Player, uid: string, seconds: number)
+--- `keep`: held from the hotbar, it stays in the hands until put away (no timeout).
+function PlotService:SetCarry(player: Player, uid: string, seconds: number, keep: boolean?)
 	local profile = self._data:Get(player)
 	local hero = profile and profile.heroes[uid]
 	if not hero then
@@ -111,12 +112,14 @@ function PlotService:SetCarry(player: Player, uid: string, seconds: number)
 			)
 		end
 	end)
-	task.delay(seconds + CARRY_SECONDS, function()
-		local carry = self._carry[player]
-		if carry and carry.token == token then
-			self:ClearCarry(player)
-		end
-	end)
+	if not keep then
+		task.delay(seconds + CARRY_SECONDS, function()
+			local carry = self._carry[player]
+			if carry and carry.token == token then
+				self:ClearCarry(player)
+			end
+		end)
+	end
 	self:Refresh(player)
 end
 

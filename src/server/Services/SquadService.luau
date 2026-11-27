@@ -85,7 +85,8 @@ function SquadService:Grant(
 	mut: string?,
 	size: string?,
 	arriveIn: number?,
-	source: string?
+	source: string?,
+	toBag: boolean?
 ): Grant?
 	local profile = self._data:Get(player)
 	if not profile then
@@ -110,7 +111,12 @@ function SquadService:Grant(
 		)
 
 	local placement: Squad.Placement
-	if autoSell and Squad.freeSlot(profile.heroes, profile.slots) == nil then
+	local _, inBag = Squad.counts(profile.heroes)
+	if toBag and not autoSell and inBag < self:BenchSlots(player) then
+		-- a hand throw's catch goes to the BACKPACK (the hotbar): the player takes it in hand from
+		-- there and sets it on a pedestal (owner, 2026-11-28)
+		placement = { action = "bench", slot = 0 }
+	elseif autoSell and Squad.freeSlot(profile.heroes, profile.slots) == nil then
 		placement = { action = "sold", slot = 0, sold = "new" }
 	else
 		placement = Squad.placement(
@@ -297,8 +303,18 @@ function SquadService:KnitStart()
 			end
 			local id = uid :: string
 			-- whatever is done with the carried hero, it is no longer in the hands
-			if self._plots:Carrying(player) == id then
+			local wasHeld = self._plots:Carrying(player) == id
+			if wasHeld then
 				self._plots:ClearCarry(player, true)
+			end
+			if action == "hold" then
+				-- a hotbar tile: a hero in the backpack goes into the hands (the one held before
+				-- goes back); the one already held was just put away above
+				local hero = profile.heroes[id]
+				if hero.slot == 0 and not wasHeld then
+					self._plots:SetCarry(player, id, 0, true)
+				end
+				return
 			end
 			if action == "drop" then
 				-- set down on the slot it already holds (or the bench)

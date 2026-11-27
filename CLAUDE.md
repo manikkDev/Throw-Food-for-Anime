@@ -411,8 +411,12 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   `TrainingController:_shock` (Perfect / Good), `_screenFlash` (every 5th combo), `_levelUp` (zoom, flash,
   `LevelBurst`, `PowerUp_Burst`). Hotbar tiles: slate, `Earn` / `Key` / `Tag` (mutation or rarity from Rare).
 - UI V5.8 (owner's third review, 2026-11-28; NOT yet approved or saved): screens are `tools/ui/screens_v58.py`.
-  The hotbar shows only heroes CAUGHT BY A THROW: hero records carry `src` ("throw", "summon", "store", "gift",
-  "dev", from `SquadService:Grant`'s `source`); heroes from before have none and stay on the bar. STOP AUTO
+  THE HOTBAR IS THE BACKPACK (owner 2026-11-28, the reference's tool bar): a HAND throw's catch is granted to the
+  backpack (`Grant(..., source, toBag)`, slot 0), not into the hands, and the player stays on the stage; the bar
+  lists backpack heroes caught by a throw (hero `src` "throw", or none = from before `src`), newest first. A tile
+  or key 1-5 sends SquadAction "hold" (into the hands, `PlotService:SetCarry(..., keep)` = no timeout); the held
+  tile again sends "drop". Held, CarryController's pedestal prompts place it (a swapped-out hero comes back to the
+  bar). Going to the throw spot with a hero in hand puts it away (ThrowService SetPad). Auto Throw still seats. STOP AUTO
   (`HudFx.AutoStop`, its CELL is shown/hidden) stays up while Auto Throw runs, also over the cinematic; X /
   Backspace stops auto too. Stepping on the stage or THROW fades the screen (`Fx/ScreenFade`, its own ScreenGui)
   and starts on the spot behind the shoulder (`_snapCamera`). Training: FocusFull 20 (was 40), PerfectWindow 0.16,
