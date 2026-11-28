@@ -2059,6 +2059,61 @@
      ],
      "overhang": true,
      "z": 5
+    },
+    {
+     "type": "frame",
+     "name": "TimerBar",
+     "colour": [
+      "#0B0D29",
+      "#0B0D29"
+     ],
+     "alpha": 0.25,
+     "corner": 3,
+     "outline": false,
+     "size": [
+      1,
+      -28,
+      0,
+      6
+     ],
+     "pos": [
+      0.5,
+      0,
+      1,
+      -7
+     ],
+     "anchor": [
+      0.5,
+      1
+     ],
+     "z": 7,
+     "overhang": true,
+     "children": [
+      {
+       "type": "frame",
+       "name": "Fill",
+       "colour": [
+        "#FFD66D",
+        "#FFC93C"
+       ],
+       "corner": 3,
+       "outline": false,
+       "size": [
+        1,
+        0,
+        1,
+        0
+       ],
+       "pos": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [],
+       "overhang": true
+      }
+     ]
     }
    ],
    "pos": [

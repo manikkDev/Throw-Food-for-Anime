@@ -67,6 +67,12 @@ def hud():
         thumb = v4.find(v4.find(root, f"HeroTile{i}"), "Thumb")
         thumb.update({"size": [1, -12, 1, -24], "pos": [0.5, 0, 1, -6], "anchor": [0.5, 1]})
         thumb.pop("overhang", None)
+    # the NEW FOOD / NEW GEAR notice card: the same draining bar along its bottom (owner, 2026-11-28, after the
+    # reference's NEW EQUIPMENT! card), its time runs out with the bar
+    notice_face = v4.find(root, "NoticeCard")
+    bar = timer_bar(h=6, pos=[0.5, 0, 1, -7])
+    bar["size"] = [1, -28, 0, 6]
+    notice_face["children"].append(bar)
     banner = v4.find(root, "Announcement")
     banner["children"].append(timer_bar(pos=[0.5, 0, 1, -5]))
     return spec
@@ -255,6 +261,57 @@ def slot_sign():
                           "LightInfluence": 0, "AlwaysOnTop": False}}
 
 
+# =================================================================== ThrowMeter: a proper gauge
+
+METER_W, METER_H = 80, 372   # the bar itself (was a 64 px pill: "it looks like a test tube")
+CASE_PAD = 12
+
+
+def throw_meter():
+    """(owner, 2026-11-28: the bar "looks like a test tube", the PERFECT top "looks bad", things go "outside from
+    the sides", "the test tube is slim") A framed gauge: a dark case with the ink outline and bevel round a wider
+    bar with gently rounded corners; ruler ticks on its left edge only; the PERFECT zone a glowing gold block at the
+    top with a star, its word in a gold chip to the left; the marker exactly the bar's width (no overhang) with a
+    pointer on its left and the luck it is worth on its right; no zone lines poking out."""
+    spec = next(fn for fn in v56.SCREENS if getattr(fn, "__name__", "") == "throw_meter")()
+    root = {"children": spec["children"]}
+    old = v4.find(root, "MeterBar")
+    x, y = old["pos"][1], old["pos"][3]
+    cx = x + old["size"][1] // 2
+    bonus = v4.find(old, "BonusLabel")
+    ticks = [{"type": "frame", "name": f"Segment{i}", "colour": [mp4.INK, mp4.INK], "alpha": 0.45, "outline": False,
+              "size": [0, 22 if i % 5 == 0 else 14, 0, 3], "pos": [0, 6, i / 10, 0], "anchor": [0, 0.5], "corner": 1,
+              "z": 2, "children": []} for i in range(1, 10)]
+    perfect = {"type": "frame", "name": "PerfectBand", "colour": ["#FFF6C2", "#FFC21A"], "outline": False,
+               "size": [1, 0, 0.08, 0], "corner": 10, "z": 4, "overhang": True, "children": [
+                   {**ico("IconStar", 26, name="PerfectStar", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 5},
+                   {"type": "frame", "name": "PerfectChip", "colour": ["#FFE066", "#FF9F1A"], "keyline": mp4.INK,
+                    "corner": 1, "size": [0, 104, 0, 30], "pos": [0, -12, 0.5, 0], "anchor": [1, 0.5], "z": 6,
+                    "overhang": True, "noBevel": True, "children": [
+                        {**T("PerfectLabel", "PERFECT", 92, 18, font="display", pos=[0.5, 0, 0.5, 0],
+                             anchor=[0.5, 0.5]), "z": 7, "overhang": True}]}]}
+    marker = {"type": "frame", "name": "MeterMarker", "colour": ["#FFFFFF", "#DDE3F5"], "keyline": mp4.INK,
+              "corner": 6, "size": [1, 0, 0, 14], "pos": [0.5, 0, 0.38, 0], "anchor": [0.5, 0.5], "z": 8,
+              "overhang": True, "noBevel": True, "children": [
+                  {**ico("IconArrow", 26, name="MarkerArrow", pos=[0, -4, 0.5, 0], anchor=[1, 0.5]), "z": 9,
+                   "overhang": True, "rotation": 90},
+                  {**bonus, "pos": [1, 12, 0.5, 0], "anchor": [0, 0.5], "z": 9, "overhang": True}]}
+    sheen = {"type": "frame", "name": "Sheen", "colour": ["#FFFFFF", "#FFFFFF"], "alpha": 0.5, "outline": False,
+             "size": [0, 10, 1, -28], "pos": [1, -14, 0.5, 0], "anchor": [0, 0.5], "corner": 5, "z": 2,
+             "children": []}
+    bar = {"type": "frame", "name": "MeterBar", "colour": old["colour"], "stops": old.get("stops"),
+           "size": [0, METER_W, 0, METER_H], "corner": 12, "keyline": mp4.INK, "noBevel": True,
+           "pos": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "z": 2,
+           "children": [*ticks, sheen, perfect, {"type": "frame", "name": "ZoneBands", "transparent": True,
+                                                   "size": [1, 0, 1, 0], "z": 3, "overhang": True, "children": []}, marker]}
+    case = {"type": "panel", "name": "MeterCase", "colour": ["#2C3280", "#141742"], "keyline": mp4.INK, "depth": 0,
+            "corner": 20, "size": [0, METER_W + 2 * CASE_PAD, 0, METER_H + 2 * CASE_PAD],
+            "pos": [0, cx, 0, y + old["size"][3] // 2], "anchor": [0.5, 0.5], "z": 1, "overhang": True,
+            "children": [bar]}
+    spec["children"] = [case if k is old else k for k in spec["children"]]
+    return spec
+
+
 # =================================================================== PlotBadge: who owns a plot
 
 def plot_badge():
@@ -280,7 +337,7 @@ def plot_badge():
 # =================================================================== the set
 
 _REPLACE = {"hud": hud, "hud_fx": hud_fx, "training": training, "rebirth": rebirth, "food_shop": food_shop,
-            "slot_sign": slot_sign}
+            "slot_sign": slot_sign, "throw_meter": throw_meter}
 SCREENS = [_REPLACE.get(getattr(fn, "__name__", ""), fn) for fn in v56.SCREENS]
 SCREENS.append(plot_badge)
 TEMPLATES = [((toast_template if getattr(f, "__name__", "") == "toast_template" else f), o)

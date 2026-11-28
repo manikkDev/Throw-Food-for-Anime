@@ -66,7 +66,7 @@ local function drain(holder: Instance, seconds: number)
 		)
 		:Play()
 end
-local NOTICE_SECONDS = 12 -- a notice nobody answers steps aside by itself
+local NOTICE_SECONDS = 9 -- a notice nobody answers steps aside by itself (its bar runs down meanwhile)
 local CINEMATIC_FADE = 0.35
 -- the HUD groups a cinematic fades (never the toasts, the announcement or the
 -- flash line)
@@ -414,6 +414,10 @@ function HudController:_armNotice()
 	end
 	self._noticeStamp += 1
 	local stamp = self._noticeStamp
+	-- the card's bar runs down with its time (UI v5.8)
+	if self._hud then
+		drain(Screens.frame(self._hud, "NoticeCard"), NOTICE_SECONDS)
+	end
 	task.delay(NOTICE_SECONDS, function()
 		if self._noticeStamp == stamp and self._notice == id then
 			self:_closeNotice()

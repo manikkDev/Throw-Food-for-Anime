@@ -30,7 +30,7 @@ local DO_TERRAIN = true
 -- ---------------------------------------------------------------------------------- the plan
 local TH = 14 -- the wall's thickness
 -- the back came in 40 with the hub (2026-11-23, hub_forward.luau; -156 before)
-local IN_X, IN_Z = 248, -96 -- the inner faces: the lobby is inside these (-116 until hub_forward2.luau, 2026-11-28)
+local IN_X, IN_Z = 248, -84 -- the inner faces: the lobby is inside these (-116 until hub_forward2/3.luau, 2026-11-28)
 local FACE_X, FACE_Z = IN_X + TH, IN_Z - TH -- the outer faces (262, -130): the map ends here
 local WX, WZ = IN_X + TH / 2, IN_Z - TH / 2 -- the centre lines (255, -123)
 local SIDE_END = 192 -- the sides end inside zone 1's great wall (x 189..262, z 189..203: zone_01_naruto.luau)
@@ -623,7 +623,7 @@ end
 -- stone lanterns on the lawn strip beside the outer bases
 local fProps = folder(fWall, "Lanterns")
 for _, s in { -1, 1 } do
-	for _, z in { 40, 90, 140 } do
+	for _, z in { 52, 102, 152 } do
 		local x = s * (IN_X - 10)
 		make(
 			fProps,

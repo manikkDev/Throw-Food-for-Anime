@@ -45,6 +45,7 @@ local ThrowPose = require(script.Parent.ThrowPose)
 local Vfx = require(script.Parent.Vfx)
 local Sound = require(script.Parent.Parent.Controllers.SoundController)
 local RevealUi = require(script.Parent.Parent.Ui.RevealUi)
+local ScreenFade = require(script.Parent.ScreenFade)
 local Theme = require(script.Parent.Parent.Ui.Theme)
 local Viewports = require(script.Parent.Parent.Ui.Viewports)
 
@@ -154,6 +155,7 @@ export type Deps = {
 	--- The 1.5 s version (Fast reveal setting, Auto Throw).
 	fast: boolean,
 	noSkip: boolean?, -- a hero never caught before: its reveal is not skipped (no hint)
+	exitFade: boolean?, -- end on a fade to dark from the hero (the caller moves the player home, then lifts it)
 	--- os.clock() when the request was sent (to end no later than the server).
 	sentAt: number,
 	--- Called once when the food has landed (a skip press counts only some time after it).
@@ -529,6 +531,15 @@ function ThrowSequence.play(deps: Deps): boolean
 				local through = smooth((eye.Z - (W.LaneStartZ + 8)) / 24)
 				local capped = math.min(eye.Y, ground + GATE_CAMERA_Y)
 				eye = Vector3.new(eye.X, capped + (eye.Y - capped) * through, eye.Z)
+				-- (owner, 2026-11-28: a zone-1 throw was watched "from below the ground") the cap
+				-- is for the gate's beams IN the lane: while the eye is still over the hub, the
+				-- stage or the ledge's lip it stays above the hub's floor
+				-- (eased out over the first 30 studs of the lane, so the eye glides down into it)
+				local overHub = 1 - smooth((eye.Z - W.LaneStartZ) / 30)
+				if overHub > 0 then
+					local floor = math.max(eye.Y, W.GroundY + 6)
+					eye = Vector3.new(eye.X, eye.Y + (floor - eye.Y) * overHub, eye.Z)
+				end
 				local chase = CFrame.lookAt(eye, position + Vector3.new(0, -1, 12))
 				local blend = smooth((now - released) / 0.35)
 				camera.CFrame = shaken(cut:Lerp(chase, blend))
@@ -1153,8 +1164,14 @@ function ThrowSequence.play(deps: Deps): boolean
 					player:RequestStreamAroundAsync(stand, 2)
 				end)
 			end)
-			RevealUi.flash(EXIT_FLASH, 0.4, true)
-			task.wait(EXIT_FLASH)
+			if deps.exitFade then
+				-- (owner, 2026-11-28) the reveal fades out from the hero itself; the caller sets the
+				-- player down at their base in the dark and lifts the fade there
+				ScreenFade.cover(0.5)
+			else
+				RevealUi.flash(EXIT_FLASH, 0.4, true)
+				task.wait(EXIT_FLASH)
+			end
 		end
 	end)
 	if not ok then

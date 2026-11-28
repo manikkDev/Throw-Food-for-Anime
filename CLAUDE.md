@@ -200,9 +200,19 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   (bases, yards, courts, lanterns, sakura, spawn, plaza, districts, sanctuary, statues, dragon, hub barrier, its terrain)
   is 40 studs closer to the lane; the stage, ledge and lane did not move. AGAIN 2026-11-28 (owner: closer, "but not
   too compact"): `tools/studio/hub_forward2.luau` (20 more, attribute `HubZAt2`, terrain z -124..64 copied once),
-  `tools/studio/stage_low.luau` (the stage keeps its full 148 x 28 footprint, its deck LOWER: top 0.35 over the
-  ground; the owner rejected a narrower stage) and lobby_wall.luau at IN_Z -96 (STAGE_HALF 72). Bases now z 16..81, courts
-  94..116, the back wall's inner face -96; the wish dragon's tail runs into the back wall (as before). `tools/studio/hub_forward.luau` (rerunnable:
+  `tools/studio/stage_low.luau` (the stage keeps its full WIDTH 148 (the owner rejected a narrower one), is 14 DEEP:
+  z 149..163, the lane's lip at its front, the throw spot in its middle (StageZ 156, StageBack/Front 7) and LOW: deck
+  top 0.35 over the ground), then `tools/studio/hub_forward3.luau` (12 more, `HubZAt3`) and lobby_wall.luau at IN_Z
+  -84 (STAGE_HALF 72). Bases now z 28..93, courts 106..128, the back wall's inner face -84; the wish dragon's tail
+  runs into the back wall (as before). Rollback points: place versions 1001 (before hub 2) and 1007 (before hub 3
+  and the lane raise).
+- LANE RAISED (2026-11-28, owner: "the zones are too much below the level"): `tools/studio/lane_raise.luau`
+  (one-off, Map attribute `LaneRaised`) moved every lane/zone part, LaneBorder, Finale, the lane barriers and the
+  terrain x +-180, z 164..6424 up 12: config World.LaneY -48 -> -36. Zone 1's GreatWall, the ledge banners and
+  LedgeWingCaps stayed; LedgePiers, LedgeWings and HubV2.LedgeWall lost 12 at the bottom. WARNING: the zone builders
+  (side_lib / zone_lib numbers, every zone_NN file), lane_border, finale, zone_gates, lane_thresholds still write
+  the OLD heights (terrace -46, shelf -14, floor -52 ...): rerunning one builds 12 too LOW. Add the 12 to that
+  builder first (runtime code reads LaneY from config and is fine). `tools/studio/hub_forward.luau` (rerunnable:
   each piece remembers where it left it, attribute `HubZAt`; the terrain copy runs once, attribute `HubForwardTerrain`).
   plaza_districts.luau and sanctuary.luau still build at their OLD fixed positions: after rerunning either, rerun
   lobby_wall.luau (district x moves) and then hub_forward.luau. Config's hub z numbers (PlotBackZ -4, PlotFrontZ 61,
@@ -421,8 +431,13 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   bar is full) AND into the hands (`SetCarry(..., keep)`), and under a fade the player is set down at their base's
   entrance facing it (ThrowPad "home"). A hero never caught before (`result.isNew`) cannot be skipped
   (`ThrowController._revealNew`, ThrowSequence `noSkip`). Other players' throws are NOT sent (no ThrowSeen).
-  Stepping on the stage: the player stops, the screen fades (`Fx/ScreenFade`), they are set on the spot while it
-  is dark; no glide. A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
+  Stepping on the stage or THROW: the screen goes dark FIRST, then the player is set on the spot (ScreenFade.dip's
+  `midway`); no glide. A hand catch's reveal ENDS on a fade to dark from the hero (ThrowSequence `exitFade`,
+  `ScreenFade.cover`); the controller moves the player home in the dark and lifts it (`ScreenFade.uncover`).
+  The flight camera stays above the hub's floor while it is over the hub/stage (zone-1 throws were filmed from
+  below the ground). THROW METER v5.8: `MeterCase` (ink outline) round an 80 px `MeterBar` with ruler ticks, a gold
+  `PerfectBand` with a star and `PerfectChip`, a bar-wide `MeterMarker` with `MarkerArrow`. The NEW FOOD notice
+  card drains a TimerBar over NOTICE_SECONDS (9) and hides. A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
   into the hands, `PlotService:SetCarry(..., keep)` = no timeout), the held tile again "drop"; PUT IN BACKPACK
   ("bench") takes it off the bar; the Squad page's EQUIP ("equip") brings a backpack hero onto the bar (UNEQUIP =
   "bench"). Placing from the bar clears `bar`; a swapped-out hero takes its place on the bar. Going to the throw

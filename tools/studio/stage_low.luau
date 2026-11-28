@@ -1,13 +1,14 @@
--- stage_low.luau - Studio EDIT mode, safe to run again. The throw stage LOWER, not smaller (owner, 2026-11-28:
--- "I just wanted to reduce the size of the wooden base log, it has too much height; the width was already
--- good"). The full footprint (148 x 28: x +-74, z 135..163, centred on the throw spot) with the deck's top at
--- 0.35 over the lobby's ground (y 0) instead of 1.4. Its parts keep their names (Rim, Deck, Trim x2).
+-- stage_low.luau - Studio EDIT mode, safe to run again. The throw stage LOW and SHALLOW (owner, 2026-11-28: the
+-- deck had "too much height", and then: "the distance from the base to the entrance, that distance of the wooden
+-- base is big, so reduce it"). Its full width (148: x +-74) is kept; it is 14 deep (z 149..163, the lane's lip at
+-- its front; the throw spot in its middle, config World.StageZ 156) and its deck's top is 0.35 over the lobby's
+-- ground (y 0). Its parts keep their names (Rim, Deck, Trim x2).
 -- (stage_slim.luau, its first version, had cut it to 76 x 22; config World.StageHalfWidth 70 and StageBack 11
 -- and lobby_wall.luau's STAGE_HALF 72 are back with the full stage.)
 -- Run: python ~/.claude/skills/create-roblox-game/scripts/studio_mcp.py luau --file tools/studio/stage_low.luau
 local stage = workspace.Map.HubV2.ThrowStage
 local HALF = 72 -- the deck's half width
-local BACK, FRONT = 135, 163 -- the stage's back and front edges (z)
+local BACK, FRONT = 149, 163 -- the stage's back and front edges (z)
 local DECK_TOP, RIM_TOP, TRIM_TOP = 0.35, 0.25, 0.45
 local mid = (BACK + FRONT) / 2
 local depth = FRONT - BACK
@@ -23,7 +24,7 @@ for _, part in stage:GetChildren() do
 		if part.Name == "Rim" then
 			sit(part, RIM_TOP, Vector3.new(2 * HALF + 4, 3.6, depth), mid)
 		elseif part.Name == "Deck" then
-			sit(part, DECK_TOP, Vector3.new(2 * HALF, 4, depth - 4), mid)
+			sit(part, DECK_TOP, Vector3.new(2 * HALF, 4, depth - 3), mid)
 		elseif part.Name == "Trim" then
 			table.insert(trims, part)
 		end
@@ -32,7 +33,7 @@ end
 table.sort(trims, function(a, b)
 	return a.Position.Z < b.Position.Z
 end)
-local edges = { BACK + 2.4, FRONT - 2.4 }
+local edges = { BACK + 1.9, FRONT - 1.9 }
 for i, part in trims do
 	sit(part, TRIM_TOP, Vector3.new(2 * HALF, part.Size.Y, part.Size.Z), edges[i] or edges[2])
 end

@@ -71,4 +71,33 @@ function ScreenFade.dip(inSeconds: number, hold: number, outSeconds: number, mid
 	end)
 end
 
+--- Fade to the colour over `seconds` and STAY dark (yields until it is). `ScreenFade.uncover` lifts it.
+function ScreenFade.cover(seconds: number)
+	local made = frame()
+	running += 1
+	TweenService:Create(
+		made,
+		TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ BackgroundTransparency = 0 }
+	):Play()
+	task.wait(seconds)
+end
+
+--- Lift a cover over `seconds` (does not yield).
+function ScreenFade.uncover(seconds: number)
+	local made = frame()
+	running += 1
+	TweenService:Create(
+		made,
+		TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+		{ BackgroundTransparency = 1 }
+	):Play()
+end
+
+--- True while the screen is (being) covered.
+function ScreenFade.covered(): boolean
+	local made = cover
+	return made ~= nil and made.Parent ~= nil and made.BackgroundTransparency < 0.5
+end
+
 return ScreenFade

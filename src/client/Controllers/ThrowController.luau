@@ -345,9 +345,12 @@ function ThrowController:_bindUi()
 	-- "TAP TO THROW!" belongs under the meter, clear of the character on the
 	-- left: centre it on the meter instead of on the screen
 	local tapLabel = self._tapLabel
+	-- (UI v5.8: the bar sits centred in its MeterCase; the case is placed on the canvas)
+	local case = gui:FindFirstChild("MeterCase", true)
+	local placed = if case and case:IsA("GuiObject") then case else bar
 	tapLabel.Position = UDim2.new(
-		bar.Position.X.Scale,
-		bar.Position.X.Offset + (0.5 - bar.AnchorPoint.X) * bar.Size.X.Offset,
+		placed.Position.X.Scale,
+		placed.Position.X.Offset + (0.5 - placed.AnchorPoint.X) * placed.Size.X.Offset,
 		tapLabel.Position.Y.Scale,
 		tapLabel.Position.Y.Offset
 	)
@@ -687,10 +690,15 @@ function ThrowController:GoThrow()
 	end
 	-- (a hero in the hands goes back to the backpack on the server's side: nothing to refuse)
 	self._leaving = false
-	-- the server moves the character there: under a fade, the camera set behind the shoulder
-	ScreenFade.dip(0.2, 0.25, 0.45)
-	self._snapCamera = true
-	self:_lock(true, "go")
+	-- (owner, 2026-11-28: "when I click throw why does it teleport me first and then fade") the screen
+	-- goes dark FIRST; only then does the server move the character, and it fades back in on the spot
+	-- with the camera behind the shoulder
+	self._gliding = true
+	ScreenFade.dip(0.25, 0.35, 0.45, function()
+		self._gliding = false
+		self._snapCamera = true
+		self:_lock(true, "go")
+	end)
 end
 
 -- Everyone throws from the same spot, so whoever stands on it is hidden from everyone else
@@ -997,6 +1005,8 @@ function ThrowController:_play(result: any)
 			plot = if state and state.plot then state.plot else 1,
 			fast = fast,
 			noSkip = self._revealNew,
+			-- a hand catch ends on a fade from the hero, and the player comes to in front of their base
+			exitFade = result.uid ~= nil and not self._autoThrown,
 			sentAt = self._sentAt,
 			taps = function(): number
 				return self._taps
@@ -1061,7 +1071,9 @@ function ThrowController:_play(result: any)
 	-- looking at their pedestals. Auto Throw keeps throwing from the spot.
 	if result.uid ~= nil and not self._autoThrown and self._locked then
 		self._leaving = true
-		ScreenFade.dip(0.25, 0.45, 0.5, function()
+		-- the sequence ended on a fade to dark from the hero: move home in the dark, then lift it there
+		local wasCovered = ScreenFade.covered()
+		local function home()
 			self:_lock(false, "home")
 			task.delay(0.3, function()
 				local root = rootPart()
@@ -1071,8 +1083,19 @@ function ThrowController:_play(result: any)
 					camera.CFrame =
 						CFrame.lookAt(at + Vector3.new(0, 9, 16), at + Vector3.new(0, 2, -12))
 				end
+				if wasCovered then
+					task.wait(0.15)
+					ScreenFade.uncover(0.55)
+				end
 			end)
-		end)
+		end
+		if wasCovered then
+			home()
+		else
+			ScreenFade.dip(0.25, 0.45, 0.5, home)
+		end
+	elseif ScreenFade.covered() then
+		ScreenFade.uncover(0.4) -- never leave the screen dark
 	end
 	pcall(self._afterCatch, self, result, carrying)
 	pcall(self._sealHint, self, result)
