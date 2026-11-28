@@ -20,15 +20,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://apis.roblox.com/cloud/v2"
 
-DESCRIPTION = """Train your power, throw food down a lane of anime worlds and catch the hero it lures. The further you throw, the rarer the hero!
+DESCRIPTION = """Throw food down a lane of 17 anime worlds and catch the hero it lures! The further and more perfectly you throw, the rarer the hero.
 
-- Charge and throw: a perfect throw flies further
-- 51 heroes across 6 worlds, Common to Secret, with mutations and giant sizes
-- Heroes on your plot earn Yen every second, even while you are away
-- Train at the dojo for Power, upgrade your gear and plot slots
-- Better foods for more luck; each hero craves a flavour
-- Fuse duplicates, complete the Hero Index, Rebirth for permanent income and luck
-- Daily rewards, playtime gifts and codes (Settings)"""
+- Time your throw: hit the gold for a PERFECT and extra luck
+- 180 heroes from Common to Secret, with mutations and giant sizes
+- Heroes on your pedestals earn Yen every second, even while you are away
+- Train on six training grounds to throw further and open new worlds
+- 51 dishes: better food means rarer heroes, and every hero has a favourite
+- Fuse duplicates, complete the Hero Index, Rebirth to unseal new worlds
+- Daily rewards, playtime gifts and codes (Settings)
+
+New here? Your guide will show you the ropes!"""
 
 
 def call(method: str, url: str, key: str, body: dict | None = None):
