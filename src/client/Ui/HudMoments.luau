@@ -197,7 +197,7 @@ function HudMoments.toastIn(toast: GuiObject, kind: string)
 		rim.Color = look.color:Lerp(TOAST_NAVY, 0.25)
 	end
 	UiFx.level(toast)
-	-- (UI v5.8) the draining timer bar is inside the pill: it slides and fades with it (gold, as shipped)
+	-- (the pill comes straight down in place: see the deferred start below)
 	local at = home(face)
 	fadeTree(face, false, 0)
 	face.Position = at - UDim2.fromOffset(0, TOAST_DROP)

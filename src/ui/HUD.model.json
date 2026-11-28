@@ -7807,7 +7807,7 @@
         ],
         [
          0,
-         118
+         112
         ]
        ]
       },
@@ -8208,7 +8208,7 @@
             ],
             [
              1,
-             -20
+             -14
             ]
            ]
           },
@@ -8917,181 +8917,6 @@
                ]
               }
              ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "className": "Frame",
-         "name": "TimerBar",
-         "properties": {
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             -90
-            ],
-            [
-             0,
-             4
-            ]
-           ]
-          },
-          "Position": {
-           "UDim2": [
-            [
-             0,
-             76
-            ],
-            [
-             1,
-             -9
-            ]
-           ]
-          },
-          "AnchorPoint": {
-           "Vector2": [
-            0,
-            1
-           ]
-          },
-          "ZIndex": 7,
-          "BackgroundColor3": {
-           "Color3": [
-            1.0,
-            1.0,
-            1.0
-           ]
-          },
-          "BackgroundTransparency": 0.35
-         },
-         "children": [
-          {
-           "className": "UICorner",
-           "name": "Corner",
-           "properties": {
-            "CornerRadius": {
-             "UDim": [
-              1,
-              0
-             ]
-            }
-           }
-          },
-          {
-           "className": "UIGradient",
-           "name": "Gradient",
-           "properties": {
-            "Rotation": -90,
-            "Color": {
-             "ColorSequence": {
-              "keypoints": [
-               {
-                "time": 0,
-                "color": [
-                 0.0275,
-                 0.0353,
-                 0.1255
-                ]
-               },
-               {
-                "time": 1,
-                "color": [
-                 0.0275,
-                 0.0353,
-                 0.1255
-                ]
-               }
-              ]
-             }
-            }
-           }
-          },
-          {
-           "className": "Frame",
-           "name": "Fill",
-           "properties": {
-            "Size": {
-             "UDim2": [
-              [
-               1,
-               0
-              ],
-              [
-               1,
-               0
-              ]
-             ]
-            },
-            "Position": {
-             "UDim2": [
-              [
-               0,
-               0
-              ],
-              [
-               0,
-               0
-              ]
-             ]
-            },
-            "AnchorPoint": {
-             "Vector2": [
-              0,
-              0
-             ]
-            },
-            "ZIndex": 0,
-            "BackgroundColor3": {
-             "Color3": [
-              1.0,
-              1.0,
-              1.0
-             ]
-            }
-           },
-           "children": [
-            {
-             "className": "UICorner",
-             "name": "Corner",
-             "properties": {
-              "CornerRadius": {
-               "UDim": [
-                1,
-                0
-               ]
-              }
-             }
-            },
-            {
-             "className": "UIGradient",
-             "name": "Gradient",
-             "properties": {
-              "Rotation": -90,
-              "Color": {
-               "ColorSequence": {
-                "keypoints": [
-                 {
-                  "time": 0,
-                  "color": [
-                   1.0,
-                   0.7608,
-                   0.102
-                  ]
-                 },
-                 {
-                  "time": 1,
-                  "color": [
-                   1.0,
-                   0.8902,
-                   0.5412
-                  ]
-                 }
-                ]
-               }
-              }
-             }
             }
            ]
           }
@@ -12139,7 +11964,7 @@
         ],
         [
          0,
-         86
+         74
         ]
        ]
       },
@@ -12737,15 +12562,15 @@
            94
           ],
           [
-           0,
-           6
+           0.5,
+           0
           ]
          ]
         },
         "AnchorPoint": {
          "Vector2": [
           0,
-          0
+          0.5
          ]
         },
         "ZIndex": 3,
@@ -13443,181 +13268,6 @@
                  0.78,
                  0.82,
                  0.9
-                ]
-               }
-              ]
-             }
-            }
-           }
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "className": "Frame",
-       "name": "TimerBar",
-       "properties": {
-        "Size": {
-         "UDim2": [
-          [
-           1,
-           -118
-          ],
-          [
-           0,
-           4
-          ]
-         ]
-        },
-        "Position": {
-         "UDim2": [
-          [
-           0,
-           94
-          ],
-          [
-           1,
-           -9
-          ]
-         ]
-        },
-        "AnchorPoint": {
-         "Vector2": [
-          0,
-          1
-         ]
-        },
-        "ZIndex": 7,
-        "BackgroundColor3": {
-         "Color3": [
-          1.0,
-          1.0,
-          1.0
-         ]
-        },
-        "BackgroundTransparency": 0.35
-       },
-       "children": [
-        {
-         "className": "UICorner",
-         "name": "Corner",
-         "properties": {
-          "CornerRadius": {
-           "UDim": [
-            1,
-            0
-           ]
-          }
-         }
-        },
-        {
-         "className": "UIGradient",
-         "name": "Gradient",
-         "properties": {
-          "Rotation": -90,
-          "Color": {
-           "ColorSequence": {
-            "keypoints": [
-             {
-              "time": 0,
-              "color": [
-               0.0275,
-               0.0353,
-               0.1255
-              ]
-             },
-             {
-              "time": 1,
-              "color": [
-               0.0275,
-               0.0353,
-               0.1255
-              ]
-             }
-            ]
-           }
-          }
-         }
-        },
-        {
-         "className": "Frame",
-         "name": "Fill",
-         "properties": {
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
-          },
-          "Position": {
-           "UDim2": [
-            [
-             0,
-             0
-            ],
-            [
-             0,
-             0
-            ]
-           ]
-          },
-          "AnchorPoint": {
-           "Vector2": [
-            0,
-            0
-           ]
-          },
-          "ZIndex": 0,
-          "BackgroundColor3": {
-           "Color3": [
-            1.0,
-            1.0,
-            1.0
-           ]
-          }
-         },
-         "children": [
-          {
-           "className": "UICorner",
-           "name": "Corner",
-           "properties": {
-            "CornerRadius": {
-             "UDim": [
-              1,
-              0
-             ]
-            }
-           }
-          },
-          {
-           "className": "UIGradient",
-           "name": "Gradient",
-           "properties": {
-            "Rotation": -90,
-            "Color": {
-             "ColorSequence": {
-              "keypoints": [
-               {
-                "time": 0,
-                "color": [
-                 1.0,
-                 0.7608,
-                 0.102
-                ]
-               },
-               {
-                "time": 1,
-                "color": [
-                 1.0,
-                 0.8902,
-                 0.5412
                 ]
                }
               ]

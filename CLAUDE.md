@@ -436,8 +436,7 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   `ScreenFade.cover`); the controller moves the player home in the dark and lifts it (`ScreenFade.uncover`).
   The flight camera stays above the hub's floor while it is over the hub/stage (zone-1 throws were filmed from
   below the ground). THROW METER v5.8: `MeterCase` (ink outline) round an 80 px `MeterBar` with ruler ticks, a gold
-  `PerfectBand` with a star and `PerfectChip`, a bar-wide `MeterMarker` with `MarkerArrow`. The NEW FOOD notice
-  card drains a TimerBar over NOTICE_SECONDS (9) and hides. A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
+  `PerfectBand` with a star and `PerfectChip`, a bar-wide `MeterMarker` with `MarkerArrow`. A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
   into the hands, `PlotService:SetCarry(..., keep)` = no timeout), the held tile again "drop"; PUT IN BACKPACK
   ("bench") takes it off the bar; the Squad page's EQUIP ("equip") brings a backpack hero onto the bar (UNEQUIP =
   "bench"). Placing from the bar clears `bar`; a swapped-out hero takes its place on the bar. Going to the throw
@@ -451,15 +450,12 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   and starts on the spot behind the shoulder (`_snapCamera`). Training: FocusFull 20 (was 40), PerfectWindow 0.16,
   GoodWindow 0.32 (`econ_v3.py` BEAT; TAP_TYPICAL / TAP_PERFECT follow `Beat.rate`); the TAP button is lime just
   before the beat and green through it, and the Focus ring's track lights green (`FocusTrack` stroke). Toasts and
-  announcements drain a `TimerBar`. FoodShop: a category rail (`Cat<All|Snack|Meal|Signature|Owned>`) and AUTO
+  FoodShop: a category rail (`Cat<All|Snack|Meal|Signature|Owned>`) and AUTO
   PICK (`AutoPick`). Rebirth keep/lose are tiles (`LoseYen` / `LosePower`; tile colours set by `Pages/Rebirth`).
   The SlotSign canvas is 736 x 964 = the anchor's face (the cream board is 6.24 x 4 of it).
-  TIMER BARS follow ONE rule (screens_v58 `timer_bar(x0, x1)`): 4 px (`BAR_H`), gold fill on a dark track, its
-  bottom 9 px (`BAR_BOTTOM`) above the container's, from the container's TEXT column (`x0`) to its content's
-  right edge (`x1`): toast 38..text end (the pill hugs its words: HudController zeroes the template's minimum
-  widths), announcement (86 tall, text lifted to the top) 94..-24, NEW FOOD card (118 tall, button lifted)
-  76..-14. The pill fades in a frame late (no sideways drift); toasts have their own lane under the
-  announcement's slot (`TOAST_TOP` 158). FoodShop shows ALL 51 foods (locked ones name their zone), `WORLD n`
+  NO TIMER BARS (the owner tried them on toasts, announcements and the NEW FOOD card and rejected them, 2026-11-28):
+  the older toast pill (v44 template; HudController makes it hug its words), TOAST_SECONDS 5 (was 3.2),
+  NOTICE_SECONDS 12; toasts have their own lane under the announcement's slot (`TOAST_TOP` 146). FoodShop shows ALL 51 foods (locked ones name their zone), `WORLD n`
   chips, `CategoryHint` over the cards, kind chips painted by role (Snack green, Meal blue, Signature gold),
   `LuckText` "x1.45 LUCK" + a `HalfTag`. Hotbar: "$150/s", the tile's face gradient in its rarity colour, the tag
   = mutation, else size, else rarity. Hero Index location cards: `Ui/ZoneStyle` (a palette per zone; a turning

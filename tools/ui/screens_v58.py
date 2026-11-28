@@ -1,9 +1,6 @@
 """UI v5.8 (owner's third review, 2026-11-28), on top of screens_v56. What the owner named:
 
   HUD          ThrowButton  a little smaller (M, not L). StoreButton the same.
-               Announcement a draining TimerBar along its bottom edge (the reference's "NEW EQUIPMENT!" card):
-                            HudController runs its Fill from full to empty over the banner's time.
-  ToastTemplate             the same TimerBar under every toast.
   HudFx        AutoStop     "STOP AUTO" bottom right, shown while Auto Throw runs, also over the throw's
                             cinematic and the reveal: the AUTO toggle on the meter is only up for a moment
                             between auto throws, so it could not be switched off.
@@ -35,22 +32,6 @@ CX, CY = v56.CX, v56.CY
 
 # =================================================================== a draining timer bar
 
-BAR_H = 4          # every timer bar: 4 px, gold on a dark track
-BAR_BOTTOM = 9     # its bottom edge this far above its container's bottom
-GOLD_FILL = ["#FFE38A", "#FFC21A"]
-
-
-def timer_bar(x0, x1, **kw):
-    """(owner, 2026-11-28: the bars "don't feel perfectly placed and aligned") ONE rule for every timer bar: it
-    starts where the container's text column starts (`x0` px from its left edge) and ends where its content ends
-    (`x1` px from its right edge), BAR_BOTTOM above the bottom, BAR_H thick, a gold fill on a dark track."""
-    fill = {"type": "frame", "name": "Fill", "colour": list(GOLD_FILL), "corner": 1, "outline": False,
-            "size": [1, 0, 1, 0], "pos": [0, 0, 0, 0], "children": [], "overhang": True}
-    return {"type": "frame", "name": "TimerBar", "colour": ["#070920", "#070920"], "alpha": 0.35, "corner": 1,
-            "outline": False, "size": [1, -(x0 + x1), 0, BAR_H], "pos": [0, x0, 1, -BAR_BOTTOM],
-            "anchor": [0, 1], "z": 7, "overhang": True, "children": [fill], **kw}
-
-
 # =================================================================== HUD
 
 def hud():
@@ -73,44 +54,9 @@ def hud():
         thumb = v4.find(v4.find(root, f"HeroTile{i}"), "Thumb")
         thumb.update({"size": [1, -12, 1, -24], "pos": [0.5, 0, 1, -6], "anchor": [0.5, 1]})
         thumb.pop("overhang", None)
-    # the NEW FOOD / NEW GEAR notice card: a draining bar under its text (owner, 2026-11-28, after the reference's
-    # NEW EQUIPMENT! card). The card is 6 px taller and its button lifted 6 px, so the bar runs from the text's
-    # left edge (76) to the button's right edge (14 from the side) with clear space above it
-    notice = v4.find(root, "NoticeCard")
-    notice["size"] = [notice["size"][0], notice["size"][1], notice["size"][2], notice["size"][3] + 6]
-    nbutton = v4.find(notice, "NoticeButton")
-    nbutton["pos"] = [nbutton["pos"][0], nbutton["pos"][1], nbutton["pos"][2], nbutton["pos"][3] - 6]
-    notice["children"].append(timer_bar(76, 14))
-    # the announcement: 12 px taller, the two lines lifted to the top so the bar runs under them from the text's
-    # left edge (94) to the meta row's right edge (24 from the side); the portrait and the meta stay centred
-    banner = v4.find(root, "Announcement")
-    banner["size"] = [banner["size"][0], banner["size"][1], banner["size"][2], banner["size"][3] + 12]
-    column = v4.find(banner, "TextColumn")
-    column.update({"pos": [0, column["pos"][1], 0, 6], "anchor": [0, 0]})
-    banner["children"].append(timer_bar(94, 24))
+    # (owner, 2026-11-28: "don't add the bar below, bring back the older version") the notice card, the
+    # announcement and the toasts are as they were before the timer bars
     return spec
-
-
-def toast_template(name="ToastTemplate", text=None, kind="info"):
-    """(owner, 2026-11-28: the pill "comes from left to centre and the bar from right to centre", the bar hard to
-    see) The bar lives INSIDE the pill now, along its bottom edge, so it slides and fades with it: the pill is a
-    plain Face (no layout) holding the icon-and-text Row and the TimerBar, a gold fill on a dark track."""
-    node = v44.toast_template(name, text, kind)
-    face = node["children"][0]
-    assert face["name"] == "Face"
-    row_kids = face["children"]
-    w = face["size"][1]
-    row = {"type": "frame", "name": "Row", "transparent": True, "size": [0, w, 0, v44.TOAST_H],
-           "pos": [0, 0, 0, 0], "autoW": 0, "layout": face.get("layout"), "children": row_kids}
-    face.pop("layout", None)
-    # the bar starts under the TEXT (padding 6 is outside the children's frame: icon well 28 + gap 10) and ends
-    # where the text does (gap 10 + tail 4); the row is 38 tall at the top, so the text sits clear of the bar
-    h = 38 + 3 + BAR_H + BAR_BOTTOM
-    row["size"] = [0, w, 0, 38]
-    bar = timer_bar(28 + 10, 10 + 4)
-    face.update({"size": [0, w, 0, h], "corner": h // 2, "children": [row, bar]})
-    node["size"] = [0, w, 0, h + 4]
-    return node
 
 
 # =================================================================== HudFx: STOP AUTO
@@ -402,6 +348,6 @@ _REPLACE = {"hud": hud, "hud_fx": hud_fx, "training": training, "rebirth": rebir
             "slot_sign": slot_sign, "throw_meter": throw_meter}
 SCREENS = [_REPLACE.get(getattr(fn, "__name__", ""), fn) for fn in v56.SCREENS]
 SCREENS.append(plot_badge)
-_TEMPLATE_REPLACE = {"toast_template": toast_template, "food_card_template": food_card_template}
+_TEMPLATE_REPLACE = {"food_card_template": food_card_template}
 TEMPLATES = [(_TEMPLATE_REPLACE.get(getattr(f, "__name__", ""), f), o) for f, o in v56.TEMPLATES]
 _ = (WHITE, v43, page)
