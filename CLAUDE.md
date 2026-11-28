@@ -438,9 +438,11 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   below the ground). THROW METER v5.8: the OLD gradient tube (the owner rejected a framed case), 84 wide, corner 18, a gold
   `PerfectBand` with a star and a `PerfectChip` 14 px to its left, `MeterMarker` inside the tube (4 px in),
   `FoodIcon` left of the tube above ODDS: nothing touches the tube (`GAP` 14). ODDS beside the tube's foot, the
-  close X above the zone arrow. LUCK PASS CARD (`LuckPassCard`, right strip under the X): the LuckyAura pass's
-  luck, a Robux button (`MenuController:Prompt`) and DETAILS (opens the Store, lifting the spot's page block);
-  hidden once the pass is owned. `IconRobux` now points at IconRobuxBig's upload (the small one's upload
+  close X above the zone arrow. LUCK BOOST CARD (`LuckBoostCard`, right strip under the X; owner: "just the
+  normal luck", NOT the game pass): sells ONE Lucky Throw (product `LuckyThrow1`, x`Throw.LuckyThrowLuck`, floor
+  `Throw.LuckyFloor`), always up; clover on turning rays (UiFx, Epic pace), a spinning gold shimmer on the face's
+  Bevel, a Robux button (`MenuController:Prompt(row, false)`) and DETAILS (opens the Store, lifting the spot's page
+  block). A bought throw switches LUCKY on at once (`_luckSeen`). `IconRobux` now points at IconRobuxBig's upload (the small one's upload
   drew BLANK on every Robux button). A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
   into the hands, `PlotService:SetCarry(..., keep)` = no timeout), the held tile again "drop"; PUT IN BACKPACK
   ("bench") takes it off the bar; the Squad page's EQUIP ("equip") brings a backpack hero onto the bar (UNEQUIP =
@@ -492,6 +494,8 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   `Fire("press", lane?)` / `Fire("release")`) from the Client datamodel when the HUD shows the moment; it goes through
   the real input path. A `screen_capture` lands several seconds after the call that precedes it: to catch a moment,
   read the time left from an attribute, return about 4 s early and take five or six captures in one message.
+- A ROTATED GUI image that crosses a clipping edge (an ancestor's ClipsDescendants, or the screen) is NOT DRAWN at
+  all (the luck card's 250-wide turning rays on a 190 card never showed): keep every turning sprite inside its card.
 - A Neon part in a pale colour blooms to white (and a Neon ball draws as a flat disc): give Neon a saturated colour and
   build a glowing ball as a lit ball under a transparent Neon shell. A particle is always SQUARE, and VelocityParallel
   runs the texture's UP along its travel: a line that must fall or rise straight needs an upright line in a square

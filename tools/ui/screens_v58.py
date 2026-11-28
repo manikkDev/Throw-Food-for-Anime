@@ -319,23 +319,37 @@ def throw_meter():
     # the food that will be thrown: above ODDS, its right edge on ODDS's, GAP over it
     food = v4.find(root, "FoodIcon")
     food.update({"size": [0, 48, 0, 48], "pos": [0, left - GAP - 48, 0, top + height - odds["size"][3] - GAP - 48]})
-    # THE LUCK PASS, on sale where the player throws (owner, 2026-11-28, after the reference's "100x LUCK" card):
-    # the clover, what it gives, a green Robux button that opens Roblox's purchase dialog, DETAILS for the Store.
-    # Top-right, clear of the close X and the zone arrow; the client hides it once the pass is owned.
-    # (the strip right of the luck label, below the close X: the marker's "+N% LUCK" sweeps x 880..1080)
-    card_w, card_h = 184, 218
-    buy = mp4.vbtn("LuckPassBuy", "confirm", "S", icon="IconRobuxBig", samples=["999", "299"],
-                   text_name="LuckPassPrice", w=card_w - 28, pos=[0.5, 0, 0, 86], anchor=[0.5, 0], z=4)
-    details = mp4.vbtn("LuckPassDetails", "info", "S", text="DETAILS", w=card_w - 28, px=18,
-                       pos=[0.5, 0, 1, -12], anchor=[0.5, 1], z=4)
-    card = {"type": "panel", "name": "LuckPassCard", "colour": ["#B85CFF", "#6A2BD9"], "keyline": mp4.INK,
-            "depth": 0, "corner": 20, "size": [0, card_w, 0, card_h], "pos": [0, 1268, 0, 150], "anchor": [1, 0],
-            "z": 6, "pattern": {"name": "stripes", "colour": "#FFFFFF", "opacity": 0.1, "tile": 64}, "children": [
-                {**ico("IconLuckBig", 48, name="LuckPassIcon", pos=[0, 12, 0, 10]), "z": 4},
-                {**T("LuckPassTitle", None, card_w - 76, 24, font="display", colour="buy", align="left",
-                     samples=["x1.5 LUCK", "x10 LUCK"], pos=[0, 66, 0, 12]), "z": 4},
-                {**T("LuckPassSub", "FOREVER", card_w - 76, 14, font="display", colour="soft",
-                     align="left", pos=[0, 66, 0, 44]), "z": 4},
+    # THE LUCK BOOST, on sale where the player throws (owner, 2026-11-28, after the reference's "100x LUCK" card; NOT
+    # the game pass): one Lucky Throw (the next throw x12 luck, Epic or better) for a few Robux. A flashy card in
+    # the strip right of the luck label (which sweeps x 880..1080), under the close X: a big clover on a turning
+    # gold sunburst with a glow and twinkles, the multiplier in big gold, a shining green Robux button, DETAILS.
+    card_w, card_h = 190, 344
+    buy = mp4.vbtn("LuckBoostBuy", "confirm", "S", icon="IconRobuxBig", samples=["999", "9"],
+                   text_name="LuckBoostPrice", w=card_w - 28, pos=[0.5, 0, 0, 218], anchor=[0.5, 0], z=6)
+    details = mp4.vbtn("LuckBoostDetails", "info", "S", text="DETAILS", w=card_w - 28, px=18,
+                       pos=[0.5, 0, 1, -12], anchor=[0.5, 1], z=6)
+    card = {"type": "panel", "name": "LuckBoostCard", "colour": ["#A64DFF", "#4B1FB8"], "keyline": "#FFD24A",
+            "depth": 0, "corner": 22, "size": [0, card_w, 0, card_h], "pos": [0, 1268, 0, 146], "anchor": [1, 0],
+            "z": 6, "pattern": {"name": "stripes", "colour": "#FFFFFF", "opacity": 0.1, "tile": 64},
+            "children": [
+                # every turning sprite stays INSIDE the card: Roblox does not draw a rotated image that crosses
+                # a clipping edge (the first rays, 250 wide on a 190 card, never showed)
+                v42.fx("FxSunburst", 178, "Rays", tint="#FFE680", alpha=0.05, pos=[0.5, 0, 0, 98],
+                       anchor=[0.5, 0.5], z=2, turn=28),
+                v42.fx("FxStarburst", 140, "Rays2", tint="#FFFFFF", alpha=0.2, pos=[0.5, 0, 0, 98],
+                       anchor=[0.5, 0.5], z=2, turn=-40),
+                v42.fx("FxGlow", 128, "Glow", tint="#9CFFB8", alpha=0.0, pos=[0.5, 0, 0, 98],
+                       anchor=[0.5, 0.5], z=3),
+                {**T("LuckBoostHead", "LUCKY THROW", card_w - 24, 18, font="display", colour="onDark",
+                     pos=[0.5, 0, 0, 12], anchor=[0.5, 0]), "z": 5},
+                {**ico("IconLuckBig", 84, name="LuckBoostIcon", pos=[0.5, 0, 0, 98], anchor=[0.5, 0.5]), "z": 4},
+                v42.twinkle("Twinkle1", 18, [0, 28, 0, 62], z=5),
+                v42.twinkle("Twinkle2", 14, [1, -24, 0, 128], z=5),
+                v42.twinkle("Twinkle3", 12, [1, -36, 0, 56], z=5),
+                {**T("LuckBoostTitle", None, card_w - 20, 34, font="display", colour="buy",
+                     samples=["x12 LUCK", "x100 LUCK"], pos=[0.5, 0, 0, 146], anchor=[0.5, 0]), "z": 5},
+                {**T("LuckBoostSub", "NEXT THROW: EPIC+", card_w - 24, 14, font="display", colour="onDark",
+                     pos=[0.5, 0, 0, 194], anchor=[0.5, 0]), "z": 5},
                 buy, details]}
     spec["children"].append(card)
     return spec

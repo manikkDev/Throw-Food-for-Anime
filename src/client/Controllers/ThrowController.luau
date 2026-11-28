@@ -39,9 +39,10 @@ local FoodHold = require(script.Parent.Parent.Fx.FoodHold)
 local Vfx = require(script.Parent.Parent.Fx.Vfx)
 local ScreenFade = require(script.Parent.Parent.Fx.ScreenFade)
 
-local LUCK_PASS = "LuckyAura" -- the luck game pass sold on the throw screen
+local LUCK_BOOST = "LuckyThrow1" -- the one-throw luck boost (a developer product) sold on the throw screen
 local FoodLook = require(script.Parent.Parent.Ui.FoodLook)
 local Screens = require(script.Parent.Parent.Ui.Screens)
+local UiFx = require(script.Parent.Parent.Ui.UiFx)
 local Theme = require(script.Parent.Parent.Ui.Theme)
 local Sound = require(script.Parent.SoundController)
 
@@ -93,6 +94,7 @@ local ThrowController = Knit.CreateController({
 	Name = "ThrowController",
 	_busy = false,
 	_useLucky = false,
+	_luckSeen = nil :: number?,
 	-- the zone the player aims at; 0 = as far as their Power reaches
 	_aim = 0,
 	_aimSynced = false,
@@ -379,19 +381,19 @@ function ThrowController:_bindUi()
 		end
 		Screens.open("ThrowOdds")
 	end)
-	-- THE LUCK PASS on the throw screen (owner, 2026-11-28, after the reference's "100x LUCK" card): the green
-	-- Robux button opens Roblox's purchase dialog for it, DETAILS the Store (lifting the spot's page block like
-	-- ODDS does); the card goes once the pass is owned (_refreshUi)
-	local luckPass = nil
-	for _, row in Config.Monetization.Passes do
-		if row.Key == LUCK_PASS then
-			luckPass = row
+	-- THE LUCK BOOST on the throw screen (owner, 2026-11-28, after the reference's "100x LUCK" card: "just the
+	-- normal luck", not the game pass): ONE Lucky Throw, a developer product, so the card is always up. The green
+	-- Robux button opens Roblox's purchase dialog, DETAILS the Store (lifting the spot's page block like ODDS
+	-- does); a bought throw is switched on at once (_refreshUi)
+	local boost = nil
+	for _, row in Config.Monetization.Products do
+		if row.Key == LUCK_BOOST then
+			boost = row
 		end
 	end
-	self._luckCard = gui:FindFirstChild("LuckPassCard", true)
+	local card = gui:FindFirstChild("LuckBoostCard", true)
 	-- a tap on the card's face must not reach the full-screen tap area under it (that would throw)
-	if self._luckCard and self._luckCard:IsA("GuiObject") then
-		local card = self._luckCard
+	if card and card:IsA("GuiObject") then
 		card.Active = true
 		-- the meter's screen draws on one global layer: whatever is inside the card is lifted over the card's
 		-- own face, order kept (the Robux icon shipped at layer 0 and drew under it)
@@ -400,18 +402,41 @@ function ThrowController:_bindUi()
 				d.ZIndex += card.ZIndex
 			end
 		end
+		-- the sunburst turns and the glow breathes (Epic pace), the twinkles twinkle
+		UiFx.scan(card)
+		UiFx.setRarity(card, "Epic")
+		-- a gold frame that runs round the card (the face's inner Bevel ring, turned into a spinning gold shimmer)
+		local face = card:FindFirstChild("Face")
+		local bevel = face and face:FindFirstChild("Bevel")
+		if bevel and bevel:IsA("UIStroke") then
+			bevel.Thickness = 4
+			bevel.Color = Color3.new(1, 1, 1)
+			bevel.Transparency = 0
+			local shimmer = Instance.new("UIGradient")
+			shimmer.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromHex("FFB020")),
+				ColorSequenceKeypoint.new(0.45, Color3.fromHex("FFE680")),
+				ColorSequenceKeypoint.new(0.5, Color3.new(1, 1, 1)),
+				ColorSequenceKeypoint.new(0.55, Color3.fromHex("FFE680")),
+				ColorSequenceKeypoint.new(1, Color3.fromHex("FFB020")),
+			})
+			shimmer.Parent = bevel
+			UiFx.spinGradient(shimmer, 120)
+		end
 	end
-	if luckPass then
-		Screens.label(gui, "LuckPassTitle").Text = `x{luckPass.Luck or 1} LUCK`
-		Screens.label(gui, "LuckPassPrice").Text = tostring(luckPass.Robux)
+	Screens.label(gui, "LuckBoostTitle").Text = `x{Config.Throw.LuckyThrowLuck} LUCK`
+	Screens.label(gui, "LuckBoostSub").Text =
+		`NEXT THROW: {string.upper(Config.Throw.LuckyFloor or "Epic")}+`
+	if boost then
+		Screens.label(gui, "LuckBoostPrice").Text = tostring(boost.Robux)
 	end
-	Screens.button(gui, "LuckPassBuy").Activated:Connect(function()
+	Screens.button(gui, "LuckBoostBuy").Activated:Connect(function()
 		local menu = Knit.GetController("MenuController") :: any
-		if luckPass and menu and menu.Prompt then
-			menu:Prompt(luckPass, true)
+		if boost and menu and menu.Prompt then
+			menu:Prompt(boost, false)
 		end
 	end)
-	Screens.button(gui, "LuckPassDetails").Activated:Connect(function()
+	Screens.button(gui, "LuckBoostDetails").Activated:Connect(function()
 		if self._busy or self._playing then
 			return
 		end
@@ -486,6 +511,11 @@ function ThrowController:_refreshUi()
 		return
 	end
 	local throws = state.luckyThrows or 0
+	-- a Lucky Throw just bought (the card's Robux button) is switched on for the next throw
+	if self._luckSeen ~= nil and throws > self._luckSeen then
+		self._useLucky = true
+	end
+	self._luckSeen = throws
 	if throws <= 0 then
 		self._useLucky = false
 	end
@@ -493,10 +523,6 @@ function ThrowController:_refreshUi()
 	Screens.setButtonState(self._luckyButton, if self._useLucky then "gold" else "shipped")
 	self._luckyCell.Visible = throws > 0
 	self._autoCell.Visible = state.passes ~= nil and state.passes.AutoThrow == true
-	local luckCard = self._luckCard
-	if luckCard and luckCard:IsA("GuiObject") then
-		luckCard.Visible = not (state.passes ~= nil and state.passes[LUCK_PASS] == true)
-	end
 	Screens.setButtonState(self._autoButton, if self._auto then "afford" else "shipped")
 	self._autoState.Text = if self._auto then "ON" else "OFF"
 	-- the food this throw will use: the best one owned for the aimed zone, or the pinned one
@@ -635,6 +661,7 @@ function ThrowController:_lock(on: boolean, how: string?)
 	end
 	self._locked = on
 	self._lockedAt = os.clock()
+	UiFx.activate("throwpad", on) -- the luck boost card's rays and twinkles
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local c = getControls()
@@ -1390,6 +1417,7 @@ function ThrowController:KnitStart()
 
 	player.CharacterAdded:Connect(function()
 		self._locked = false
+		UiFx.activate("throwpad", false)
 		self._leaving = false
 		local c = getControls()
 		if c then

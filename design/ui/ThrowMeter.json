@@ -1534,25 +1534,25 @@
   },
   {
    "type": "panel",
-   "name": "LuckPassCard",
+   "name": "LuckBoostCard",
    "colour": [
-    "#B85CFF",
-    "#6A2BD9"
+    "#A64DFF",
+    "#4B1FB8"
    ],
    "keyline": "#0B0D2B",
    "depth": 0,
-   "corner": 20,
+   "corner": 22,
    "size": [
     0,
-    184,
+    190,
     0,
-    218
+    344
    ],
    "pos": [
     0,
     1268,
     0,
-    150
+    146
    ],
    "anchor": [
     1,
@@ -1568,80 +1568,278 @@
    "children": [
     {
      "type": "icon",
-     "icon": "IconLuckBig",
-     "name": "LuckPassIcon",
+     "icon": "FxSunburst",
+     "name": "Rays",
      "size": [
       0,
-      48,
+      178,
       0,
-      48
+      178
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      98
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "tint": "#FFE680",
+     "alphaImg": 0.05,
+     "overhang": true,
+     "centre": false,
+     "attrs": {
+      "FxTurn": 28
+     }
+    },
+    {
+     "type": "icon",
+     "icon": "FxStarburst",
+     "name": "Rays2",
+     "size": [
+      0,
+      140,
+      0,
+      140
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      98
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "tint": "#FFFFFF",
+     "alphaImg": 0.2,
+     "overhang": true,
+     "centre": false,
+     "attrs": {
+      "FxTurn": -40
+     }
+    },
+    {
+     "type": "icon",
+     "icon": "FxGlow",
+     "name": "Glow",
+     "size": [
+      0,
+      128,
+      0,
+      128
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      98
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 3,
+     "tint": "#9CFFB8",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "label",
+     "text": "LUCKY THROW",
+     "size": [
+      0,
+      166,
+      0,
+      23
+     ],
+     "textColour": "onDark",
+     "align": "center",
+     "textScale": 0.7826,
+     "textStroke": 2,
+     "name": "LuckBoostHead",
+     "font": "display",
+     "pos": [
+      0.5,
+      0,
+      0,
+      12
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "maxText": 18,
+     "z": 5
+    },
+    {
+     "type": "icon",
+     "icon": "IconLuckBig",
+     "name": "LuckBoostIcon",
+     "size": [
+      0,
+      84,
+      0,
+      84
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      98
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 4
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "Twinkle1",
+     "size": [
+      0,
+      18,
+      0,
+      18
      ],
      "pos": [
       0,
+      28,
+      0,
+      62
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 5,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "Twinkle2",
+     "size": [
+      0,
+      14,
+      0,
+      14
+     ],
+     "pos": [
+      1,
+      -24,
+      0,
+      128
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 5,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "Twinkle3",
+     "size": [
+      0,
       12,
       0,
-      10
+      12
      ],
-     "z": 4
+     "pos": [
+      1,
+      -36,
+      0,
+      56
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 5,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
     },
     {
      "type": "label",
      "text": "<unbound>",
      "size": [
       0,
-      108,
+      170,
       0,
-      30
+      43
      ],
      "textColour": "buy",
-     "align": "left",
-     "textScale": 0.8,
-     "textStroke": 2.5,
-     "name": "LuckPassTitle",
+     "align": "center",
+     "textScale": 0.7907,
+     "textStroke": 3,
+     "name": "LuckBoostTitle",
      "samples": [
-      "x1.5 LUCK",
-      "x10 LUCK"
+      "x12 LUCK",
+      "x100 LUCK"
      ],
      "font": "display",
      "pos": [
+      0.5,
       0,
-      66,
       0,
-      12
+      146
      ],
-     "maxText": 24,
-     "z": 4
+     "anchor": [
+      0.5,
+      0
+     ],
+     "maxText": 34,
+     "z": 5
     },
     {
      "type": "label",
-     "text": "FOREVER",
+     "text": "NEXT THROW: EPIC+",
      "size": [
       0,
-      108,
+      166,
       0,
       20
      ],
-     "textColour": "soft",
-     "align": "left",
+     "textColour": "onDark",
+     "align": "center",
      "textScale": 0.8,
      "textStroke": 1.5,
-     "name": "LuckPassSub",
+     "name": "LuckBoostSub",
      "font": "display",
      "pos": [
+      0.5,
       0,
-      66,
       0,
-      44
+      194
+     ],
+     "anchor": [
+      0.5,
+      0
      ],
      "maxText": 16,
-     "z": 4
+     "z": 5
     },
     {
      "type": "button",
-     "name": "LuckPassBuy",
+     "name": "LuckBoostBuy",
      "size": [
       0,
-      156,
+      162,
       0,
       48
      ],
@@ -1670,15 +1868,15 @@
        "align": "center",
        "textScale": 0.75,
        "textStroke": 2.5,
-       "name": "LuckPassPrice",
+       "name": "LuckBoostPrice",
        "samples": [
         "999",
-        "299"
+        "9"
        ],
        "font": "display",
        "maxText": 24,
        "autoX": true,
-       "capW": 99
+       "capW": 105
       }
      ],
      "layout": {
@@ -1694,13 +1892,13 @@
       0.5,
       0,
       0,
-      86
+      218
      ],
      "anchor": [
       0.5,
       0
      ],
-     "z": 4,
+     "z": 6,
      "selfFace": true,
      "colour": "#48D687",
      "paintable": true,
@@ -1732,10 +1930,10 @@
     },
     {
      "type": "button",
-     "name": "LuckPassDetails",
+     "name": "LuckBoostDetails",
      "size": [
       0,
-      156,
+      162,
       0,
       48
      ],
@@ -1757,7 +1955,7 @@
        "font": "display",
        "maxText": 18,
        "autoX": true,
-       "capW": 134
+       "capW": 140
       }
      ],
      "layout": {
@@ -1779,7 +1977,7 @@
       0.5,
       1
      ],
-     "z": 4,
+     "z": 6,
      "selfFace": true,
      "colour": "#4CC4F9",
      "paintable": true,
@@ -1810,7 +2008,7 @@
     }
    ],
    "stroke": 3,
-   "bevel": "#0B0D2B"
+   "bevel": "#FFD24A"
   }
  ],
  "enabled": false,
