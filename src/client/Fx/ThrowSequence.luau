@@ -153,6 +153,7 @@ export type Deps = {
 	plot: number,
 	--- The 1.5 s version (Fast reveal setting, Auto Throw).
 	fast: boolean,
+	noSkip: boolean?, -- a hero never caught before: its reveal is not skipped (no hint)
 	--- os.clock() when the request was sent (to end no later than the server).
 	sentAt: number,
 	--- Called once when the food has landed (a skip press counts only some time after it).
@@ -1139,7 +1140,7 @@ function ThrowSequence.play(deps: Deps): boolean
 				* finalCam
 			local d = if dolly > 0 then smooth((now - finalAt) / dolly) else 1
 			camera.CFrame = shaken(trailerCam:Lerp(orbit, d))
-			if not hinted and now - finalAt > 0.5 then
+			if not hinted and not deps.noSkip and now - finalAt > 0.5 then
 				hinted = true
 				RevealUi.skipHint(true)
 			end

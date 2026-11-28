@@ -35,7 +35,7 @@ local FACE_X, FACE_Z = IN_X + TH, IN_Z - TH -- the outer faces (262, -130): the 
 local WX, WZ = IN_X + TH / 2, IN_Z - TH / 2 -- the centre lines (255, -123)
 local SIDE_END = 192 -- the sides end inside zone 1's great wall (x 189..262, z 189..203: zone_01_naruto.luau)
 local TOWER_IN, TOWER_OUT = 132, 189 -- zone 1's gate tower plinths (zone_01_naruto.luau v2, two tracks)
-local STAGE_HALF = 36 -- the throw stage's half width (stage_slim.luau, 2026-11-28; was LaneWidth / 2 = 72)
+local STAGE_HALF = 72 -- the throw stage's half width (config World.LaneWidth / 2; stage_low.luau)
 local G = 0 -- the lobby's ground
 local BOTTOM = -44 -- the wall's foot goes down into the sea
 local SEA_Y = -4

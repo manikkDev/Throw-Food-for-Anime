@@ -3739,8 +3739,8 @@
       "CourtWidth": 18,
       "CourtDepth": 22,
       "StationRadius": 4,
-      "StageHalfWidth": 38,
-      "StageBack": 9,
+      "StageHalfWidth": 70,
+      "StageBack": 11,
       "StageFront": 13,
       "HomeZ": 86
     },

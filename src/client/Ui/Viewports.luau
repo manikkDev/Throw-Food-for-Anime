@@ -112,23 +112,36 @@ local function framePortrait(frame: ViewportFrame)
 		return
 	end
 	frame:SetAttribute("Framed", true)
-	local tile = frame.Parent
-	if not tile or not tile:IsA("GuiObject") then
-		return
-	end
-	local corner = tile:FindFirstChildOfClass("UICorner")
+	-- the tile is the nearest ancestor with a rounded corner or an outline: the viewport's parent, or
+	-- (the Squad cards: PortraitTile > Content > Thumb, owner 2026-11-28 "bulging out of the card") one
+	-- level up through a full-size holder. The rim goes on the tile, over that holder.
+	local tile: Instance? = frame.Parent
+	local holder: GuiObject = frame
+	local corner: UICorner? = nil
 	local border: UIStroke? = nil
-	for _, child in tile:GetChildren() do
-		-- the outline, not the inner bevel (UI v5.7)
-		if
-			child:IsA("UIStroke")
-			and child.ApplyStrokeMode == Enum.ApplyStrokeMode.Border
-			and child.Name ~= "Bevel"
-		then
-			border = child
+	for _ = 1, 2 do
+		if not tile or not tile:IsA("GuiObject") then
+			return
 		end
+		corner = tile:FindFirstChildOfClass("UICorner")
+		border = nil
+		for _, child in tile:GetChildren() do
+			-- the outline, not the inner bevel (UI v5.7)
+			if
+				child:IsA("UIStroke")
+				and child.ApplyStrokeMode == Enum.ApplyStrokeMode.Border
+				and child.Name ~= "Bevel"
+			then
+				border = child
+			end
+		end
+		if corner or border then
+			break
+		end
+		holder = tile :: GuiObject
+		tile = tile.Parent
 	end
-	if not corner and not border then
+	if not tile or not tile:IsA("GuiObject") or (not corner and not border) then
 		return -- a free-standing viewport (a banner): nothing to sit inside
 	end
 	frame.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -145,14 +158,24 @@ local function framePortrait(frame: ViewportFrame)
 		rim.Name = "PortraitRim"
 		rim.BackgroundTransparency = 1
 		rim.Size = UDim2.fromScale(1, 1)
-		rim.ZIndex = frame.ZIndex + 2
+		rim.ZIndex = math.max(frame.ZIndex, holder.ZIndex) + 2
 		rim.Active = false
 		if corner then
 			corner:Clone().Parent = rim
 		end
+		-- one clean outline over the picture: thinner than the card's, inside the tile's edge, so the
+		-- picture never reaches over it (owner: "they look weird with the thick border")
 		local stroke = border:Clone()
+		stroke.Thickness = math.min(stroke.Thickness, 2)
+		pcall(function()
+			stroke.BorderStrokePosition = Enum.BorderStrokePosition.Inner
+		end)
+		border.Thickness = math.min(border.Thickness, 2)
 		stroke.Parent = rim
 		rim.Parent = tile
+		for _, child in stroke:GetChildren() do
+			child:Destroy()
+		end
 	end
 end
 

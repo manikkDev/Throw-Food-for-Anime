@@ -107,6 +107,7 @@ local ThrowController = Knit.CreateController({
 	_landedAt = nil :: number?,
 	_gliding = false,
 	_snapCamera = false,
+	_revealNew = false,
 	_ghosts = {} :: { [Model]: boolean },
 	_leaving = false,
 	_padRemote = nil :: RemoteEvent?,
@@ -245,6 +246,8 @@ function ThrowController:_tap()
 			and now - landedAt > (T.SkipAfterLandSeconds or 0)
 			and now - self._playStart > T.RevealSkipSeconds
 			and now - self._tapAt > 0.2
+			-- (owner, 2026-11-28) a hero never caught before is never skipped: the whole reveal plays
+			and not self._revealNew
 		then
 			self._tapAt = now
 			self._taps += 1
@@ -657,33 +660,23 @@ function ThrowController:_enter()
 		humanoid:Move(Vector3.zero)
 	end
 	local x, z = World.throwSpot(W, state.plot, COUNT)
-	local from = root.CFrame
-	local at = Vector3.new(x, from.Position.Y, z)
+	local at = Vector3.new(x, root.Position.Y, z)
 	local to = CFrame.lookAt(at, at + Vector3.zAxis)
-	-- (UI v5.8, owner 2026-11-28: "it should fade in and put me into the center spot smoothly") the
-	-- screen fades out as the glide starts and back in on the spot, the camera already behind the
-	-- shoulder: the glide ends under the cover
-	local seconds = 0.32
-	ScreenFade.dip(0.22, 0.2, 0.45)
-	self._snapCamera = true
+	-- (owner, 2026-11-28: "why is it dragging me like that, I wanted a smooth fade in-out and put me in
+	-- the centre") the player stops where they stepped on, the screen fades to dark, they are set on the
+	-- spot while it is dark (no glide to watch) and it fades back in with the camera behind the shoulder
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.Anchored = true
-	task.spawn(function()
-		local t0 = os.clock()
-		while root.Parent do
-			local u = math.clamp((os.clock() - t0) / seconds, 0, 1)
-			root.CFrame = from:Lerp(to, u * u * (3 - 2 * u))
-			if u >= 1 then
-				break
-			end
-			RunService.RenderStepped:Wait()
-		end
+	ScreenFade.dip(0.25, 0.25, 0.45, function()
 		self._gliding = false
-		if root.Parent then
-			-- (the glide was this client's alone: the server's copy still stands where the player
-			-- stepped on, so it is asked to bring it, like the THROW button)
-			self:_lock(true, "go")
+		if not root.Parent then
+			return
 		end
+		root.CFrame = to
+		self._snapCamera = true
+		-- (the move was this client's alone: the server's copy still stands where the player stepped
+		-- on, so it is asked to bring it, like the THROW button)
+		self:_lock(true, "go")
 	end)
 end
 
@@ -988,7 +981,10 @@ function ThrowController:_play(result: any)
 	self:_setMode("cinematic")
 	self._hud:HoldIncome(true)
 
-	local fast = self._autoThrown or (state ~= nil and state.settings.fastReveal == true)
+	-- a NEW hero's reveal is never skipped or shortened by hand (Auto Throw keeps its fast reveal)
+	self._revealNew = result.isNew == true and not self._autoThrown
+	local fast = self._autoThrown
+		or (state ~= nil and state.settings.fastReveal == true and not self._revealNew)
 	local early = false
 	local ok, err = pcall(function()
 		early = ThrowSequence.play({
@@ -1000,6 +996,7 @@ function ThrowController:_play(result: any)
 				else "",
 			plot = if state and state.plot then state.plot else 1,
 			fast = fast,
+			noSkip = self._revealNew,
 			sentAt = self._sentAt,
 			taps = function(): number
 				return self._taps
@@ -1058,18 +1055,23 @@ function ThrowController:_play(result: any)
 	-- (owner, 2026-11-27: "after we get them we should be there in our base": the server sets the
 	-- player down in front of their own base, the pedestals right there)
 	local carrying = result.uid ~= nil and player:GetAttribute("Carrying") ~= nil
-	if carrying and self._locked then
+	-- (owner, 2026-11-28: "when we get the npc after the throw we should be at the base plot entrance
+	-- facing our plot, with the npc equipped in our hand") every hand catch: under a fade the server sets
+	-- the player down in front of their own base, the hero in their hands, the camera behind them
+	-- looking at their pedestals. Auto Throw keeps throwing from the spot.
+	if result.uid ~= nil and not self._autoThrown and self._locked then
 		self._leaving = true
-		self:_lock(false, "home")
-		-- the camera comes round behind the player, looking at their pedestals
-		task.delay(0.35, function()
-			local root = rootPart()
-			local camera = workspace.CurrentCamera
-			if root and not self._locked and camera.CameraType == Enum.CameraType.Custom then
-				local at = root.Position
-				camera.CFrame =
-					CFrame.lookAt(at + Vector3.new(0, 9, 16), at + Vector3.new(0, 2, -12))
-			end
+		ScreenFade.dip(0.25, 0.45, 0.5, function()
+			self:_lock(false, "home")
+			task.delay(0.3, function()
+				local root = rootPart()
+				local camera = workspace.CurrentCamera
+				if root and not self._locked and camera.CameraType == Enum.CameraType.Custom then
+					local at = root.Position
+					camera.CFrame =
+						CFrame.lookAt(at + Vector3.new(0, 9, 16), at + Vector3.new(0, 2, -12))
+				end
+			end)
 		end)
 	end
 	pcall(self._afterCatch, self, result, carrying)
@@ -1123,11 +1125,11 @@ function ThrowController:_afterCatch(result: any, carrying: boolean?)
 	if humanoid and rarity and rarity.Order >= CELEBRATE_ORDER and not carrying then
 		Motion.play(humanoid, "Celebrate")
 	end
-	-- a hand throw's catch is in the hotbar now: say how to take it in hand
+	-- a hand throw's catch is in the hands (and on the hotbar): say how to set it down
 	if result.action == "bench" and result.bar and not self._autoThrown then
 		local hud = self._hud :: any
 		if hud and hud.Toast then
-			hud:Toast("In your hotbar! Tap it to hold, then place it", "good")
+			hud:Toast("Walk to a pedestal and press E to place it!", "good")
 		end
 	end
 	if typeof(result.soldYen) == "number" and result.soldYen > 0 and root then

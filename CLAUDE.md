@@ -200,8 +200,8 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   (bases, yards, courts, lanterns, sakura, spawn, plaza, districts, sanctuary, statues, dragon, hub barrier, its terrain)
   is 40 studs closer to the lane; the stage, ledge and lane did not move. AGAIN 2026-11-28 (owner: closer, "but not
   too compact"): `tools/studio/hub_forward2.luau` (20 more, attribute `HubZAt2`, terrain z -124..64 copied once),
-  `tools/studio/stage_slim.luau` (the stage 76 x 22: x +-38, z 139..161; config StageHalfWidth 38, StageBack 9) and
-  lobby_wall.luau at IN_Z -96, STAGE_HALF 36 (the ledge's low wall runs in to the stage). Bases now z 16..81, courts
+  `tools/studio/stage_low.luau` (the stage keeps its full 148 x 28 footprint, its deck LOWER: top 0.35 over the
+  ground; the owner rejected a narrower stage) and lobby_wall.luau at IN_Z -96 (STAGE_HALF 72). Bases now z 16..81, courts
   94..116, the back wall's inner face -96; the wish dragon's tail runs into the back wall (as before). `tools/studio/hub_forward.luau` (rerunnable:
   each piece remembers where it left it, attribute `HubZAt`; the terrain copy runs once, attribute `HubForwardTerrain`).
   plaza_districts.luau and sanctuary.luau still build at their OLD fixed positions: after rerunning either, rerun
@@ -418,12 +418,18 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   HOTBAR / BACKPACK / PLOT (owner 2026-11-28, the reference's tool bar): a hero is on the plot (slot > 0), on the
   HOTBAR (slot 0 and `hero.bar`, at most `Config.Plot.HotbarSlots` 10, `Core/Squad.onBar`) or in the BACKPACK
   (slot 0, no `bar`). A HAND throw's catch goes on the hotbar (`Grant(..., source, toBag)`; the backpack when the
-  bar is full) and the player stays on the stage. A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
+  bar is full) AND into the hands (`SetCarry(..., keep)`), and under a fade the player is set down at their base's
+  entrance facing it (ThrowPad "home"). A hero never caught before (`result.isNew`) cannot be skipped
+  (`ThrowController._revealNew`, ThrowSequence `noSkip`). Other players' throws are NOT sent (no ThrowSeen).
+  Stepping on the stage: the player stops, the screen fades (`Fx/ScreenFade`), they are set on the spot while it
+  is dark; no glide. A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
   into the hands, `PlotService:SetCarry(..., keep)` = no timeout), the held tile again "drop"; PUT IN BACKPACK
   ("bench") takes it off the bar; the Squad page's EQUIP ("equip") brings a backpack hero onto the bar (UNEQUIP =
   "bench"). Placing from the bar clears `bar`; a swapped-out hero takes its place on the bar. Going to the throw
   spot with a hero in hand puts it away (ThrowService SetPad). Auto Throw still seats. Hero `src` records where a
-  hero came from. PLOT BADGE: `WorldUiController:_badge` hangs `PlotBadge` (avatar headshot via rbxthumb, name,
+  hero came from. Portraits: `Viewports.framePortrait` finds the tile up to one holder frame above the viewport
+  (the Squad cards' PortraitTile > Content > Thumb), insets the picture inside it and draws a thin outline over it.
+  PLOT BADGE: `WorldUiController:_badge` hangs `PlotBadge` (avatar headshot via rbxthumb, name,
   income) 30 studs over every owned plot. Training boards say three short lines (name, "+N / REP", "UPGRADE x"). STOP AUTO
   (`HudFx.AutoStop`, its CELL is shown/hidden) stays up while Auto Throw runs, also over the cinematic; X /
   Backspace stops auto too. Stepping on the stage or THROW fades the screen (`Fx/ScreenFade`, its own ScreenGui)

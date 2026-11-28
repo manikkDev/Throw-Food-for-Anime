@@ -247,6 +247,11 @@ function ThrowService:_handle(
 	local x = World.landingX(Config.World, index, COUNT, self._random:NextNumber(-1, 1))
 	local z = Throw.landingZ(Config.World, Config.Zones, zoneIndex, depth)
 	self:_focus(player, x, z, flight, flight + LAND_PAUSE + reveal + 1.5)
+	-- a hand throw's catch is on the hotbar AND in the hands (owner, 2026-11-28: "we should have the npc
+	-- equipped on our hand" when set down at the base); it stays held until placed or put away
+	if grant.uid and grant.bar and auto ~= true then
+		self._plots:SetCarry(player, grant.uid, 0, true)
+	end
 	self._result:FireClient(player, {
 		zone = zoneIndex,
 		x = x,
@@ -276,23 +281,9 @@ function ThrowService:_handle(
 		flavorMatch = MAPS.character[roll.id].Favourite == food.Id,
 		food = food.Id,
 	})
-	local seen = {
-		plot = index,
-		x = x,
-		z = z,
-		flight = flight,
-		reveal = reveal,
-		id = roll.id,
-		rarity = roll.rarity,
-		mut = roll.mutation,
-		size = roll.size,
-		food = food.Id,
-	}
-	for _, other in Players:GetPlayers() do
-		if other ~= player then
-			self._seen:FireClient(other, seen)
-		end
-	end
+	-- (owner, 2026-11-28: "other players should not see me throw or my throwing thing, it will reduce lag,
+	-- everyone can throw independently") a throw is sent to its thrower only: no ThrowSeen to the others.
+	-- A rare catch is still announced to everyone (CatchAnnounce below).
 	self._events:CatchAnnounce(player, roll, arriveIn - DASH_SECONDS)
 	self._telemetry:Throw(player, zone.Id, roll.rarity, luck, firstEver)
 end
