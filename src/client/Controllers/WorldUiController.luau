@@ -12,7 +12,6 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local TextService = game:GetService("TextService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
@@ -119,12 +118,13 @@ local STATIONS: {
 			action = "index",
 		},
 	}
-local TAG_CANVAS = Vector2.new(460, 260) -- the StationTag tree's authored size (tools/ui/screens_v59.py)
+local TAG_CANVAS = Vector2.new(340, 164) -- the StationTag tree's authored size (tools/ui/screens_v59.py, v3)
 local TAG_DEFAULT_Y = 3 -- studs over the anchor's top when nothing says where
-local TAG_FONT_PX = 40 -- the name's size on the banner
-local TAG_PLATE_PAD = 40 -- the banner's room either side of the name
-local TAG_PLATE_MIN, TAG_PLATE_MAX = 250, 400 -- never narrower than the medallion's shoulders, never past the canvas
-local TAG_BOB = 0.12 -- studs the tag floats up and down
+local TAG_BOB = 0.1 -- studs the tag floats up and down
+local TAG_SWEEP = 2.6 -- seconds between the lights sweeping across a READY pill
+-- the tag's screen-pixel part (its Size.X.Offset) holds up to TAG_NEAR studs and is gone by TAG_FAR: further off it
+-- shrinks like a real sign (two stations' tags ran into each other seen from the bases, about 100 studs away)
+local TAG_NEAR, TAG_FAR = 60, 120
 local STATUS_TONE = { ready = PILL_GREEN, wait = PILL_GREY }
 
 type Mount = { part: BasePart, guis: { SurfaceGui } }
@@ -133,12 +133,15 @@ type Tag = {
 	gui: BillboardGui,
 	scale: UIScale,
 	chip: GuiObject, -- StatusChip (the pill), painted by tone
-	cell: GuiObject, -- StatusChipCell (its holder: shown / hidden, pulsed)
-	pointer: GuiObject?,
+	cell: GuiObject, -- StatusChipCell (its holder: shown / hidden)
+	shine: Frame?, -- the light that sweeps across a READY pill (made here)
+	sweep: UIGradient?,
+	breathe: { UIScale }, -- on the icon and its shadow: they breathe while READY
+	badge: GuiObject?, -- the HUD's red "!" on the icon's corner while READY
+	badgeY: number,
 	glow: ImageLabel?,
-	pulse: UIScale,
 	offset: Vector3, -- the tag's rest position over the anchor
-	phase: number, -- each tag bobs out of step with the others
+	phase: number, -- each tag floats out of step with the others
 	ready: boolean,
 }
 
@@ -360,14 +363,6 @@ local function tagOffset(part: BasePart): Vector3
 	return Vector3.new(0, part.Size.Y / 2 + TAG_DEFAULT_Y, 0)
 end
 
--- a two-stop vertical gradient (the tree's Gradient runs bottom (time 0) to top (time 1), Rotation -90)
-local function paintGradient(frame: Instance?, top: Color3, bottom: Color3)
-	local gradient = frame and frame:FindFirstChild("Gradient")
-	if gradient and gradient:IsA("UIGradient") then
-		gradient.Color = ColorSequence.new(bottom, top)
-	end
-end
-
 function WorldUiController:_mountTag(name: string, part: BasePart): Tag?
 	local gui = Screens.world("StationTag")
 	if not gui or not gui:IsA("BillboardGui") then
@@ -377,58 +372,79 @@ function WorldUiController:_mountTag(name: string, part: BasePart): Tag?
 		return nil
 	end
 	local look = STATIONS[name]
-	local top, bottom = Color3.fromHex(look.top), Color3.fromHex(look.bottom)
-	-- the tag is sized in studs (it shrinks with distance like a sign); its canvas is authored in pixels, so it
-	-- keeps its authored size and a UIScale fits it to the billboard every frame (_fitTags)
+	local top = Color3.fromHex(look.top)
+	-- the tag is sized from the camera (_fitTags); its canvas is authored in pixels and a UIScale fits it
 	local canvas = gui:FindFirstChild("CanvasFrame") :: Frame?
 	local scale = Instance.new("UIScale")
 	if canvas then
-		canvas.AnchorPoint = Vector2.new(0.5, 0.5)
-		canvas.Position = UDim2.fromScale(0.5, 0.5)
+		-- standing on the billboard's foot, so it stays on its TagY whatever size the far fade gives it
+		canvas.AnchorPoint = Vector2.new(0.5, 1)
+		canvas.Position = UDim2.fromScale(0.5, 1)
 		canvas.Size = UDim2.fromOffset(TAG_CANVAS.X, TAG_CANVAS.Y)
 		scale.Parent = canvas
 	end
 	local offset = tagOffset(part)
 	gui.Adornee = part
-	-- the pointer's tip, at the canvas's foot, is the tag's anchor point: the tag stands ON the station's TagY
+	-- the pill's foot is the tag's anchor point: the tag stands ON the station's TagY
 	gui.SizeOffset = Vector2.new(0, 0.5)
 	gui.StudsOffsetWorldSpace = offset
 	gui.ResetOnSpawn = false
-	-- the banner: the station's gradient, a pale rim inside the ink outline, narrowed to the name
-	local plate = Screens.frame(gui, "Plate")
-	paintGradient(plate, top, bottom)
-	local rim = plate:FindFirstChild("PlateRim", true)
-	if rim and not rim:FindFirstChildOfClass("UIStroke") then
-		local stroke = Instance.new("UIStroke")
-		stroke.Color = Color3.new(1, 1, 1)
-		stroke.Thickness = 2
-		stroke.Transparency = 0.45
-		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-		stroke.Parent = rim
-	end
+	-- the name, shaded from white to the station's own light colour
 	local label = Screens.label(gui, "StationName")
 	label.Text = look.title
-	local width = TextService:GetTextSize(
-		look.title,
-		TAG_FONT_PX,
-		Enum.Font.LuckiestGuy,
-		Vector2.new(2000, 200)
-	).X
-	local plateW = math.clamp(math.ceil(width) + 2 * TAG_PLATE_PAD, TAG_PLATE_MIN, TAG_PLATE_MAX)
-	plate.Size = UDim2.new(0, plateW, plate.Size.Y.Scale, plate.Size.Y.Offset)
-	label.Size =
-		UDim2.new(0, plateW - 2 * TAG_PLATE_PAD + 16, label.Size.Y.Scale, label.Size.Y.Offset)
-	-- the medallion: its ring in the station's gradient, the icon in the navy well
-	paintGradient(Screens.frame(gui, "IconWell"), top, bottom)
-	Screens.setIcon(Screens.image(gui, "StationIcon"), look.icon)
-	local glow = gui:FindFirstChild("Glow", true)
+	local shade = label:FindFirstChild("TextShade")
+	if shade and shade:IsA("UIGradient") then
+		local tint = top:Lerp(Color3.new(1, 1, 1), 0.2)
+		shade.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)),
+			ColorSequenceKeypoint.new(0.45, Color3.new(1, 1, 1)),
+			ColorSequenceKeypoint.new(1, tint),
+		})
+	end
+	-- the icon and its shadow (the same picture, inked dark and set a little lower), both breathe while READY
+	local breathe: { UIScale } = {}
+	for _, key in { "StationIcon", "IconShadow" } do
+		local image = gui:FindFirstChild(key, true)
+		if image and image:IsA("ImageLabel") then
+			Screens.setIcon(image, look.icon)
+			local breath = Instance.new("UIScale")
+			breath.Parent = image
+			table.insert(breathe, breath)
+		end
+	end
+	local glow = gui:FindFirstChild("IconGlow", true)
 	if glow and glow:IsA("ImageLabel") then
 		glow.ImageColor3 = top
 		glow.Visible = false
 	end
+	local badge = gui:FindFirstChild("ReadyBadge", true) :: GuiObject?
+	if badge then
+		badge.Visible = false
+	end
+	-- the light that sweeps across a READY pill: a white layer over it, seen only through a narrow moving band
 	local cell = Screens.frame(gui, "StatusChipCell")
-	local pulse = Instance.new("UIScale")
-	pulse.Parent = cell
+	local shine = Instance.new("Frame")
+	shine.Name = "PillShine"
+	shine.Size = UDim2.fromScale(1, 1)
+	shine.BackgroundColor3 = Color3.new(1, 1, 1)
+	shine.BorderSizePixel = 0
+	shine.ZIndex = 20
+	shine.Visible = false
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.5, 0)
+	corner.Parent = shine
+	local sweep = Instance.new("UIGradient")
+	sweep.Rotation = 20
+	sweep.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.4, 1),
+		NumberSequenceKeypoint.new(0.5, 0.45),
+		NumberSequenceKeypoint.new(0.6, 1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	sweep.Offset = Vector2.new(-1, 0)
+	sweep.Parent = shine
+	shine.Parent = cell
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	local old = part:FindFirstChild("Title")
 	if old and (old:IsA("BillboardGui") or old:IsA("SurfaceGui")) then
@@ -440,9 +456,12 @@ function WorldUiController:_mountTag(name: string, part: BasePart): Tag?
 		scale = scale,
 		chip = Screens.frame(gui, "StatusChip"),
 		cell = cell,
-		pointer = gui:FindFirstChild("Pointer", true) :: GuiObject?,
+		shine = shine,
+		sweep = sweep,
+		breathe = breathe,
+		badge = badge,
+		badgeY = if badge then badge.Position.Y.Offset else 0,
 		glow = if glow and glow:IsA("ImageLabel") then glow else nil,
-		pulse = pulse,
 		offset = offset,
 		phase = (#name * 1.7) % (2 * math.pi),
 		ready = false,
@@ -450,36 +469,36 @@ function WorldUiController:_mountTag(name: string, part: BasePart): Tag?
 end
 
 -- the status pill under each tag's name: what MenuController's badges know, shown where the station is. READY is
--- green (and the tag glows), a time left is slate, a count or a fact wears the station's own colour
+-- green (the icon wears the HUD's red "!", breathes and glows; a light sweeps across the pill), a time left is
+-- slate, a count or a fact wears the station's own colour
 function WorldUiController:_paintTags()
 	local status = if self._menu then self._menu:StationStatus() else {}
 	for name, tag in self._tags do
 		local look = STATIONS[name]
 		local say = status[look.action]
 		tag.cell.Visible = say ~= nil
-		if tag.pointer then
-			tag.pointer.Visible = say ~= nil
-		end
 		tag.ready = say ~= nil and say.tone == "ready"
 		if tag.glow then
 			tag.glow.Visible = tag.ready
 		end
+		if tag.badge then
+			tag.badge.Visible = tag.ready
+		end
+		if tag.shine then
+			tag.shine.Visible = tag.ready
+		end
 		if say then
 			Screens.label(tag.chip, "StatusText").Text = say.text
-			local colour = STATUS_TONE[say.tone] or Color3.fromHex(look.bottom)
-			Screens.tint(tag.chip, colour)
-			if tag.pointer then
-				tag.pointer.BackgroundColor3 = colour
-			end
+			Screens.tint(tag.chip, STATUS_TONE[say.tone] or Color3.fromHex(look.bottom))
 		end
 	end
 end
 
--- a billboard sized in studs changes its pixel size with distance: keep each tag's canvas filling it. And the
--- tags' small life: a slow bob, the READY pill's pulse, the glow turning behind the medallion.
--- The size is worked out from the camera, NOT read from the billboard's AbsoluteSize: a tag out of range or off
--- the screen reports 0 or a bogus size (1505 px for one 1,000 studs away), so a tag coming back into view drew one
--- frame at a stale scale (1, or 3.3): the owner saw the tags "zooming in for a fraction of a second". Bound after
+-- a billboard sized in studs changes its pixel size with distance: keep each tag's canvas filling it, and give the
+-- tags their small life (a gentle float; while READY the icon breathes, the badge bobs, the glow pulses and a light
+-- sweeps across the pill). The size is worked out from the camera, NOT read from the billboard's AbsoluteSize: a tag
+-- out of range or off the screen reports 0 or a bogus size (1505 px for one 1,000 studs away), so a tag coming back
+-- into view drew a frame at a stale scale (the owner saw them "zooming in for a fraction of a second"). Bound after
 -- the camera's own step, so the scale always matches the frame being drawn.
 function WorldUiController:_fitTags()
 	local camera = workspace.CurrentCamera
@@ -494,17 +513,40 @@ function WorldUiController:_fitTags()
 		local size = tag.gui.Size.X
 		local depth = (tag.part.Position + tag.offset - eye.Position):Dot(eye.LookVector)
 		if depth > 0.5 then
-			tag.scale.Scale = (size.Scale * focal / depth + size.Offset) / TAG_CANVAS.X
+			local hold = math.clamp((TAG_FAR - depth) / (TAG_FAR - TAG_NEAR), 0, 1)
+			tag.scale.Scale = (size.Scale * focal / depth + size.Offset * hold) / TAG_CANVAS.X
 		end
 		tag.gui.StudsOffsetWorldSpace = tag.offset
-			+ Vector3.new(0, TAG_BOB * math.sin(t * 1.6 + tag.phase), 0)
+			+ Vector3.new(0, TAG_BOB * math.sin(t * 1.7 + tag.phase), 0)
 		if tag.ready then
-			tag.pulse.Scale = 1 + 0.07 * math.max(0, math.sin(t * 4.2))
-			if tag.glow then
-				tag.glow.Rotation = (t * 24) % 360
+			local beat = 0.5 + 0.5 * math.sin(t * 3.2 + tag.phase) -- 0..1, about two seconds a breath
+			for _, breath in tag.breathe do
+				breath.Scale = 1 + 0.06 * beat
 			end
-		elseif tag.pulse.Scale ~= 1 then
-			tag.pulse.Scale = 1
+			local badge = tag.badge
+			if badge then
+				local at = badge.Position
+				badge.Position = UDim2.new(
+					at.X.Scale,
+					at.X.Offset,
+					at.Y.Scale,
+					tag.badgeY - 4 * math.abs(math.sin(t * 3.2 + tag.phase))
+				)
+			end
+			if tag.glow then
+				tag.glow.ImageTransparency = 0.55 - 0.25 * beat
+			end
+			if tag.sweep then
+				-- one pass across the pill (0.8 s), then a rest
+				local k = ((t + tag.phase) % TAG_SWEEP) / 0.8
+				tag.sweep.Offset = Vector2.new(if k < 1 then -1 + 2 * k else 1, 0)
+			end
+		else
+			for _, breath in tag.breathe do
+				if breath.Scale ~= 1 then
+					breath.Scale = 1
+				end
+			end
 		end
 	end
 end

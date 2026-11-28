@@ -23,75 +23,54 @@ from mp4 import PANEL_EDGE, T
 from screens_v4 import frame, ico
 
 # =================================================================== StationTag
-# v2 (owner, 2026-11-28, after the Rewards: "create a better ui label for them, rn it still looks ass ... do it like a
-# professional"). v1 was a thin navy pill with a small round icon at its end and a 20 px status chip: low contrast on
-# the buildings and too small to read from the walk. v2 is built like the game's own window headers (the FREE GIFTS
-# bar): a GRADIENT BANNER in the station's own colour with the header stripes and gloss, an ink outline and a light
-# rim, the name in the display font at 40 px with its shade; a round ICON MEDALLION (ink outline, a pale ring inside,
-# the v4 icon at 80) sitting on the banner's top edge; a STATUS PILL hanging from the banner's foot (26 px: READY in
-# green, a time left in slate, a count in the station's colour) with a small POINTER under it, aimed at the station.
-# The pointer's tip is the tag's anchor point: the client sets SizeOffset (0, 0.5), so the tag stands ON its TagY.
-# When the station is READY the pill pulses and a soft sunburst (Glow) turns behind the medallion; the whole tag bobs
-# gently (WorldUiController). The client fits the banner to the station's name and paints the gradients per station.
-TAG_W, TAG_H = 460, 260
+# v3 (owner, 2026-11-28, after v2 in play: "those buttons looks ass ... poorly animated, styled ... unprofessional;
+# make them look even more advanced and better and small and not buggy, and it should be visible"). v2's big coloured
+# banner, medallion and spinning sunburst covered the buildings and read as cheap. v3 is a FLOATING LABEL, the way the
+# best simulators mark a station: no plate over the building, just
+#   * the station's v4 ICON, free-standing, with a soft drop shadow (IconShadow) for depth, a soft glow behind it
+#     (IconGlow) and the HUD's own red "!" badge on its corner (ReadyBadge) while something is READY there;
+#   * the NAME under it in the display font, 34 px, a heavy ink outline and a shade from white to the station's own
+#     light colour (the client tints the TextShade gradient);
+#   * a compact STATUS PILL under the name (18 px: READY green with a light sweeping across it, a time left in slate,
+#     a count in the station's colour), hidden when there is nothing to say.
+# The client (WorldUiController) sizes it from the camera every frame (never from AbsoluteSize: v2 flickered), lets
+# it float gently, and when READY the icon breathes, the badge bobs, the glow pulses and the sweep crosses the pill.
+TAG_W, TAG_H = 340, 164
 # The billboard is part studs, part screen pixels: TAG_STUDS studs (it grows as you walk up, like a sign) plus
-# TAG_PIXELS px (it stays readable across the plaza): about 260 px wide at 30 studs, 460 at 10, 210 at 60 on a 770 px
-# tall view. Both parts keep the canvas's aspect; the client's UIScale fits the canvas to whatever size results.
-TAG_STUDS, TAG_PIXELS = 5.5, 160
-PLATE_W, PLATE_H = 400, 76  # the banner as shipped (the longest name); the client narrows it to each name
-MEDALLION = 108  # the icon medallion's diameter
-MEDAL_CY = 96  # its centre (room above it for the Glow: 184 across, never past the canvas's top)
-OVERLAP = 18  # how far the medallion sits into the banner's top
-PLATE_Y = MEDAL_CY + MEDALLION // 2 - OVERLAP
-PILL_H = 42
-PILL_Y = PLATE_Y + PLATE_H - 12  # the pill hangs 12 px into the banner's foot
+# TAG_PIXELS px (it stays readable across the plaza): about 245 px wide at 30 studs, 435 at 10, 200 at 60 on a 770 px
+# tall view, the name at about 24 px at 30 studs (4.2 + 120 read small in play). Both parts keep the canvas's aspect.
+TAG_STUDS, TAG_PIXELS = 5.2, 150
+ICON, ICON_CY = 72, 56  # the icon's size and centre (room above it for the glow, never past the canvas's top)
+GLOW = 112
+TITLE_PX, TITLE_Y = 34, 90
+PILL_H, PILL_Y = 28, 134
 STATION_NAMES = ["DAILY REWARD", "HERO INDEX", "FOOD SHOP", "MY SQUAD", "SUMMON", "GIFTS"]
 STATUS_SAMPLES = ["3 TO CLAIM", "23:59:59", "6 HEROES", "2 READY", "READY", "NEW"]
-assert PILL_Y + PILL_H + 14 <= TAG_H and MEDAL_CY - 92 >= 0
+assert PILL_Y + PILL_H <= TAG_H and ICON_CY - GLOW // 2 >= 0 and TITLE_Y >= ICON_CY + ICON // 2 - 2
 
 
 def station_tag():
-    """Over every hub station, its pointer's tip at the anchor's TagY (WorldUiController). Names are the stations',
-    never the district's: a district's name lives only on its architecture (plan 4.1)."""
-    glow = mp4.sunburst(184, "#FFFFFF", 0.3, name="Glow", pos=[0.5, 0, 0, MEDAL_CY], anchor=[0.5, 0.5])
-    glow.update({"z": 1, "mockHide": True})
-    # the medallion: a ring in the station's colour (IconWell, painted by the client) round a deep navy well, the
-    # icon in it (as the plot badge's avatar ring: the icon reads against the dark, not lost in the banner's colour)
-    well = {"type": "frame", "name": "IconWell", "colour": ["#FFE066", "#FFA41B"], "keyline": mp4.INK, "corner": 1,
-            "noBevel": True, "size": [0, MEDALLION, 0, MEDALLION], "pos": [0.5, 0, 0, MEDAL_CY - MEDALLION // 2],
-            "anchor": [0.5, 0], "z": 5, "children": [
-                {"type": "frame", "name": "IconBack", "colour": ["#2E347E", "#141638"], "corner": 1,
-                 "outline": False, "size": [0, MEDALLION - 18, 0, MEDALLION - 18], "pos": [0.5, 0, 0.5, 0],
-                 "anchor": [0.5, 0.5], "z": 6, "children": [
-                     {**ico("IconGiftBig", 72, name="StationIcon", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]),
-                      "z": 7}]}]}
-    # the name is centred in the banner's part below the medallion's overlap
-    title = {"type": "frame", "name": "TitleBox", "transparent": True, "outline": False,
-             "size": [1, 0, 0, PLATE_H - OVERLAP + 6], "pos": [0, 0, 0, OVERLAP - 6], "z": 4,
-             "props": {"BackgroundTransparency": 1}, "children": [
-                 {**T("StationName", None, PLATE_W - 48, 40, font="display", samples=STATION_NAMES,
-                      pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 4}]}
-    plate = {"type": "frame", "name": "Plate", "colour": mp4.HEADERS["gold"], "keyline": mp4.INK, "corner": 24,
-             "size": [0, PLATE_W, 0, PLATE_H], "pos": [0.5, 0, 0, PLATE_Y], "anchor": [0.5, 0], "z": 3,
-             # explicit: Rojo's live sync keeps a property the JSON stops naming (v1's Plate shipped transparent)
-             "props": {"BackgroundTransparency": 0},
-             "pattern": {"name": "stripes", "colour": "#FFFFFF", "opacity": 0.12, "tile": 64},
-             "children": [mp4.sheen(corner=24, opacity=0.28),
-                          {"type": "frame", "name": "PlateRim", "transparent": True, "outline": False,
-                           "size": [1, -12, 1, -12], "pos": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "corner": 18,
-                           "z": 3, "overhang": True, "props": {"BackgroundTransparency": 1}, "children": []},
-                          title]}
-    cell = mp4.pill_auto("StatusChip", "StatusText", STATUS_SAMPLES, "#1FB46A", px=26, h=PILL_H,
-                         pos=[0.5, 0, 0, PILL_Y], anchor=[0.5, 0], z=8)
+    """Over every hub station, standing on the anchor's TagY (WorldUiController). Names are the stations', never the
+    district's: a district's name lives only on its architecture (plan 4.1)."""
+    glow = ico("FxGlow", GLOW, name="IconGlow", pos=[0.5, 0, 0, ICON_CY], anchor=[0.5, 0.5])
+    glow.update({"tint": "#FFFFFF", "alphaImg": 0.45, "z": 0, "mockHide": True, "overhang": True})
+    shadow = ico("IconGiftBig", ICON, name="IconShadow", pos=[0.5, 0, 0, ICON_CY + 4], anchor=[0.5, 0.5])
+    shadow.update({"tint": "#0B0D2B", "alphaImg": 0.55, "z": 1, "overhang": True})
+    icon = {**ico("IconGiftBig", ICON, name="StationIcon", pos=[0.5, 0, 0, ICON_CY], anchor=[0.5, 0.5]), "z": 2}
+    badge = mp.chip("ReadyBadge", "ReadyBadgeText", None, 26, 26, "danger", px=18, static="!",
+                    pos=[0.5, ICON // 2 - 10, 0, ICON_CY - ICON // 2 - 4], anchor=[0, 0], overhang=True, z=4,
+                    corner=13, mockHide=True)
+    title = {**T("StationName", None, TAG_W - 20, TITLE_PX, font="display", samples=STATION_NAMES,
+                 pos=[0.5, 0, 0, TITLE_Y], anchor=[0.5, 0]), "z": 3}
+    title["textStroke"] = 3.5
+    cell = mp4.pill_auto("StatusChip", "StatusText", STATUS_SAMPLES, "#1FB46A", px=18, h=PILL_H,
+                         pos=[0.5, 0, 0, PILL_Y], anchor=[0.5, 0], z=5)
     cell["children"][0]["keyline"] = mp4.INK
-    pointer = {"type": "frame", "name": "Pointer", "colour": ["#1FB46A", "#1FB46A"], "paint": "#1FB46A",
-               "keyline": mp4.INK, "size": [0, 22, 0, 22], "pos": [0.5, 0, 0, PILL_Y + PILL_H - 4],
-               "anchor": [0.5, 0.5], "z": 7, "props": {"Rotation": 45}, "children": []}
     return {"name": "StationTag", "theme": "theme.json", "resolution": [TAG_W, TAG_H], "kind": "world",
-            "rootClass": "BillboardGui", "children": [glow, plate, well, pointer, cell],
+            "rootClass": "BillboardGui", "children": [glow, shadow, icon, badge, title, cell],
             "rootProps": {"Size": {"UDim2": [[TAG_STUDS, TAG_PIXELS],
                                              [round(TAG_STUDS * TAG_H / TAG_W, 3), round(TAG_PIXELS * TAG_H / TAG_W)]]},
-                          "MaxDistance": 140, "AlwaysOnTop": False, "LightInfluence": 0,
+                          "MaxDistance": 160, "AlwaysOnTop": False, "LightInfluence": 0,
                           "ClipsDescendants": False}}
 
 

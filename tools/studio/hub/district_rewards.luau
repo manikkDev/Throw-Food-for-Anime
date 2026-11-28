@@ -358,7 +358,9 @@ do
 	local anchor = hub:FindFirstChild("DailyChest") :: BasePart
 	assert(anchor, "no Hub.DailyChest")
 	anchor.CFrame = CFrame.new(W(DAIS.X, top + (chestTop - top) / 2, DAIS.Z)) * anchor.CFrame.Rotation
-	anchor:SetAttribute("TagY", chestTop + TAG_CLEAR - (top + (chestTop - top) / 2))
+	-- the daily's tag stands over the kura's door board, on the white plaster (over the chest it sat on the dark board
+	-- and the player's head hid it): the board's top is PLINTH_Y + DOOR_H + 4.25 in the frame
+	anchor:SetAttribute("TagY", PLINTH_Y + DOOR_H + 4.25 + 0.4 - (top + (chestTop - top) / 2))
 	anchor:SetAttribute("TagOffset", nil)
 	stampOne(anchor)
 end

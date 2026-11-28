@@ -859,3 +859,30 @@ username and the text info beside it", YOU not shown professionally; "take your 
   Size.X.Offset`, with focal = ViewportSize.Y / (2 tan(FieldOfView / 2)) and depth along the camera's look; bound
   with `BindToRenderStep` at Camera priority + 1. Checked against the engine: the visible food-cart tag 187.1 px
   computed, 187.0 px drawn (the engine uses depth, not distance: distance gave 184.7).
+
+### 2026-11-28: StationTag v3 (owner, after v2 in play: "those buttons looks ass ... poorly animated, styled ... unprofessional; make them look even more advanced and better and small and not buggy, and it should be visible")
+
+- v2's big coloured banner, medallion and spinning sunburst covered the buildings. v3 (`screens_v59.py`
+  `station_tag`) is a FLOATING LABEL: the station's v4 icon free-standing with a soft drop shadow, the name in the
+  display font (34 px, ink outline 3.5, shaded from white to the station's own light colour), a compact 18 px status
+  pill (READY green, a time left slate, a count in the station's colour). Nothing behind it: the building shows.
+- While READY: the HUD's own red "!" badge on the icon's corner (bobbing), the icon breathes (6%), a soft glow
+  (`FxGlow`) pulses behind it, a light sweeps across the pill every 2.6 s. Otherwise only a slow float (0.1 studs).
+- Size 5.2 studs + 150 px (about 245 px wide at 30 studs); the pixel part holds to 60 studs and is gone by 120
+  (`WorldUiController` `TAG_NEAR` / `TAG_FAR`): from the bases, about 100 studs off, DAILY REWARD and HERO INDEX ran
+  into each other; now far tags shrink like signs. The canvas stands on the billboard's foot, so the far fade does
+  not lift it. Sized from the camera every frame (the flicker fix above).
+- Placement: DAILY over the kura's door board on the white plaster (over the chest it sat on the dark board and
+  the player's head hid it; `district_rewards.luau`); FoodCart / SellBooth interim TagY raised to clear their own
+  neon signs (tips at y 20.1 and 21.6: v3 has no banner, so a name over HOT RAMEN / HEROES clashed).
+- Checked in play at all six stations (QualityLevel 21, Automatic after), from the plaza, near, and from the bases;
+  console only the known 14053540413 and 203785492 lines. Gates green, verify_labels PASS.
+
+| View | Capture |
+|---|---|
+| Mockup | ![](img/15-tags-v3-mockup.png) |
+| Play: the Rewards (GIFTS 2:35, DAILY REWARD READY, HERO INDEX) | ![](img/15-tags-v3-rewards.jpg) |
+| Play: SUMMON at the torii | ![](img/15-tags-v3-summon.jpg) |
+| Play: FOOD SHOP over HOT RAMEN | ![](img/15-tags-v3-food.jpg) |
+| Play: MY SQUAD over HEROES | ![](img/15-tags-v3-squad.jpg) |
+| Play: from the bases (far tags small, no overlap; the map still streaming in) | ![](img/15-tags-v3-far.jpg) |
