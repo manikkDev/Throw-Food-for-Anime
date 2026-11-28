@@ -54,8 +54,29 @@ def hud():
         thumb = v4.find(v4.find(root, f"HeroTile{i}"), "Thumb")
         thumb.update({"size": [1, -12, 1, -24], "pos": [0.5, 0, 1, -6], "anchor": [0.5, 1]})
         thumb.pop("overhang", None)
-    # (owner, 2026-11-28: "don't add the bar below, bring back the older version") the notice card, the
-    # announcement and the toasts are as they were before the timer bars
+    # THE NOTICE CARD in the TOP-LEFT CORNER (owner, 2026-11-28, second pass: "put it to the top corner", with a
+    # bar "which reduces and makes it disappear when it's fully gone"): beside the left column, under Roblox's
+    # own buttons (the client drops it below GuiService.TopbarInset), clear of the toast lane at the top centre.
+    # Stacked: icon + title + body, a full-width button, the draining bar along the bottom inside the card.
+    nc = v4.find(root, "NoticeCard")
+    nw, nh = 260, 162
+    nc.update({"size": [0, nw, 0, nh], "pos": [0, 108, 0, 62], "anchor": [0, 0]})
+    v4.find(nc, "NoticeIcon").update({"size": [0, 48, 0, 48], "pos": [0, 12, 0, 12], "anchor": [0, 0]})
+    v4.find(nc, "NoticeTitle").update({"size": [0, 160, 0, 24], "pos": [0, 70, 0, 12]})
+    v4.find(nc, "NoticeBody").update({"size": [0, 176, 0, 40], "pos": [0, 70, 0, 42], "textScale": 0.4,
+                                      "maxText": 16})
+    nb = mp4.vbtn("NoticeButton", "confirm", "S", icon="IconShop", samples=["SHOP", "BUY"],
+                  text_name="NoticeButtonText", w=nw - 28, pos=[0.5, 0, 1, -24], anchor=[0.5, 1])
+    nc["children"] = [nb if k.get("name") in ("NoticeButton", "NoticeButtonCell") else k for k in nc["children"]]
+    fill = {"type": "frame", "name": "Fill", "colour": ["#FFE38A", "#FFC21A"], "corner": 1, "outline": False,
+            "size": [1, 0, 1, 0], "pos": [0, 0, 0, 0], "children": [], "overhang": True}
+    nc["children"].append({"type": "frame", "name": "NoticeTimer", "colour": ["#070920", "#070920"], "alpha": 0.35,
+                           "corner": 1, "outline": False, "size": [1, -28, 0, 6], "pos": [0, 14, 1, -9],
+                           "anchor": [0, 1], "z": 7, "overhang": True, "children": [fill]})
+    # THE TOASTS at the very top centre, over everything (owner: "it should always come on top of the screen");
+    # the client moves the hint and the announcement down under them while they show
+    toasts = v4.find(root, "Toasts")
+    toasts.update({"pos": [0.5, 0, 0, 12], "anchor": [0.5, 0]})
     return spec
 
 

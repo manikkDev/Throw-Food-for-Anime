@@ -7803,29 +7803,29 @@
        "UDim2": [
         [
          0,
-         400
+         260
         ],
         [
          0,
-         112
+         162
         ]
        ]
       },
       "Position": {
        "UDim2": [
         [
-         0.5,
-         0
+         0,
+         108
         ],
         [
          0,
-         106
+         62
         ]
        ]
       },
       "AnchorPoint": {
        "Vector2": [
-        0.5,
+        0,
         0
        ]
       },
@@ -7936,11 +7936,11 @@
            "UDim2": [
             [
              0,
-             52
+             48
             ],
             [
              0,
-             52
+             48
             ]
            ]
           },
@@ -7948,18 +7948,18 @@
            "UDim2": [
             [
              0,
-             10
+             12
             ],
             [
-             0.5,
-             0
+             0,
+             12
             ]
            ]
           },
           "AnchorPoint": {
            "Vector2": [
             0,
-            0.5
+            0
            ]
           },
           "ZIndex": 0,
@@ -7980,7 +7980,7 @@
            "UDim2": [
             [
              0,
-             200
+             160
             ],
             [
              0,
@@ -7992,7 +7992,7 @@
            "UDim2": [
             [
              0,
-             76
+             70
             ],
             [
              0,
@@ -8110,11 +8110,11 @@
            "UDim2": [
             [
              0,
-             168
+             176
             ],
             [
              0,
-             46
+             40
             ]
            ]
           },
@@ -8122,11 +8122,11 @@
            "UDim2": [
             [
              0,
-             76
+             70
             ],
             [
              0,
-             44
+             42
             ]
            ]
           },
@@ -8162,7 +8162,7 @@
            "className": "UIStroke",
            "name": "Stroke",
            "properties": {
-            "Thickness": 2,
+            "Thickness": 1.5,
             "ApplyStrokeMode": "Contextual",
             "Color": {
              "Color3": [
@@ -8178,7 +8178,7 @@
            "className": "UITextSizeConstraint",
            "name": "SizeCap",
            "properties": {
-            "MaxTextSize": 18,
+            "MaxTextSize": 16,
             "MinTextSize": 9
            }
           }
@@ -8192,7 +8192,7 @@
            "UDim2": [
             [
              0,
-             128
+             232
             ],
             [
              0,
@@ -8203,18 +8203,18 @@
           "Position": {
            "UDim2": [
             [
-             1,
-             -14
+             0.5,
+             0
             ],
             [
              1,
-             -14
+             -24
             ]
            ]
           },
           "AnchorPoint": {
            "Vector2": [
-            1,
+            0.5,
             1
            ]
           },
@@ -8536,7 +8536,7 @@
                "properties": {
                 "MaxSize": {
                  "Vector2": [
-                  71,
+                  175,
                   1000
                  ]
                 }
@@ -8917,6 +8917,181 @@
                ]
               }
              ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "className": "Frame",
+         "name": "NoticeTimer",
+         "properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             -28
+            ],
+            [
+             0,
+             6
+            ]
+           ]
+          },
+          "Position": {
+           "UDim2": [
+            [
+             0,
+             14
+            ],
+            [
+             1,
+             -9
+            ]
+           ]
+          },
+          "AnchorPoint": {
+           "Vector2": [
+            0,
+            1
+           ]
+          },
+          "ZIndex": 7,
+          "BackgroundColor3": {
+           "Color3": [
+            1.0,
+            1.0,
+            1.0
+           ]
+          },
+          "BackgroundTransparency": 0.35
+         },
+         "children": [
+          {
+           "className": "UICorner",
+           "name": "Corner",
+           "properties": {
+            "CornerRadius": {
+             "UDim": [
+              1,
+              0
+             ]
+            }
+           }
+          },
+          {
+           "className": "UIGradient",
+           "name": "Gradient",
+           "properties": {
+            "Rotation": -90,
+            "Color": {
+             "ColorSequence": {
+              "keypoints": [
+               {
+                "time": 0,
+                "color": [
+                 0.0275,
+                 0.0353,
+                 0.1255
+                ]
+               },
+               {
+                "time": 1,
+                "color": [
+                 0.0275,
+                 0.0353,
+                 0.1255
+                ]
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "className": "Frame",
+           "name": "Fill",
+           "properties": {
+            "Size": {
+             "UDim2": [
+              [
+               1,
+               0
+              ],
+              [
+               1,
+               0
+              ]
+             ]
+            },
+            "Position": {
+             "UDim2": [
+              [
+               0,
+               0
+              ],
+              [
+               0,
+               0
+              ]
+             ]
+            },
+            "AnchorPoint": {
+             "Vector2": [
+              0,
+              0
+             ]
+            },
+            "ZIndex": 0,
+            "BackgroundColor3": {
+             "Color3": [
+              1.0,
+              1.0,
+              1.0
+             ]
+            }
+           },
+           "children": [
+            {
+             "className": "UICorner",
+             "name": "Corner",
+             "properties": {
+              "CornerRadius": {
+               "UDim": [
+                1,
+                0
+               ]
+              }
+             }
+            },
+            {
+             "className": "UIGradient",
+             "name": "Gradient",
+             "properties": {
+              "Rotation": -90,
+              "Color": {
+               "ColorSequence": {
+                "keypoints": [
+                 {
+                  "time": 0,
+                  "color": [
+                   1.0,
+                   0.7608,
+                   0.102
+                  ]
+                 },
+                 {
+                  "time": 1,
+                  "color": [
+                   1.0,
+                   0.8902,
+                   0.5412
+                  ]
+                 }
+                ]
+               }
+              }
+             }
             }
            ]
           }
@@ -13387,7 +13562,7 @@
         ],
         [
          0,
-         146
+         12
         ]
        ]
       },

@@ -462,7 +462,7 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   The SlotSign canvas is 736 x 964 = the anchor's face (the cream board is 6.24 x 4 of it).
   NO TIMER BARS (the owner tried them on toasts, announcements and the NEW FOOD card and rejected them, 2026-11-28):
   the older toast pill (v44 template; HudController makes it hug its words), TOAST_SECONDS 5 (was 3.2),
-  NOTICE_SECONDS 12; toasts have their own lane under the announcement's slot (`TOAST_TOP` 146). FoodShop shows ALL 51 foods (locked ones name their zone), `WORLD n`
+  NOTICE_SECONDS 12; TOASTS hold the very TOP centre (`TOAST_TOP` 12, over everything; owner: "always on top of the screen"); the hint and the announcement step down under them while any shows (`_placeToasts`, attribute `BaseHome`; the announcement's entrance reads `HomePosition`). The NEW FOOD / rebirth NOTICE CARD sits in the TOP-LEFT corner (260 x 162 beside the left column, below `GuiService.TopbarInset`: `_placeNotice`) with a gold `NoticeTimer` bar that drains over NOTICE_SECONDS and takes the card with it; it waits out an announcement (the banner is 760 wide) and gets its full time again after. While a purchase or its celebration is up (`Celebrate.busy()`) the throw spot neither throws nor keeps its full-screen tap area (it ate the reveal card's taps and threw). FoodShop shows ALL 51 foods (locked ones name their zone), `WORLD n`
   chips, `CategoryHint` over the cards, kind chips painted by role (Snack green, Meal blue, Signature gold),
   `LuckText` "x1.45 LUCK" + a `HalfTag`. Hotbar: "$150/s", the tile's face gradient in its rarity colour, the tag
   = mutation, else size, else rarity. Hero Index location cards: `Ui/ZoneStyle` (a palette per zone; a turning

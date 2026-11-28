@@ -1813,9 +1813,9 @@
    "colour": "panel",
    "size": [
     0,
-    400,
+    260,
     0,
-    112
+    162
    ],
    "children": [
     {
@@ -1824,19 +1824,19 @@
      "name": "NoticeIcon",
      "size": [
       0,
-      52,
+      48,
       0,
-      52
+      48
      ],
      "pos": [
       0,
-      10,
-      0.5,
-      0
+      12,
+      0,
+      12
      ],
      "anchor": [
       0,
-      0.5
+      0
      ]
     },
     {
@@ -1844,7 +1844,7 @@
      "text": "<unbound>",
      "size": [
       0,
-      200,
+      160,
       0,
       24
      ],
@@ -1860,7 +1860,7 @@
      "font": "display",
      "pos": [
       0,
-      76,
+      70,
       0,
       12
      ],
@@ -1871,14 +1871,14 @@
      "text": "<unbound>",
      "size": [
       0,
-      168,
+      176,
       0,
-      46
+      40
      ],
      "textColour": "onDark",
      "align": "left",
-     "textScale": 0.3913,
-     "textStroke": 2,
+     "textScale": 0.4,
+     "textStroke": 1.5,
      "name": "NoticeBody",
      "samples": [
       "Dango, 250 yen",
@@ -1887,18 +1887,18 @@
      "wrap": true,
      "pos": [
       0,
-      76,
+      70,
       0,
-      44
+      42
      ],
-     "maxText": 18
+     "maxText": 16
     },
     {
      "type": "button",
      "name": "NoticeButton",
      "size": [
       0,
-      128,
+      232,
       0,
       48
      ],
@@ -1935,7 +1935,7 @@
        "font": "display",
        "maxText": 24,
        "autoX": true,
-       "capW": 71
+       "capW": 175
       }
      ],
      "layout": {
@@ -1948,13 +1948,13 @@
      "depth": 4,
      "corner": 16,
      "pos": [
+      0.5,
+      0,
       1,
-      -14,
-      1,
-      -14
+      -24
      ],
      "anchor": [
-      1,
+      0.5,
       1
      ],
      "selfFace": true,
@@ -2059,16 +2059,71 @@
      ],
      "overhang": true,
      "z": 5
+    },
+    {
+     "type": "frame",
+     "name": "NoticeTimer",
+     "colour": [
+      "#070920",
+      "#070920"
+     ],
+     "alpha": 0.35,
+     "corner": 1,
+     "outline": false,
+     "size": [
+      1,
+      -28,
+      0,
+      6
+     ],
+     "pos": [
+      0,
+      14,
+      1,
+      -9
+     ],
+     "anchor": [
+      0,
+      1
+     ],
+     "z": 7,
+     "overhang": true,
+     "children": [
+      {
+       "type": "frame",
+       "name": "Fill",
+       "colour": [
+        "#FFE38A",
+        "#FFC21A"
+       ],
+       "corner": 1,
+       "outline": false,
+       "size": [
+        1,
+        0,
+        1,
+        0
+       ],
+       "pos": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [],
+       "overhang": true
+      }
+     ]
     }
    ],
    "pos": [
-    0.5,
     0,
+    108,
     0,
-    106
+    62
    ],
    "anchor": [
-    0.5,
+    0,
     0
    ],
    "visible": false,
@@ -3421,7 +3476,7 @@
     0.5,
     0,
     0,
-    146
+    12
    ],
    "anchor": [
     0.5,

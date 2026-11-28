@@ -83,6 +83,7 @@ local promptOpenAt: number? = nil
 local promptClosedAt = 0
 local AFTER_PROMPT = 0.45 -- seconds between the dialog closing and the celebration
 local PROMPT_MAX_WAIT = 120 -- a dialog left open that long: celebrate anyway
+local endedAt = 0 -- when the last celebration left the screen
 local closing: (() -> ())? = nil
 local token = 0
 
@@ -216,10 +217,12 @@ local function compose(p: any): Card?
 	}
 	if kind == "lucky" then
 		card.color = Color3.fromHex("4ADE80")
+		-- the clover, as on the throw screen's luck card (the Lucky Throw icon read as a rice ball here)
+		card.icon = "IconLuckBig"
 		card.perks = {
 			StoreText.productDesc(product),
 			`You have {tonumber(p.total) or product.Amount} Lucky Throws`,
-			"Switch LUCKY on at your throw spot",
+			"LUCKY switches on for your next throw",
 		}
 	elseif kind == "serverluck" then
 		card.color = Color3.fromHex("4ADE80")
@@ -955,7 +958,20 @@ function Celebrate.show(payload: any)
 			task.wait(0.15)
 		end
 		running = false
+		endedAt = os.clock()
 	end)
+end
+
+--- True while a purchase has the player's attention: Roblox's dialog is up (for at most 30 s: a dialog
+--- that never reported closing does not block for long), a celebration is on screen, or one of them
+--- closed a moment ago. The throw spot reads it (owner, 2026-11-28: the taps that opened the bought
+--- luck's card reached the meter under it and threw).
+function Celebrate.busy(): boolean
+	local now = os.clock()
+	return running
+		or (promptOpenAt ~= nil and now - promptOpenAt < 30)
+		or now - promptClosedAt < 0.6
+		or now - endedAt < 0.6
 end
 
 --- True while a celebration is on screen.

@@ -23,6 +23,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GuiService = game:GetService("GuiService")
 local TweenService = game:GetService("TweenService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
@@ -87,6 +88,8 @@ local HudController = Knit.CreateController({
 	_noticePage = nil :: string?,
 	_noticeSeen = {} :: { [string]: boolean },
 	_noticeStamp = 0,
+	_noticeDrain = nil :: Tween?,
+	_topPush = 0,
 	_buffCount = 0,
 	_buffOpen = false,
 	_buffPinned = false,
@@ -325,6 +328,7 @@ function HudController:_layout()
 	self:_setVisible("LuckChip", not self._cinHidden)
 	-- a notice never sits under a page: it steps aside while one is open and
 	-- comes back, if it is still true, when the page closes
+	-- (the announcement is 760 wide and reaches over the corner: the card waits for it to finish)
 	self:_setVisible(
 		"NoticeCard",
 		open and self._notice ~= nil and not Screens.isOpen() and not self._announcing
@@ -345,51 +349,121 @@ function HudController:_layout()
 	self:_placeToasts()
 end
 
--- the top-centre pieces (any order: the lowest visible one counts)
-local TOP_STACK = { "TutorialHint", "Announcement", "NoticeCard" }
-local TOAST_TOP = 146 -- (2026-11-28) the stack's own lane, under the announcement's slot (y 62..136): an announcement never lands on a toast or shoves it
-local TOAST_CLEAR = 10 -- px between the lowest top-centre piece and the stack
+-- (owner, 2026-11-28, second pass: "the alert should always come on top of the screen") THE TOASTS hold the
+-- very top centre, over everything; the top-centre pieces (the hint, the announcement) step down under them
+-- while any toast shows and go back up after. The notice card lives in the top-left corner (_placeNotice).
+local TOP_STACK = { "TutorialHint", "Announcement" }
+local TOAST_TOP = 12 -- the toast lane's top edge (canvas px)
+local TOAST_CLEAR = 10 -- px between the toasts and what steps down under them
 
--- v4.4: the toasts stack at the top centre, under whatever top-centre piece
--- is showing (the hint, the announcement bar, the luck bar, a notice), so a
--- toast never covers the banner
+-- the height of the live toasts, in canvas px (0 when none shows)
+function HudController:_toastHeight(): number
+	local holder = self._toastHolder
+	local layout = holder and holder:FindFirstChildOfClass("UIListLayout")
+	if not holder or not layout then
+		return 0
+	end
+	local scale = 1
+	local canvas = holder.Parent
+	local uiScale = canvas and canvas:FindFirstChildOfClass("UIScale")
+	if uiScale and uiScale.Scale > 0 then
+		scale = uiScale.Scale
+	end
+	return layout.AbsoluteContentSize.Y / scale
+end
+
 function HudController:_placeToasts()
 	local holder = self._toastHolder
 	if not holder then
 		return
 	end
-	local bottom = TOAST_TOP - TOAST_CLEAR
-	for _, name in TOP_STACK do
-		local part = self:_part(name)
-		if part and part.Visible then
-			local saved = part:GetAttribute("HomePosition")
-			local at = if typeof(saved) == "UDim2" then saved else part.Position
-			local top = at.Y.Offset - part.AnchorPoint.Y * part.Size.Y.Offset
-			bottom = math.max(bottom, top + part.Size.Y.Offset)
-		end
-	end
-	local goal = UDim2.new(0.5, 0, 0, bottom + TOAST_CLEAR)
 	-- a page is open: the stack drops to the bottom centre, under the window, so a toast never
 	-- covers the page's title (owner's review of section 5) and stays in plain sight
 	local layout = holder:FindFirstChildOfClass("UIListLayout")
 	local atBottom = Screens.isOpen()
 	local anchor = if atBottom then Vector2.new(0.5, 1) else Vector2.new(0.5, 0)
-	if atBottom then
-		goal = UDim2.new(0.5, 0, 1, -TOAST_CLEAR)
-	end
-	if holder.AnchorPoint ~= anchor then
-		-- switching ends: jump, do not slide across the screen
+	local goal = if atBottom
+		then UDim2.new(0.5, 0, 1, -TOAST_CLEAR)
+		else UDim2.new(0.5, 0, 0, TOAST_TOP)
+	if holder.AnchorPoint ~= anchor or holder.Position ~= goal then
 		holder.AnchorPoint = anchor
 		holder.Position = goal
-		if layout then
-			layout.VerticalAlignment = if atBottom
-				then Enum.VerticalAlignment.Bottom
-				else Enum.VerticalAlignment.Top
+	end
+	-- the stack grows from its own edge (the template's layout centred it in its box: the first toast
+	-- sat 27 px down and the second ran into the announcement)
+	if layout then
+		local align = if atBottom then Enum.VerticalAlignment.Bottom else Enum.VerticalAlignment.Top
+		if layout.VerticalAlignment ~= align then
+			layout.VerticalAlignment = align
 		end
 	end
-	if holder.Position ~= goal then
-		TweenService:Create(holder, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Position = goal })
-			:Play()
+	-- the hint and the announcement step down under the toasts (together, keeping their own spacing)
+	local height = if atBottom then 0 else self:_toastHeight()
+	-- measured from the highest of them that shows: the announcement alone (y 62) clears one toast as it is
+	local first = math.huge
+	for _, name in TOP_STACK do
+		local part = self:_part(name)
+		if part and part.Visible then
+			local base = part:GetAttribute("BaseHome")
+			local at = if typeof(base) == "UDim2" then base else part.Position
+			first = math.min(first, at.Y.Offset - part.AnchorPoint.Y * part.Size.Y.Offset)
+		end
+	end
+	local push = if height > 0 and first < math.huge
+		then math.max(0, TOAST_TOP + height + TOAST_CLEAR - first)
+		else 0
+	push = math.floor(push + 0.5)
+	if push == self._topPush then
+		return
+	end
+	self._topPush = push
+	for _, name in TOP_STACK do
+		local part = self:_part(name)
+		if part then
+			local base = part:GetAttribute("BaseHome")
+			if typeof(base) ~= "UDim2" then
+				base = part.Position
+				part:SetAttribute("BaseHome", base)
+			end
+			local at = (base :: UDim2) + UDim2.fromOffset(0, push)
+			-- the announcement's own entrance and exit read their home from this attribute
+			part:SetAttribute("HomePosition", at)
+			if part.Visible then
+				TweenService
+					:Create(part, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Position = at })
+					:Play()
+			else
+				part.Position = at
+			end
+		end
+	end
+end
+
+-- the notice card sits in the top-left corner, clear of Roblox's own buttons (GuiService.TopbarInset)
+function HudController:_placeNotice()
+	local hud = self._hud
+	local card = hud and hud:FindFirstChild("NoticeCard", true)
+	if not card or not card:IsA("GuiObject") then
+		return
+	end
+	local base = card:GetAttribute("BaseHome")
+	if typeof(base) ~= "UDim2" then
+		base = card.Position
+		card:SetAttribute("BaseHome", base)
+	end
+	card.Position = base
+	-- the topbar's bottom edge in the card's own (inset-relative) coordinates
+	local topbar = GuiService.TopbarInset
+	local inset = GuiService:GetGuiInset()
+	local barBottom = topbar.Max.Y - inset.Y
+	local overlapsBar = card.AbsolutePosition.X < topbar.Min.X
+		and card.AbsolutePosition.Y < barBottom + 6
+	if overlapsBar then
+		local canvas = card.Parent
+		local uiScale = canvas and canvas:FindFirstChildOfClass("UIScale")
+		local scale = if uiScale and uiScale.Scale > 0 then uiScale.Scale else 1
+		card.Position = (base :: UDim2)
+			+ UDim2.fromOffset(0, (barBottom + 6 - card.AbsolutePosition.Y) / scale)
 	end
 end
 
@@ -402,6 +476,23 @@ function HudController:_armNotice()
 	end
 	self._noticeStamp += 1
 	local stamp = self._noticeStamp
+	-- the bar along the card's bottom drains over the same time; when it is empty the card goes
+	local hud = self._hud
+	local timer = hud and hud:FindFirstChild("NoticeTimer", true)
+	local fill = timer and timer:FindFirstChild("Fill")
+	if fill and fill:IsA("GuiObject") then
+		if self._noticeDrain then
+			self._noticeDrain:Cancel()
+		end
+		fill.Size = UDim2.fromScale(1, 1)
+		local drain = TweenService:Create(
+			fill,
+			TweenInfo.new(NOTICE_SECONDS, Enum.EasingStyle.Linear),
+			{ Size = UDim2.fromScale(0, 1) }
+		)
+		self._noticeDrain = drain
+		drain:Play()
+	end
 	task.delay(NOTICE_SECONDS, function()
 		if self._noticeStamp == stamp and self._notice == id then
 			self:_closeNotice()
@@ -479,6 +570,7 @@ function HudController:Notice(
 	Screens.setIcon(Screens.image(button, "Icon"), spec.buttonIcon or "IconArrow")
 	Screens.setIcon(Screens.image(card, "NoticeIcon"), spec.icon or "IconInfo")
 	self:_layout()
+	self:_placeNotice()
 	self:_armNotice()
 	Sound:Play("toast_pop")
 end
@@ -653,6 +745,8 @@ function HudController:_showAnnouncement(payload: any)
 				if self._announceId == id then
 					self._announcing = false
 					self:_layout()
+					-- a notice that waited under the announcement gets its full time again
+					self:_armNotice()
 				end
 			end)
 		end
@@ -896,6 +990,19 @@ function HudController:_bind()
 	-- are mockup data and Screens has already destroyed them
 	self._toastHolder = Screens.frame(hud, "Toasts")
 	self:_raiseToasts(hud, self._toastHolder)
+	-- where the top-centre pieces were authored (before any entrance moves them)
+	for _, name in TOP_STACK do
+		local part = self:_part(name)
+		if part then
+			part:SetAttribute("BaseHome", part.Position)
+		end
+	end
+	local toastLayout = self._toastHolder:FindFirstChildOfClass("UIListLayout")
+	if toastLayout then
+		toastLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+			self:_placeToasts()
+		end)
+	end
 
 	-- the boosts tray: the header opens and closes it; it stays as the player left it
 	Screens.button(hud, "BuffToggle").Activated:Connect(function()

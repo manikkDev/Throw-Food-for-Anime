@@ -43,6 +43,7 @@ local LUCK_BOOST = "LuckyThrow1" -- the one-throw luck boost (a developer produc
 local FoodLook = require(script.Parent.Parent.Ui.FoodLook)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 local UiFx = require(script.Parent.Parent.Ui.UiFx)
+local Celebrate = require(script.Parent.Parent.Ui.Celebrate)
 local Theme = require(script.Parent.Parent.Ui.Theme)
 local Sound = require(script.Parent.SoundController)
 
@@ -95,6 +96,7 @@ local ThrowController = Knit.CreateController({
 	_busy = false,
 	_useLucky = false,
 	_luckSeen = nil :: number?,
+	_tapArea = nil :: GuiButton?,
 	-- the zone the player aims at; 0 = as far as their Power reaches
 	_aim = 0,
 	_aimSynced = false,
@@ -199,6 +201,9 @@ function ThrowController:_canThrow(): boolean
 	-- no answer, and the pad would then sit locked waiting for one
 	return self._mode == "throw"
 		and not self._busy
+		-- not while a purchase or its celebration has the screen, nor under a page (Store, ODDS)
+		and not Celebrate.busy()
+		and not Screens.isOpen()
 		and player:GetAttribute("Carrying") == nil
 		and self._state.State ~= nil
 		and os.clock() - self._sentAt >= T.ServerCooldownSeconds + 0.1
@@ -326,6 +331,7 @@ function ThrowController:_bindUi()
 	-- instant. ThrowButton is the big invisible tap area, ThrowButtonFace the
 	-- button the player sees; both throw.
 	local tapArea = Screens.button(gui, "ThrowButton")
+	self._tapArea = tapArea
 	tapArea.MouseButton1Down:Connect(function()
 		self:_tap()
 	end)
@@ -1503,6 +1509,16 @@ function ThrowController:KnitStart()
 		end
 		self:_tickMeter()
 		self:_tickCharge()
+		-- (owner, 2026-11-28) while a purchase or its celebration has the screen, the meter's full-screen tap
+		-- area steps out of the way: it took every click meant for the bought luck's card (the card never
+		-- opened, and each click threw)
+		local tapArea = self._tapArea
+		if tapArea then
+			local free = not Celebrate.busy()
+			if tapArea.Visible ~= free then
+				tapArea.Visible = free
+			end
+		end
 		if root then
 			-- ease in behind the shoulder, and follow small steps on the pad
 			local camera = workspace.CurrentCamera
