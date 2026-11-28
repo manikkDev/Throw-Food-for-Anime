@@ -301,7 +301,7 @@ function SquadService:_fuse(player: Player, profile: any, uid: string)
 	end
 	profile.heroes[uid].stars += 1
 	self:_changed(player)
-	self._state:Toast(player, `Fused! Now {profile.heroes[uid].stars} star`, "good")
+	-- no toast: the client plays the fuse moment (Ui/FuseMoment), which says it all
 end
 
 function SquadService:KnitStart()

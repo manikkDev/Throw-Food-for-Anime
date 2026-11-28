@@ -57,7 +57,6 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
    Tag `economy-v2` = place version 903 (plan 12 phases A to F, owner-approved 2026-11-26; NOT published).
    Tag `food-training-v2` = place version 978 (plan 13 phases A to F, six training grounds, owner-approved 2026-11-27; NOT published).
    Tag `hub-sanctuary-rankings` = place version 1058 (plan 15: step 0, the Sanctuary, the Rankings, Leaderboard v3.1; owner-approved 2026-11-28; NOT published).
-   Tag `hub-rewards-tags` = place version 1066 (plan 15 step 3, the Rewards, and StationTag v2; owner-approved 2026-11-28; NOT published).
 
 ## Where the game's pieces live (since section 2)
 
@@ -146,6 +145,14 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   for Roblox's purchase dialog to close) + `Ui/CardReveal` (tap-to-reveal card, one tier per tap; a single item then slides
   aside for the PerkList details panel). Card art: `tools/ui/cards_art.py` -> `assets/ui/cards/` + `assets/ui/ids_cards.json`
   (`--upload-only`, then `tools/gen_icons.py`). Screens are now `tools/ui/screens_v50.py` (imported by `build_ui.py`).
+- FUSE MOMENT (owner 2026-11-28, committed at the owner's word): a fuse that lands (stars rise in a snapshot, `Pages/Squad`) plays
+  `Ui/FuseMoment` (own ScreenGui, DisplayOrder 55): the identical cards deal in, charge, burst, the FUSED card (rank
+  AWAKENED / ASCENDED / TRANSCENDENT = 1/2/3 stars: gold / platinum / prism rim, holo foil, the hero posing in his aura,
+  stars slam on, income counts up), then it flies onto the row's star badge. A fused row keeps a turning rim in its
+  rank's colours (`fusedLook`). The server no longer toasts "Fused!". Test: TEST menu FUSE SET (`fuseset <heroId>`).
+- PREMIUM ROWS (owner 2026-11-28, committed): `UiFx.premiumFace(card, rarity)` after `styleCard` paints a card's whole face in its
+  rarity's colour (`FACES`: fill gradient, glass gloss, light bevel, a shine sweep from Rare, `Sparkle<n>` stars from Epic);
+  Squad rows use it. The shines run on UiFx's loop (`sheens`), only while the page shows.
 - Gear and slot purchases go through a client confirmation (`Controllers/UpgradeController`, `HudController:Confirm`); prompts never spend. Prompts are drawn by `Controllers/PromptController` (Style Custom).
 - The throw spot (the old pad's code and names) is held by the server (`ThrowService:SetPad`, remote `ThrowPad`), like training.
 - Training: two courts per base, each showing one training GROUND (see TRAINING GROUNDS below; the old stations and
@@ -244,17 +251,8 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   kosatsu with the 20 x 14 board anchors, attribute `StatueOffset` = the roof plinth where `LeaderboardService`
   stands each board's #1 avatar, or `StoreAssets.HubDistricts.Trophy`). A game script cannot write
   `Model.LevelOfDetail`; anchor only a fresh avatar's root, or its head stays where the model was made.
-  The Rewards (`district_rewards.luau`, owner-approved 2026-11-28): a kura (base = drawn texture
-  `HubNamako`), the coin chest on a dais (`DailyDais.ReadySparkle` on while the daily is READY), the lottery stall
-  (`Garapon` turns about its attribute `Axle` on a claimed gift; its template is laid on its side: attribute
-  `Turned`, which square_templates.luau leaves alone) and the ema wall (`EmaWall.Plaques.Plaque<i>`, attribute
-  ZoneId: the client paints the zone picture, dim / pulsing glow / gold tassel); client `HubAmbienceController`.
-  World UI: `StationTag` v2 over every station (owner-approved 2026-11-28; v1 "looks ass"): a gradient
-  banner in the station's own colour (`WorldUiController.STATIONS` top/bottom), an icon medallion on its top edge, a
-  status pill with a pointer; sized 5.5 studs + 160 px; it STANDS ON its point (SizeOffset (0, 0.5): the pointer's
-  tip at the anchor's `TagY`, or `TagOffset` (Vector3), which wins), so set TagY just above what the station is,
-  never one shared height (near tags left the screen). SUMMON hangs on the torii; FoodCart / SellBooth have an
-  interim TagY (tip at y 16.5) until their builders run. Status from `MenuController:StationStatus()`. Landscape `Leaderboard` v3 (1000 x 700, UI v5.9 `tools/ui/screens_v59.py`: ten cards in two columns, the
+  World UI: `StationTag` over every station (`WorldUiController.STATIONS`, height = anchor attribute `TagY`, status
+  from `MenuController:StationStatus()`; an anchor's `TagOffset` (Vector3) wins over `TagY`), landscape `Leaderboard` v3 (1000 x 700, UI v5.9 `tools/ui/screens_v59.py`: ten cards in two columns, the
   avatar in a ring, the value in a pill under the name, a YOU bar; the owner rejected v2's thin rows; every
   element keeps PAD 12 inside its card, clear of the card's inner Bevel rim: after any change run
   `python tools/ui/board_fit_check.py` (edit mode: Roblox's own layout, the longest strings, 0 past a rim)),
@@ -595,9 +593,6 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   of captures. `screen_capture` takes `camera_position` / `look_at_position`: no camera script needed.
 - A scaled TextLabel stops growing at 100 px: on a SurfaceGui size the canvas so 100 px is the face's short side
   (`zone_lib.words`), or a glyph on a 24-stud board comes out 5 studs tall.
-- ROJO'S LIVE SYNC KEEPS A PROPERTY THE JSON STOPS NAMING (2026-11-28: StationTag v1's `Plate` shipped
-  BackgroundTransparency 1; v2's Plate, a frame with no such key, synced in still transparent and drew hollow). When a
-  rebuilt tree reuses a name, state such properties explicitly in the spec (`props`).
 - Workspace is itself a Model: `FindFirstAncestorWhichIsA("Model")` is always true. Filter on the parent's class.
 - `screen_capture` WITH a camera position is taken at once, while the terrain is still in its coarse far-away form: flat
   ground then shows as raised blocks that swallow paving and plinths. For anything about the ground, park the camera

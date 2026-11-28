@@ -71,6 +71,8 @@ local records: { [ImageLabel]: Record } = {}
 local strokes: { [UIGradient]: number } = {}
 local patterns: { [UIGradient]: { drift: number, cycle: boolean, image: ImageLabel } } = {}
 local glows: { [UIStroke]: { colour: Color3, cycle: boolean } } = {}
+-- premium faces' sweeping shines: a band crosses in `cross` s, then rests `rest` s
+local sheens: { [UIGradient]: { cross: number, rest: number, phase: number } } = {}
 local active: { [string]: boolean } = {}
 local connection: RBXScriptConnection? = nil
 local acc = 0
@@ -271,6 +273,15 @@ local function step(dt: number)
 			if beat.cycle then
 				beat.image.ImageColor3 = Color3.fromHSV((now * 0.08) % 1, 0.45, 1)
 			end
+		end
+	end
+	for gradient, beat in sheens do
+		if not gradient.Parent then
+			sheens[gradient] = nil
+		elseif shown(gradient.Parent) then
+			local cycle = beat.cross + beat.rest
+			local u = ((now + beat.phase) % cycle) / beat.cross
+			gradient.Offset = Vector2.new(if u <= 1 then -1.3 + 2.6 * u else 1.3, 0)
 		end
 	end
 	for stroke, beat in glows do
@@ -807,6 +818,232 @@ local function hoverShine(card: GuiObject, face: GuiObject)
 			UiFx.sweep(shine, HOVER_SHINE)
 		end
 	end)
+end
+
+-- ------------------------------------------------------- premium faces --
+-- (owner 2026-11-28, the Squad list: "give their layout the premium look according to their
+-- rarity colour: flashy, shiny gradient"). A row's whole face takes its rarity's colour, deep
+-- enough that white text with its ink stroke still reads:
+--   fill     a gradient from the rarity's colour (left, under the portrait and name) to its deep
+--            shade (right, under the income and buttons)
+--   gloss    a glassy top half (white, fading out at the middle)
+--   bevel    the inner bevel ring in the rarity's light colour
+--   shine    from Rare: a diagonal band of light crosses the face, then rests (faster when rarer)
+--   sparkle  from Epic: little stars twinkling on the face (the loop's sparkles)
+-- Common and Uncommon keep it calm (fill, gloss and bevel only).
+
+type Face = {
+	light: Color3,
+	base: Color3,
+	deep: Color3,
+	shine: number?, -- seconds the shine takes to cross (nil: none)
+	rest: number?, -- seconds between two shines
+	sparkles: number?,
+}
+
+local FACES: { [string]: Face } = {
+	Common = {
+		light = Color3.fromHex("C9D1DE"),
+		base = Color3.fromHex("5E687C"),
+		deep = Color3.fromHex("2C3142"),
+	},
+	Uncommon = {
+		light = Color3.fromHex("9CF5BE"),
+		base = Color3.fromHex("1F9A57"),
+		deep = Color3.fromHex("0F3A2A"),
+	},
+	Rare = {
+		light = Color3.fromHex("A8DEFF"),
+		base = Color3.fromHex("1C78D8"),
+		deep = Color3.fromHex("0D2A66"),
+		shine = 1.1,
+		rest = 4.2,
+	},
+	Epic = {
+		light = Color3.fromHex("E2BCFF"),
+		base = Color3.fromHex("8434E0"),
+		deep = Color3.fromHex("2E0F5C"),
+		shine = 1,
+		rest = 3.4,
+		sparkles = 3,
+	},
+	Legendary = {
+		light = Color3.fromHex("FFE9A0"),
+		base = Color3.fromHex("D88A06"),
+		deep = Color3.fromHex("5A2E04"),
+		shine = 0.9,
+		rest = 2.6,
+		sparkles = 5,
+	},
+	Mythic = {
+		light = Color3.fromHex("FFB3CB"),
+		base = Color3.fromHex("D11F5E"),
+		deep = Color3.fromHex("4A0A2B"),
+		shine = 0.85,
+		rest = 2.2,
+		sparkles = 6,
+	},
+	Secret = {
+		light = Color3.fromHex("FF7AA8"),
+		base = Color3.fromHex("7A1340"),
+		deep = Color3.fromHex("0C0610"),
+		shine = 0.8,
+		rest = 2,
+		sparkles = 6,
+	},
+	Premium = {
+		light = Color3.fromHex("FFC6E3"),
+		base = Color3.fromHex("D63C8C"),
+		deep = Color3.fromHex("4E0D36"),
+		shine = 0.9,
+		rest = 2.6,
+		sparkles = 4,
+	},
+}
+
+local GLOSS = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 0.58),
+	NumberSequenceKeypoint.new(0.46, 0.86),
+	NumberSequenceKeypoint.new(0.5, 1),
+	NumberSequenceKeypoint.new(1, 1),
+})
+local SHEEN = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 1),
+	NumberSequenceKeypoint.new(0.4, 1),
+	NumberSequenceKeypoint.new(0.47, 0.72),
+	NumberSequenceKeypoint.new(0.5, 0.5),
+	NumberSequenceKeypoint.new(0.53, 0.72),
+	NumberSequenceKeypoint.new(0.6, 1),
+	NumberSequenceKeypoint.new(1, 1),
+})
+
+-- a full-face layer (made once, found again by name)
+local function layer(face: GuiObject, name: string, z: number): Frame
+	local found = face:FindFirstChild(name)
+	if found and found:IsA("Frame") then
+		return found
+	end
+	local made = Instance.new("Frame")
+	made.Name = name
+	made.BackgroundColor3 = W
+	made.BorderSizePixel = 0
+	made.Size = UDim2.fromScale(1, 1)
+	made.ZIndex = z
+	made.Active = false
+	cornerFrom(face, made)
+	made.Parent = face
+	return made
+end
+
+local function gradientIn(holder: Instance, name: string): UIGradient
+	local found = holder:FindFirstChild(name)
+	if found and found:IsA("UIGradient") then
+		return found
+	end
+	local made = Instance.new("UIGradient")
+	made.Name = name
+	made.Parent = holder
+	return made
+end
+
+--- The colours of a rarity's premium face (light, base, deep), for other code
+--- that wants to match it.
+function UiFx.faceColours(rarity: string?): (Color3, Color3, Color3)
+	local look = (if rarity then FACES[rarity] else nil) or FACES.Common
+	return look.light, look.base, look.deep
+end
+
+--- Give a card / row the premium face of its rarity (see above). Call after
+--- styleCard (the tier frame, pattern and glow stay). Idempotent.
+function UiFx.premiumFace(card: GuiObject, rarity: string?)
+	local key = rarity or "Common"
+	if card:GetAttribute("PremiumFace") == key then
+		return
+	end
+	card:SetAttribute("PremiumFace", key)
+	local look = FACES[key] or FACES.Common
+	local face = faceOf(card)
+
+	-- fill: the face's own gradient, recoloured (it is the face's background)
+	face.BackgroundColor3 = W
+	local fill = face:FindFirstChild("Gradient")
+	if not (fill and fill:IsA("UIGradient")) then
+		fill = gradientIn(face, "Gradient")
+	end
+	local gradient = fill :: UIGradient
+	gradient.Rotation = 0
+	gradient.Offset = Vector2.zero
+	gradient.Transparency = NumberSequence.new(0)
+	gradient.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, look.base),
+		ColorSequenceKeypoint.new(0.42, look.base:Lerp(look.deep, 0.62)),
+		ColorSequenceKeypoint.new(1, look.deep),
+	})
+
+	-- gloss: a glassy top half
+	local gloss = layer(face, "PremiumGloss", -1)
+	gloss.BackgroundTransparency = 0
+	local glossGradient = gradientIn(gloss, "Fade")
+	glossGradient.Rotation = 90
+	glossGradient.Transparency = GLOSS
+
+	-- the inner bevel in the rarity's light colour
+	local bevel = face:FindFirstChild("Bevel")
+	if bevel and bevel:IsA("UIStroke") then
+		bevel.Color = look.light
+		bevel.Transparency = 0.35
+	end
+
+	-- shine: a diagonal band crossing the face now and then
+	local sheen = face:FindFirstChild("PremiumSheen")
+	if look.shine then
+		local band = layer(face, "PremiumSheen", 3)
+		band.BackgroundTransparency = 0
+		local bandGradient = gradientIn(band, "Band")
+		bandGradient.Rotation = 18
+		bandGradient.Transparency = SHEEN
+		bandGradient.Color = ColorSequence.new(look.light:Lerp(W, 0.6))
+		bandGradient.Offset = Vector2.new(-1.3, 0)
+		sheens[bandGradient] = {
+			cross = look.shine,
+			rest = look.rest or 3,
+			phase = math.random() * 4,
+		}
+	elseif sheen then
+		sheen:Destroy()
+	end
+
+	-- sparkles: twinkling stars scattered over the face (the loop twinkles them)
+	for _, child in face:GetChildren() do
+		if child:GetAttribute("Premium") then
+			child:Destroy()
+		end
+	end
+	for i = 1, look.sparkles or 0 do
+		local star = Instance.new("ImageLabel")
+		-- named like the loop's sparkles (Sparkle<n>) so scan picks it up
+		star.Name = `Sparkle{i}`
+		star:SetAttribute("Premium", true)
+		star.BackgroundTransparency = 1
+		star.AnchorPoint = Vector2.new(0.5, 0.5)
+		star.Image = Icons.FxTwinkle or ""
+		star.ImageColor3 = look.light:Lerp(W, 0.5)
+		star.ImageTransparency = 0.15
+		local side = math.random(12, 20)
+		star.Size = UDim2.fromOffset(side, side)
+		-- spread along the face, kept off the far right (the buttons)
+		star.Position = UDim2.new(
+			0.14 + 0.62 * ((i - 0.5) / (look.sparkles :: number)) + (math.random() - 0.5) * 0.06,
+			0,
+			0.18 + math.random() * 0.64,
+			0
+		)
+		star.Rotation = math.random(0, 90)
+		star.ZIndex = 3
+		star.Active = false
+		star.Parent = face
+	end
+	UiFx.scan(face)
 end
 
 --- Style a card / tile / row by rarity: its border becomes the tier's frame

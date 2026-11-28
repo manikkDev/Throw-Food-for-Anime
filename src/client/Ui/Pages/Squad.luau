@@ -12,6 +12,7 @@ local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Income = require(ReplicatedStorage.Shared.Core.Income)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local SquadRules = require(ReplicatedStorage.Shared.Core.Squad)
+local FuseMoment = require(script.Parent.Parent.FuseMoment)
 local Moments = require(script.Parent.Parent.Moments)
 local Screens = require(script.Parent.Parent.Screens)
 local Theme = require(script.Parent.Parent.Theme)
@@ -94,14 +95,15 @@ local function place(uid: string)
 end
 
 -- --------------------------------------------------------- the fuse moment --
--- A fuse that lands (the hero's stars went up in a snapshot) plays on its row,
--- about 1.5 s, never blocking: the card charges (a glow builds, a small
--- shake), bursts (flash, turning rays, the new star flies in and slams onto
--- the badge), sparkles, and a "+income" pops over the income line. The flying
--- pieces live on the ScreenGui itself in screen pixels, so they can leave the
--- row and its scroller.
+-- A fuse that lands (the hero's stars went up in a snapshot) plays the full-screen
+-- cinematic (Ui/FuseMoment: the cards gather, charge, burst, the fused card is
+-- revealed); its card then flies onto this row's star badge, where the star
+-- slams on (landOnRow): a flash over the card, rays and sparkles out of the
+-- badge and a "+income" over the income line. The flying pieces live on the
+-- ScreenGui itself in screen pixels, so they can leave the row and its scroller.
+-- A fused row keeps a look of its own (fusedLook): a rim turning in its star
+-- rank's colours just inside its frame and a sheen crossing it now and then.
 
-local CHARGE = 0.55
 local GOLD = Color3.fromHex("FFD45C")
 
 local function overlay(className: string, at: Vector2, size: Vector2): GuiObject
@@ -135,20 +137,93 @@ local function tween(
 	return t
 end
 
-local function playFuse(row: GuiObject, stars: number, gained: number)
+-- the fused row's look: a rim in its rank's colours turning just inside the
+-- card's own frame (the rarity frame stays the card's border), and a sheen
+-- crossing the face every few seconds. Nothing on a row with no stars.
+local function fusedLook(row: GuiObject, stars: number)
+	local face = Screens.frame(row, "Face")
+	local rim = face:FindFirstChild("FusedRim")
+	if stars <= 0 then
+		if rim then
+			rim:Destroy()
+		end
+		return
+	end
+	if rim and rim:GetAttribute("Stars") == stars then
+		return
+	end
+	if rim then
+		rim:Destroy()
+	end
+	local made = Instance.new("Frame")
+	made.Name = "FusedRim"
+	made:SetAttribute("Stars", stars)
+	made.BackgroundTransparency = 1
+	made.BorderSizePixel = 0
+	made.AnchorPoint = Vector2.new(0.5, 0.5)
+	made.Position = UDim2.fromScale(0.5, 0.5)
+	made.Size = UDim2.new(1, -8, 1, -8)
+	made.ZIndex = 4
+	local round = Instance.new("UICorner")
+	round.CornerRadius = UDim.new(0, 12)
+	round.Parent = made
+	local stroke = Instance.new("UIStroke")
+	stroke.Name = "Edge"
+	stroke.Thickness = 2 + math.min(stars, 3)
+	stroke.Color = Color3.new(1, 1, 1)
+	stroke.Parent = made
+	local turn = Instance.new("UIGradient")
+	turn.Name = "TierGradient"
+	turn.Color = FuseMoment.sequence(stars)
+	turn.Parent = stroke
+	UiFx.spinGradient(turn, 60 + 30 * stars)
+	-- the sheen: a pale band in the rank's colours sliding across the face, then a rest
+	local sheen = Instance.new("Frame")
+	sheen.Name = "Sheen"
+	sheen.BackgroundColor3 = Color3.new(1, 1, 1)
+	sheen.BackgroundTransparency = 0
+	sheen.BorderSizePixel = 0
+	sheen.Size = UDim2.fromScale(1, 1)
+	sheen.ZIndex = 4
+	round:Clone().Parent = sheen
+	local band = Instance.new("UIGradient")
+	band.Rotation = 20
+	band.Color = FuseMoment.sequence(stars)
+	band.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.42, 1),
+		NumberSequenceKeypoint.new(0.5, 0.72),
+		NumberSequenceKeypoint.new(0.58, 1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	band.Offset = Vector2.new(-1, 0)
+	band.Parent = sheen
+	sheen.Parent = made
+	TweenService:Create(
+		band,
+		TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, false, 3),
+		{ Offset = Vector2.new(1, 0) }
+	):Play()
+	made.Parent = face
+end
+
+-- the fused card has flown onto the row: the star slams onto the badge
+local function landOnRow(row: GuiObject, gained: number)
+	if not row.Parent or not row.Visible then
+		return
+	end
 	local face = Screens.frame(row, "Face")
 	local badge = Screens.frame(row, "FuseBadge")
 	local star = Screens.image(badge, "Star")
 	local income = Screens.label(row, "IncomeText")
-	local burstImage = Screens.icon("FxSunburst")
 	local starImage = Screens.icon("IconStar")
-	Screens.sound("fuse_charge")
+	Screens.sound("hero_place")
 
-	-- charge: a gold glow fills the card and it trembles
+	-- a flash in gold over the card, fading
 	local glow = Instance.new("Frame")
 	glow.Name = "FuseGlow"
 	glow.BackgroundColor3 = GOLD
-	glow.BackgroundTransparency = 1
+	glow.BackgroundTransparency = 0.25
 	glow.BorderSizePixel = 0
 	glow.Size = UDim2.fromScale(1, 1)
 	glow.ZIndex = 30
@@ -157,108 +232,78 @@ local function playFuse(row: GuiObject, stars: number, gained: number)
 		corner:Clone().Parent = glow
 	end
 	glow.Parent = face
-	tween(
-		glow,
-		CHARGE,
-		{ BackgroundTransparency = 0.55 },
-		Enum.EasingStyle.Quad,
-		Enum.EasingDirection.In
-	)
-	local home = face.Position
-	task.spawn(function()
-		local t0 = os.clock()
-		while os.clock() - t0 < CHARGE do
-			local k = (os.clock() - t0) / CHARGE
-			face.Position = home + UDim2.fromOffset(math.random(-2, 2) * k, math.random(-1, 1) * k)
-			task.wait(0.03)
-		end
-		face.Position = home
+	tween(glow, 0.5, { BackgroundTransparency = 1 }).Completed:Once(function()
+		glow:Destroy()
 	end)
+	Screens.pop(face, 1.04)
+	badge.Visible = true
+	star.ImageTransparency = 0
+	Screens.pop(badge, 1.9)
+	-- rays out of the badge
+	local at = centreOf(badge)
+	local rays = overlay("ImageLabel", at, Vector2.new(30, 30)) :: ImageLabel
+	rays.Image = Screens.icon("FxSunburst")
+	rays.ImageColor3 = GOLD
+	tween(rays, 0.6, { Size = UDim2.fromOffset(180, 180), Rotation = 120, ImageTransparency = 1 })
+	Debris:AddItem(rays, 0.7)
+	-- sparkle: little stars burst out of the badge
+	for i = 1, 8 do
+		local a = (i / 8) * math.pi * 2 + math.random() * 0.4
+		local bit = overlay("ImageLabel", at, Vector2.new(16, 16)) :: ImageLabel
+		bit.Image = starImage
+		local to = at + Vector2.new(math.cos(a), math.sin(a)) * math.random(40, 70)
+		tween(bit, 0.55, {
+			Position = UDim2.fromOffset(to.X, to.Y),
+			Size = UDim2.fromOffset(6, 6),
+			ImageTransparency = 1,
+			Rotation = math.random(-180, 180),
+		})
+		Debris:AddItem(bit, 0.6)
+	end
+	-- "+income" rises from the income line
+	if gained > 0 then
+		local from = centreOf(income)
+		local pop = overlay("TextLabel", from, Vector2.new(220, 34)) :: TextLabel
+		pop.Text = `+{Format.short(gained)}/s`
+		pop.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+		pop.TextSize = 28
+		pop.TextColor3 = Color3.fromHex("DDF25A")
+		local stroke = Instance.new("UIStroke")
+		stroke.Thickness = 2
+		stroke.Color = Color3.fromHex("0D0F2B")
+		stroke.Parent = pop
+		local scale = Instance.new("UIScale")
+		scale.Scale = 0.4
+		scale.Parent = pop
+		tween(scale, 0.3, { Scale = 1.15 }, Enum.EasingStyle.Back)
+		tween(pop, 1, { Position = UDim2.fromOffset(from.X, from.Y - 46) })
+		task.delay(0.55, function()
+			tween(pop, 0.45, { TextTransparency = 1 })
+			tween(stroke, 0.45, { Transparency = 1 })
+		end)
+		Debris:AddItem(pop, 1.1)
+	end
+end
 
-	task.delay(CHARGE, function()
-		if not row.Parent then
-			glow:Destroy()
-			return
-		end
-		Screens.sound("fuse_burst")
-		-- flash, then fade
-		glow.BackgroundColor3 = Color3.new(1, 1, 1)
-		glow.BackgroundTransparency = 0.15
-		tween(glow, 0.45, { BackgroundTransparency = 1 }).Completed:Once(function()
-			glow:Destroy()
-		end)
-		Screens.pop(face, 1.04)
-		-- rays turning out of the portrait
-		local at = centreOf(badge)
-		local rays = overlay(
-			"ImageLabel",
-			centreOf(Screens.frame(row, "PortraitTile")),
-			Vector2.new(40, 40)
-		) :: ImageLabel
-		rays.Image = burstImage
-		rays.ImageColor3 = GOLD
-		tween(
-			rays,
-			0.7,
-			{ Size = UDim2.fromOffset(260, 260), Rotation = 120, ImageTransparency = 1 }
-		)
-		Debris:AddItem(rays, 0.8)
-		-- the new star flies in from the card's middle and slams onto the badge
-		badge.Visible = true
-		star.ImageTransparency = 1
-		local side = math.max(star.AbsoluteSize.X, 28)
-		local flyer =
-			overlay("ImageLabel", centreOf(face), Vector2.new(side * 2.4, side * 2.4)) :: ImageLabel
-		flyer.Image = starImage
-		flyer.Rotation = -140
-		tween(flyer, 0.32, {
-			Position = UDim2.fromOffset(at.X, at.Y),
-			Size = UDim2.fromOffset(side, side),
-			Rotation = 0,
-		}, Enum.EasingStyle.Back, Enum.EasingDirection.In).Completed:Once(function()
-			flyer:Destroy()
-			star.ImageTransparency = 0
-			Screens.pop(badge, 1.7)
-			-- sparkle: little stars burst out of the badge
-			for i = 1, 7 do
-				local a = (i / 7) * math.pi * 2 + math.random() * 0.4
-				local bit = overlay("ImageLabel", at, Vector2.new(16, 16)) :: ImageLabel
-				bit.Image = starImage
-				local to = at + Vector2.new(math.cos(a), math.sin(a)) * math.random(40, 70)
-				tween(bit, 0.55, {
-					Position = UDim2.fromOffset(to.X, to.Y),
-					Size = UDim2.fromOffset(6, 6),
-					ImageTransparency = 1,
-					Rotation = math.random(-180, 180),
-				})
-				Debris:AddItem(bit, 0.6)
-			end
-		end)
-		-- "+income" rises from the income line
-		if gained > 0 then
-			local from = centreOf(income)
-			local pop = overlay("TextLabel", from, Vector2.new(220, 34)) :: TextLabel
-			pop.Text = `+{Format.short(gained)}/s`
-			pop.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
-			pop.TextSize = 28
-			pop.TextColor3 = Color3.fromHex("DDF25A")
-			local stroke = Instance.new("UIStroke")
-			stroke.Thickness = 2
-			stroke.Color = Color3.fromHex("0D0F2B")
-			stroke.Parent = pop
-			local scale = Instance.new("UIScale")
-			scale.Scale = 0.4
-			scale.Parent = pop
-			tween(scale, 0.3, { Scale = 1.15 }, Enum.EasingStyle.Back)
-			tween(pop, 1, { Position = UDim2.fromOffset(from.X, from.Y - 46) })
-			task.delay(0.55, function()
-				tween(pop, 0.45, { TextTransparency = 1 })
-				tween(stroke, 0.45, { Transparency = 1 })
-			end)
-			Debris:AddItem(pop, 1.1)
-		end
-		local _ = stars
-	end)
+-- the whole moment for a fuse that landed on `row`
+local function playFuse(row: GuiObject, hero: any, earnBefore: number, earn: number)
+	local character = MAPS.character[hero.id] or MAPS.premium[hero.id]
+	local rarity = if character and character.Rarity then character.Rarity else "Premium"
+	FuseMoment.play({
+		heroId = hero.id,
+		name = if character then character.Name else hero.id,
+		rarity = rarity,
+		stars = hero.stars,
+		maxStars = Config.Plot.MaxStars,
+		count = Config.Plot.FuseCount,
+		incomeFrom = earnBefore,
+		incomeTo = earn,
+		mult = Config.Plot.StarIncomeMult,
+		target = Screens.frame(row, "FuseBadge"),
+		landed = function()
+			landOnRow(row, earn - earnBefore)
+		end,
+	})
 end
 
 local function setting(key: string)
@@ -326,13 +371,15 @@ function Squad.render(state: any)
 			Screens.tint(Screens.frame(row, "PortraitTile"), Theme.rarity(rarity))
 			-- v4.1: the card's frame and flares by rarity (gradient from Rare, turning from Epic)
 			UiFx.styleCard(row, rarity)
+			-- the whole face in its rarity's colour: gloss, shine, sparkles (owner 2026-11-28)
+			UiFx.premiumFace(row, rarity)
 			-- v4.3: the portrait tile carries the rarity's texture, shimmering
 			UiFx.stylePortrait(Screens.frame(row, "PortraitTile"), rarity)
 		end
 		-- a fuse that landed: stars went up since this row last showed
 		local before = seenStars[uid]
 		if not isNew and before and hero.stars > before then
-			playFuse(row, hero.stars, earns[uid] - (seenEarn[uid] or earns[uid]))
+			playFuse(row, hero, seenEarn[uid] or earns[uid], earns[uid])
 		end
 		seenStars[uid] = hero.stars
 		seenEarn[uid] = earns[uid]
@@ -344,6 +391,8 @@ function Squad.render(state: any)
 		end
 		-- fused: one big gold star on the portrait corner, the fuse count on it from 2 up
 		Screens.frame(row, "FuseBadge").Visible = hero.stars > 0
+		-- and a look of its own: a rim in its star rank's colours, a sheen
+		fusedLook(row, hero.stars)
 		local count = Screens.label(row, "FuseCount")
 		count.Text = if hero.stars > 1 then tostring(hero.stars) else ""
 		count.Visible = hero.stars > 1
