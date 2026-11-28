@@ -421,6 +421,23 @@ function RevealUi.lineFor(result: any): string?
 	return if pool and #pool > 0 then pool[math.random(1, #pool)] else nil
 end
 
+--- A caught hero's OWN reveal lines (2 to 4, said one after another), or nil when it has none or
+--- is below RevealLines.FromRarity: then it says the one `lineFor` line, as before.
+function RevealUi.linesFor(result: any): { string }?
+	local lines = (Config :: any).RevealLines
+	local rarity = Config.Rarities[result.rarity]
+	local from = lines and Config.Rarities[lines.FromRarity]
+	if not lines or not rarity or not from or rarity.Order < from.Order then
+		return nil
+	end
+	local character = MAPS.character[result.id] or MAPS.premium[result.id]
+	local own = character and (character :: any).Lines
+	if typeof(own) == "table" and #own > 0 then
+		return own
+	end
+	return nil
+end
+
 --- The name line: underscores and the letters found so far, or the full name.
 function RevealUi.name(text: string)
 	-- one line, scaled to the width: wrapped, the spaced-out "_ _ _ _" name broke onto two lines

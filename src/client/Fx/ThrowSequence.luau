@@ -36,6 +36,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
+local RevealLines = require(ReplicatedStorage.Shared.Core.RevealLines)
 local World = require(ReplicatedStorage.Shared.Core.World)
 local FoodFx = require(script.Parent.FoodFx)
 local FoodHold = require(script.Parent.FoodHold)
@@ -139,6 +140,8 @@ local SETTLE_SECONDS = 0.6667
 local PICKUP_SECONDS = 2.5
 -- after the pick-up, the shape holds its catch this long before the flash (owner's review 5)
 local HOLD_LINGER = 1.8
+-- a hero's own lines (RevealLines) start this long after its eyes open, as the single line always did
+local LINES_FROM = 0.35
 -- no reveal camera comes closer than this to the food on the ground
 local FOOD_CLEAR = 4.5
 -- where the food lies from the hero's root when it bends for it (HeroPickUp's reach), and the
@@ -759,6 +762,17 @@ function ThrowSequence.play(deps: Deps): boolean
 				heartbeat = Sound:Play("heartbeat", nil, { fadeIn = 1.2 })
 			end
 			local line = RevealUi.lineFor(result)
+			-- a hero with its OWN lines says them one after another, from its own eyes to the pick-up
+			-- (then the box goes); every other hero says its one line through its eyes, as before
+			local ownLines = RevealUi.linesFor(result)
+			local cues = if ownLines
+				then RevealLines.schedule(ownLines, math.max(pickAt - revealStart - LINES_FROM, 0))
+				else nil
+			if cues and #cues == 0 then
+				cues = nil
+			end
+			local cue = 0
+			local cuesDone = false
 			local said = false
 			local shot = ""
 			local walked = 0
@@ -888,9 +902,11 @@ function ThrowSequence.play(deps: Deps): boolean
 				if want ~= shot then
 					if shot == "eyes" then
 						bodyShown(true)
-						task.delay(0.9, function()
-							RevealUi.say(nil, nil, nil)
-						end)
+						if not cues then
+							task.delay(0.9, function()
+								RevealUi.say(nil, nil, nil)
+							end)
+						end
 					end
 					if shot ~= "" then
 						Sound:Play("cam_whoosh", nil, { pitchVary = 0.05, speed = 0.8 })
@@ -908,7 +924,7 @@ function ThrowSequence.play(deps: Deps): boolean
 					eye = head + forward * 0.35 + Vector3.new(0, 0.15 + 0.05 * math.abs(sway), 0)
 					at = target + Vector3.new(0.25 * sway, -0.3, 0)
 					fov = baseFov + 2
-					if not said and line and now - revealStart > 0.35 then
+					if not said and not cues and line and now - revealStart > LINES_FROM then
 						said = true
 						RevealUi.say("???", line, Theme.rarity(RARITY_ORDER[stepped + 1]))
 					end
@@ -966,6 +982,17 @@ function ThrowSequence.play(deps: Deps): boolean
 					if flat.Magnitude < FOOD_CLEAR then
 						local away = if flat.Magnitude > 0.1 then flat.Unit else camSide
 						eye = Vector3.new(target.X, eye.Y, target.Z) + away * FOOD_CLEAR
+					end
+				end
+				-- its own lines, one at a time in the rarity colour of the moment; gone at the pick-up
+				if cues and not cuesDone then
+					local nextCue = cues[cue + 1]
+					if now >= pickAt then
+						cuesDone = true
+						RevealUi.say(nil, nil, nil)
+					elseif nextCue and now - revealStart >= LINES_FROM + nextCue.at then
+						cue += 1
+						RevealUi.say("???", nextCue.text, Theme.rarity(RARITY_ORDER[stepped + 1]))
 					end
 				end
 				-- the name spells itself out, a letter at a time, from the end of its own eyes to the

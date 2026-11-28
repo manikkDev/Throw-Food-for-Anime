@@ -1871,6 +1871,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "legend_ramen",
 			Idle = "IdleNinja",
+			Lines = {
+				"Sorry I'm late. I got lost...",
+				"...on the road to a good meal.",
+				"Now let's see what you've got.",
+			},
 		},
 		{
 			Id = "next_gen_ninja",
@@ -1887,6 +1892,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "tricolor_dango",
 			Idle = "IdleCool",
+			Lines = {
+				"The sand whispers of food...",
+				"No one has ever fed me before.",
+				"...I will not forget this.",
+			},
 		},
 		{
 			Id = "crow_illusionist",
@@ -1895,6 +1905,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "tricolor_dango",
 			Idle = "IdleNinja",
+			Lines = {
+				"Crows gather where I walk.",
+				"Is this real... or illusion?",
+				"You see only what I allow.",
+			},
 		},
 		{
 			Id = "toad_sage",
@@ -1903,6 +1918,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "onigiri",
 			Idle = "IdleCheer",
+			Lines = {
+				"A mountain hermit smells food!",
+				"Hah! Fate brings us together.",
+				"Now behold the great sage!",
+			},
 		},
 		{
 			Id = "yellow_flash",
@@ -1911,6 +1931,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "tricolor_dango",
 			Idle = "IdleShy",
+			Lines = {
+				"You blinked. I'm already here.",
+				"Fast food? Then I'm faster.",
+				"Let's not keep it waiting.",
+			},
 		},
 		{
 			Id = "masked_phantom",
@@ -1919,6 +1944,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "tricolor_dango",
 			Idle = "IdleNinja",
+			Lines = {
+				"Behind this mask... nothing.",
+				"This world is only a dream.",
+				"But this meal... feels real.",
+			},
 		},
 		{
 			Id = "rain_god",
@@ -1927,6 +1957,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "legend_ramen",
 			Idle = "IdleCheer",
+			Lines = {
+				"The rain stopped for this meal.",
+				"Feel the weight of my hunger.",
+				"The heavens accept your gift.",
+			},
 		},
 		{
 			Id = "ghost_of_the_clan",
@@ -1935,6 +1970,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "legend_ramen",
 			Idle = "IdlePower",
+			Lines = {
+				"Who disturbs a legend's rest?",
+				"With nothing but a meal?",
+				"Then dance for me a while...",
+				"...and perhaps I will stay.",
+			},
 		},
 		{
 			Id = "boar_mask_brawler",
@@ -1975,6 +2016,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "flame_bento",
 			Idle = "IdlePower",
+			Lines = {
+				"A fire burns in the dark...",
+				"...and it smells delicious!",
+				"Set your heart ablaze!",
+			},
 		},
 		{
 			Id = "tide_swordsman",
@@ -1983,6 +2029,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "flame_bento",
 			Idle = "IdleCool",
+			Lines = {
+				"...",
+				"I am not hungry.",
+				"...Fine. Just one bite.",
+			},
 		},
 		{
 			Id = "butterfly_swordswoman",
@@ -1991,6 +2042,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "ohagi",
 			Idle = "IdleCool",
+			Lines = {
+				"Oh my... a gift for me?",
+				"Let's be friends, shall we?",
+				"I do know a lot about poison.",
+			},
 		},
 		{
 			Id = "crystal_cult_leader",
@@ -1999,6 +2055,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "tempura_bowl",
 			Idle = "IdleCheer",
+			Lines = {
+				"Oh! What a lovely offering!",
+				"Such a kind soul. I'm touched.",
+				"Now let me save you, friend.",
+			},
 		},
 		{
 			Id = "flashy_shinobi",
@@ -2007,6 +2068,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "flame_bento",
 			Idle = "IdleBlade",
+			Lines = {
+				"Is it flashy? It must be FLASHY.",
+				"Plain food? I'll allow it.",
+				"Bow to the god of festivals!",
+			},
 		},
 		{
 			Id = "crimson_fist_demon",
@@ -2015,6 +2081,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "tempura_bowl",
 			Idle = "IdleNinja",
+			Lines = {
+				"What a fighting spirit...",
+				"Say you'll train with me.",
+				"Let's see how strong you are!",
+			},
 		},
 		{
 			Id = "six_eyed_moon",
@@ -2023,6 +2094,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "flame_bento",
 			Idle = "IdleBlade",
+			Lines = {
+				"Six eyes see your offering.",
+				"Centuries... and still hungry.",
+				"My blade bows to no one.",
+			},
 		},
 		{
 			Id = "demon_progenitor",
@@ -2031,6 +2107,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "flame_bento",
 			Idle = "IdleCool",
+			Lines = {
+				"You dare call on me?",
+				"With a meal. How quaint.",
+				"I am perfect. Remember it.",
+				"Do not disappoint me.",
+			},
 		},
 		{
 			Id = "straw_hat_rookie",
@@ -2071,6 +2153,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "swirl_fruit",
 			Idle = "IdleBlade",
+			Lines = {
+				"Hm. You threw food my way?",
+				"I hate bread. Remember that.",
+				"Let me examine this offering.",
+			},
 		},
 		{
 			Id = "serpent_empress",
@@ -2087,6 +2174,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "meat_on_bone",
 			Idle = "IdleBlade",
+			Lines = {
+				"Wait... where am I now?",
+				"I followed the smell. Got lost.",
+				"Doesn't matter. I'm here.",
+			},
 		},
 		{
 			Id = "blazing_pirate",
@@ -2095,6 +2187,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "sea_takoyaki",
 			Idle = "IdleNinja",
+			Lines = {
+				"Something smells good out here.",
+				"Thanks for the food!",
+				"...zzz... Huh? I fell asleep.",
+			},
 		},
 		{
 			Id = "hawkeye_swordsman",
@@ -2103,6 +2200,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "meat_on_bone",
 			Idle = "IdleShy",
+			Lines = {
+				"My eyes saw it from afar.",
+				"A meal for the world's best?",
+				"Very well. I will humor you.",
+			},
 		},
 		{
 			Id = "shadow_pirate_captain",
@@ -2111,6 +2213,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "swirl_fruit",
 			Idle = "IdleShy",
+			Lines = {
+				"Zehahaha! Do I smell pie?",
+				"Dreams never end, they say!",
+				"And neither does my hunger!",
+			},
 		},
 		{
 			Id = "string_king",
@@ -2119,6 +2226,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "swirl_fruit",
 			Idle = "IdleCool",
+			Lines = {
+				"Fufufu... the strings pull me.",
+				"Who threw this? How bold.",
+				"Now you dance to my tune.",
+			},
 		},
 		{
 			Id = "beast_emperor",
@@ -2127,6 +2239,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "meat_on_bone",
 			Idle = "IdlePower",
+			Lines = {
+				"Hic... a snack with my drink?",
+				"Nothing in this world stops me.",
+				"Don't bore me, little one.",
+			},
 		},
 		{
 			Id = "quake_captain",
@@ -2135,6 +2252,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "swirl_fruit",
 			Idle = "IdleBlade",
+			Lines = {
+				"The sea trembles... gurarara.",
+				"A meal for an old captain?",
+				"Then you are family now!",
+			},
 		},
 		{
 			Id = "red_haired_emperor",
@@ -2143,6 +2265,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "sea_takoyaki",
 			Idle = "IdleCool",
+			Lines = {
+				"I've come to end this hunger.",
+				"Put the food down. Slowly.",
+				"Hah! Relax, I'm only kidding.",
+			},
 		},
 		{
 			Id = "sun_god_captain",
@@ -2151,6 +2278,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "meat_on_bone",
 			Idle = "IdleCheer",
+			Lines = {
+				"Drums of freedom... beating.",
+				"Is that... MEAT?!",
+				"Hahaha! I feel so free!",
+				"Best day ever!",
+			},
 		},
 		{
 			Id = "emerald_hero",
@@ -2199,6 +2332,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "mapo_tofu",
 			Idle = "IdlePower",
+			Lines = {
+				"Who threw this?! Show yourself!",
+				"I'm gonna be number one!",
+				"...It's spicy. I'll allow it.",
+			},
 		},
 		{
 			Id = "crimson_wing_hero",
@@ -2215,6 +2353,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "hero_katsudon",
 			Idle = "IdlePower",
+			Lines = {
+				"Everything I touch crumbles...",
+				"But this meal still stands?",
+				"Then I'll take all of it.",
+			},
 		},
 		{
 			Id = "inferno_hero",
@@ -2223,6 +2366,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "mapo_tofu",
 			Idle = "IdleNinja",
+			Lines = {
+				"The flames burn brighter...",
+				"I am the top hero now.",
+				"Watch me, and learn.",
+			},
 		},
 		{
 			Id = "golden_age_hero",
@@ -2231,6 +2379,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "mapo_tofu",
 			Idle = "IdleShy",
+			Lines = {
+				"Someone called for help...",
+				"Fear not, young one!",
+				"Why? Because...",
+				"I AM HERE!",
+			},
 		},
 		{
 			Id = "chameleon_playmaker",
@@ -2303,6 +2457,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "striker_gyoza",
 			Idle = "IdleNinja",
+			Lines = {
+				"The crowd falls silent...",
+				"A gift for the emperor? Fine.",
+				"Bow to the new star.",
+			},
 		},
 		{
 			Id = "number_one_striker",
@@ -2311,6 +2470,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "rank_one_steak",
 			Idle = "IdleCheer",
+			Lines = {
+				"You passed me... a meal?",
+				"Nobody gets past me.",
+				"Let's play, little striker.",
+			},
 		},
 		{
 			Id = "anti_magic_knight",
@@ -2375,6 +2539,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "clover_cake",
 			Idle = "IdleShy",
+			Lines = {
+				"Surpass your limits, kid.",
+				"...and share that meal.",
+				"Right here, right now!",
+			},
 		},
 		{
 			Id = "devil_knight",
@@ -2383,6 +2552,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "sheep_feast",
 			Idle = "IdleNinja",
+			Lines = {
+				"The grimoire hums...",
+				"Food? Nobody ever fed me.",
+				"Fine. I'll stick around.",
+			},
 		},
 		{
 			Id = "time_wizard_king",
@@ -2391,6 +2565,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "sheep_feast",
 			Idle = "IdleNinja",
+			Lines = {
+				"Time slows to a crawl...",
+				"A new magic? No... food!",
+				"How marvelous! Let me look!",
+				"I'll pause time to enjoy it.",
+			},
 		},
 		{
 			Id = "rod_fisher_boy",
@@ -2423,6 +2603,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "boar_roast",
 			Idle = "IdleBlade",
+			Lines = {
+				"My chains point the way...",
+				"...to a meal? Strange.",
+				"My eyes burn scarlet.",
+			},
 		},
 		{
 			Id = "card_magician",
@@ -2431,6 +2616,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "choco_robot",
 			Idle = "IdleCool",
+			Lines = {
+				"A new card enters the game...",
+				"You show promise, little one.",
+				"Let's play a game, hm?",
+			},
 		},
 		{
 			Id = "needle_assassin",
@@ -2439,6 +2629,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "exam_sushi",
 			Idle = "IdleNinja",
+			Lines = {
+				"Your aim was very precise.",
+				"Precision. I like that.",
+				"Don't look at me like that.",
+			},
 		},
 		{
 			Id = "prayer_master",
@@ -2447,6 +2642,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "exam_sushi",
 			Idle = "IdleCheer",
+			Lines = {
+				"An old man prays for a meal.",
+				"Thank you for the offering.",
+				"Now, shall we play?",
+			},
 		},
 		{
 			Id = "spider_thief_boss",
@@ -2455,6 +2655,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "boar_roast",
 			Idle = "IdleShy",
+			Lines = {
+				"The spiders gather tonight.",
+				"What I want, I simply take.",
+				"...and tonight I want this.",
+			},
 		},
 		{
 			Id = "ant_monarch",
@@ -2463,6 +2668,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "boar_roast",
 			Idle = "IdleCool",
+			Lines = {
+				"The board is set...",
+				"Who dares feed the king?",
+				"Your move, human.",
+				"...Interesting.",
+			},
 		},
 		{
 			Id = "return_runner",
@@ -2495,6 +2706,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "floor_boss_stew",
 			Idle = "IdlePower",
+			Lines = {
+				"A rare drop just spawned...",
+				"A food buff? Don't mind if I do.",
+				"Switch!",
+			},
 		},
 		{
 			Id = "first_emperor",
@@ -2511,6 +2727,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "isekai_apple",
 			Idle = "IdlePower",
+			Lines = {
+				"Is this a tavern? Smells like it.",
+				"My cooking isn't THAT bad.",
+				"I'll take this order, thanks!",
+			},
 		},
 		{
 			Id = "ice_general",
@@ -2519,6 +2740,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "flying_cabbage",
 			Idle = "IdleCool",
+			Lines = {
+				"The air turns to frost...",
+				"You fed me. How bold.",
+				"Kneel, and I may keep you.",
+			},
 		},
 		{
 			Id = "noon_lion",
@@ -2527,6 +2753,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "flying_cabbage",
 			Idle = "IdlePower",
+			Lines = {
+				"It is not yet noon...",
+				"...but the sun rises for this.",
+				"Who decided that? I did.",
+			},
 		},
 		{
 			Id = "slime_lord",
@@ -2535,6 +2766,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "floor_boss_stew",
 			Idle = "IdlePower",
+			Lines = {
+				"Huh? Something smells nice.",
+				"Let me just... absorb this.",
+				"I'll take good care of it.",
+			},
 		},
 		{
 			Id = "colossus_strategist",
@@ -2567,6 +2803,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "steamed_potato",
 			Idle = "IdleCheer",
+			Lines = {
+				"The scarf is warm. So is this.",
+				"You fed me. I owe you.",
+				"I'll protect what's mine.",
+			},
 		},
 		{
 			Id = "beast_giant_prince",
@@ -2583,6 +2824,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "scout_bread",
 			Idle = "IdlePower",
+			Lines = {
+				"This lane is filthy.",
+				"...At least the food is clean.",
+				"Tch. Fine. I'll eat it.",
+			},
 		},
 		{
 			Id = "armored_giant",
@@ -2591,6 +2837,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "scout_bread",
 			Idle = "IdleBlade",
+			Lines = {
+				"The ground shakes, step by step.",
+				"No wall can stand in my way.",
+				"Is this meal my reward?",
+			},
 		},
 		{
 			Id = "attack_giant",
@@ -2599,6 +2850,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "officers_ham",
 			Idle = "IdlePower",
+			Lines = {
+				"The walls fall silent...",
+				"I keep moving forward...",
+				"...toward this meal.",
+			},
 		},
 		{
 			Id = "panicking_rookie",
@@ -2631,6 +2887,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "jam_toast",
 			Idle = "IdlePower",
+			Lines = {
+				"Psst... you there.",
+				"Let's skip class and eat, hm?",
+				"Bang!",
+			},
 		},
 		{
 			Id = "lucky_cat_mascot",
@@ -2639,6 +2900,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "devil_ice_cream",
 			Idle = "IdleCheer",
+			Lines = {
+				"Hmph! I smell food!",
+				"This is MINE now! I found it!",
+				"Bow before me, human!",
+			},
 		},
 		{
 			Id = "one_eyed_instructor",
@@ -2647,6 +2913,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "hunter_burger",
 			Idle = "IdleCool",
+			Lines = {
+				"Hic. Lunch break already?",
+				"Rule one: never trust free food.",
+				"Rule two: eat it anyway.",
+			},
 		},
 		{
 			Id = "gentleman_hero",
@@ -2687,6 +2958,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "double_cherry",
 			Idle = "IdleCool",
+			Lines = {
+				"Time skips forward...",
+				"You never saw me arrive.",
+				"No one may know my face.",
+			},
 		},
 		{
 			Id = "quiet_bomber",
@@ -2703,6 +2979,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "healing_pasta",
 			Idle = "IdleCool",
+			Lines = {
+				"Good grief.",
+				"Who threw this at me?",
+				"...You're one weird person.",
+			},
 		},
 		{
 			Id = "gold_gang_boss",
@@ -2711,6 +2992,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "margherita",
 			Idle = "IdleBlade",
+			Lines = {
+				"I have a dream...",
+				"...and in it, there's food.",
+				"This is the will of gold.",
+			},
 		},
 		{
 			Id = "golden_vampire",
@@ -2719,6 +3005,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "healing_pasta",
 			Idle = "IdleCool",
+			Lines = {
+				"Oh? You're approaching me?",
+				"With a meal, of all things?",
+				"It was ME who found it!",
+			},
 		},
 		{
 			Id = "psychic_student",
@@ -2751,6 +3042,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "red_apple",
 			Idle = "IdleShy",
+			Lines = {
+				"Humans are so interesting...",
+				"No apples? Hm.",
+				"...Fine. This smells better.",
+			},
 		},
 		{
 			Id = "notebook_mastermind",
@@ -2759,6 +3055,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "potato_chips",
 			Idle = "IdleCool",
+			Lines = {
+				"Everything goes to plan.",
+				"Even this meal... I foresaw it.",
+				"Just as planned.",
+			},
 		},
 		{
 			Id = "rebel_emperor",
@@ -2767,6 +3068,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "potato_chips",
 			Idle = "IdleCool",
+			Lines = {
+				"Checkmate in three moves.",
+				"You threw this? Bold.",
+				"I command you: feed me more!",
+			},
 		},
 		{
 			Id = "black_swordsman",
@@ -2775,6 +3081,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "red_apple",
 			Idle = "IdleBlade",
+			Lines = {
+				"The night is long. I'm tired.",
+				"A meal? Out here? Strange.",
+				"Don't get in my way.",
+			},
 		},
 		{
 			Id = "shadow_mastermind",
@@ -2783,6 +3094,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "detective_cake",
 			Idle = "IdleBlade",
+			Lines = {
+				"A shadow moves unseen...",
+				"This is the perfect entrance.",
+				"I am the one in the shadows.",
+			},
 		},
 		{
 			Id = "tyrant_demon_lord",
@@ -2791,6 +3107,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "detective_cake",
 			Idle = "IdlePower",
+			Lines = {
+				"Two thousand years asleep...",
+				"Who woke the demon king?",
+				"With food? Hah. How bold.",
+				"Very well. I accept.",
+			},
 		},
 		{
 			Id = "bicycle_hero",
@@ -2831,6 +3153,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "hero_banana",
 			Idle = "IdleCool",
+			Lines = {
+				"Flowing water... and food?",
+				"An old man still gets hungry.",
+				"Let me show you my form.",
+			},
 		},
 		{
 			Id = "hero_hunter",
@@ -2839,6 +3166,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "hero_udon",
 			Idle = "IdleNinja",
+			Lines = {
+				"Heroes always win. Not today.",
+				"I'm the monster here.",
+				"...but I'll take the snack.",
+			},
 		},
 		{
 			Id = "tornado_psychic",
@@ -2847,6 +3179,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "crab_hot_pot",
 			Idle = "IdleCheer",
+			Lines = {
+				"Who threw this at ME?",
+				"Don't you dare call me little!",
+				"...Fine. It does look good.",
+			},
 		},
 		{
 			Id = "alien_conqueror",
@@ -2855,6 +3192,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "crab_hot_pot",
 			Idle = "IdleNinja",
+			Lines = {
+				"I crossed the stars to find you.",
+				"Are you the strongest here?",
+				"No. Only a meal. Hmm.",
+				"Then it will have to do.",
+			},
 		},
 		{
 			Id = "bald_cape_hero",
@@ -2863,6 +3206,12 @@ local GameConfig = {
 			Rarity = "Secret",
 			Favourite = "hero_udon",
 			Idle = "IdleShy",
+			Lines = {
+				"The air goes very still...",
+				"OK.",
+				"Is it bargain day today?",
+				"Oh. Free food? Nice.",
+			},
 		},
 		{
 			Id = "ice_blade_girl",
@@ -2903,6 +3252,11 @@ local GameConfig = {
 			Rarity = "Rare",
 			Favourite = "strawberry_daifuku",
 			Idle = "IdleBlade",
+			Lines = {
+				"I'm only a substitute...",
+				"But I'll protect this meal.",
+				"Stand back. This one's mine.",
+			},
 		},
 		{
 			Id = "fox_smile_traitor",
@@ -2911,6 +3265,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "soul_candy",
 			Idle = "IdleShy",
+			Lines = {
+				"Oh my, oh my...",
+				"Did I scare ya? Sorry.",
+				"Persimmons? No? Pity.",
+			},
 		},
 		{
 			Id = "panther_espada",
@@ -2919,6 +3278,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "strawberry_daifuku",
 			Idle = "IdleNinja",
+			Lines = {
+				"I smell something strong!",
+				"You threw this? Then fight me!",
+				"I'm the king around here!",
+			},
 		},
 		{
 			Id = "petal_noble",
@@ -2927,6 +3291,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "captains_curry",
 			Idle = "IdlePower",
+			Lines = {
+				"Petals scatter in the wind.",
+				"A noble does not beg for food.",
+				"...But I will accept it.",
+			},
 		},
 		{
 			Id = "battle_maniac_captain",
@@ -2935,6 +3304,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "strawberry_daifuku",
 			Idle = "IdleShy",
+			Lines = {
+				"Hah! Somebody strong is here!",
+				"Food first. Then we fight!",
+				"Don't hold back on me!",
+			},
 		},
 		{
 			Id = "hollow_bat",
@@ -2943,6 +3317,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "captains_curry",
 			Idle = "IdleCool",
+			Lines = {
+				"The moon is empty tonight.",
+				"What is this... warmth?",
+				"Is this what you call a heart?",
+			},
 		},
 		{
 			Id = "blood_war_king",
@@ -2951,6 +3330,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "captains_curry",
 			Idle = "IdleNinja",
+			Lines = {
+				"I see every future.",
+				"In each one... you throw this.",
+				"So be it. I accept.",
+				"The future belongs to me.",
+			},
 		},
 		{
 			Id = "hunter_swordswoman",
@@ -2983,6 +3368,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "kimbap",
 			Idle = "IdleCheer",
+			Lines = {
+				"My liege... a gift?",
+				"The king's shadow kneels.",
+				"Kiiieeek! I will serve!",
+			},
 		},
 		{
 			Id = "dragon_monarch",
@@ -2991,6 +3381,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "rice_cakes",
 			Idle = "IdleBlade",
+			Lines = {
+				"The sky burns crimson...",
+				"I am the king of dragons.",
+				"You dare feed ME?",
+			},
 		},
 		{
 			Id = "shadow_monarch",
@@ -2999,6 +3394,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "elixir",
 			Idle = "IdlePower",
+			Lines = {
+				"The shadows answer my call.",
+				"Arise.",
+				"...and bring me that meal.",
+			},
 		},
 		{
 			Id = "shadow_sovereign",
@@ -3007,6 +3407,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "elixir",
 			Idle = "IdleBlade",
+			Lines = {
+				"The shadows bow... to me.",
+				"I chose a successor once.",
+				"Perhaps I choose you now.",
+				"Show me your worth.",
+			},
 		},
 		{
 			Id = "cursed_vessel",
@@ -3063,6 +3469,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "crepe",
 			Idle = "IdleNinja",
+			Lines = {
+				"I've waited 400 years...",
+				"...for someone worth meeting.",
+				"Is it you? Let's find out!",
+			},
 		},
 		{
 			Id = "special_grade_rookie",
@@ -3071,6 +3482,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "meatball_pot",
 			Idle = "IdleCool",
+			Lines = {
+				"Hey... she's hungry too.",
+				"Please don't be scared.",
+				"I'll share it with her.",
+			},
 		},
 		{
 			Id = "curse_manipulator",
@@ -3079,6 +3495,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "meatball_pot",
 			Idle = "IdleShy",
+			Lines = {
+				"The curses grow quiet...",
+				"You're not like the others.",
+				"Stay a while, my friend.",
+			},
 		},
 		{
 			Id = "sorcerer_hunter",
@@ -3087,6 +3508,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "cream_mochi",
 			Idle = "IdleBlade",
+			Lines = {
+				"No power. Only my fists.",
+				"And an empty stomach.",
+				"That's all I need.",
+			},
 		},
 		{
 			Id = "wheel_guardian",
@@ -3095,6 +3521,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "crepe",
 			Idle = "IdlePower",
+			Lines = {
+				"The great wheel turns...",
+				"Clank.",
+				"It has adapted to your meal.",
+			},
 		},
 		{
 			Id = "curse_king",
@@ -3103,6 +3534,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "cream_mochi",
 			Idle = "IdleCool",
+			Lines = {
+				"Know your place, fool.",
+				"You fed the king of curses?",
+				"...Amusing. I'll allow it.",
+				"Stand proud. You're strong.",
+			},
 		},
 		{
 			Id = "limitless_teacher",
@@ -3111,6 +3548,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "cream_mochi",
 			Idle = "IdleBlade",
+			Lines = {
+				"Don't worry.",
+				"I'm the strongest.",
+				"Throughout heaven and earth...",
+				"...I alone love this snack.",
+			},
 		},
 		{
 			Id = "sword_time_prince",
@@ -3143,6 +3586,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "hermit_bean",
 			Idle = "IdleNinja",
+			Lines = {
+				"...",
+				"Strength is all that matters.",
+				"...and food. Fine.",
+			},
 		},
 		{
 			Id = "pink_candy_monster",
@@ -3151,6 +3599,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "god_pudding",
 			Idle = "IdleCool",
+			Lines = {
+				"Hehe... something sweet!",
+				"Me want more! MORE!",
+				"You nice. Me no eat you.",
+			},
 		},
 		{
 			Id = "proud_prince",
@@ -3159,6 +3612,11 @@ local GameConfig = {
 			Rarity = "Epic",
 			Favourite = "saiyan_feast",
 			Idle = "IdleCool",
+			Lines = {
+				"Hmph. Who dares?",
+				"I am the prince of warriors!",
+				"...Not bad. Don't tell anyone.",
+			},
 		},
 		{
 			Id = "frost_tyrant",
@@ -3167,6 +3625,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "god_pudding",
 			Idle = "IdleShy",
+			Lines = {
+				"Ohohoho... a little gift?",
+				"How very thoughtful of you.",
+				"This isn't even my final form.",
+			},
 		},
 		{
 			Id = "legendary_berserker",
@@ -3175,6 +3638,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "saiyan_feast",
 			Idle = "IdleShy",
+			Lines = {
+				"Hnnngh...",
+				"Where... is it...?",
+				"FOOOOOD!",
+			},
 		},
 		{
 			Id = "perfect_bio_android",
@@ -3183,6 +3651,11 @@ local GameConfig = {
 			Rarity = "Legendary",
 			Favourite = "hermit_bean",
 			Idle = "IdleCheer",
+			Lines = {
+				"I've absorbed so much...",
+				"Yet this, I've never tasted.",
+				"Perfect. Simply perfect.",
+			},
 		},
 		{
 			Id = "destroyer_cat",
@@ -3191,6 +3664,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "god_pudding",
 			Idle = "IdleBlade",
+			Lines = {
+				"Yawn... who woke me?",
+				"This had better be delicious.",
+				"Or this planet is in trouble.",
+				"...Hmm. Not bad at all!",
+			},
 		},
 		{
 			Id = "rose_dark_fighter",
@@ -3199,6 +3678,12 @@ local GameConfig = {
 			Rarity = "Mythic",
 			Favourite = "saiyan_feast",
 			Idle = "IdleCool",
+			Lines = {
+				"How beautiful... this rose.",
+				"A mortal offers me food?",
+				"Mortals are so... curious.",
+				"I grant you this honour.",
+			},
 		},
 		{
 			Id = "staff_angel_mentor",
@@ -3207,6 +3692,12 @@ local GameConfig = {
 			Rarity = "Secret",
 			Favourite = "hermit_bean",
 			Idle = "IdleNinja",
+			Lines = {
+				"Time rewinds... three minutes.",
+				"Hmm? What is that aroma?",
+				"Ohoho! An earthly delicacy!",
+				"I simply must have a taste.",
+			},
 		},
 	},
 	PremiumCharacters = {
@@ -3544,7 +4035,7 @@ local GameConfig = {
 		HomeZ = 98,
 	},
 	RevealLines = {
-		_note = 'What a caught hero says during its reveal (shown from Rare up, over the hero\'s own point of view). Per hero: add "Line" to its row in config.Characters / PremiumCharacters and it wins over these.',
+		_note = 'What a caught hero says during its reveal (shown from Rare up, over the hero\'s own point of view). Per hero: its own 2 to 4 "Lines" (design/characters/reveal_lines.json -> tools/gen_characters.py, shown one after another until the pick-up) win over these, as does a single "Line" on its row.',
 		FromRarity = "Rare",
 		ByRarity = {
 			Rare = {

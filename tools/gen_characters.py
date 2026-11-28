@@ -11,6 +11,7 @@ SOURCES
   design/characters/roster.json   id -> in-game name (the alias) and the real character (Source).
   design/game.json                kept per hero if already there: Idle, Line.
   design/characters/favourites.json   iconic favourite dishes; the rest are spread by this tool (plan 13).
+  design/characters/reveal_lines.json  a hero's own reveal dialogue (2 to 4 lines) -> its row's `Lines`.
 
 A new hero gets a craved flavour and an idle clip by a stable hash of its id, so re-running never
 reshuffles them. Then: python ~/.claude/skills/create-roblox-game/scripts/gen_config.py --dir .
@@ -29,6 +30,9 @@ LINEUP = ROOT / "design" / "characters" / "lineup.json"
 ROSTER = ROOT / "design" / "characters" / "roster.json"
 FAVOURITES = ROSTER.parent / "favourites.json"
 HERO_LIST = ROOT / "design" / "characters" / "HERO_LIST_BY_RARITY.md"
+REVEAL_LINES = ROSTER.parent / "reveal_lines.json"
+# the reveal's dialogue box fits about this many characters on a phone (RevealUi.say: one scaled line)
+LINE_MAX = 34
 
 RARITY_ORDER = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Secret"]
 IDLES = ["IdleCool", "IdlePower", "IdleBlade", "IdleNinja", "IdleCheer", "IdleShy"]
@@ -78,6 +82,24 @@ def seed_lineup() -> int:
     return 0
 
 
+def reveal_lines(lane_ids: set[str]) -> dict[str, list[str]]:
+    """Hero id -> its reveal lines, checked: a lane hero, 2 to 4 lines, each short enough for the box."""
+    raw = json.loads(REVEAL_LINES.read_text(encoding="utf-8")) if REVEAL_LINES.exists() else {}
+    out: dict[str, list[str]] = {}
+    for hid, lines in raw.items():
+        if hid.startswith("_"):
+            continue
+        if hid not in lane_ids:
+            raise SystemExit(f"reveal_lines: {hid} is not a lane hero (only a throw reveal speaks)")
+        if not isinstance(lines, list) or not 2 <= len(lines) <= 4:
+            raise SystemExit(f"reveal_lines: {hid} needs 2 to 4 lines")
+        for line in lines:
+            if not isinstance(line, str) or not line.strip() or len(line) > LINE_MAX:
+                raise SystemExit(f"reveal_lines: {hid}: {line!r} is empty or over {LINE_MAX} characters")
+        out[hid] = lines
+    return out
+
+
 def build(doc: dict) -> tuple[list[dict], list[dict]]:
     cfg = doc["config"]
     lineup = json.loads(LINEUP.read_text(encoding="utf-8"))
@@ -113,6 +135,7 @@ def build(doc: dict) -> tuple[list[dict], list[dict]]:
             raise SystemExit(f"lineup: {hid} is not in roster.json")
         return roster[hid]
 
+    lines_of = reveal_lines({row["Id"] for row in lineup["lane"]})
     lane = []
     for row in lineup["lane"]:
         r, prev = base(row["Id"]), old.get(row["Id"], {})
@@ -125,6 +148,8 @@ def build(doc: dict) -> tuple[list[dict], list[dict]]:
                "Idle": prev.get("Idle") or pick(IDLES, row["Id"] + ":idle")}
         if prev.get("Line"):
             out["Line"] = prev["Line"]
+        if row["Id"] in lines_of:
+            out["Lines"] = lines_of[row["Id"]]
         lane.append(out)
 
     premium = []
