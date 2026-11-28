@@ -198,7 +198,11 @@ function DataService:_load(player: Player): any?
 			task.wait(Session.POLL)
 		else
 			failures += 1
-			warn(`[DataService] load attempt {failures} failed for {player.Name}: {err}`)
+			-- a transform that errors reaches here with err nil (Roblox prints its message apart)
+			local why = if err ~= nil
+				then tostring(err)
+				else "the stored save was refused (unreadable record; see the transform error above)"
+			warn(`[DataService] load attempt {failures} failed for {player.Name}: {why}`)
 			task.wait(Session.backoff(failures))
 		end
 	end

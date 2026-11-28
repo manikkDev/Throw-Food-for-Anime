@@ -784,10 +784,16 @@ function WorldUiController:KnitStart()
 	end)
 	local nextLod = 0
 	-- the tags' scale from this frame's camera: after the camera has moved (Camera priority + 1)
+	-- (pre-release audit, I10) the fit runs every frame: an error is reported once, not 60 times a second
+	local lastTagError: string? = nil
 	RunService:BindToRenderStep("StationTagFit", Enum.RenderPriority.Camera.Value + 1, function()
 		local ok, err = pcall(self._fitTags, self)
 		if not ok then
-			warn(`[WorldUiController] tag fit failed inert: {err}`)
+			local text = tostring(err)
+			if text ~= lastTagError then
+				lastTagError = text
+				warn(`[WorldUiController] tag fit failed inert: {text}`)
+			end
 		end
 	end)
 	RunService.RenderStepped:Connect(function()

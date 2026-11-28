@@ -3,13 +3,19 @@
 
     python tools/gate.py
 
-Runs, in order, and stops at the first failure:
+Runs, in order, and stops at the first failure (12 steps):
   1. roblox-code check.py   rojo build, lune tests, selene, stylua
   2. gen_config.py --check  GameConfig.luau still matches design/game.json
-     gen_server_config.py --check  the server-only config too, and no promo code is in `config`
-  3. validate.py            the contract has no gaps
-  4. gen_characters.py --check  config.Characters still matches design/characters/lineup.json
-     economy/econ_v3.py check   pacing still lands inside config.Pacing (plans 12 and 13)
+  3. gen_server_config.py --check  the server-only config too, and no promo code is in `config`
+  4. gen_icons.py --check   Icons.luau matches the uploaded icon ids
+  5. icon_fit_check         no icon is cut off in its frame
+  6. gen_anim_ids.py --check  Animations.luau matches the uploaded clips
+  7. gen_food_feel.py --check  every Signature dish has its effects and sounds
+  8. gen_auras.py --check   Auras.luau matches design/auras.json
+  9. verify_labels          every UI label is bound by client code
+ 10. validate.py            the contract has no gaps
+ 11. gen_characters.py --check  config.Characters still matches design/characters/lineup.json
+ 12. economy/econ_v3.py check   pacing still lands inside config.Pacing (plans 12 and 13)
 
 WHY: the Luau hook only runs (1). A number edited in design/game.json without regenerating the
 config, or a retune that moves a zone gate by an hour, passes (1) and is caught only by (2) to (4).

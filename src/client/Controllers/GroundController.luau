@@ -896,8 +896,12 @@ function GroundController:_awake(character: Model)
 			end)
 		end
 		self._shows[piece] = nil
-		if piece.Parent then
-			show.finish(completed)
+		-- (pre-release audit, I9) always finish, even when the piece was destroyed mid-awakening (plot freed,
+		-- ground swapped, streamed out): finish is what disconnects the show's per-frame steps and stops its
+		-- looping effects. It may touch parts that are gone, so it runs protected.
+		local ok, err = pcall(show.finish, completed)
+		if not ok then
+			warn(`[GroundController] awakening cleanup failed inert: {err}`)
 		end
 		if completed and character.Parent then
 			Vfx.play("Train_Awaken", root, { tint = colour, scale = 0.7 })

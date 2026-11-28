@@ -37,10 +37,11 @@ local DASH_SECONDS = T.DashSeconds
 local ThrowService = Knit.CreateService({
 	Name = "ThrowService",
 	_last = {} :: { [Player]: number },
+	-- os.clock() before which a new throw is refused: the last throw's flight + ServerFlightGapSeconds
+	_nextAt = {} :: { [Player]: number },
 	_focusToken = {} :: { [Player]: number },
 	_placeFirstAt = {} :: { [Player]: number },
 	_forced = {} :: { [Player]: { rarity: string?, mutation: string?, size: string? } },
-	_forcedLook = nil :: { mutation: string?, size: string? }?,
 	-- players held on their throw pad: what their humanoid had before
 	_pad = {} :: { [Player]: { walk: number, jump: number, jumpPower: number } },
 	_random = Random.new(),
@@ -111,6 +112,13 @@ function ThrowService:_handle(
 	if last and now - last < T.ServerCooldownSeconds then
 		return self:_refuse(player, "cooldown")
 	end
+	-- (pre-release audit, I6) no new throw while the last one is still in the air: a hand throw cannot
+	-- end before its food lands + SkipAfterLandSeconds, Auto Throw waits for its fast reveal, so honest
+	-- play is never refused here; a script that re-sent every 2.2 s threw about 3x as often
+	local free = self._nextAt[player]
+	if free and now < free then
+		return self:_refuse(player, "still in flight")
+	end
 	if not self._pad[player] and not self._plots:OnThrowPad(player) then
 		return self:_refuse(player, "not on own throw pad")
 	end
@@ -159,6 +167,8 @@ function ThrowService:_handle(
 	local zoneCharacters = MAPS.zoneCharacters[zone.Id]
 	local firstEver = profile.stats.caught == 0
 	local result: Roll.Result? = nil
+	-- Studio test only: the mutation / size a forced throw wears (per throw, never shared between players)
+	local forcedLook: { mutation: string?, size: string? }? = nil
 	if firstEver then
 		result = self:_firstCatch(MAPS.zoneCharacters[Config.Zones[1].Id], luck)
 	end
@@ -170,7 +180,7 @@ function ThrowService:_handle(
 		local forced = self._forced[player]
 		if forced then
 			self._forced[player] = nil
-			self._forcedLook = { mutation = forced.mutation, size = forced.size }
+			forcedLook = { mutation = forced.mutation, size = forced.size }
 			for _ = 1, 20000 do
 				if result and (forced.rarity == nil or result.rarity == forced.rarity) then
 					break
@@ -191,9 +201,7 @@ function ThrowService:_handle(
 		end
 	end
 	local roll = result :: Roll.Result
-	local forcedLook = self._forcedLook
 	if forcedLook then
-		self._forcedLook = nil
 		if forcedLook.mutation then
 			roll.mutation = if forcedLook.mutation == "none" then nil else forcedLook.mutation
 		end
@@ -218,6 +226,7 @@ function ThrowService:_handle(
 	end
 
 	local flight = Throw.flightSeconds(T, zoneIndex, #Config.Zones)
+	self._nextAt[player] = now + flight + T.ServerFlightGapSeconds
 	local reveal = Config.Rarities[roll.rarity].RevealSeconds
 	if profile.settings.fastReveal then
 		reveal *= 0.5
@@ -470,6 +479,7 @@ function ThrowService:KnitStart()
 	end
 	Players.PlayerRemoving:Connect(function(player: Player)
 		self._last[player] = nil
+		self._nextAt[player] = nil
 		self._focusToken[player] = nil
 		self._placeFirstAt[player] = nil
 		self._pad[player] = nil

@@ -24,6 +24,7 @@ local GameConfig = {
 	Throw = {
 		CycleSeconds = 7,
 		ServerCooldownSeconds = 2.2,
+		ServerFlightGapSeconds = 0.75,
 		ChargeSeconds = 1.1,
 		MinCharge = 0.2,
 		PerfectWindow = 0.08,
