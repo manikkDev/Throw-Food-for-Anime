@@ -77,24 +77,20 @@ local function confirmSell(uid: string)
 	})
 end
 
--- PLACE puts a bench hero on a free pedestal, or swaps it for the weakest
--- hero on the plot; BENCH takes a plot hero off. The server decides.
+-- (owner, 2026-11-28) a backpack hero's button is EQUIP: it goes to the HOTBAR, from where the
+-- player holds it and sets it on a pedestal; one on the hotbar shows UNEQUIP (back to the backpack);
+-- one on the plot BACKPACK. The server decides.
 local function place(uid: string)
 	local state = ctx.state()
 	local hero = state and state.heroes[uid]
 	if not hero then
 		return
 	end
-	if hero.slot > 0 then
+	if hero.slot > 0 or hero.bar == true then
 		ctx.fire("SquadAction", "bench", uid)
 		return
 	end
-	local slot = SquadRules.freeSlot(state.heroes, state.slots)
-	if not slot then
-		local weakest = SquadRules.weakest(state.heroes, true, incomeOf(state))
-		slot = if weakest then state.heroes[weakest].slot else 1
-	end
-	ctx.fire("SquadAction", "place", uid, slot)
+	ctx.fire("SquadAction", "equip", uid)
 end
 
 -- --------------------------------------------------------- the fuse moment --
@@ -352,15 +348,20 @@ function Squad.render(state: any)
 		count.Text = if hero.stars > 1 then tostring(hero.stars) else ""
 		count.Visible = hero.stars > 1
 		Screens.label(row, "IncomeText").Text = `+{Format.short(earns[uid])}/s`
-		Screens.label(row, "LocationText").Text = if benched
-			then "IN BACKPACK"
+		local onBar = benched and hero.bar == true
+		Screens.label(row, "LocationText").Text = if onBar
+			then "ON HOTBAR"
+			elseif benched then "IN BACKPACK"
 			else `ON PLOT {hero.slot}`
-		Screens.label(placeButton, "PlaceText").Text = if benched then "PLACE" else "BACKPACK"
+		Screens.label(placeButton, "PlaceText").Text = if onBar
+			then "UNEQUIP"
+			elseif benched then "EQUIP"
+			else "BACKPACK"
 		Screens.setButtonState(
 			placeButton,
-			if benched then "afford" else "neutral",
+			if benched and not onBar then "afford" else "neutral",
 			nil,
-			if benched then "IconPlace" else "IconBench"
+			if benched and not onBar then "IconPlace" else "IconBench"
 		)
 		Screens.button(row, "FuseButton").Visible = SquadRules.fusePartners(
 			state.heroes,

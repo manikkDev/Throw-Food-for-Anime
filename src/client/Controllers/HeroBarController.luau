@@ -3,11 +3,11 @@
 -- able to see below the characters that we get, equip and unequip them properly", a way to keep a
 -- catch instead of placing it, and "a simple one" like the reference's hotbar).
 --
---   HeroBar      five square tiles and two page buttons: the heroes IN THE BACKPACK (owner, 2026-11-28:
---                "we should get them at the hotbar when we throw and catch, equip in hand and not
---                equip, and place it"). A hand throw's catch lands here (ThrowService grants it to the
---                backpack), newest first; summons, store, gifts and test grants stay on the Squad page
---                (heroes from before `src` existed count as caught). A tap (or its number key) puts
+--   HeroBar      five square tiles and two page buttons: the heroes ON THE HOTBAR (hero.bar, off the
+--                plot; owner, 2026-11-28: "we should get them at the hotbar when we throw and catch,
+--                equip in hand and not equip, and place it"). A hand throw's catch lands here, newest
+--                first; PUT IN BACKPACK takes the held one off it into the backpack (the Squad page),
+--                whose EQUIP brings a hero back (Config.Plot.HotbarSlots at most). A tap (or its number key) puts
 --                that hero IN THE HANDS (SquadAction "hold"; the one held before goes back), the same
 --                tap puts it away. Held, the pedestals light up with "Place hero" (CarryController):
 --                placed, it leaves the bar; a hero it replaces comes back to it. The held tile is gold.
@@ -88,7 +88,7 @@ function HeroBarController:_render()
 	local worth: { [string]: number } = {}
 	for uid, hero in state.heroes do
 		-- (a hero from before heroes recorded where they came from has no `src`: it stays on the bar)
-		if hero.slot == 0 and (hero.src == nil or hero.src == "throw") then
+		if hero.slot == 0 and hero.bar == true then
 			table.insert(order, uid)
 			worth[uid] = earn(hero)
 		end
@@ -144,7 +144,8 @@ function HeroBarController:_render()
 				grow.Name = "Held"
 				grow.Parent = tile
 			end
-			(grow :: UIScale).Scale = if inHand then 1.1 else 1
+			-- (no growing: a tile stays in place; the gold outline and the tick say "in hand")
+			(grow :: UIScale).Scale = 1
 			if isNew and i == 1 and self._page == 1 then
 				Screens.pop(tile, 1.25)
 			end
@@ -263,7 +264,10 @@ function HeroBarController:KnitStart()
 		-- only when who is owned, placed or stored changed
 		local parts = {}
 		for uid, hero in state.heroes do
-			table.insert(parts, uid .. ":" .. hero.slot .. ":" .. (hero.stars or 0))
+			table.insert(
+				parts,
+				uid .. ":" .. hero.slot .. ":" .. (hero.stars or 0) .. ":" .. tostring(hero.bar)
+			)
 		end
 		table.sort(parts)
 		local signature = table.concat(parts, ",") .. "|" .. tostring(state.slots)

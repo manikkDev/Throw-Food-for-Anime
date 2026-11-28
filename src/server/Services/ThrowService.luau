@@ -272,6 +272,7 @@ function ThrowService:_handle(
 		uid = grant.uid,
 		income = grant.income,
 		soldYen = grant.soldYen,
+		bar = grant.bar,
 		flavorMatch = MAPS.character[roll.id].Favourite == food.Id,
 		food = food.Id,
 	})

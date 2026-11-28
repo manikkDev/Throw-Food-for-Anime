@@ -33,6 +33,7 @@ export type Grant = {
 	isBest: boolean,
 	income: number,
 	soldYen: number,
+	bar: boolean?, -- the catch went on the hotbar
 }
 
 local SquadService = Knit.CreateService({
@@ -113,7 +114,7 @@ function SquadService:Grant(
 	local placement: Squad.Placement
 	local _, inBag = Squad.counts(profile.heroes)
 	if toBag and not autoSell and inBag < self:BenchSlots(player) then
-		-- a hand throw's catch goes to the BACKPACK (the hotbar): the player takes it in hand from
+		-- a hand throw's catch goes off the plot, onto the HOTBAR (below): the player takes it in hand from
 		-- there and sets it on a pedestal (owner, 2026-11-28)
 		placement = { action = "bench", slot = 0 }
 	elseif autoSell and Squad.freeSlot(profile.heroes, profile.slots) == nil then
@@ -130,6 +131,7 @@ function SquadService:Grant(
 
 	local soldYen = 0
 	local uid: string? = nil
+	local onBar = false
 	if placement.action == "sold" then
 		soldYen += Income.sellValue(Config, income)
 	else
@@ -145,6 +147,15 @@ function SquadService:Grant(
 		end
 		local newUid, hero = Schema.newHero(profile, id, mut, size, source or "throw")
 		hero.slot = placement.slot
+		-- a hand throw's catch goes on the HOTBAR while it has room, else into the backpack
+		if
+			toBag
+			and placement.slot == 0
+			and Squad.onBar(profile.heroes) < Config.Plot.HotbarSlots
+		then
+			hero.bar = true
+		end
+		onBar = hero.bar == true
 		uid = newUid
 		if placement.slot > 0 and arriveIn and arriveIn > 0 then
 			self._plots:SetArrival(player, newUid, arriveIn)
@@ -165,6 +176,7 @@ function SquadService:Grant(
 		isBest = isBest,
 		income = income,
 		soldYen = soldYen,
+		bar = onBar,
 	}
 end
 
@@ -209,6 +221,9 @@ function SquadService:EquipBest(player: Player)
 			profile.heroes[uid].slot = slot
 			moved = true
 		end
+		if slot > 0 then
+			profile.heroes[uid].bar = nil
+		end
 	end
 	if moved then
 		-- every seat change is sent to the whole server: only when one happened
@@ -229,15 +244,28 @@ function SquadService:_place(player: Player, profile: any, uid: string, slot: nu
 	for otherUid, other in profile.heroes do
 		if other.slot == slot and otherUid ~= uid then
 			other.slot = hero.slot -- swap seats (or send the occupant to the bench)
+			-- set down from the hotbar: the hero it replaces takes its place on the hotbar
+			if hero.slot == 0 and hero.bar == true then
+				other.bar = true
+			end
 		end
 	end
 	hero.slot = slot
+	hero.bar = nil
 	self:_changed(player)
 end
 
 function SquadService:_bench(player: Player, profile: any, uid: string)
 	local hero = profile.heroes[uid]
-	if not hero or hero.slot == 0 then
+	if not hero then
+		return
+	end
+	if hero.slot == 0 then
+		-- PUT IN BACKPACK from the hotbar: off the bar, into the backpack
+		if hero.bar then
+			hero.bar = nil
+			self:_changed(player)
+		end
 		return
 	end
 	local _, onBench = Squad.counts(profile.heroes)
@@ -307,11 +335,24 @@ function SquadService:KnitStart()
 			if wasHeld then
 				self._plots:ClearCarry(player, true)
 			end
-			if action == "hold" then
-				-- a hotbar tile: a hero in the backpack goes into the hands (the one held before
-				-- goes back); the one already held was just put away above
+			if action == "equip" then
+				-- the Squad page's EQUIP: a backpack hero onto the hotbar
 				local hero = profile.heroes[id]
-				if hero.slot == 0 and not wasHeld then
+				if hero.slot == 0 and hero.bar ~= true then
+					if Squad.onBar(profile.heroes) >= Config.Plot.HotbarSlots then
+						self._state:Toast(player, "Your hotbar is full", "bad")
+					else
+						hero.bar = true
+						self:_changed(player)
+					end
+				end
+				return
+			end
+			if action == "hold" then
+				-- a hotbar tile: that hero goes into the hands (the one held before goes back);
+				-- the one already held was just put away above
+				local hero = profile.heroes[id]
+				if hero.slot == 0 and hero.bar == true and not wasHeld then
 					self._plots:SetCarry(player, id, 0, true)
 				end
 				return

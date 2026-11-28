@@ -8,7 +8,14 @@
 
 local Squad = {}
 
-export type Hero = { id: string, mut: string?, size: string?, stars: number, slot: number }
+export type Hero = {
+	id: string,
+	mut: string?,
+	size: string?,
+	stars: number,
+	slot: number,
+	bar: boolean?,
+}
 export type Heroes = { [string]: Hero }
 
 export type Placement = {
@@ -29,6 +36,18 @@ function Squad.counts(heroes: Heroes): (number, number)
 		end
 	end
 	return onPlot, onBench
+end
+
+--- Heroes on the HOTBAR: off the plot (slot 0) and equipped there (`bar`); the rest of slot 0 is
+--- the backpack (owner, 2026-11-28: catches land on the hotbar, PUT IN BACKPACK stores them).
+function Squad.onBar(heroes: Heroes): number
+	local count = 0
+	for _, hero in heroes do
+		if hero.slot <= 0 and hero.bar == true then
+			count += 1
+		end
+	end
+	return count
 end
 
 --- Lowest free slot index, or nil when the plot is full.

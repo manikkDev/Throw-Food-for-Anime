@@ -1124,7 +1124,7 @@ function ThrowController:_afterCatch(result: any, carrying: boolean?)
 		Motion.play(humanoid, "Celebrate")
 	end
 	-- a hand throw's catch is in the hotbar now: say how to take it in hand
-	if result.action == "bench" and not self._autoThrown then
+	if result.action == "bench" and result.bar and not self._autoThrown then
 		local hud = self._hud :: any
 		if hud and hud.Toast then
 			hud:Toast("In your hotbar! Tap it to hold, then place it", "good")

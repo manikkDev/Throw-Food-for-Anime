@@ -3566,23 +3566,22 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        0,
+        -12,
         1,
-        0
+        -24
        ],
        "pos": [
         0.5,
         0,
-        0.5,
-        4
+        1,
+        -6
        ],
        "anchor": [
         0.5,
-        0.5
+        1
        ],
        "children": [],
-       "z": 2,
-       "overhang": true
+       "z": 2
       },
       {
        "type": "label",
@@ -3790,23 +3789,22 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        0,
+        -12,
         1,
-        0
+        -24
        ],
        "pos": [
         0.5,
         0,
-        0.5,
-        4
+        1,
+        -6
        ],
        "anchor": [
         0.5,
-        0.5
+        1
        ],
        "children": [],
-       "z": 2,
-       "overhang": true
+       "z": 2
       },
       {
        "type": "label",
@@ -4014,23 +4012,22 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        0,
+        -12,
         1,
-        0
+        -24
        ],
        "pos": [
         0.5,
         0,
-        0.5,
-        4
+        1,
+        -6
        ],
        "anchor": [
         0.5,
-        0.5
+        1
        ],
        "children": [],
-       "z": 2,
-       "overhang": true
+       "z": 2
       },
       {
        "type": "label",
@@ -4238,23 +4235,22 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        0,
+        -12,
         1,
-        0
+        -24
        ],
        "pos": [
         0.5,
         0,
-        0.5,
-        4
+        1,
+        -6
        ],
        "anchor": [
         0.5,
-        0.5
+        1
        ],
        "children": [],
-       "z": 2,
-       "overhang": true
+       "z": 2
       },
       {
        "type": "label",
@@ -4462,23 +4458,22 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        0,
+        -12,
         1,
-        0
+        -24
        ],
        "pos": [
         0.5,
         0,
-        0.5,
-        4
+        1,
+        -6
        ],
        "anchor": [
         0.5,
-        0.5
+        1
        ],
        "children": [],
-       "z": 2,
-       "overhang": true
+       "z": 2
       },
       {
        "type": "label",

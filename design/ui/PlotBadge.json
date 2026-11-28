@@ -1,0 +1,204 @@
+{
+ "name": "PlotBadge",
+ "theme": "theme.json",
+ "resolution": [
+  260,
+  172
+ ],
+ "kind": "world",
+ "rootClass": "BillboardGui",
+ "children": [
+  {
+   "type": "frame",
+   "name": "AvatarRing",
+   "colour": [
+    "#FFE066",
+    "#FF9F1A"
+   ],
+   "keyline": "#0B0D2B",
+   "corner": 1,
+   "size": [
+    0,
+    100,
+    0,
+    100
+   ],
+   "pos": [
+    0.5,
+    0,
+    0,
+    4
+   ],
+   "anchor": [
+    0.5,
+    0
+   ],
+   "noBevel": true,
+   "children": [
+    {
+     "type": "frame",
+     "name": "AvatarWell",
+     "colour": [
+      "#262B6E",
+      "#121433"
+     ],
+     "corner": 1,
+     "outline": false,
+     "size": [
+      0,
+      86,
+      0,
+      86
+     ],
+     "pos": [
+      0.5,
+      0,
+      0.5,
+      0
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "children": [
+      {
+       "type": "icon",
+       "icon": "IconSquadBig",
+       "name": "Avatar",
+       "size": [
+        0,
+        86,
+        0,
+        86
+       ],
+       "pos": [
+        0.5,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "z": 3
+      }
+     ]
+    }
+   ],
+   "strokePx": 3
+  },
+  {
+   "type": "label",
+   "text": "<unbound>",
+   "size": [
+    0,
+    250,
+    0,
+    30
+   ],
+   "textColour": "onDark",
+   "align": "center",
+   "textScale": 0.8,
+   "textStroke": 2.5,
+   "name": "PlayerName",
+   "samples": [
+    "XX_SUPERLONGNAME_XX",
+    "RealSwertz"
+   ],
+   "font": "display",
+   "pos": [
+    0.5,
+    0,
+    0,
+    108
+   ],
+   "anchor": [
+    0.5,
+    0
+   ],
+   "maxText": 24
+  },
+  {
+   "type": "frame",
+   "name": "IncomeRow",
+   "transparent": true,
+   "size": [
+    0,
+    250,
+    0,
+    30
+   ],
+   "children": [
+    {
+     "type": "icon",
+     "icon": "IconYenBig",
+     "name": "YenIcon",
+     "size": [
+      0,
+      24,
+      0,
+      24
+     ]
+    },
+    {
+     "type": "label",
+     "text": "<unbound>",
+     "size": [
+      0,
+      125,
+      0,
+      28
+     ],
+     "textColour": "luck",
+     "align": "center",
+     "textScale": 0.7857,
+     "textStroke": 2.5,
+     "name": "YenPerSecond",
+     "samples": [
+      "+999.99Qi/s",
+      "+6.03M/s"
+     ],
+     "font": "display",
+     "maxText": 22,
+     "autoX": true
+    }
+   ],
+   "layout": {
+    "type": "list",
+    "dir": "x",
+    "gap": 5,
+    "align": "center"
+   },
+   "pos": [
+    0.5,
+    0,
+    0,
+    138
+   ],
+   "anchor": [
+    0.5,
+    0
+   ]
+  }
+ ],
+ "rootProps": {
+  "Size": {
+   "UDim2": [
+    [
+     0,
+     260
+    ],
+    [
+     0,
+     172
+    ]
+   ]
+  },
+  "MaxDistance": 260,
+  "AlwaysOnTop": false,
+  "LightInfluence": 0,
+  "ClipsDescendants": false
+ }
+}

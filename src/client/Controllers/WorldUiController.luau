@@ -62,6 +62,7 @@ local WorldUiController = Knit.CreateController({
 	_state = nil :: any,
 	_boards = {} :: { [string]: Mount },
 	_sign = nil :: Mount?,
+	_badges = {} :: { [number]: { gui: BillboardGui, at: Attachment, owner: number } },
 })
 
 -- Put a clone of a SurfaceGui tree on one face of a part, keeping the tree's
@@ -158,38 +159,110 @@ function WorldUiController:_paintSign()
 		state.bestZone or 1,
 		state.rebirth or 0
 	)
-	-- UI v5.8: the slots open out of the most, a bar of them, and one pill that says what to do
-	local most = Config.Plot.MaxSlots + bonus
+	-- UI v5.8 (owner: "simple, readable"): the slot to buy, its price, one pill that says what to do
 	for _, gui in made.guis do
 		Screens.label(gui, "FromTo").Text = if not cost
-			then `ALL {state.slots} SLOTS OPEN`
-			else `SLOT {state.slots} -> {state.slots + 1}`
+			then "ALL SLOTS OPEN"
+			else `NEW SLOT {state.slots + 1}`
 		Screens.label(gui, "Price").Text = if cost then Format.short(cost) else "MAX"
-		Screens.label(gui, "SlotsText").Text = `{state.slots} / {most} SLOTS`
-		Screens.fill(
-			Screens.frame(Screens.frame(gui, "SlotsBar"), "Fill"),
-			state.slots / math.max(1, most)
-		)
 		local pill = Screens.frame(gui, "BuyPill")
 		local prompt = Screens.label(gui, "BuyPrompt")
 		if not cost then
 			prompt.Text = "MAX SLOTS"
 			Screens.tint(pill, PILL_GOLD)
 		elseif lock and lock.zone then
-			prompt.Text = `REACH {Config.Zones[lock.zone].Name:upper()}`
+			prompt.Text = `OPENS AT ZONE {lock.zone}`
 			Screens.tint(pill, PILL_GREY)
 		elseif state.yen >= cost then
 			prompt.Text = "PRESS E TO BUY"
 			Screens.tint(pill, PILL_GREEN)
 		else
-			prompt.Text = `NEED {Format.short(cost - state.yen)} MORE`
+			prompt.Text = `NEED {Format.short(cost - state.yen)}`
 			Screens.tint(pill, PILL_RED)
 		end
 	end
 end
 
+-- THE PLOT BADGE (owner, 2026-11-28, after the reference): over every owned plot, the owner's avatar in
+-- a gold ring, their name and what the plot earns a second. A BillboardGui on an Attachment in the
+-- Terrain over the middle of the plot's pedestals (made here, this client's only).
+local BADGE_HEIGHT = 30 -- studs over the pedestals' tops: above the heroes' nameplates
+
+local function plotCentre(index: number): Vector3?
+	local map = workspace:FindFirstChild("Map")
+	local plots = map and map:FindFirstChild("Plots")
+	local plot = plots and plots:FindFirstChild("Plot" .. index)
+	local pedestals = plot and plot:FindFirstChild("Pedestals")
+	if not pedestals then
+		return nil
+	end
+	local sum, count, top = Vector3.zero, 0, -math.huge
+	for _, pedestal in pedestals:GetChildren() do
+		if pedestal:IsA("BasePart") then
+			sum += pedestal.Position
+			count += 1
+			top = math.max(top, pedestal.Position.Y + pedestal.Size.Y / 2)
+		end
+	end
+	if count == 0 then
+		return nil
+	end
+	local middle = sum / count
+	return Vector3.new(middle.X, top + BADGE_HEIGHT, middle.Z)
+end
+
+function WorldUiController:_badge(index: number, plot: any?)
+	local made = self._badges[index]
+	if not plot or not plot.owner then
+		if made then
+			made.gui:Destroy()
+			made.at:Destroy()
+			self._badges[index] = nil
+		end
+		return
+	end
+	if not made then
+		local centre = plotCentre(index)
+		local gui = Screens.world("PlotBadge")
+		if not centre or not gui or not gui:IsA("BillboardGui") then
+			if gui then
+				gui:Destroy()
+			end
+			return
+		end
+		local at = Instance.new("Attachment")
+		at.Name = "PlotBadge" .. index
+		at.Parent = workspace.Terrain
+		at.WorldPosition = centre
+		gui.Adornee = at
+		gui.ResetOnSpawn = false
+		gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+		local avatar = Screens.image(gui, "Avatar")
+		local round = Instance.new("UICorner")
+		round.CornerRadius = UDim.new(1, 0)
+		round.Parent = avatar
+		made = { gui = gui, at = at, owner = 0 }
+		self._badges[index] = made
+	end
+	local badge = made :: { gui: BillboardGui, at: Attachment, owner: number }
+	if badge.owner ~= plot.owner then
+		badge.owner = plot.owner
+		-- the headshot comes through the rbxthumb scheme: no web call, a transparent background
+		Screens.image(badge.gui, "Avatar").Image =
+			`rbxthumb://type=AvatarHeadShot&id={plot.owner}&w=150&h=150`
+	end
+	Screens.label(badge.gui, "PlayerName").Text = tostring(plot.name or "")
+	Screens.label(badge.gui, "YenPerSecond").Text = `+{Format.short(plot.income or 0)}/s`
+end
+
 -- find the anchors (again): mount what appeared, drop what went away
 function WorldUiController:_scan()
+	-- a plot badge whose pedestals had not streamed in yet
+	for index, plot in self._state.Plots do
+		if plot and plot.owner and not self._badges[index] then
+			self:_badge(index, plot)
+		end
+	end
 	for key, board in BOARDS do
 		local part = anchor("Map", "Hub", board.anchor)
 		local made = self._boards[key]
@@ -258,6 +331,14 @@ function WorldUiController:KnitStart()
 	end)
 	self._state.Ticked:Connect(function()
 		self:_paintSign()
+	end)
+	self._state:ObservePlots(function(index: number, plot: any?)
+		local ok, err = pcall(function()
+			self:_badge(index, plot)
+		end)
+		if not ok then
+			warn(`[WorldUiController] plot badge failed inert: {err}`)
+		end
 	end)
 
 	task.spawn(function()

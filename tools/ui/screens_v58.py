@@ -61,6 +61,12 @@ def hud():
                 new[key] = old[key]
         old.clear()
         old.update(new)
+    # the hero sits INSIDE its tile (owner: the pictures "moving out of the box"): the 3D view is inset from the
+    # rounded edge, between the income on top and the tile's bottom, never past the tile
+    for i in range(1, v56.TILES + 1):
+        thumb = v4.find(v4.find(root, f"HeroTile{i}"), "Thumb")
+        thumb.update({"size": [1, -12, 1, -24], "pos": [0.5, 0, 1, -6], "anchor": [0.5, 1]})
+        thumb.pop("overhang", None)
     banner = v4.find(root, "Announcement")
     banner["children"].append(timer_bar(pos=[0.5, 0, 1, -5]))
     return spec
@@ -221,34 +227,54 @@ def slot_sign():
     # 2.04 studs under the top: the card covers the board and a little more
     cw, ch = 736, 964
     w, hgt, top = 660, 440, 184
+    # (owner, 2026-11-28: "simple, readable") three things only, big: the slot to buy, its price, what to do
     ribbon = {"type": "frame", "name": "SignHeader", "colour": ["#6EE68E", "#1FB46A"], "corner": 22,
-              "keyline": mp4.INK, "size": [0, w - 40, 0, 84], "pos": [0.5, 0, 0, 14], "anchor": [0.5, 0],
+              "keyline": mp4.INK, "size": [0, w - 40, 0, 104], "pos": [0.5, 0, 0, 16], "anchor": [0.5, 0],
               "pattern": {"name": "stripes", "colour": "#FFFFFF", "opacity": 0.14, "tile": 96}, "children": [
                   mp4.sheen(corner=22, opacity=0.25, z=1),
-                  {**ico("IconPlaceBig", 58, name="HeaderIcon", pos=[0, 18, 0.5, 0], anchor=[0, 0.5]), "z": 2},
-                  {**T("FromTo", None, w - 40 - 110, 50, font="display",
-                       samples=["SLOT 23 -> 24", "REACH DEMON SLAYER CORPS", "ALL 24 SLOTS OPEN"],
-                       pos=[0, 96, 0.5, 0], anchor=[0, 0.5]), "z": 2}]}
-    bar = mp4.track("SlotsBar", w - 80, 44, 0.42, "#38BDF8", text_name="SlotsText",
-                    samples=["24 / 26 SLOTS", "10 / 24 SLOTS"], px=28, pos=[0.5, 0, 0, 116], anchor=[0.5, 0])
-    price = frame("PriceRow", w - 40, 96, [ico("IconYenBig", 80), mp4.auto_label("Price", [v4.LONG_NUM, "1.5K"], 70,
-                                                                                colour="yen")],
-                  layout=row(16, "center"), pos=[0.5, 0, 0, 190], anchor=[0.5, 0])
+                  {**T("FromTo", None, w - 80, 64, font="display",
+                       samples=["NEW SLOT 24", "ALL SLOTS OPEN"],
+                       pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 2}]}
+    price = frame("PriceRow", w - 40, 130, [ico("IconYenBig", 104), mp4.auto_label("Price", ["999.9Qi", "1.5K"], 96,
+                                                                                 colour="yen")],
+                  layout=row(18, "center"), pos=[0.5, 0, 0, 140], anchor=[0.5, 0])
     pill = {"type": "panel", "name": "BuyPill", "colour": ["#4BE08A", "#14935A"], "paintable": True,
-            "keyline": mp4.INK, "depth": 0, "corner": 30, "size": [0, w - 80, 0, 72], "pos": [0.5, 0, 1, -18],
+            "keyline": mp4.INK, "depth": 0, "corner": 36, "size": [0, w - 60, 0, 112], "pos": [0.5, 0, 1, -22],
             "anchor": [0.5, 1], "children": [
-                mp4.sheen(corner=30, opacity=0.25),
-                {**T("BuyPrompt", None, w - 120, 36, font="display",
-                     samples=["PRESS E TO BUY", "NEED 999.99Qi MORE", "MAX SLOTS"],
+                mp4.sheen(corner=36, opacity=0.25),
+                {**T("BuyPrompt", None, w - 100, 56, font="display",
+                     samples=["PRESS E TO BUY", "NEED 999.9Qi", "OPENS AT ZONE 17", "MAX SLOTS"],
                      pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 3}]}
     sign = {"type": "panel", "name": "Sign", "colour": ["#2C3280", "#161944"], "keyline": mp4.INK, "depth": 0,
             "stroke": 6, "corner": 34, "size": [0, w, 0, hgt], "pos": [0.5, 0, 0, top], "anchor": [0.5, 0],
             "pattern": {"name": "dots", "colour": "#FFFFFF", "opacity": 0.06, "tile": 28},
-            "children": [ribbon, bar, price, pill]}
+            "children": [ribbon, price, pill]}
     return {"name": "SlotSign", "theme": "theme.json", "resolution": [cw, ch], "kind": "world",
             "rootClass": "SurfaceGui", "children": [sign],
             "rootProps": {"SizingMode": "FixedSize", "CanvasSize": {"Vector2": [cw, ch]}, "Face": "Front",
                           "LightInfluence": 0, "AlwaysOnTop": False}}
+
+
+# =================================================================== PlotBadge: who owns a plot
+
+def plot_badge():
+    """Over every owned plot (owner, 2026-11-28, after the reference): the owner's avatar in a gold ring, their
+    name, and what the plot earns a second. A BillboardGui the client hangs high over the middle of the pedestals."""
+    ring = {"type": "frame", "name": "AvatarRing", "colour": ["#FFE066", "#FF9F1A"], "keyline": mp4.INK, "corner": 1,
+            "size": [0, 100, 0, 100], "pos": [0.5, 0, 0, 4], "anchor": [0.5, 0], "noBevel": True, "children": [
+                {"type": "frame", "name": "AvatarWell", "colour": ["#262B6E", "#121433"], "corner": 1,
+                 "outline": False, "size": [0, 86, 0, 86], "pos": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                 "z": 2, "children": [
+                     {**ico("IconSquadBig", 86, name="Avatar", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 3}]}]}
+    name = T("PlayerName", None, 250, 24, font="display", samples=["XX_SUPERLONGNAME_XX", "RealSwertz"],
+             pos=[0.5, 0, 0, 108], anchor=[0.5, 0])
+    yen = mp4.auto_label("YenPerSecond", ["+999.99Qi/s", "+6.03M/s"], 22, colour="luck")
+    income = frame("IncomeRow", 250, 30, [ico("IconYenBig", 24, name="YenIcon"), yen], layout=row(5, "center"),
+                   pos=[0.5, 0, 0, 138], anchor=[0.5, 0])
+    return {"name": "PlotBadge", "theme": "theme.json", "resolution": [260, 172], "kind": "world",
+            "rootClass": "BillboardGui", "children": [ring, name, income],
+            "rootProps": {"Size": {"UDim2": [[0, 260], [0, 172]]}, "MaxDistance": 260, "AlwaysOnTop": False,
+                          "LightInfluence": 0, "ClipsDescendants": False}}
 
 
 # =================================================================== the set
@@ -256,6 +282,7 @@ def slot_sign():
 _REPLACE = {"hud": hud, "hud_fx": hud_fx, "training": training, "rebirth": rebirth, "food_shop": food_shop,
             "slot_sign": slot_sign}
 SCREENS = [_REPLACE.get(getattr(fn, "__name__", ""), fn) for fn in v56.SCREENS]
+SCREENS.append(plot_badge)
 TEMPLATES = [((toast_template if getattr(f, "__name__", "") == "toast_template" else f), o)
              for f, o in v56.TEMPLATES]
 _ = (WHITE, v43, page)

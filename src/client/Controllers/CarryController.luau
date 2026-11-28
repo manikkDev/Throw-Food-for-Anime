@@ -296,7 +296,7 @@ function CarryController:_refresh(owner: Player)
 		if hero and hero.slot == 0 and self._toldFull ~= uid then
 			self._toldFull = uid
 			local hud = Knit.GetController("HudController") :: any
-			hud:Toast("Plot full! Swap it with E, or it waits in your backpack", "info")
+			hud:Toast("Plot full! Press E on a hero to swap it", "info")
 		end
 	end
 end

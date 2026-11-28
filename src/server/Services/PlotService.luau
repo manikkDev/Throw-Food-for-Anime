@@ -314,21 +314,13 @@ function PlotService:_showGrounds(model: Instance, profile: any?)
 			setLabel(piece, "Next", "")
 			continue
 		end
-		-- the gear is named on the board of the ground it belongs to; the other ground pays the same
-		-- Power (the gear is the owner's, not the ground's) and says only that
-		setLabel(
-			piece,
-			"Level",
-			if row.Ground == here.ground
-				then `{row.Name}   +{Format.short(row.PowerPerRep)} / rep`
-				else `+{Format.short(row.PowerPerRep)} POWER / rep`
-		)
+		-- (owner, 2026-11-28: "don't write too much, texts should be readable") three short lines, so
+		-- the scaled text comes out big: the ground, what a rep gives, what the next upgrade costs
+		setLabel(piece, "Level", `+{Format.short(row.PowerPerRep)} / REP`)
 		setLabel(
 			piece,
 			"Next",
-			if nextRow
-				then `NEXT: {nextRow.Name}  {Format.short(nextRow.Cost)} yen`
-				else "MAX LEVEL"
+			if nextRow then `UPGRADE {Format.short(nextRow.Cost)}` else "MAX LEVEL"
 		)
 	end
 end
