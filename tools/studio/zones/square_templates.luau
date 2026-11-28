@@ -11,7 +11,9 @@ for _, folder in store:GetChildren() do
 	if folder.Name:sub(1, 4) == "Zone" or folder.Name == "HubDistricts" then
 		for _, template in folder:GetChildren() do
 			local mesh = template:FindFirstChildWhichIsA("MeshPart")
-			if template:IsA("Model") and mesh and #template:GetChildren() == 1 then
+			-- a template turned on purpose after storing (attribute Turned, e.g. HubDistricts.Garapon laid on its side)
+			-- keeps its turn
+			if template:IsA("Model") and mesh and #template:GetChildren() == 1 and not template:GetAttribute("Turned") then
 				local _, yaw = mesh.CFrame:ToOrientation()
 				mesh.CFrame = CFrame.new(mesh.Position)
 				template.WorldPivot = CFrame.new(mesh.Position.X, mesh.Position.Y - mesh.Size.Y / 2, mesh.Position.Z)

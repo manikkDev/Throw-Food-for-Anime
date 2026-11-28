@@ -477,14 +477,15 @@ altar:SetAttribute("Floats", true) -- it stands on the cell's floor, inside the 
 altar.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
 altar.LevelOfDetail = Enum.ModelLevelOfDetail.Disabled
 
--- the summon prompt's anchor: MOVED over the seal (not rebuilt: its prompt and Action "summon" stay as they are);
--- its tag (WorldUiController) hangs in front of the hall, under the curtain and just above the mirror's sunburst: the
--- one place the torii's beams leave clear from the walk, the spawn and the approach (play check, 2026-11-28: over
--- the ridge it was above the play camera's view, on the eave it sat behind the torii's beams)
+-- the summon prompt's anchor: MOVED over the seal (not rebuilt: its prompt and Action "summon" stay as they are).
+-- Its tag (WorldUiController's StationTag v2, which stands ON this point: its pointer's tip) HANGS ON THE TORII, just
+-- in front of its beams, the tip under the tie beam: the gate's sign. Play checks, 2026-11-28: over the hall's ridge
+-- it was above the play camera's view, on the eave and under the curtain the torii's beams covered it (v1's small
+-- pill fitted under them, v2 does not), on top of the torii it left the screen when near
 local anchor = hub:FindFirstChild("Shrine") :: BasePart
 assert(anchor, "no Hub.Shrine")
 anchor.CFrame = C(0, FLOOR_Y + 2, CELL_FRONT - 5.2)
-local tagAt = Vector3.new(0, 15.0, hz1 + 0.5) -- its middle; the tag is 2.8 tall
+local tagAt = Vector3.new(0, 11.5, -8.0) -- the torii stands at z -10 (3.2 deep), its tie beam from y 13.3
 local tagOffset = tagAt - Vector3.new(0, FLOOR_Y + 2, CELL_FRONT - 5.2)
 local tagY = tagOffset.Y
 anchor:SetAttribute("TagY", tagY)

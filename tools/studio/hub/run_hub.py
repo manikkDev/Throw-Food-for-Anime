@@ -64,6 +64,18 @@ VIEWS = {
         "right": ((-66, 5.5, -18), (-96, 9, -52)),  # 45 degrees from the right
         "top": ((-96, 62, 4), (-96, 0, -48)),  # the layout from above
     },
+    # the Rewards deck's middle is 96 east and 48 behind the spawn: the dais 2 behind it, the kura's door 12, the
+    # lottery stall 26 west and the ema wall 26 east of it, 4 in front
+    "rewards": {
+        "front": ((96, 5.5, 4), (96, 9, -60)),  # from the plaza, 30 out from the deck on its axis
+        "path": ((96, 5.8, -30), (96, 7, -58)),  # on the path at the deck's front edge
+        "chest": ((96, 6.3, -40), (96, 4, -52)),  # at the daily prompt's range (12)
+        "stall": ((86, 5.5, -32), (70, 6, -44)),  # at the lottery stall from the path
+        "ema": ((106, 5.5, -32), (122, 7, -44)),  # at the ema wall from the path
+        "left": ((66, 5.5, -18), (96, 9, -52)),  # 45 degrees from the left
+        "right": ((126, 5.5, -18), (96, 9, -52)),  # 45 degrees from the right
+        "top": ((96, 62, 4), (96, 0, -48)),  # the layout from above
+    },
 }
 
 

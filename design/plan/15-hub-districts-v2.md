@@ -1,6 +1,6 @@
 # Plan 15: the hub's districts, v2
 
-**Status: APPROVED (D1-D7 as recommended, 2026-11-28). Step 0, step 1 (Sanctuary, owner-approved) and step 2 (Rankings) built, see section 11; Rewards waits for the owner's go. After approval: ONE district at a
+**Status: APPROVED (D1-D7 as recommended, 2026-11-28). Step 0, step 1 (Sanctuary) and step 2 (Rankings) owner-approved (tag hub-sanctuary-rankings = place version 1058); step 3 (Rewards) and StationTag v2 owner-approved (tag hub-rewards-tags = place version 1066); the Hall of Legends (5.4) waits for the owner's go (section 11). After approval: ONE district at a
 time, each ending with the owner's look in the game before the next starts.**
 
 The owner's verdict on the hub plaza (in-game screenshots, 2026-11-28):
@@ -767,3 +767,84 @@ username and the text info beside it", YOU not shown professionally; "take your 
 | View | Capture |
 |---|---|
 | Play: the yen board, close up | ![](img/15-leaderboard-v31-close.jpg) |
+
+### 2026-11-28: step 3, the Rewards (built, play-checked, owner-approved: tag hub-rewards-tags = place version 1066)
+
+- Before: `place version 1058` = tag `hub-sanctuary-rankings` (Sanctuary + Rankings + Leaderboard v3.1, saved, committed
+  and pushed on the owner's word).
+- `tools/studio/hub/district_rewards.luau` (rerunnable; `run_hub.py build rewards`), frame = the RewardsDeck's top
+  centre. Archived once to `MapArchive.HubDistricts_v2.Rewards`: the district's 132 old pieces and
+  `HubV2.RewardsStage(+Rim)` (134).
+  - **The kura** 26 x 13, walls to 19 (first build 24 x 12 to 15 looked squat against the 44-stud lobby wall),
+    clay-tile gable (ridge about 27), dark ridge-end tiles with gold discs, the tiled base with the drawn
+    `HubNamako` texture (`make_textures.py namako`: a seamless diagonal lattice, the joints laid in layers over both
+    directions; uploaded 135814716647108), a plaster lip in strips round the walls (one slab across the footprint
+    showed through the doorway as a bar), barred windows in projecting frames, the doors open 110 degrees (45 hid the
+    room), a gold noren 宝 蔵, a 宝蔵 / REWARDS board, a lit treasure room (koban heaps, iron-bound chests).
+    Its middle at z -17.5 (plan: -20): its roof clears the lobby wall's back keep (x 106..134 from z -77).
+  - **Daily**: a granite path through white gravel to a two-step dais (d 10) with the generated coin chest
+    (`StoreAssets.HubDistricts.CoinChest`, a senryobako) and spilled koban; `DailyDais.ReadySparkle` (star_cel_01).
+  - **Gifts**: the lottery stall (14 x 7, turned 20 degrees to the path): kohaku curtain, 福引 on the counter, two
+    shelves of furoshiki prizes, the generated lucky cat (`LuckyCat`), and the garapon (`Garapon`: generated LYING
+    FLAT, laid on its side in its template, attribute `Turned`, which `square_templates.luau` now leaves alone;
+    depth stretched 1.03 -> 1.55) on a stand fitted to its measured width, with gold bosses, an axle and a crank,
+    and a prize tray. The drum turns about its attribute `Axle`.
+  - **Index**: the ema wall (turned -20 degrees): 17 pentagonal plaques on two bars, one per zone (attribute ZoneId),
+    each with the zone's picture (`Icons.ZoneBg_<id>`, dim as shipped), a red cord, a hidden gold tassel and glow.
+  - Two Kasuga lanterns (the Sanctuary's, lit fireboxes; the Kit's read blocky) and two red nobori at the path's
+    start, 開運招福.
+  - The anchors MOVED (rotation kept): `DailyChest` into the chest, `GiftBox` onto the drum, `IndexBoard` in front of
+    the rack. Their tags' TagY: see StationTag v2 below.
+- Client: `HubAmbienceController` paints the plaques from the player's index (dim until the zone's heroes are all
+  found, a pulsing glow while its reward waits, the gold tassel once claimed), switches the chest's sparkle on while
+  the daily reward is READY (near only), and turns the garapon twice when a gift is claimed (a gift count that rises
+  in a state snapshot).
+- Audit: 7 claimed pieces, 0 overlaps, 0 ground faults (the kura's plinth has `SunkOk` 1.6: the ground falls away
+  behind the deck), 0 on the walk, 0 sightline blockers (the chest, the drum and its axle stand round their own
+  anchors: `SightOk`); 385 parts (budget 1200), 4 lights (6), 1 emitter (4), 0 scripts.
+- Play (QualityLevel 21, Automatic after): after `resetdaily` the sparkle is on and the tag says READY; the daily
+  prompt (9 studs, range 12) opens DAILY REWARDS; claiming switches the sparkle off and the tag counts to tomorrow;
+  the gift prompt (9.3 studs) opens the gifts; at 3:00 a claimed gift turned the drum through 180+ degrees and back
+  to rest, and the tag moved on to the next gift; all 17 plaques painted. Console: only the known 14053540413 (aura
+  session's) and 203785492 lines. Not done: a fresh account with a completed zone to see a glowing / tasselled plaque.
+- Also removed `Workspace.Quarantine` (viewing copies of HubDistricts templates left by the Sanctuary's `store`).
+
+| View | Capture |
+|---|---|
+| The meshes (chest, garapon on its side, lucky cat) | ![](img/15-rewards-meshes.jpg) |
+| Edit: from the plaza | ![](img/15-rewards-front.jpg) |
+| Edit: on the path | ![](img/15-rewards-path.jpg) |
+| Edit: the stall | ![](img/15-rewards-stall.jpg) |
+| Edit: the ema wall | ![](img/15-rewards-ema.jpg) |
+| Edit: from above | ![](img/15-rewards-top.jpg) |
+| Play: on the path, READY | ![](img/15-rewards-play-path.jpg) |
+
+### 2026-11-28: StationTag v2 (owner: "create a better ui label for them, rn it still looks ass ... do it like a professional")
+
+- v1 (a thin navy pill, the icon in a small well at its end, a 20 px status chip) is replaced by a tag built like the
+  game's own window headers (`screens_v59.py` `station_tag`): a gradient BANNER in the station's own colour (the
+  header gradients: DAILY gold, GIFTS pink, HERO INDEX teal, SUMMON violet, FOOD SHOP orange, MY SQUAD blue) with the
+  header stripes, gloss, ink outline and a pale inner rim, the name at 40 px in the display font; a round MEDALLION
+  on the banner's top edge (a ring in the station's gradient round a navy well, the v4 icon); a STATUS PILL hanging
+  from the banner's foot (26 px: READY green, a time left slate, a count in the station's colour) with a POINTER.
+  WorldUiController fits the banner to the name, paints both gradients, and animates: a slow bob, and when READY the
+  pill pulses and a sunburst (`Glow`) turns behind the medallion.
+- Size: part studs, part pixels (`Size` 5.5 studs + 160 px wide): about 260 px wide at 30 studs, 460 at 10, 210 at
+  60, so it reads across the plaza and does not swamp a building up close. 4.4 + 220 made far tags cover whole
+  buildings (14 studs tall at 50).
+- The tag stands ON its point: `SizeOffset (0, 0.5)`, the pointer's tip at TagY. One shared height (v1's rule) put
+  the near tags off the top of the screen, so each tip now just clears what it marks: the chest (+1.6), the stall's
+  ridge, the ema rack's ridge; the SUMMON tag hangs ON THE TORII as the gate's sign (`district_sanctuary.luau`:
+  tag point (0, 11.5, -8) in its frame, written to the place); FoodCart and SellBooth have an interim TagY (tip at
+  y 16.5, written in the place: their builders, Ramen polish 5.5 and the Hall of Legends 5.4, will own it).
+- Found on the way: Rojo's live sync KEEPS a property the JSON stops naming (v1's Plate shipped BackgroundTransparency
+  1, v2's banner rendered hollow until the spec named 0).
+- Gates: build_ui 0 fail, fit gate 0, verify_labels PASS (495 labels), check.py green.
+
+| View | Capture |
+|---|---|
+| Mockup | ![](img/15-tags-v2-mockup.png) |
+| Play: the Rewards from the plaza (DAILY READY, GIFTS, HERO INDEX) | ![](img/15-tags-v2-rewards.jpg) |
+| Play: SUMMON on the torii | ![](img/15-tags-v2-summon.jpg) |
+| Play: FOOD SHOP | ![](img/15-tags-v2-food.jpg) |
+| Play: MY SQUAD | ![](img/15-tags-v2-squad.jpg) |

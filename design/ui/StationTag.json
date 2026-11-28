@@ -2,113 +2,109 @@
  "name": "StationTag",
  "theme": "theme.json",
  "resolution": [
-  400,
-  112
+  460,
+  260
  ],
  "kind": "world",
  "rootClass": "BillboardGui",
  "children": [
   {
-   "type": "panel",
-   "name": "Plate",
-   "colour": [
-    "#2C3280",
-    "#161944"
-   ],
-   "keyline": "#0B0D2B",
-   "depth": 0,
-   "corner": 34,
+   "type": "icon",
+   "icon": "FxSunburst",
+   "name": "Glow",
    "size": [
     0,
-    334,
+    184,
     0,
-    68
+    184
    ],
    "pos": [
+    0.5,
     0,
-    62,
     0,
-    12
+    96
    ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "tint": "#FFFFFF",
+   "alphaImg": 0.3,
+   "overhang": true,
    "z": 1,
-   "children": [
-    {
-     "type": "label",
-     "text": "<unbound>",
-     "size": [
-      0,
-      254,
-      0,
-      43
-     ],
-     "textColour": "onDark",
-     "align": "left",
-     "textScale": 0.7907,
-     "textStroke": 3,
-     "name": "StationName",
-     "samples": [
-      "DAILY REWARD",
-      "HERO INDEX",
-      "FOOD SHOP",
-      "MY SQUAD",
-      "SUMMON",
-      "GIFTS"
-     ],
-     "font": "display",
-     "pos": [
-      0,
-      58,
-      0.5,
-      0
-     ],
-     "anchor": [
-      0,
-      0.5
-     ],
-     "maxText": 34,
-     "z": 2
-    }
-   ],
-   "stroke": 3,
-   "bevel": "#5B64C9"
+   "mockHide": true
   },
   {
    "type": "frame",
-   "name": "IconWell",
+   "name": "Plate",
    "colour": [
-    "#B98CFF",
-    "#6A3FE0"
+    "#FFE066",
+    "#FFA41B"
    ],
-   "paint": "#8E5BFF",
    "keyline": "#0B0D2B",
-   "corner": 1,
+   "corner": 24,
    "size": [
     0,
-    104,
+    400,
     0,
-    104
+    76
    ],
    "pos": [
+    0.5,
     0,
-    4,
+    0,
+    132
+   ],
+   "anchor": [
     0.5,
     0
    ],
-   "anchor": [
-    0,
-    0.5
-   ],
    "z": 3,
+   "props": {
+    "BackgroundTransparency": 0
+   },
+   "pattern": {
+    "name": "stripes",
+    "colour": "#FFFFFF",
+    "opacity": 0.12,
+    "tile": 64
+   },
    "children": [
     {
-     "type": "icon",
-     "icon": "IconSummonBig",
-     "name": "StationIcon",
+     "type": "sheen",
+     "name": "Sheen",
      "size": [
+      1,
       0,
-      80,
-      0,
-      80
+      1,
+      0
+     ],
+     "angle": -24,
+     "opacity": 0.28,
+     "bands": [
+      [
+       0.3,
+       0.05
+      ],
+      [
+       0.4,
+       0.1
+      ]
+     ],
+     "corner": 24,
+     "overhang": true,
+     "children": []
+    },
+    {
+     "type": "frame",
+     "name": "PlateRim",
+     "transparent": true,
+     "outline": false,
+     "size": [
+      1,
+      -12,
+      1,
+      -12
      ],
      "pos": [
       0.5,
@@ -120,49 +116,120 @@
       0.5,
       0.5
      ],
-     "z": 4
+     "corner": 18,
+     "z": 3,
+     "overhang": true,
+     "props": {
+      "BackgroundTransparency": 1
+     },
+     "children": []
+    },
+    {
+     "type": "frame",
+     "name": "TitleBox",
+     "transparent": true,
+     "outline": false,
+     "size": [
+      1,
+      0,
+      0,
+      64
+     ],
+     "pos": [
+      0,
+      0,
+      0,
+      12
+     ],
+     "z": 4,
+     "props": {
+      "BackgroundTransparency": 1
+     },
+     "children": [
+      {
+       "type": "label",
+       "text": "<unbound>",
+       "size": [
+        0,
+        352,
+        0,
+        50
+       ],
+       "textColour": "onDark",
+       "align": "center",
+       "textScale": 0.8,
+       "textStroke": 3,
+       "name": "StationName",
+       "samples": [
+        "DAILY REWARD",
+        "HERO INDEX",
+        "FOOD SHOP",
+        "MY SQUAD",
+        "SUMMON",
+        "GIFTS"
+       ],
+       "font": "display",
+       "pos": [
+        0.5,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "maxText": 40,
+       "z": 4
+      }
+     ]
     }
    ],
    "strokePx": 3
   },
   {
-   "type": "panel",
-   "name": "StatusChip",
-   "colour": "#1FB46A",
+   "type": "frame",
+   "name": "IconWell",
+   "colour": [
+    "#FFE066",
+    "#FFA41B"
+   ],
+   "keyline": "#0B0D2B",
+   "corner": 1,
+   "noBevel": true,
    "size": [
     0,
-    168,
+    108,
     0,
-    30
+    108
    ],
-   "selfFace": true,
-   "paintable": true,
-   "depth": 0,
-   "corner": 15,
+   "pos": [
+    0.5,
+    0,
+    0,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0
+   ],
+   "z": 5,
    "children": [
     {
-     "type": "label",
-     "text": "<unbound>",
+     "type": "frame",
+     "name": "IconBack",
+     "colour": [
+      "#2E347E",
+      "#141638"
+     ],
+     "corner": 1,
+     "outline": false,
      "size": [
       0,
-      158,
+      90,
       0,
-      24
+      90
      ],
-     "textColour": "onDark",
-     "align": "center",
-     "textScale": 0.8333,
-     "textStroke": 2.5,
-     "name": "StatusText",
-     "samples": [
-      "3 TO CLAIM",
-      "23:59:59",
-      "6 HEROES",
-      "2 READY",
-      "READY",
-      "NEW"
-     ],
-     "font": "display",
      "pos": [
       0.5,
       0,
@@ -173,34 +240,170 @@
       0.5,
       0.5
      ],
-     "maxText": 20
+     "z": 6,
+     "children": [
+      {
+       "type": "icon",
+       "icon": "IconGiftBig",
+       "name": "StationIcon",
+       "size": [
+        0,
+        72,
+        0,
+        72
+       ],
+       "pos": [
+        0.5,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "z": 7
+      }
+     ]
+    }
+   ],
+   "strokePx": 3
+  },
+  {
+   "type": "frame",
+   "name": "Pointer",
+   "colour": [
+    "#1FB46A",
+    "#1FB46A"
+   ],
+   "paint": "#1FB46A",
+   "keyline": "#0B0D2B",
+   "size": [
+    0,
+    22,
+    0,
+    22
+   ],
+   "pos": [
+    0.5,
+    0,
+    0,
+    234
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "z": 7,
+   "props": {
+    "Rotation": 45
+   },
+   "children": [],
+   "strokePx": 2
+  },
+  {
+   "type": "frame",
+   "name": "StatusChipCell",
+   "transparent": true,
+   "size": [
+    0,
+    155,
+    0,
+    42
+   ],
+   "autoW": 0,
+   "children": [
+    {
+     "type": "frame",
+     "name": "StatusChip",
+     "colour": [
+      "#1FB46A",
+      "#1FB46A"
+     ],
+     "paint": "#1FB46A",
+     "corner": 21,
+     "size": [
+      0,
+      155,
+      0,
+      42
+     ],
+     "autoW": 12,
+     "layout": {
+      "type": "list",
+      "dir": "x",
+      "gap": 0,
+      "align": "center"
+     },
+     "children": [
+      {
+       "type": "label",
+       "text": "<unbound>",
+       "size": [
+        0,
+        131,
+        0,
+        33
+       ],
+       "textColour": "onDark",
+       "align": "center",
+       "textScale": 0.7879,
+       "textStroke": 2.5,
+       "name": "StatusText",
+       "samples": [
+        "3 TO CLAIM",
+        "23:59:59",
+        "6 HEROES",
+        "2 READY",
+        "READY",
+        "NEW"
+       ],
+       "font": "display",
+       "maxText": 26,
+       "autoX": true,
+       "pos": [
+        0,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      }
+     ],
+     "keyline": "#0B0D2B",
+     "strokePx": 3
     }
    ],
    "pos": [
+    0.5,
     0,
-    120,
     0,
-    76
+    196
    ],
-   "z": 5,
-   "stroke": 2,
-   "keyline": "#0B0D2B"
+   "anchor": [
+    0.5,
+    0
+   ],
+   "z": 8
   }
  ],
  "rootProps": {
   "Size": {
    "UDim2": [
     [
-     10,
-     0
+     5.5,
+     160
     ],
     [
-     2.8,
-     0
+     3.109,
+     90
     ]
    ]
   },
-  "MaxDistance": 100,
+  "MaxDistance": 140,
   "AlwaysOnTop": false,
   "LightInfluence": 0,
   "ClipsDescendants": false

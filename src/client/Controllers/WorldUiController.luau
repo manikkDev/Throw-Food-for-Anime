@@ -12,6 +12,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TextService = game:GetService("TextService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
@@ -61,30 +62,77 @@ local SIGN_FACES = { Enum.NormalId.Front, Enum.NormalId.Back }
 -- (Map.Hub.<name>) -> its icon, name, colour (the district's accent) and the prompt Action its status comes from
 -- (MenuController:StationStatus()). The tag hangs at the anchor's attribute TagY (studs over the anchor's centre,
 -- written by the district builders), else where the old title hung.
-local STATIONS: { [string]: { icon: string, title: string, colour: string, action: string } } = {
-	Shrine = { icon = "IconSummonBig", title = "SUMMON", colour = "8E5BFF", action = "summon" },
-	FoodCart = { icon = "IconShopBig", title = "FOOD SHOP", colour = "FF8C32", action = "food" },
-	SellBooth = { icon = "IconSquadBig", title = "MY SQUAD", colour = "3B5BDB", action = "squad" },
-	DailyChest = {
-		icon = "IconDailyBig",
-		title = "DAILY REWARD",
-		colour = "F5A524",
-		action = "daily",
-	},
-	GiftBox = { icon = "IconGiftBig", title = "GIFTS", colour = "F5A524", action = "gift" },
-	IndexBoard = {
-		icon = "IconIndexBig",
-		title = "HERO INDEX",
-		colour = "F5A524",
-		action = "index",
-	},
-}
-local TAG_CANVAS = Vector2.new(400, 112) -- the StationTag tree's authored size (tools/ui/screens_v59.py)
+local STATIONS: {
+	[string]: { icon: string, title: string, top: string, bottom: string, action: string },
+} =
+	{
+		-- StationTag v2: each station wears its own colour (the game's window-header gradients, mp4.HEADERS), so the
+		-- six read apart across the plaza; `bottom` is also the status pill's colour when it only informs ("6 HEROES")
+		Shrine = {
+			icon = "IconSummonBig",
+			title = "SUMMON",
+			top = "C27BFF",
+			bottom = "7B3FF2",
+			action = "summon",
+		},
+		FoodCart = {
+			icon = "IconShopBig",
+			title = "FOOD SHOP",
+			top = "FFB13D",
+			bottom = "FF6B3D",
+			action = "food",
+		},
+		SellBooth = {
+			icon = "IconSquadBig",
+			title = "MY SQUAD",
+			top = "4FC3FF",
+			bottom = "2F6BFF",
+			action = "squad",
+		},
+		DailyChest = {
+			icon = "IconDailyBig",
+			title = "DAILY REWARD",
+			top = "FFE066",
+			bottom = "FFA41B",
+			action = "daily",
+		},
+		GiftBox = {
+			icon = "IconGiftBig",
+			title = "GIFTS",
+			top = "FF7AC3",
+			bottom = "E8358F",
+			action = "gift",
+		},
+		IndexBoard = {
+			icon = "IconIndexBig",
+			title = "HERO INDEX",
+			top = "4FE3D2",
+			bottom = "1597A8",
+			action = "index",
+		},
+	}
+local TAG_CANVAS = Vector2.new(460, 260) -- the StationTag tree's authored size (tools/ui/screens_v59.py)
 local TAG_DEFAULT_Y = 3 -- studs over the anchor's top when nothing says where
+local TAG_FONT_PX = 40 -- the name's size on the banner
+local TAG_PLATE_PAD = 40 -- the banner's room either side of the name
+local TAG_PLATE_MIN, TAG_PLATE_MAX = 250, 400 -- never narrower than the medallion's shoulders, never past the canvas
+local TAG_BOB = 0.12 -- studs the tag floats up and down
 local STATUS_TONE = { ready = PILL_GREEN, wait = PILL_GREY }
 
 type Mount = { part: BasePart, guis: { SurfaceGui } }
-type Tag = { part: BasePart, gui: BillboardGui, scale: UIScale, chip: GuiObject }
+type Tag = {
+	part: BasePart,
+	gui: BillboardGui,
+	scale: UIScale,
+	chip: GuiObject, -- StatusChip (the pill), painted by tone
+	cell: GuiObject, -- StatusChipCell (its holder: shown / hidden, pulsed)
+	pointer: GuiObject?,
+	glow: ImageLabel?,
+	pulse: UIScale,
+	offset: Vector3, -- the tag's rest position over the anchor
+	phase: number, -- each tag bobs out of step with the others
+	ready: boolean,
+}
 
 local WorldUiController = Knit.CreateController({
 	Name = "WorldUiController",
@@ -276,6 +324,14 @@ local function tagOffset(part: BasePart): Vector3
 	return Vector3.new(0, part.Size.Y / 2 + TAG_DEFAULT_Y, 0)
 end
 
+-- a two-stop vertical gradient (the tree's Gradient runs bottom (time 0) to top (time 1), Rotation -90)
+local function paintGradient(frame: Instance?, top: Color3, bottom: Color3)
+	local gradient = frame and frame:FindFirstChild("Gradient")
+	if gradient and gradient:IsA("UIGradient") then
+		gradient.Color = ColorSequence.new(bottom, top)
+	end
+end
+
 function WorldUiController:_mountTag(name: string, part: BasePart): Tag?
 	local gui = Screens.world("StationTag")
 	if not gui or not gui:IsA("BillboardGui") then
@@ -285,6 +341,7 @@ function WorldUiController:_mountTag(name: string, part: BasePart): Tag?
 		return nil
 	end
 	local look = STATIONS[name]
+	local top, bottom = Color3.fromHex(look.top), Color3.fromHex(look.bottom)
 	-- the tag is sized in studs (it shrinks with distance like a sign); its canvas is authored in pixels, so it
 	-- keeps its authored size and a UIScale fits it to the billboard every frame (_fitTags)
 	local canvas = gui:FindFirstChild("CanvasFrame") :: Frame?
@@ -295,40 +352,111 @@ function WorldUiController:_mountTag(name: string, part: BasePart): Tag?
 		canvas.Size = UDim2.fromOffset(TAG_CANVAS.X, TAG_CANVAS.Y)
 		scale.Parent = canvas
 	end
+	local offset = tagOffset(part)
 	gui.Adornee = part
-	gui.StudsOffsetWorldSpace = tagOffset(part)
+	-- the pointer's tip, at the canvas's foot, is the tag's anchor point: the tag stands ON the station's TagY
+	gui.SizeOffset = Vector2.new(0, 0.5)
+	gui.StudsOffsetWorldSpace = offset
 	gui.ResetOnSpawn = false
-	Screens.label(gui, "StationName").Text = look.title
+	-- the banner: the station's gradient, a pale rim inside the ink outline, narrowed to the name
+	local plate = Screens.frame(gui, "Plate")
+	paintGradient(plate, top, bottom)
+	local rim = plate:FindFirstChild("PlateRim", true)
+	if rim and not rim:FindFirstChildOfClass("UIStroke") then
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.new(1, 1, 1)
+		stroke.Thickness = 2
+		stroke.Transparency = 0.45
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.Parent = rim
+	end
+	local label = Screens.label(gui, "StationName")
+	label.Text = look.title
+	local width = TextService:GetTextSize(
+		look.title,
+		TAG_FONT_PX,
+		Enum.Font.LuckiestGuy,
+		Vector2.new(2000, 200)
+	).X
+	local plateW = math.clamp(math.ceil(width) + 2 * TAG_PLATE_PAD, TAG_PLATE_MIN, TAG_PLATE_MAX)
+	plate.Size = UDim2.new(0, plateW, plate.Size.Y.Scale, plate.Size.Y.Offset)
+	label.Size =
+		UDim2.new(0, plateW - 2 * TAG_PLATE_PAD + 16, label.Size.Y.Scale, label.Size.Y.Offset)
+	-- the medallion: its ring in the station's gradient, the icon in the navy well
+	paintGradient(Screens.frame(gui, "IconWell"), top, bottom)
 	Screens.setIcon(Screens.image(gui, "StationIcon"), look.icon)
-	Screens.tint(Screens.frame(gui, "IconWell"), Color3.fromHex(look.colour))
+	local glow = gui:FindFirstChild("Glow", true)
+	if glow and glow:IsA("ImageLabel") then
+		glow.ImageColor3 = top
+		glow.Visible = false
+	end
+	local cell = Screens.frame(gui, "StatusChipCell")
+	local pulse = Instance.new("UIScale")
+	pulse.Parent = cell
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	local old = part:FindFirstChild("Title")
 	if old and (old:IsA("BillboardGui") or old:IsA("SurfaceGui")) then
 		old.Enabled = false
 	end
-	return { part = part, gui = gui, scale = scale, chip = Screens.frame(gui, "StatusChip") }
+	return {
+		part = part,
+		gui = gui,
+		scale = scale,
+		chip = Screens.frame(gui, "StatusChip"),
+		cell = cell,
+		pointer = gui:FindFirstChild("Pointer", true) :: GuiObject?,
+		glow = if glow and glow:IsA("ImageLabel") then glow else nil,
+		pulse = pulse,
+		offset = offset,
+		phase = (#name * 1.7) % (2 * math.pi),
+		ready = false,
+	}
 end
 
--- the status chip under each tag's name: what MenuController's badges know, shown where the station is
+-- the status pill under each tag's name: what MenuController's badges know, shown where the station is. READY is
+-- green (and the tag glows), a time left is slate, a count or a fact wears the station's own colour
 function WorldUiController:_paintTags()
 	local status = if self._menu then self._menu:StationStatus() else {}
 	for name, tag in self._tags do
 		local look = STATIONS[name]
 		local say = status[look.action]
-		tag.chip.Visible = say ~= nil
+		tag.cell.Visible = say ~= nil
+		if tag.pointer then
+			tag.pointer.Visible = say ~= nil
+		end
+		tag.ready = say ~= nil and say.tone == "ready"
+		if tag.glow then
+			tag.glow.Visible = tag.ready
+		end
 		if say then
 			Screens.label(tag.chip, "StatusText").Text = say.text
-			Screens.tint(tag.chip, STATUS_TONE[say.tone] or Color3.fromHex(look.colour))
+			local colour = STATUS_TONE[say.tone] or Color3.fromHex(look.bottom)
+			Screens.tint(tag.chip, colour)
+			if tag.pointer then
+				tag.pointer.BackgroundColor3 = colour
+			end
 		end
 	end
 end
 
--- a billboard sized in studs changes its pixel size with distance: keep each tag's canvas filling it
+-- a billboard sized in studs changes its pixel size with distance: keep each tag's canvas filling it. And the
+-- tags' small life: a slow bob, the READY pill's pulse, the glow turning behind the medallion
 function WorldUiController:_fitTags()
+	local t = os.clock()
 	for _, tag in self._tags do
 		local width = tag.gui.AbsoluteSize.X
 		if width > 0 then
 			tag.scale.Scale = width / TAG_CANVAS.X
+		end
+		tag.gui.StudsOffsetWorldSpace = tag.offset
+			+ Vector3.new(0, TAG_BOB * math.sin(t * 1.6 + tag.phase), 0)
+		if tag.ready then
+			tag.pulse.Scale = 1 + 0.07 * math.max(0, math.sin(t * 4.2))
+			if tag.glow then
+				tag.glow.Rotation = (t * 24) % 360
+			end
+		elseif tag.pulse.Scale ~= 1 then
+			tag.pulse.Scale = 1
 		end
 	end
 end

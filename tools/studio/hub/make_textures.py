@@ -74,10 +74,41 @@ def seal() -> Image.Image:
     return out
 
 
+def namako(n: int = 512) -> Image.Image:
+    """HubNamako: the kura's tiled base (namako-kabe): dark square tiles set on the diagonal, held by raised white
+    plaster joints. A seamless tile: two diamonds across, the joints along both diagonals."""
+    ss = 2
+    m = n * ss
+    im = Image.new("RGB", (m, m), (58, 61, 70))
+    d = ImageDraw.Draw(im)
+    step = m // 2  # two diamonds across the tile, so the lattice repeats seamlessly
+    # each diamond lit a little on its upper half (the tiles bulge slightly)
+    for i in range(-1, 4):
+        for j in range(-1, 4):
+            cx, cy = i * step + (step // 2 if j % 2 else 0), j * step // 2
+            h = step // 2
+            d.polygon([(cx, cy - h), (cx + h, cy), (cx - h, cy)], fill=(66, 69, 79))
+    # the joints: white plaster bands along both diagonals, drawn from far outside the tile so the image edge cuts
+    # them (never their own flat ends): a dark relief edge under each, a bright crest on top
+    w = int(m * 0.06)
+    lines = []
+    for k in range(-4, 6):
+        c = k * step
+        lines.append(((-m, -m + c), (2 * m, 2 * m + c)))  # y = x + c
+        lines.append(((-m, m + c), (2 * m, -2 * m + c)))  # y = -x + c
+    # layer by layer over BOTH directions, so the joints cross cleanly (drawn line by line they looked woven)
+    for dy, colour, width in ((w * 0.35, (30, 31, 36), w), (0, (233, 228, 216), w), (-w * 0.22, (250, 248, 240), max(2, w // 4))):
+        for (x0, y0), (x1, y1) in lines:
+            d.line([(x0, y0 + dy), (x1, y1 + dy)], fill=colour, width=width)
+    return im.resize((n, n), Image.LANCZOS)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     seal().save(OUT / "HubSeal.png")
     print(f"HubSeal -> {OUT / 'HubSeal.png'}")
+    namako().save(OUT / "HubNamako.png")
+    print(f"HubNamako -> {OUT / 'HubNamako.png'}")
     return 0
 
 

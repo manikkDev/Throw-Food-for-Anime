@@ -7,6 +7,10 @@
 --   * the six featured heroes beside the shrine play their own idle (HeroController:Animate, the same clip as on
 --     a pedestal) while the player is near, and stop when they leave
 --   * the floor seal under the altar flares when the local player buys a summon (the "Purchased" event)
+--   * the Rewards (tools/studio/hub/district_rewards.luau): the sparkle over the coin chest while the daily reward is
+--     READY (MenuController:StationStatus()), the garapon drum turns when the player claims a gift, and the ema wall's
+--     17 plaques show each zone's picture: dim until the zone's heroes are all found, glowing while its reward waits,
+--     a gold tassel once claimed
 --
 -- Everything is looked for again every couple of seconds (the map streams in and out); nothing here can error
 -- into gameplay.
@@ -19,12 +23,19 @@ local TweenService = game:GetService("TweenService")
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Net = require(ReplicatedStorage.Shared.Net)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
+local Icons = require(ReplicatedStorage.Shared.Config.Icons)
+local Collection = require(ReplicatedStorage.Shared.Core.Collection)
+local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 
 local NEAR = 140 -- studs from the player at which the shrine moves
 local ORBIT_SPEED = 0.35 -- radians a second
 local SPIN_SPEED = 0.9
 local RESCAN_SECONDS = 2
 local SUMMON_KINDS = { summon = true, character = true }
+local DRUM_TURNS = 2 -- the garapon's turns per claimed gift
+local DRUM_SECONDS = 1.6
+local MAPS = Lookup.of(Config)
+local EMA_DIM = Color3.fromRGB(110, 104, 98) -- a zone not yet complete: its picture in shadow
 
 type Orbiter = { model: Model, centre: Vector3, radius: number, phase: number }
 
@@ -33,12 +44,22 @@ local HubAmbienceController = Knit.CreateController({
 	_orbit = {} :: { Orbiter },
 	_seal = nil :: BasePart?,
 	_heroes = {} :: { [Model]: AnimationTrack? },
+	_glows = {} :: { BasePart }, -- the ema plaques whose zone reward waits (they pulse)
+	_giftsClaimed = nil :: number?,
+	_spinning = false,
 })
 
 local function sanctuary(): Instance?
 	local map = workspace:FindFirstChild("Map")
 	local hub = map and map:FindFirstChild("Hub")
 	return hub and hub:FindFirstChild("Sanctuary")
+end
+
+local function rewards(): Instance?
+	local map = workspace:FindFirstChild("Map")
+	local hub = map and map:FindFirstChild("Hub")
+	local districts = hub and hub:FindFirstChild("Districts")
+	return districts and districts:FindFirstChild("Rewards")
 end
 
 local function playerPosition(): Vector3?
@@ -101,7 +122,117 @@ function HubAmbienceController:_scan()
 	end
 end
 
+-- the Rewards: the daily sparkle and the ema plaques, painted from the player's own state
+function HubAmbienceController:_paintRewards()
+	local root = rewards()
+	local state = Knit.GetController("StateController").State
+	if not root or not state then
+		self._glows = {}
+		return
+	end
+	local status = Knit.GetController("MenuController"):StationStatus()
+	local dais = root:FindFirstChild("DailyDais")
+	local spark = dais and dais:FindFirstChild("ReadySparkle")
+	local emitter = spark and spark:FindFirstChildOfClass("ParticleEmitter")
+	if emitter and spark and spark:IsA("BasePart") then
+		local here = playerPosition()
+		local near = here ~= nil and (spark.Position - here).Magnitude < NEAR
+		emitter.Enabled = near and status.daily ~= nil and status.daily.tone == "ready"
+	end
+	local wall = root:FindFirstChild("EmaWall")
+	local plaques = wall and wall:FindFirstChild("Plaques")
+	local glows: { BasePart } = {}
+	if plaques then
+		for _, plaque in plaques:GetChildren() do
+			local zoneId = plaque:GetAttribute("ZoneId")
+			local characters = if type(zoneId) == "string" then MAPS.zoneCharacters[zoneId] else nil
+			local board = plaque:FindFirstChild("Board")
+			local face = board and board:FindFirstChild("Face")
+			local picture = face and face:FindFirstChild("Picture")
+			local glow = plaque:FindFirstChild("Glow")
+			local tassel = plaque:FindFirstChild("Tassel")
+			if characters and picture and picture:IsA("ImageLabel") then
+				local have, total = Collection.zoneProgress(state.index, characters)
+				local claimed = state.zonesClaimed[zoneId] == true
+				local complete = total > 0 and have >= total
+				picture.Image = Icons["ZoneBg_" .. zoneId] or ""
+				picture.ImageColor3 = if complete or claimed then Color3.new(1, 1, 1) else EMA_DIM
+				if tassel and tassel:IsA("BasePart") then
+					tassel.Transparency = if claimed then 0 else 1
+				end
+				if glow and glow:IsA("BasePart") then
+					if complete and not claimed then
+						table.insert(glows, glow)
+					else
+						glow.Transparency = 1
+					end
+				end
+			end
+		end
+	end
+	self._glows = glows
+end
+
+-- the garapon turns (the player claimed a gift): DRUM_TURNS about its axle, easing in and out
+function HubAmbienceController:_spinDrum()
+	local root = rewards()
+	local stall = root and root:FindFirstChild("LotteryStall")
+	local drum = stall and stall:FindFirstChild("Garapon")
+	local axle = drum and drum:GetAttribute("Axle")
+	if self._spinning or not drum or not drum:IsA("Model") or typeof(axle) ~= "CFrame" then
+		return
+	end
+	local here = playerPosition()
+	if not here or (axle.Position - here).Magnitude > NEAR then
+		return
+	end
+	self._spinning = true
+	local rest = axle:ToObjectSpace(drum:GetPivot())
+	local started = os.clock()
+	local connection: RBXScriptConnection
+	connection = RunService.RenderStepped:Connect(function()
+		local t = math.clamp((os.clock() - started) / DRUM_SECONDS, 0, 1)
+		local eased = TweenService:GetValue(t, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+		if drum.Parent then
+			drum:PivotTo(axle * CFrame.Angles(eased * DRUM_TURNS * 2 * math.pi, 0, 0) * rest)
+		end
+		if t >= 1 then
+			connection:Disconnect()
+			if drum.Parent then
+				drum:PivotTo(axle * rest)
+			end
+			self._spinning = false
+		end
+	end)
+end
+
+-- every state snapshot: a gift claimed since the last one turns the drum
+function HubAmbienceController:_onState(state: any)
+	local gifts = state and state.gifts
+	if not gifts then
+		return
+	end
+	local claimed = 0
+	if gifts.day == Collection.dayOf(state.unixNow or os.time()) then
+		for _ in gifts.claimed do
+			claimed += 1
+		end
+	end
+	local before = self._giftsClaimed
+	self._giftsClaimed = claimed
+	if before ~= nil and claimed > before then
+		self:_spinDrum()
+	end
+end
+
 function HubAmbienceController:_step()
+	-- the waiting zone rewards' plaques pulse
+	if #self._glows > 0 then
+		local pulse = 0.35 + 0.3 * (0.5 + 0.5 * math.sin(os.clock() * 3))
+		for _, glow in self._glows do
+			glow.Transparency = pulse
+		end
+	end
 	if #self._orbit == 0 then
 		return
 	end
@@ -168,6 +299,13 @@ function HubAmbienceController:KnitStart()
 			if not ok then
 				warn(`[HubAmbienceController] scan failed inert: {err}`)
 			end
+			local painted, why = pcall(function()
+				self:_paintRewards()
+			end)
+			if not painted then
+				warn(`[HubAmbienceController] rewards failed inert: {why}`)
+				self._glows = {}
+			end
 			task.wait(RESCAN_SECONDS)
 		end
 	end)
@@ -178,6 +316,15 @@ function HubAmbienceController:KnitStart()
 		if not ok then
 			warn(`[HubAmbienceController] orbit failed inert: {err}`)
 			self._orbit = {}
+		end
+	end)
+	Knit.GetController("StateController"):Observe(function(state: any)
+		local ok, err = pcall(function()
+			self:_onState(state)
+			self:_paintRewards()
+		end)
+		if not ok then
+			warn(`[HubAmbienceController] state failed inert: {err}`)
 		end
 	end)
 	task.spawn(function()
