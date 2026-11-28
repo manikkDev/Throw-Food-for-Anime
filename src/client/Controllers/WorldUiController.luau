@@ -476,13 +476,25 @@ function WorldUiController:_paintTags()
 end
 
 -- a billboard sized in studs changes its pixel size with distance: keep each tag's canvas filling it. And the
--- tags' small life: a slow bob, the READY pill's pulse, the glow turning behind the medallion
+-- tags' small life: a slow bob, the READY pill's pulse, the glow turning behind the medallion.
+-- The size is worked out from the camera, NOT read from the billboard's AbsoluteSize: a tag out of range or off
+-- the screen reports 0 or a bogus size (1505 px for one 1,000 studs away), so a tag coming back into view drew one
+-- frame at a stale scale (1, or 3.3): the owner saw the tags "zooming in for a fraction of a second". Bound after
+-- the camera's own step, so the scale always matches the frame being drawn.
 function WorldUiController:_fitTags()
+	local camera = workspace.CurrentCamera
+	if not camera then
+		return
+	end
 	local t = os.clock()
+	local eye = camera.CFrame
+	-- pixels per stud at a depth of one stud (FieldOfView is the vertical angle)
+	local focal = camera.ViewportSize.Y / (2 * math.tan(math.rad(camera.FieldOfView) / 2))
 	for _, tag in self._tags do
-		local width = tag.gui.AbsoluteSize.X
-		if width > 0 then
-			tag.scale.Scale = width / TAG_CANVAS.X
+		local size = tag.gui.Size.X
+		local depth = (tag.part.Position + tag.offset - eye.Position):Dot(eye.LookVector)
+		if depth > 0.5 then
+			tag.scale.Scale = (size.Scale * focal / depth + size.Offset) / TAG_CANVAS.X
 		end
 		tag.gui.StudsOffsetWorldSpace = tag.offset
 			+ Vector3.new(0, TAG_BOB * math.sin(t * 1.6 + tag.phase), 0)
@@ -729,8 +741,14 @@ function WorldUiController:KnitStart()
 		self:_paintTags()
 	end)
 	local nextLod = 0
+	-- the tags' scale from this frame's camera: after the camera has moved (Camera priority + 1)
+	RunService:BindToRenderStep("StationTagFit", Enum.RenderPriority.Camera.Value + 1, function()
+		local ok, err = pcall(self._fitTags, self)
+		if not ok then
+			warn(`[WorldUiController] tag fit failed inert: {err}`)
+		end
+	end)
 	RunService.RenderStepped:Connect(function()
-		self:_fitTags()
 		local now = os.clock()
 		if now >= nextLod then
 			nextLod = now + LOD_SECONDS

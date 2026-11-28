@@ -152,6 +152,54 @@ def training():
     return spec
 
 
-_REPLACE = {"training": training, "hud": hud}
+# =================================================================== ThrowMeter: the luck card, v6
+
+# owner, 2026-11-28: the Lucky Throw card "to the top corner, a little smaller (not much) so the screen shows
+# properly". v5.8's card was 190 x 344 under the close X (y 146..490), down the middle of the right side. Now
+# 164 x 304 (about 12% smaller; every element scaled to match, text never under 16) in the TOP-RIGHT corner on the
+# HUD's corner margins (20 from the right, 12 from the top, like the settings gear): x 1096..1260, y 12..316,
+# clear of the close X (x 996..1052) and the zone arrow (x 1000..1048).
+LUCK_W, LUCK_H = 164, 304
+LUCK_RIGHT, LUCK_TOP = 1280 - 20, 12
+
+
+def luck_card():
+    w = LUCK_W
+    cy = 84                                     # the clover's centre
+    buy = mp4.vbtn("LuckBoostBuy", "confirm", "S", icon="IconRobuxBig", samples=["999", "9"],
+                   text_name="LuckBoostPrice", w=w - 24, pos=[0.5, 0, 0, 190], anchor=[0.5, 0], z=6)
+    details = mp4.vbtn("LuckBoostDetails", "info", "S", text="DETAILS", w=w - 24, px=18,
+                       pos=[0.5, 0, 1, -10], anchor=[0.5, 1], z=6)
+    return {"type": "panel", "name": "LuckBoostCard", "colour": ["#A64DFF", "#4B1FB8"], "keyline": "#FFD24A",
+            "depth": 0, "corner": 20, "size": [0, w, 0, LUCK_H], "pos": [0, LUCK_RIGHT, 0, LUCK_TOP],
+            "anchor": [1, 0], "z": 6, "pattern": {"name": "stripes", "colour": "#FFFFFF", "opacity": 0.1, "tile": 64},
+            "children": [
+                # every turning sprite stays INSIDE the card (a rotated image crossing a clipping edge is not drawn)
+                v42.fx("FxSunburst", 152, "Rays", tint="#FFE680", alpha=0.05, pos=[0.5, 0, 0, cy],
+                       anchor=[0.5, 0.5], z=2, turn=28),
+                v42.fx("FxStarburst", 120, "Rays2", tint="#FFFFFF", alpha=0.2, pos=[0.5, 0, 0, cy],
+                       anchor=[0.5, 0.5], z=2, turn=-40),
+                v42.fx("FxGlow", 110, "Glow", tint="#9CFFB8", alpha=0.0, pos=[0.5, 0, 0, cy],
+                       anchor=[0.5, 0.5], z=3),
+                {**T("LuckBoostHead", "LUCKY THROW", w - 24, 16, font="display", colour="onDark",
+                     pos=[0.5, 0, 0, 10], anchor=[0.5, 0]), "z": 5},
+                {**ico("IconLuckBig", 72, name="LuckBoostIcon", pos=[0.5, 0, 0, cy], anchor=[0.5, 0.5]), "z": 4},
+                v42.twinkle("Twinkle1", 16, [0, 24, 0, 53], z=5),
+                v42.twinkle("Twinkle2", 12, [1, -20, 0, 110], z=5),
+                v42.twinkle("Twinkle3", 10, [1, -31, 0, 48], z=5),
+                {**T("LuckBoostTitle", None, w - 16, 29, font="display", colour="buy",
+                     samples=["x12 LUCK", "x100 LUCK"], pos=[0.5, 0, 0, 126], anchor=[0.5, 0]), "z": 5},
+                {**T("LuckBoostSub", "NEXT THROW: EPIC+", w - 18, 16, font="display", colour="onDark",
+                     pos=[0.5, 0, 0, 166], anchor=[0.5, 0]), "z": 5},
+                buy, details]}
+
+
+def throw_meter():
+    spec = v58.throw_meter()
+    spec["children"] = [luck_card() if k.get("name") == "LuckBoostCard" else k for k in spec["children"]]
+    return spec
+
+
+_REPLACE = {"training": training, "hud": hud, "throw_meter": throw_meter}
 SCREENS = [_REPLACE.get(getattr(fn, "__name__", ""), fn) for fn in v59.SCREENS]
 TEMPLATES = list(v59.TEMPLATES)

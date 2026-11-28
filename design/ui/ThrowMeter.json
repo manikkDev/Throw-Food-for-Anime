@@ -1541,18 +1541,18 @@
    ],
    "keyline": "#0B0D2B",
    "depth": 0,
-   "corner": 22,
+   "corner": 20,
    "size": [
     0,
-    190,
+    164,
     0,
-    344
+    304
    ],
    "pos": [
     0,
-    1268,
+    1260,
     0,
-    146
+    12
    ],
    "anchor": [
     1,
@@ -1572,15 +1572,15 @@
      "name": "Rays",
      "size": [
       0,
-      178,
+      152,
       0,
-      178
+      152
      ],
      "pos": [
       0.5,
       0,
       0,
-      98
+      84
      ],
      "anchor": [
       0.5,
@@ -1601,15 +1601,15 @@
      "name": "Rays2",
      "size": [
       0,
-      140,
+      120,
       0,
-      140
+      120
      ],
      "pos": [
       0.5,
       0,
       0,
-      98
+      84
      ],
      "anchor": [
       0.5,
@@ -1630,15 +1630,15 @@
      "name": "Glow",
      "size": [
       0,
-      128,
+      110,
       0,
-      128
+      110
      ],
      "pos": [
       0.5,
       0,
       0,
-      98
+      84
      ],
      "anchor": [
       0.5,
@@ -1654,27 +1654,27 @@
      "text": "LUCKY THROW",
      "size": [
       0,
-      166,
+      140,
       0,
-      23
+      20
      ],
      "textColour": "onDark",
      "align": "center",
-     "textScale": 0.7826,
-     "textStroke": 2,
+     "textScale": 0.8,
+     "textStroke": 1.5,
      "name": "LuckBoostHead",
      "font": "display",
      "pos": [
       0.5,
       0,
       0,
-      12
+      10
      ],
      "anchor": [
       0.5,
       0
      ],
-     "maxText": 18,
+     "maxText": 16,
      "z": 5
     },
     {
@@ -1683,15 +1683,15 @@
      "name": "LuckBoostIcon",
      "size": [
       0,
-      84,
+      72,
       0,
-      84
+      72
      ],
      "pos": [
       0.5,
       0,
       0,
-      98
+      84
      ],
      "anchor": [
       0.5,
@@ -1705,15 +1705,15 @@
      "name": "Twinkle1",
      "size": [
       0,
-      18,
+      16,
       0,
-      18
+      16
      ],
      "pos": [
       0,
-      28,
+      24,
       0,
-      62
+      53
      ],
      "anchor": [
       0.5,
@@ -1730,15 +1730,15 @@
      "name": "Twinkle2",
      "size": [
       0,
-      14,
+      12,
       0,
-      14
+      12
      ],
      "pos": [
       1,
-      -24,
+      -20,
       0,
-      128
+      110
      ],
      "anchor": [
       0.5,
@@ -1755,15 +1755,15 @@
      "name": "Twinkle3",
      "size": [
       0,
-      12,
+      10,
       0,
-      12
+      10
      ],
      "pos": [
       1,
-      -36,
+      -31,
       0,
-      56
+      48
      ],
      "anchor": [
       0.5,
@@ -1779,13 +1779,13 @@
      "text": "<unbound>",
      "size": [
       0,
-      170,
+      148,
       0,
-      43
+      37
      ],
      "textColour": "buy",
      "align": "center",
-     "textScale": 0.7907,
+     "textScale": 0.7838,
      "textStroke": 3,
      "name": "LuckBoostTitle",
      "samples": [
@@ -1797,13 +1797,13 @@
       0.5,
       0,
       0,
-      146
+      126
      ],
      "anchor": [
       0.5,
       0
      ],
-     "maxText": 34,
+     "maxText": 29,
      "z": 5
     },
     {
@@ -1811,7 +1811,7 @@
      "text": "NEXT THROW: EPIC+",
      "size": [
       0,
-      166,
+      146,
       0,
       20
      ],
@@ -1825,7 +1825,7 @@
       0.5,
       0,
       0,
-      194
+      166
      ],
      "anchor": [
       0.5,
@@ -1839,7 +1839,7 @@
      "name": "LuckBoostBuy",
      "size": [
       0,
-      162,
+      140,
       0,
       48
      ],
@@ -1876,7 +1876,7 @@
        "font": "display",
        "maxText": 24,
        "autoX": true,
-       "capW": 105
+       "capW": 83
       }
      ],
      "layout": {
@@ -1892,7 +1892,7 @@
       0.5,
       0,
       0,
-      218
+      190
      ],
      "anchor": [
       0.5,
@@ -1933,7 +1933,7 @@
      "name": "LuckBoostDetails",
      "size": [
       0,
-      162,
+      140,
       0,
       48
      ],
@@ -1955,7 +1955,7 @@
        "font": "display",
        "maxText": 18,
        "autoX": true,
-       "capW": 140
+       "capW": 118
       }
      ],
      "layout": {
@@ -1971,7 +1971,7 @@
       0.5,
       0,
       1,
-      -12
+      -10
      ],
      "anchor": [
       0.5,

@@ -524,6 +524,14 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   `LuckText` "x1.45 LUCK" + a `HalfTag`. Hotbar: "$150/s", the tile's face gradient in its rarity colour, the tag
   = mutation, else size, else rarity. Hero Index location cards: `Ui/ZoneStyle` (a palette per zone; a turning
   gradient outline, the fill, a wash, motes and a shine, animated only while the Index is open).
+- LANE GROUND (owner 2026-11-28: the two tracks "feel weird", only the ground; NOT yet saved): the lane has NO
+  visible tracks. `tools/studio/lane_ground.luau` (rerunnable, dry by default via `_G.LaneGround`) took every floor
+  kit's strips, distance bands and signs, red kerbs and narrow pavings to `MapArchive.LaneTracks_v1` (850 parts,
+  never delete) and laid ONE slab per zone named `Paving` (attribute `LaneGround`; a clone of that zone's paving:
+  its colour, material and texture), 144 x 4.06 x 354, top -35.64 = the old pavings' top, in its own SLIM LodChunk.
+  Gates, thresholds and the zones' own edge kerbstones are untouched; landings still use `World.trackX`/`laneX`
+  (nothing reads the kit's parts at runtime). Zone builders' `floorKit()` still recolours `Paving` and skips the
+  missing strips. Checked: 4,590 downward rays over the lane all hit -35.64.
 - PERF PASS (plan `design/plan/17-performance-pass.md`, 2026-11-28; NOT yet approved or saved): `WorldUiController`
   flattens a leaderboard into ONE CanvasGroup (`FlatBoard`) when the camera is over 70 studs away (live GUI again
   under 55): the three boards were 514 of the 610 UI draw calls seen from the bases. `Controllers/DetailController`
@@ -611,6 +619,10 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   drawn: never judge rendering from it. While Studio is throttled, `screen_capture` frames can arrive seconds late and
   out of order: label a capture by where the camera was. Leaving the throw spot by the remote alone (`ThrowPad`
   false) leaves the client's throw camera running: use Backspace before scripting the camera.
+- A BillboardGui's `AbsoluteSize` is LAST frame's and is computed for a billboard that is not drawn (0 out of
+  range, hundreds of px just off the screen): never scale a billboard's content from it (StationTag v2 flickered
+  huge). Work the size out from the camera: studs x focal / depth + offset px, focal = ViewportSize.Y / (2 tan(FOV/2)),
+  depth along the camera's look; bind it after the camera (`BindToRenderStep`, Camera + 1).
 - ROJO'S LIVE SYNC KEEPS A PROPERTY THE JSON STOPS NAMING (2026-11-28: StationTag v1's `Plate` shipped
   BackgroundTransparency 1; v2's Plate, a frame with no such key, synced in still transparent and drew hollow). When a
   rebuilt tree reuses a name, state such properties explicitly in the spec (`props`).

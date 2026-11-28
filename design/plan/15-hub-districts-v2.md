@@ -848,3 +848,14 @@ username and the text info beside it", YOU not shown professionally; "take your 
 | Play: SUMMON on the torii | ![](img/15-tags-v2-summon.jpg) |
 | Play: FOOD SHOP | ![](img/15-tags-v2-food.jpg) |
 | Play: MY SQUAD | ![](img/15-tags-v2-squad.jpg) |
+
+### 2026-11-28: StationTag v2 flicker fixed (owner: the tags "zooming in all of a sudden for a fraction of seconds")
+
+- Cause, measured in the owner's play session: the tag's UIScale was set from the billboard's `AbsoluteSize`, which
+  is last frame's and is computed for tags that are not drawn (0 out of range; 945 px for the shrine's tag just off
+  the screen at depth 4; 1505 px for the food cart's 1,000 studs away). A tag coming back into view (the camera
+  turning, walking into range, returning from a throw) drew a frame or more at that stale scale.
+- Fix: `WorldUiController:_fitTags` works the size out from THIS frame's camera: `Size.X.Scale * focal / depth +
+  Size.X.Offset`, with focal = ViewportSize.Y / (2 tan(FieldOfView / 2)) and depth along the camera's look; bound
+  with `BindToRenderStep` at Camera priority + 1. Checked against the engine: the visible food-cart tag 187.1 px
+  computed, 187.0 px drawn (the engine uses depth, not distance: distance gave 184.7).
