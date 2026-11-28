@@ -56,6 +56,7 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
    Tag `section-2` = place version 57. Tag `section-3` = place version 121. Tag `section-4` = place version 271. Tag `section-5` = place version 284. Tag `section-6` = place version 284 too (published, private; section 6 changed no place content).
    Tag `economy-v2` = place version 903 (plan 12 phases A to F, owner-approved 2026-11-26; NOT published).
    Tag `food-training-v2` = place version 978 (plan 13 phases A to F, six training grounds, owner-approved 2026-11-27; NOT published).
+   Tag `hub-sanctuary-rankings` = place version 1058 (plan 15: step 0, the Sanctuary, the Rankings, Leaderboard v3.1; owner-approved 2026-11-28; NOT published).
 
 ## Where the game's pieces live (since section 2)
 
