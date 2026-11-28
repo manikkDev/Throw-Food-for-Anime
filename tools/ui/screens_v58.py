@@ -269,54 +269,47 @@ def slot_sign():
                           "LightInfluence": 0, "AlwaysOnTop": False}}
 
 
-# =================================================================== ThrowMeter: a proper gauge
+# =================================================================== ThrowMeter: the tube, wider
 
-METER_W, METER_H = 80, 372   # the bar itself (was a 64 px pill: "it looks like a test tube")
-CASE_PAD = 12
+TUBE_W = 84        # the tube (was 64; the owner: "the old test tube was better ... make it a bit wider")
+TUBE_CORNER = 18   # less round than the old pill (30)
+GAP = 14           # nothing touches the tube: every neighbour keeps this much clear
 
 
 def throw_meter():
-    """(owner, 2026-11-28: the bar "looks like a test tube", the PERFECT top "looks bad", things go "outside from
-    the sides", "the test tube is slim") A framed gauge: a dark case with the ink outline and bevel round a wider
-    bar with gently rounded corners; ruler ticks on its left edge only; the PERFECT zone a glowing gold block at the
-    top with a star, its word in a gold chip to the left; the marker exactly the bar's width (no overhang) with a
-    pointer on its left and the luck it is worth on its right; no zone lines poking out."""
+    """(owner, 2026-11-28: "the old test tube was better, this has a very thick border; bring back the old one,
+    a bit wider with less rounded corners; the perfect spot should be better; other stuff should not stick to it")
+    The old gradient tube with its ruler lines, 84 wide, corner 18, NO case round it. The PERFECT zone is a gold
+    glow across the tube's top with a star, its word in a gold chip GAP to the left; the marker sits inside the
+    tube (4 px in from each side) with the luck it is worth GAP to the right; the food icon moved off the tube's
+    right foot to the left, above ODDS. Nothing touches the tube."""
     spec = next(fn for fn in v56.SCREENS if getattr(fn, "__name__", "") == "throw_meter")()
     root = {"children": spec["children"]}
-    old = v4.find(root, "MeterBar")
-    x, y = old["pos"][1], old["pos"][3]
-    cx = x + old["size"][1] // 2
-    bonus = v4.find(old, "BonusLabel")
-    ticks = [{"type": "frame", "name": f"Segment{i}", "colour": [mp4.INK, mp4.INK], "alpha": 0.45, "outline": False,
-              "size": [0, 22 if i % 5 == 0 else 14, 0, 3], "pos": [0, 6, i / 10, 0], "anchor": [0, 0.5], "corner": 1,
-              "z": 2, "children": []} for i in range(1, 10)]
-    perfect = {"type": "frame", "name": "PerfectBand", "colour": ["#FFF6C2", "#FFC21A"], "outline": False,
-               "size": [1, 0, 0.08, 0], "corner": 10, "z": 4, "overhang": True, "children": [
-                   {**ico("IconStar", 26, name="PerfectStar", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 5},
-                   {"type": "frame", "name": "PerfectChip", "colour": ["#FFE066", "#FF9F1A"], "keyline": mp4.INK,
-                    "corner": 1, "size": [0, 104, 0, 30], "pos": [0, -12, 0.5, 0], "anchor": [1, 0.5], "z": 6,
-                    "overhang": True, "noBevel": True, "children": [
-                        {**T("PerfectLabel", "PERFECT", 92, 18, font="display", pos=[0.5, 0, 0.5, 0],
-                             anchor=[0.5, 0.5]), "z": 7, "overhang": True}]}]}
-    marker = {"type": "frame", "name": "MeterMarker", "colour": ["#FFFFFF", "#DDE3F5"], "keyline": mp4.INK,
-              "corner": 6, "size": [1, 0, 0, 14], "pos": [0.5, 0, 0.38, 0], "anchor": [0.5, 0.5], "z": 8,
-              "overhang": True, "noBevel": True, "children": [
-                  {**ico("IconArrow", 26, name="MarkerArrow", pos=[0, -4, 0.5, 0], anchor=[1, 0.5]), "z": 9,
-                   "overhang": True, "rotation": 90},
-                  {**bonus, "pos": [1, 12, 0.5, 0], "anchor": [0, 0.5], "z": 9, "overhang": True}]}
-    sheen = {"type": "frame", "name": "Sheen", "colour": ["#FFFFFF", "#FFFFFF"], "alpha": 0.5, "outline": False,
-             "size": [0, 10, 1, -28], "pos": [1, -14, 0.5, 0], "anchor": [0, 0.5], "corner": 5, "z": 2,
-             "children": []}
-    bar = {"type": "frame", "name": "MeterBar", "colour": old["colour"], "stops": old.get("stops"),
-           "size": [0, METER_W, 0, METER_H], "corner": 12, "keyline": mp4.INK, "noBevel": True,
-           "pos": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "z": 2,
-           "children": [*ticks, sheen, perfect, {"type": "frame", "name": "ZoneBands", "transparent": True,
-                                                   "size": [1, 0, 1, 0], "z": 3, "overhang": True, "children": []}, marker]}
-    case = {"type": "panel", "name": "MeterCase", "colour": ["#2C3280", "#141742"], "keyline": mp4.INK, "depth": 0,
-            "corner": 20, "size": [0, METER_W + 2 * CASE_PAD, 0, METER_H + 2 * CASE_PAD],
-            "pos": [0, cx, 0, y + old["size"][3] // 2], "anchor": [0.5, 0.5], "z": 1, "overhang": True,
-            "children": [bar]}
-    spec["children"] = [case if k is old else k for k in spec["children"]]
+    bar = v4.find(root, "MeterBar")
+    centre = bar["pos"][1] + bar["size"][1] // 2
+    bar["size"] = [0, TUBE_W, 0, bar["size"][3]]
+    bar["pos"] = [0, centre - TUBE_W // 2, bar["pos"][2], bar["pos"][3]]
+    bar["corner"] = TUBE_CORNER
+    left, top, height = bar["pos"][1], bar["pos"][3], bar["size"][3]
+    perfect = v4.find(bar, "PerfectBand")
+    perfect.update({"colour": ["#FFF3B0", "#FFC21A"], "alpha": 0.0, "corner": TUBE_CORNER, "z": 4, "children": [
+        {**ico("IconStar", 24, name="PerfectStar", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 5},
+        {"type": "frame", "name": "PerfectChip", "colour": ["#FFE066", "#FF9F1A"], "keyline": mp4.INK,
+         "corner": 1, "size": [0, 104, 0, 30], "pos": [0, -GAP, 0.5, 0], "anchor": [1, 0.5], "z": 6,
+         "overhang": True, "noBevel": True, "children": [
+             {**T("PerfectLabel", "PERFECT", 92, 18, font="display", pos=[0.5, 0, 0.5, 0],
+                  anchor=[0.5, 0.5]), "z": 7, "overhang": True}]}]})
+    marker = v4.find(bar, "MeterMarker")
+    bonus = v4.find(marker, "BonusLabel")
+    marker.clear()
+    marker.update({"type": "frame", "name": "MeterMarker", "colour": ["#FFFFFF", "#DDE3F5"], "keyline": mp4.INK,
+                   "corner": 7, "size": [1, -8, 0, 14], "pos": [0.5, 0, 0.38, 0], "anchor": [0.5, 0.5], "z": 8,
+                   "overhang": True, "noBevel": True, "children": [
+                       {**bonus, "pos": [1, GAP + 4, 0.5, 0], "anchor": [0, 0.5], "z": 9, "overhang": True}]})
+    # the food that will be thrown: off the tube's foot, to the left above ODDS
+    food = v4.find(root, "FoodIcon")
+    odds_right = left - 20
+    food.update({"size": [0, 48, 0, 48], "pos": [0, odds_right - 48, 0, top + height - 124]})
     return spec
 
 
