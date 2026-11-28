@@ -1813,9 +1813,9 @@
    "colour": "panel",
    "size": [
     0,
-    260,
+    400,
     0,
-    162
+    124
    ],
    "children": [
     {
@@ -1824,19 +1824,19 @@
      "name": "NoticeIcon",
      "size": [
       0,
-      48,
+      52,
       0,
-      48
+      52
      ],
      "pos": [
       0,
-      12,
+      10,
       0,
-      12
+      50
      ],
      "anchor": [
       0,
-      0
+      0.5
      ]
     },
     {
@@ -1844,7 +1844,7 @@
      "text": "<unbound>",
      "size": [
       0,
-      160,
+      200,
       0,
       24
      ],
@@ -1860,7 +1860,7 @@
      "font": "display",
      "pos": [
       0,
-      70,
+      76,
       0,
       12
      ],
@@ -1871,14 +1871,14 @@
      "text": "<unbound>",
      "size": [
       0,
-      176,
+      168,
       0,
-      40
+      46
      ],
      "textColour": "onDark",
      "align": "left",
-     "textScale": 0.4,
-     "textStroke": 1.5,
+     "textScale": 0.3913,
+     "textStroke": 2,
      "name": "NoticeBody",
      "samples": [
       "Dango, 250 yen",
@@ -1887,18 +1887,18 @@
      "wrap": true,
      "pos": [
       0,
-      70,
+      76,
       0,
-      42
+      44
      ],
-     "maxText": 16
+     "maxText": 18
     },
     {
      "type": "button",
      "name": "NoticeButton",
      "size": [
       0,
-      232,
+      128,
       0,
       48
      ],
@@ -1935,7 +1935,7 @@
        "font": "display",
        "maxText": 24,
        "autoX": true,
-       "capW": 175
+       "capW": 71
       }
      ],
      "layout": {
@@ -1948,13 +1948,13 @@
      "depth": 4,
      "corner": 16,
      "pos": [
-      0.5,
-      0,
       1,
-      -24
+      -14,
+      1,
+      -26
      ],
      "anchor": [
-      0.5,
+      1,
       1
      ],
      "selfFace": true,
@@ -2117,13 +2117,13 @@
     }
    ],
    "pos": [
+    0.5,
     0,
-    108,
     0,
-    62
+    106
    ],
    "anchor": [
-    0,
+    0.5,
     0
    ],
    "visible": false,

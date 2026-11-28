@@ -54,20 +54,15 @@ def hud():
         thumb = v4.find(v4.find(root, f"HeroTile{i}"), "Thumb")
         thumb.update({"size": [1, -12, 1, -24], "pos": [0.5, 0, 1, -6], "anchor": [0.5, 1]})
         thumb.pop("overhang", None)
-    # THE NOTICE CARD in the TOP-LEFT CORNER (owner, 2026-11-28, second pass: "put it to the top corner", with a
-    # bar "which reduces and makes it disappear when it's fully gone"): beside the left column, under Roblox's
-    # own buttons (the client drops it below GuiService.TopbarInset), clear of the toast lane at the top centre.
-    # Stacked: icon + title + body, a full-width button, the draining bar along the bottom inside the card.
+    # THE NOTICE CARD (NEW FOOD!, REBIRTH READY!) back in its old place and its old width, top centre under the
+    # announcement's slot (owner, 2026-11-28: the corner card was "small", "the old one was better, with the
+    # progress bar though"). The old layout (icon, title and body, the button on the right), 12 px taller: the
+    # button lifted, and the draining bar along the bottom inside the card, 14 px in from each side.
     nc = v4.find(root, "NoticeCard")
-    nw, nh = 260, 162
-    nc.update({"size": [0, nw, 0, nh], "pos": [0, 108, 0, 62], "anchor": [0, 0]})
-    v4.find(nc, "NoticeIcon").update({"size": [0, 48, 0, 48], "pos": [0, 12, 0, 12], "anchor": [0, 0]})
-    v4.find(nc, "NoticeTitle").update({"size": [0, 160, 0, 24], "pos": [0, 70, 0, 12]})
-    v4.find(nc, "NoticeBody").update({"size": [0, 176, 0, 40], "pos": [0, 70, 0, 42], "textScale": 0.4,
-                                      "maxText": 16})
-    nb = mp4.vbtn("NoticeButton", "confirm", "S", icon="IconShop", samples=["SHOP", "BUY"],
-                  text_name="NoticeButtonText", w=nw - 28, pos=[0.5, 0, 1, -24], anchor=[0.5, 1])
-    nc["children"] = [nb if k.get("name") in ("NoticeButton", "NoticeButtonCell") else k for k in nc["children"]]
+    nc.update({"size": [0, 400, 0, 124]})
+    v4.find(nc, "NoticeIcon").update({"pos": [0, 10, 0, 50], "anchor": [0, 0.5]})
+    nb = v4.find(nc, "NoticeButton")
+    nb["pos"] = [1, -14, 1, -26]
     fill = {"type": "frame", "name": "Fill", "colour": ["#FFE38A", "#FFC21A"], "corner": 1, "outline": False,
             "size": [1, 0, 1, 0], "pos": [0, 0, 0, 0], "children": [], "overhang": True}
     nc["children"].append({"type": "frame", "name": "NoticeTimer", "colour": ["#070920", "#070920"], "alpha": 0.35,

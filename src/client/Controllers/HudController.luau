@@ -23,7 +23,6 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local GuiService = game:GetService("GuiService")
 local TweenService = game:GetService("TweenService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
@@ -350,9 +349,9 @@ function HudController:_layout()
 end
 
 -- (owner, 2026-11-28, second pass: "the alert should always come on top of the screen") THE TOASTS hold the
--- very top centre, over everything; the top-centre pieces (the hint, the announcement) step down under them
--- while any toast shows and go back up after. The notice card lives in the top-left corner (_placeNotice).
-local TOP_STACK = { "TutorialHint", "Announcement" }
+-- very top centre, over everything; the top-centre pieces (the hint, the announcement, the notice card) step
+-- down under them while any toast shows and go back up after.
+local TOP_STACK = { "TutorialHint", "Announcement", "NoticeCard" }
 local TOAST_TOP = 12 -- the toast lane's top edge (canvas px)
 local TOAST_CLEAR = 10 -- px between the toasts and what steps down under them
 
@@ -436,34 +435,6 @@ function HudController:_placeToasts()
 				part.Position = at
 			end
 		end
-	end
-end
-
--- the notice card sits in the top-left corner, clear of Roblox's own buttons (GuiService.TopbarInset)
-function HudController:_placeNotice()
-	local hud = self._hud
-	local card = hud and hud:FindFirstChild("NoticeCard", true)
-	if not card or not card:IsA("GuiObject") then
-		return
-	end
-	local base = card:GetAttribute("BaseHome")
-	if typeof(base) ~= "UDim2" then
-		base = card.Position
-		card:SetAttribute("BaseHome", base)
-	end
-	card.Position = base
-	-- the topbar's bottom edge in the card's own (inset-relative) coordinates
-	local topbar = GuiService.TopbarInset
-	local inset = GuiService:GetGuiInset()
-	local barBottom = topbar.Max.Y - inset.Y
-	local overlapsBar = card.AbsolutePosition.X < topbar.Min.X
-		and card.AbsolutePosition.Y < barBottom + 6
-	if overlapsBar then
-		local canvas = card.Parent
-		local uiScale = canvas and canvas:FindFirstChildOfClass("UIScale")
-		local scale = if uiScale and uiScale.Scale > 0 then uiScale.Scale else 1
-		card.Position = (base :: UDim2)
-			+ UDim2.fromOffset(0, (barBottom + 6 - card.AbsolutePosition.Y) / scale)
 	end
 end
 
@@ -570,7 +541,6 @@ function HudController:Notice(
 	Screens.setIcon(Screens.image(button, "Icon"), spec.buttonIcon or "IconArrow")
 	Screens.setIcon(Screens.image(card, "NoticeIcon"), spec.icon or "IconInfo")
 	self:_layout()
-	self:_placeNotice()
 	self:_armNotice()
 	Sound:Play("toast_pop")
 end
