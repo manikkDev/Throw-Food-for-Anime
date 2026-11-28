@@ -71,6 +71,25 @@ function EventService:ForceFestival(minutes: number)
 	self:Announce("festival", { text = "FESTIVAL HOUR! Mutations are twice as likely!" })
 end
 
+--- A Festival bought for the whole server (the "festival" product): `minutes` more, added after
+--- whatever festival is running now (a bought one, or the wall clock's), so a purchase made
+--- during a festival is never partly swallowed by it. Everyone is told who started it.
+function EventService:BuyFestival(byName: string, minutes: number): number
+	local now = os.time()
+	local start = math.max(now, self._festivalForcedUntil)
+	if self:FestivalActive() and now >= self._festivalForcedUntil then
+		-- the wall-clock festival is on: the bought minutes start when it ends
+		local period = E.FestivalHourEveryMinutes * 60
+		start = now - now % period + E.FestivalHourMinutes * 60
+	end
+	self._festivalForcedUntil = start + minutes * 60
+	self:_broadcast()
+	self:Announce("festival", {
+		text = `{byName} started a FESTIVAL: 2x mutations for everyone!`,
+	})
+	return self._festivalForcedUntil - now
+end
+
 --- What multiplies mutation chances right now.
 function EventService:MutationMult(): number
 	return if self:FestivalActive() then E.FestivalMutationMult else 1

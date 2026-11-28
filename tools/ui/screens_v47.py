@@ -64,6 +64,7 @@ ROW_H = 50
 TRAY_Y = 76        # under the settings gear (y 12..68)
 COLUMN_Y = 140     # the right column, 4 buttons (y 140..470): clear of the jump-button zone (y > 490)
 ROW_SHIFT = 84     # the open rows hang LEFT of the right column (76 wide + 8), never over its buttons
+BUFF_N = 5         # rows: server luck, festival, 2x yen, 2x training (plan 16), lucky throws
 
 
 def tray_head():
@@ -90,13 +91,15 @@ def buff_row(name, icon, title, value_samples, time_samples, extra=()):
 
 
 def buff_tray():
-    rows = frame("BuffRows", TRAY_W, 4 * ROW_H + 3 * 6, [
+    rows = frame("BuffRows", TRAY_W, BUFF_N * ROW_H + (BUFF_N - 1) * 6, [
         buff_row("BuffServerLuck", "IconLuckBig", "SERVER LUCK", ["x8 LUCK", "x2 LUCK"], ["14:59", "1:02:59"]),
         buff_row("BuffFestival", "IconGiftBig", "FESTIVAL HOUR", ["2x MUTATIONS"], ["59:59"]),
         buff_row("BuffDoubleYen", "IconYenBig", "2x YEN", ["x2 INCOME"], ["29:59", "1:59:59"]),
+        # monetization v2 (plan 16): the timed 2x Training (TrainBoost5m)
+        buff_row("BuffDoubleTrain", "IconTrainBig", "2x TRAINING", ["x2 POWER"], ["4:59", "1:04:59"]),
         buff_row("BuffLucky", "IconLuckyThrowBig", "LUCKY THROWS", ["25 LEFT", "1 LEFT"], [""]),
     ], layout=col(6, "start"), pos=[1, -ROW_SHIFT, 0, HEAD_H + 6], anchor=[1, 0], visible=False)
-    return frame("BuffTray", TRAY_W + ROW_SHIFT, HEAD_H + 6 + 4 * ROW_H + 3 * 6, [tray_head(), rows],
+    return frame("BuffTray", TRAY_W + ROW_SHIFT, HEAD_H + 6 + BUFF_N * ROW_H + (BUFF_N - 1) * 6, [tray_head(), rows],
                  pos=[1, -20, 0, TRAY_Y], anchor=[1, 0], visible=False, z=4)
 
 

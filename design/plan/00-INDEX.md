@@ -18,7 +18,9 @@ it lures joins your plot and earns Yen; further throws reach rarer heroes.
 | `plan/08-build-order.md` | sections 2 to 6 step by step, inputs needed from the user, risks |
 | `plan/12-gameplay-economy-v2.md` | PLAN (2026-11-26, awaiting the owner): all 17 zones and 172 lane heroes in play, the "1 in N" odds, rebirth every band, passes and their bounds, the Aim control; numbers in `plan/12-economy-draft.json`, tested by `python tools/economy/econ_v2.py sim` |
 | `plan/13-food-and-training-v2.md` | PLAN (2026-11-26, awaiting the owner): 51 foods (three per world, luck only, home-world rule, favourite dish), 8 training grounds with one-thumb games, 57 training levels; numbers in `plan/13-economy-draft.json`, tested by `python tools/economy/econ_v3.py sim` |
-| `research/00` to `04` | evidence: store data, reference teardown, market and policy, external assets, Studio probes |
+| `plan/16-monetization-v2.md` | 2026-11-28: pass prices about 13% lower, three new small purchases (3 Lucky Throws, Festival, timed 2x Yen) and gift copies of every pass, the research behind them (`research/05-monetization-2026.md`), and what to do next |
+| `plan/17-performance-pass.md` | 2026-11-28: pre-publish performance pass: research, before/after numbers (PC and the Galaxy A06 profile, quality 1 to 21), the far lane at throw time, far leaderboards as one texture, Low detail made real plus the automatic switch for lagging devices, the animation sources no longer sent to players |
+| `research/00` to `05` | evidence: store data, reference teardown, market and policy, external assets, Studio probes |
 | `design/{map,meshes,ui,animations,vfx,sfx}.json` | per-stage spec seeds, names matching the asset plan |
 | `tools/balance_sim.py` | pacing check: `python tools/balance_sim.py --check` |
 

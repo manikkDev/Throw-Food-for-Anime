@@ -25,7 +25,7 @@ import mangapop as mp  # noqa: E402  (applies the patches)
 from mangapop import ub  # noqa: E402
 import mp3  # noqa: E402,F401  (v3 system: emitter additions)
 import mp4  # noqa: E402,F401  (v4 system: thin strokes, lip only on buttons, type scale)
-import screens_v59 as screens  # noqa: E402  (UI v5.9: v5.8 + the StationTag world tag and the landscape Leaderboard v2, plan 15)
+import screens_v60 as screens  # noqa: E402  (UI v6.0: v5.9 + the 2x Training card on the training screen, plan 16)
 import verify_ui as vu  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 

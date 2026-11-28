@@ -31,13 +31,16 @@ function Progress.powerPerRep(
 	tier: number,
 	doubleTraining: boolean,
 	rebirthTier: number?,
-	catchingUp: boolean?
+	catchingUp: boolean?,
+	boosted: boolean?
 ): number
 	local gear = cfg.Training.Equipment[math.clamp(tier, 1, #cfg.Training.Equipment)]
 	return gear.PowerPerRep
 		* (if doubleTraining then 2 else 1)
 		* Progress.rebirthMult(cfg, rebirthTier or 0, "TrainBonus")
 		* (if catchingUp then cfg.Training.MuscleMemory else 1)
+		-- a timed 2x Training (the TrainBoost product) stacks with the pass: x4 with both
+		* (if boosted then 2 else 1)
 end
 
 --- Power after `gain` more, when part of it may be muscle memory: the bonus

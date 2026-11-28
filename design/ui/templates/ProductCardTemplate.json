@@ -3,7 +3,7 @@
  "theme": "theme.json",
  "resolution": [
   172,
-  296
+  328
  ],
  "kind": "world",
  "children": [
@@ -22,7 +22,7 @@
     0,
     148,
     0,
-    272
+    304
    ],
    "attrs": {
     "ProductKey": "LuckyThrow25"
@@ -87,17 +87,17 @@
      "type": "frame",
      "name": "HeaderBand",
      "colour": [
-      "#6DDEAD",
-      "#27AB71"
+      "#2B2170",
+      "#0C0A2A"
      ],
      "corner": 12,
-     "keyline": "#FFFFFF",
+     "keyline": "#FFD45C",
      "keepKeyline": true,
      "size": [
       0,
       132,
       0,
-      44
+      48
      ],
      "children": [
       {
@@ -110,15 +110,15 @@
         0
        ],
        "angle": -24,
-       "opacity": 0.18,
+       "opacity": 0.14,
        "bands": [
         [
-         0.3,
+         0.12,
          0.05
         ],
         [
-         0.4,
-         0.1
+         0.22,
+         0.12
         ]
        ],
        "corner": 12,
@@ -131,18 +131,18 @@
        "text": "<unbound>",
        "size": [
         0,
-        116,
+        104,
         0,
-        38
+        43
        ],
        "textColour": "onDark",
        "align": "center",
-       "textScale": 0.4211,
-       "textStroke": 1.5,
+       "textScale": 0.4186,
+       "textStroke": 2,
        "name": "ProductName",
        "samples": [
         "25 Lucky Throws",
-        "30 min Training"
+        "2x Training 5 min"
        ],
        "wrap": true,
        "font": "display",
@@ -156,15 +156,79 @@
         0.5,
         0.5
        ],
-       "maxText": 16,
+       "maxText": 18,
        "z": 4
+      },
+      {
+       "type": "frame",
+       "name": "PlateGemL",
+       "colour": [
+        "#FFE58A",
+        "#FFB020"
+       ],
+       "corner": 2,
+       "keyline": "#0B0D2B",
+       "keepKeyline": true,
+       "size": [
+        0,
+        10,
+        0,
+        10
+       ],
+       "pos": [
+        0,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "rotation": 45,
+       "z": 4,
+       "overhang": true,
+       "children": [],
+       "strokePx": 2
+      },
+      {
+       "type": "frame",
+       "name": "PlateGemR",
+       "colour": [
+        "#FFE58A",
+        "#FFB020"
+       ],
+       "corner": 2,
+       "keyline": "#0B0D2B",
+       "keepKeyline": true,
+       "size": [
+        0,
+        10,
+        0,
+        10
+       ],
+       "pos": [
+        1,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "rotation": 45,
+       "z": 4,
+       "overhang": true,
+       "children": [],
+       "strokePx": 2
       }
      ],
      "pos": [
       0.5,
       0,
       0,
-      16
+      14
      ],
      "anchor": [
       0.5,
@@ -244,7 +308,7 @@
       0.5,
       0,
       0,
-      68
+      70
      ],
      "anchor": [
       0.5,
@@ -276,7 +340,7 @@
       0.5,
       0,
       0,
-      160
+      162
      ],
      "anchor": [
       0.5,
@@ -284,6 +348,193 @@
      ],
      "maxText": 16,
      "z": 3
+    },
+    {
+     "type": "frame",
+     "name": "WasRow",
+     "colour": [
+      "#000000",
+      "#000000"
+     ],
+     "alpha": 1,
+     "outline": false,
+     "size": [
+      0,
+      128,
+      0,
+      28
+     ],
+     "children": [
+      {
+       "type": "frame",
+       "name": "OldTag",
+       "colour": [
+        "#2B2370",
+        "#110C36"
+       ],
+       "keyline": "#0B0D2B",
+       "corner": 13,
+       "size": [
+        0,
+        52,
+        0,
+        26
+       ],
+       "pos": [
+        0,
+        13,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ],
+       "z": 3,
+       "noBevel": true,
+       "children": [
+        {
+         "type": "label",
+         "text": "<unbound>",
+         "size": [
+          0,
+          44,
+          0,
+          23
+         ],
+         "textColour": "onDark",
+         "align": "center",
+         "textScale": 0.7826,
+         "textStroke": 2,
+         "name": "OldPrice",
+         "samples": [
+          "225",
+          "1,392"
+         ],
+         "font": "display",
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          0
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "maxText": 18,
+         "z": 4
+        },
+        {
+         "type": "frame",
+         "name": "Strike",
+         "colour": [
+          "#FF4D5E",
+          "#FF4D5E"
+         ],
+         "outline": false,
+         "corner": 1,
+         "size": [
+          0,
+          38,
+          0,
+          3
+         ],
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          1
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "z": 5,
+         "overhang": true,
+         "children": []
+        }
+       ],
+       "strokePx": 2
+      },
+      {
+       "type": "frame",
+       "name": "SavePill",
+       "colour": [
+        "#FF6B7E",
+        "#D81E3E"
+       ],
+       "keyline": "#0B0D2B",
+       "corner": 13,
+       "size": [
+        0,
+        54,
+        0,
+        26
+       ],
+       "pos": [
+        0,
+        61,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ],
+       "z": 5,
+       "noBevel": true,
+       "overhang": true,
+       "children": [
+        {
+         "type": "label",
+         "text": "<unbound>",
+         "size": [
+          0,
+          48,
+          0,
+          20
+         ],
+         "textColour": "onDark",
+         "align": "center",
+         "textScale": 0.8,
+         "textStroke": 1.5,
+         "name": "SaveText",
+         "samples": [
+          "-34%",
+          "-79%"
+         ],
+         "font": "display",
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          0
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "maxText": 16,
+         "z": 6
+        }
+       ],
+       "strokePx": 2
+      }
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      208
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "z": 3,
+     "visible": false,
+     "mockHide": true
     },
     {
      "type": "button",

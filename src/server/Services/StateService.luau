@@ -52,6 +52,7 @@ local SETTINGS: { [string]: string } = {
 	sfx = "number",
 	fastReveal = "boolean",
 	lowDetail = "boolean",
+	autoLow = "boolean",
 	hideOthers = "boolean",
 	autoSellCommon = "boolean",
 	autoSellUncommon = "boolean",
@@ -95,7 +96,8 @@ function StateService:IncomeMods(player: Player): Income.Mods
 	local profile = self._data:Get(player)
 	local timed = profile ~= nil and profile.doubleYenUntil > os.time()
 	return {
-		doubleYen = self._store:Has(player, "DoubleYen") or timed,
+		doubleYen = self._store:Has(player, "DoubleYen"),
+		boostYen = timed,
 		rebirthTier = if profile then profile.rebirth else 0,
 		eventMult = 1,
 	}

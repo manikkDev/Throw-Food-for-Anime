@@ -7,6 +7,11 @@ Needs the key scopes game-pass:write and developer-product:write (plan/08 input 
 
     python tools/mint_monetization.py            # list what would be made
     python tools/mint_monetization.py --create   # make the missing ones
+    python tools/mint_monetization.py --prices   # list config prices that differ from Roblox's
+    python tools/mint_monetization.py --prices --apply   # set Roblox's prices to the config's
+
+Roblox's price is the one players pay; the Store shows config.Monetization's Robux. The two must
+match, so after a price change in design/game.json run --prices --apply (and gen_config.py).
 """
 
 from __future__ import annotations
@@ -52,6 +57,9 @@ KIND_ICON = {
     "starter": "IconStoreBig",
     "character": "IconStoreBig",
     "gift": "IconGiftBig",
+    "boostyen": "IconYenBig",
+    "boosttrain": "IconTrainBig",
+    "festival": "IconGiftBig",
 }
 
 
@@ -89,6 +97,15 @@ def product_text(p: dict, c: dict, premium: dict, passes: dict) -> tuple[str, st
         return f"{m} Min Yen", f"{m} min of your income, paid now."
     if kind == "train":
         return f"{p['Minutes']} Min Training", f"{p['Minutes']} min of training Power, paid now."
+    if kind == "boostyen":
+        m = p["Minutes"]
+        span = f"{m // 60} Hour" if m >= 60 else f"{m} Min"
+        words = f"{m // 60} hour{'' if m < 120 else 's'}" if m >= 60 else f"{m} min"
+        return f"2x Yen {span}", f"x2 income for {words}. Stacks with the 2x Yen pass."
+    if kind == "boosttrain":
+        return f"2x Training {p['Minutes']} Min", f"x2 Power from training for {p['Minutes']} min. Stacks with the 2x Training pass."
+    if kind == "festival":
+        return "Festival", f"2x mutation chance for everyone in the server for {p['Minutes']} min."
     if kind == "offline2x":
         return "2x Offline Claim", "Double the yen your heroes earned while you were away."
     if kind == "summon":
@@ -153,10 +170,51 @@ def list_all(key: str, url: str, field: str) -> list[dict]:
             return items
 
 
+def sync_prices(key: str, universe: int, mon: dict, apply: bool) -> int:
+    """Compare config prices with Roblox's live ones; with apply, PATCH Roblox to the config's."""
+    pass_url = f"{API}/game-passes/v1/universes/{universe}/game-passes"
+    prod_url = f"{API}/developer-products/v2/universes/{universe}/developer-products"
+    live_pass = {int(g.get("gamePassId") or g.get("id")): g for g in list_all(key, pass_url + "/creator", "gamePasses")}
+    live_prod = {int(d.get("productId") or d.get("id")): d for d in list_all(key, prod_url + "/creator", "developerProducts")}
+
+    def live_price(item: dict) -> int | None:
+        info = item.get("priceInformation") or {}
+        for v in (info.get("defaultPriceInRobux"), item.get("price"), item.get("priceInRobux")):
+            if v is not None:
+                return int(v)
+        return None
+
+    bad = 0
+    rows = [("pass", p) for p in mon["Passes"]] + [("product", p) for p in mon["Products"]]
+    for kind, row in rows:
+        pid = row.get("ProductId") or 0
+        live = (live_pass if kind == "pass" else live_prod).get(int(pid))
+        if not live:
+            print(f"absent {kind:7} {row['Key']:20} (not minted: run --create)")
+            continue
+        now = live_price(live)
+        if now == row["Robux"]:
+            print(f"same   {kind:7} {row['Key']:20} R${now}")
+            continue
+        print(f"{'set   ' if apply else 'differ'} {kind:7} {row['Key']:20} R${now} -> R${row['Robux']}")
+        if not apply:
+            continue
+        url = f"{pass_url}/{pid}" if kind == "pass" else f"{prod_url}/{pid}"
+        body, ctype = multipart({"price": row["Robux"]}, None)
+        status, data = request("PATCH", url, key, body, ctype)
+        if status not in (200, 204):
+            print(f"   FAILED {status}: {data}")
+            bad += 1
+        time.sleep(0.6)
+    return 1 if bad else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--create", action="store_true")
     ap.add_argument("--only", help="one Key, to try the write scope first")
+    ap.add_argument("--prices", action="store_true", help="compare (and with --apply, set) prices")
+    ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
     key = os.environ.get("ROBLOX_API_KEY")
     if not key:
@@ -167,6 +225,8 @@ def main() -> int:
     mon = c["Monetization"]
     premium = {h["Id"]: h for h in c.get("PremiumCharacters", [])}
     passes = {p["Key"]: p for p in mon["Passes"]}
+    if a.prices:
+        return sync_prices(key, universe, mon, a.apply)
 
     pass_url = f"{API}/game-passes/v1/universes/{universe}/game-passes"
     prod_url = f"{API}/developer-products/v2/universes/{universe}/developer-products"
@@ -219,7 +279,8 @@ def main() -> int:
         print(f"   -> {new_id}")
         time.sleep(1.0)
     if changed:
-        GAME.write_text(json.dumps(game, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        # bytes, so the file keeps LF endings on Windows (write_text would turn them into CRLF)
+        GAME.write_bytes((json.dumps(game, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
         print("design/game.json updated: run gen_config.py")
     return 0
 

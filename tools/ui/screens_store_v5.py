@@ -38,7 +38,9 @@ from screens import CFG, page
 ROOT = mp.ROOT
 TEX = json.loads((ROOT / "assets" / "ui" / "ids_store_v5.json").read_text(encoding="utf-8"))["textures"]
 PASSES, PRODS = v4.PASSES, v4.PRODS
-SECTION = v42.SECTION
+# v6.1: a TRAINING section (the training packs and the timed 2x Training) beside LUCK & BOOSTS and YEN PACKS
+SECTION = {**v42.SECTION,
+           "train": {"hex": "#38BDF8", "card": ["#5CC8FF", "#1458B8"], "keyline": "#C9ECFF", "bg": "BgStars"}}
 STORE_W = 662
 INNER_W = 634
 BANNER_W, BODY_H = 436, 540
@@ -126,15 +128,48 @@ def icon_slot(side, icon_key, icon_side, **kw):
 
 
 def header_band(w, h, hexc, kids, **kw):
-    """The coloured title band at the top of a pass / product card."""
-    return {"type": "frame", "name": "HeaderBand", "colour": [mp4.light(hexc, 0.3), mp4.dark(hexc, 0.82)],
-            "corner": 12, "keyline": "#FFFFFF", "keepKeyline": True, "size": [0, w, 0, h],
-            "children": [sheen(corner=12, opacity=0.18, z=1), *kids], **kw}
+    """v6.1 (owner, 2026-11-28: the coloured band "looks so lame", the same style as the card): the card's name
+    on a DARK glass plate like the featured cards' title plate and the icon well under it: deep navy, a gold
+    rim, a gold diamond at each end, a soft sheen. One look for every section (`hexc` is kept for callers)."""
+    gems = [{"type": "frame", "name": f"PlateGem{side}", "colour": ["#FFE58A", "#FFB020"], "corner": 2,
+             "keyline": mp4.INK, "keepKeyline": True, "size": [0, 10, 0, 10], "pos": [x, 0, 0.5, 0],
+             "anchor": [0.5, 0.5], "rotation": 45, "z": 4, "overhang": True, "children": []}
+            for side, x in (("L", 0), ("R", 1))]
+    return {"type": "frame", "name": "HeaderBand", "colour": ["#2B2170", "#0C0A2A"], "corner": 12,
+            "keyline": "#FFD45C", "keepKeyline": True, "size": [0, w, 0, h],
+            "children": [sheen(corner=12, opacity=0.14, bands=((0.12, 0.05), (0.22, 0.12)), z=1), *kids, *gems],
+            **kw}
+
+
+def was_row(name, w, samples=("225", "1,392"), save=("-34%", "-79%"), **kw):
+    """v6.1 (owner, 2026-11-28: a bulk buy shows what it would cost bought one by one, struck through, and the
+    saving): ONE price tag of two joined chips, centred: a dark navy chip holding the one-by-one price in white
+    with a red line across it (Strike), and a red chip with the saving ("-34%"). Dark on every card colour, so
+    it reads on green, gold and blue alike (the first version, lilac text straight on the card, did not).
+    The client fits the chips to the number and centres the pair (Store.luau dressWas). The Robux button under
+    it holds the real price. Hidden when not a bulk buy."""
+    tag_w, pill_w, h = 52, 54, 26
+    x0 = (w - (tag_w + pill_w - 4)) // 2
+    tag = {"type": "frame", "name": "OldTag", "colour": ["#2B2370", "#110C36"], "keyline": mp4.INK, "corner": 13,
+           "size": [0, tag_w, 0, h], "pos": [0, x0, 0.5, 0], "anchor": [0, 0.5], "z": 3, "noBevel": True,
+           "children": [
+               {**T("OldPrice", None, tag_w - 8, 18, font="display", samples=list(samples), pos=[0.5, 0, 0.5, 0],
+                    anchor=[0.5, 0.5]), "z": 4},
+               {"type": "frame", "name": "Strike", "colour": ["#FF4D5E", "#FF4D5E"], "outline": False,
+                "corner": 1, "size": [0, tag_w - 14, 0, 3], "pos": [0.5, 0, 0.5, 1], "anchor": [0.5, 0.5],
+                "z": 5, "overhang": True, "children": []}]}
+    pill = {"type": "frame", "name": "SavePill", "colour": ["#FF6B7E", "#D81E3E"], "keyline": mp4.INK,
+            "corner": 13, "size": [0, pill_w, 0, h], "pos": [0, x0 + tag_w - 4, 0.5, 0], "anchor": [0, 0.5],
+            "z": 5, "noBevel": True, "overhang": True, "children": [
+                {**T("SaveText", None, pill_w - 6, 16, font="display", samples=list(save), pos=[0.5, 0, 0.5, 0],
+                     anchor=[0.5, 0.5]), "z": 6}]}
+    return {"type": "frame", "name": name, "colour": ["#000000", "#000000"], "alpha": 1, "outline": False,
+            "size": [0, w, 0, h + 2], "children": [tag, pill], **kw}
 
 
 # =================================================================== v5.2: the framed hero panel
 
-def hero_frame(name, w, h, pos, theme, inner, viewport, z=4, rim=()):
+def hero_frame(name, w, h, pos, theme, inner, viewport, z=4, rim=(), feet=None):
     """v5.2 (owner's review 6): every store hero stands INSIDE a framed glass panel, never on the painting.
     A rounded frame (themed rim, a light chase from StoreFx.border), a dark frosted glass fill that lets the art
     and the flames behind it show through faintly, a themed pattern, an inner glow at the top and bottom edges, a
@@ -144,8 +179,19 @@ def hero_frame(name, w, h, pos, theme, inner, viewport, z=4, rim=()):
     v5.3 (owner's review 7): `rim` = the themed effects that hug the panel's edges (flames licking up its sides,
     blood bursting at its corners and running down from its rim). They live INSIDE the frame, above the glass
     fill, pattern and inner glows (so nothing mutes them) and below the hero's viewport (so he stays readable),
-    clipped by the frame itself; frame-local coordinates, never rotated."""
+    clipped by the frame itself; frame-local coordinates, never rotated.
+    v6 (owner 2026-11-28, the hero's REAL aura on the card): `feet` = the frame-local y his feet stand at
+    (Store.luau frames him there): a themed light pool and a soft contact shadow ground him; his own aura
+    is drawn round the viewport at runtime by Ui/CardAura (layers AuraBack / AuraFront)."""
     g0, g1 = theme["glass"]
+    stand = []
+    if feet is not None:
+        stand = [
+            vfx("StandGlow", "EnergyCloud", 60, [0.5, 0, 0, feet], w=round(w * 0.78), h=46, tint=theme["glow"],
+                alpha=0.3, z=5, breath=0.25, period=3.0),
+            vfx("StandShadow", "FxGlow", 40, [0.5, 0, 0, feet + 2], w=round(w * 0.42), h=18, tint="#000000",
+                alpha=0.35, z=5),
+        ]
     kids = [
         {**ico(theme["pattern"], 100, name="GlassPattern", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]),
          "size": [1, 0, 1, 0], "z": 1, "props": {"ScaleType": "Crop"}, "corner": 16, "overhang": True,
@@ -158,6 +204,7 @@ def hero_frame(name, w, h, pos, theme, inner, viewport, z=4, rim=()):
             breath=0.3, period=3.4),
         *inner,
         *rim,
+        *stand,
         {"type": "frame", "name": viewport, "transparent": True, "cls": "ViewportFrame",
          "size": [1, -8, 1, -8], "pos": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "z": 6, "children": [],
          "overhang": True},
@@ -208,9 +255,14 @@ def scroll_tile(amount, best=False):
         {**T("ScrollCount", None, TILE_W - 2 * TILE_PAD, 26, colour="buy" if best else "onDark", font="display",
              samples=[f"x{amount}", "x10"], pos=[0.5, 0, 0, 12], anchor=[0.5, 0]), "z": 3},
         {**T("ScrollNote", None, TILE_W - 2 * TILE_PAD, 16, colour="luck" if amount > 1 else "soft",
-             font="display", samples=["79 EACH", "SAVE 24%"], pos=[0.5, 0, 0, 50], anchor=[0.5, 0]), "z": 3},
+             font="display", samples=["49 EACH", "SAVE 24%"], pos=[0.5, 0, 0, 50], anchor=[0.5, 0]), "z": 3,
+         **({"visible": False, "mockHide": True} if amount > 1 else {})},
         btn,
     ]
+    if amount > 1:
+        # v6.1: the bulk tiles show x1's price times the count, struck through, and the saving
+        kids.append(was_row("ScrollWas", TILE_W - 2 * TILE_PAD, samples=("147", "490"), save=("-19%", "-25%"),
+                            pos=[0.5, 0, 0, 48], anchor=[0.5, 0], z=3))
     if best:
         kids.append(centred_ribbon("BestValueSticker", "BEST VALUE", "BestValueText", TILE_W - 16))
     return {"type": "panel", "name": f"ScrollTile{amount}",
@@ -255,17 +307,16 @@ def summon_banner():
     rar = v4.rchip("SummonRarity", "SummonRarityText", rar_s, "#7B2CF2", px=17, h=28, z=11)
     rar.update({"pos": [0.5, 0, 0, SF_Y], "anchor": [0.5, 0.5], "overhang": True})   # the frame's crest
     fc, cy = [0.5, 0, 0, SF_CY], (0.5, 0.5)
-    feet = SF_Y + SF_H - 6
     # v5.3 (owner's review 7): no panel round this hero ("it looks weird for him"): he stands straight on the
-    # throne painting inside the magic circle, his aura and a breathing core light behind him, smoke at his feet
+    # throne painting inside the magic circle, a breathing core light behind him.
+    # v6 (owner 2026-11-28): HIS OWN aura (the Hogyoku: crown, shattered mirror, water moon, pressure) replaces
+    # the generic aura silhouette, flames and smoke; the viewport covers the whole stage so the aura's halo and
+    # mirror have room (Store.luau frames him over the name plate, Ui/CardAura draws the aura round him).
     hero = [
         vfx("VfxCoreGlow", "EnergyCloud", SF_W - 8, [0.5, 0, 0, SF_CY + 8], tint="#8E4DFF", alpha=0.35, z=3,
             breath=0.3, period=3.4),
-        vfx("VfxAura", "AuraShape", 150, [0.5, 0, 0, feet + 10], (0.5, 1), tint="#9B5CFF", alpha=0.15, z=3),
         {"type": "frame", "name": "SummonViewport", "transparent": True, "cls": "ViewportFrame",
-         "size": [0, SF_W, 0, SF_H], "pos": [0.5, 0, 0, SF_Y], "anchor": [0.5, 0], "z": 5, "children": [],
-         "overhang": True, "centre": False},
-        vfx("VfxSmoke", "Smoke", 150, [0.5, 0, 0, feet + 22], (0.5, 1), tint="#4A2496", alpha=0.25, z=7),
+         "size": [1, 0, 1, 0], "pos": [0, 0, 0, 0], "z": 5, "children": [], "overhang": True, "centre": False},
     ]
     odds = mp3.vbtn("OddsButton", "info", "S", text="SEE ODDS", px=14, opens="SummonOdds",
                     pos=[1, -10, 0, 12], anchor=[1, 0], self_face=False, z=9, maxw=SIDE_W)
@@ -278,8 +329,6 @@ def summon_banner():
         vfx("VfxRunes", "Runes", 196, fc, cy, tint="#FF8AF0", alpha=0.35, z=2, turn=-13, breath=0.25),
         vfx("VfxSpeedRays", "SpeedRays", 230, fc, cy, tint="#D7C2FF", alpha=0.45, z=2, turn=4, breath=0.25),
         *streaks("VfxLine", 6, STAGE_W - 30, "#E6D8FF", alpha=0.55),
-        vfx("VfxFlameL", "AuraFlame", 128, [0.5, -SF_W // 2, 0, feet], (0.5, 1), tint="#B47BFF", z=3),
-        vfx("VfxFlameR", "AuraFlame", 128, [0.5, SF_W // 2, 0, feet], (0.5, 1), tint="#B47BFF", z=3),
         *hero,
         rar,
         vfx("VfxZap", "Zaps", 104, [0.5, -SF_W // 2 - 6, 0, SF_Y + 40], z=8, tint="#E2C8FF", once=True),
@@ -315,37 +364,70 @@ def summon_banner():
 
 # =================================================================== FEATURED
 
-FEAT_W, FEAT_H = 310, 420
-FF_W, FF_H, FF_Y = 226, 176, 22             # the hero's frame on a featured card
+# v6 (owner 2026-11-28: "the character should be displayed properly and the texts too"): the hero's stage is
+# a third bigger (282 x 244, was 226 x 176) and the hero stands full length in it with his own aura; the
+# title sits on a plate across the stage's bottom edge; the perks are larger chips. The card is 468 tall so
+# the whole featured row still fits the store's first view (pad 10 + header 40 + gap 12 + 468 < 540).
+FEAT_W, FEAT_H = 310, 468
+FF_W, FF_H, FF_Y = 282, 244, 18             # the hero's frame on a featured card
 FF_X0, FF_X1 = (FEAT_W - FF_W) // 2, (FEAT_W + FF_W) // 2
 FF_CY = FF_Y + FF_H // 2
-TITLE_Y = FF_Y + FF_H + 6
-PERK_Y, PERK_H, PERK_GAP = TITLE_Y + 36, 26, 6
-PERK_W = FEAT_W - 40
+FF_FEET = 0.86                              # his feet, as a share of the viewport's height (Store.luau FEAT_LOOK)
+FF_FEET_Y = round(4 + FF_FEET * (FF_H - 8))  # ... in frame pixels (the viewport is inset 4)
+TPLATE_W, TPLATE_H = 262, 38                # the title plate, straddling the frame's bottom edge
+TITLE_Y = FF_Y + FF_H - TPLATE_H // 2
+TITLE_PX = 24
+PERK_Y, PERK_H, PERK_GAP = TITLE_Y + TPLATE_H + 10, 28, 5
+PERK_W = FF_W
+PERK_PX = 17
 PERK_END = PERK_Y + 3 * PERK_H + 2 * PERK_GAP
 # v5.3 (owner's review 7): the price button is 60% of the card, centred, with a clear gap above it
-BUY_W, BUY_H, BUY_PAD = round(0.6 * FEAT_W), mp4.SIZE_H["M"], 14
+BUY_W, BUY_H, BUY_PAD = round(0.6 * FEAT_W), mp4.SIZE_H["M"], 12
 BUY_Y = FEAT_H - BUY_PAD - BUY_H
 BUY_GAP = BUY_Y - PERK_END
-assert BUY_GAP >= 18, BUY_GAP
+assert BUY_GAP >= 14, BUY_GAP
+assert FF_FEET_Y + 10 < FF_H - TPLATE_H // 2, FF_FEET_Y   # the feet stand clear of the title plate
 
 
 def perk_rows(prefix, samples_per_row, icons, theme):
-    """v5.2: each perk is a themed glass chip: a round icon well in the card's colour, the line beside it."""
+    """v5.2: each perk is a themed glass chip: a round icon well in the card's colour, the line beside it.
+    v6: taller chips (28), a larger well and icon, 17 px text, a soft sheen on the chip."""
     rows_ = []
+    well = PERK_H - 4
     for i, (samples, icon) in enumerate(zip(samples_per_row, icons), start=1):
-        rows_.append({"type": "frame", "name": f"{prefix}Perk{i}", "colour": theme["chip"], "alpha": 0.2,
+        rows_.append({"type": "frame", "name": f"{prefix}Perk{i}", "colour": theme["chip"], "alpha": 0.12,
                       "corner": PERK_H // 2, "keyline": theme["chipRim"], "keepKeyline": True,
                       "size": [0, PERK_W, 0, PERK_H], "children": [
+                          sheen(corner=PERK_H // 2, opacity=0.12, bands=((0.10, 0.04), (0.18, 0.10)), z=1),
                           {"type": "frame", "name": "PerkWell", "colour": theme["well"], "corner": 0.5,
-                           "keyline": "#FFFFFF", "keepKeyline": True, "size": [0, PERK_H - 4, 0, PERK_H - 4],
+                           "keyline": "#FFFFFF", "keepKeyline": True, "size": [0, well, 0, well],
                            "pos": [0, 2, 0.5, 0], "anchor": [0, 0.5], "z": 3, "children": [
-                               {**ico(icon, 16, name="PerkIcon", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]),
+                               {**ico(icon, 18, name="PerkIcon", pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]),
                                 "z": 4}]},
-                          {**T("PerkText", None, PERK_W - 44, 16, font="display", align="left", samples=samples,
-                               pos=[0, PERK_H + 8, 0.5, 0], anchor=[0, 0.5]), "z": 3}]})
+                          {**T("PerkText", None, PERK_W - well - 20, PERK_PX, font="display", align="left",
+                               samples=samples, pos=[0, well + 10, 0.5, 0], anchor=[0, 0.5]), "z": 3}]})
     return frame(f"{prefix}Perks", PERK_W, 3 * PERK_H + 2 * PERK_GAP, rows_, layout=col(PERK_GAP, "start"),
                  pos=[0.5, 0, 0, PERK_Y], anchor=[0.5, 0], z=3)
+
+
+def title_plate(title_name, title_samples, theme):
+    """v6: the card's title on a plate straddling the hero frame's bottom edge (half on the stage, half on the
+    card), a themed glass gradient with the frame's rim colour, a diamond at each end; the title keeps its
+    sliding gradient (StoreFx.shimmer)."""
+    gems = []
+    for side, x in (("L", 0), ("R", 1)):
+        gems.append({"type": "frame", "name": f"PlateGem{side}", "colour": [mp4.light(theme["rim"], 0.35),
+                                                                          theme["rim"]],
+                     "corner": 2, "keyline": "#FFFFFF", "keepKeyline": True, "size": [0, 12, 0, 12],
+                     "pos": [x, 0, 0.5, 0], "anchor": [0.5, 0.5], "rotation": 45, "z": 4, "overhang": True,
+                     "children": []})
+    return {"type": "frame", "name": "TitlePlate", "colour": theme["plate"], "corner": 14,
+            "keyline": theme["rim"], "keepKeyline": True, "size": [0, TPLATE_W, 0, TPLATE_H],
+            "pos": [0.5, 0, 0, TITLE_Y], "anchor": [0.5, 0], "z": 6, "overhang": True, "children": [
+                sheen(corner=14, opacity=0.16, bands=((0.12, 0.05), (0.22, 0.12)), z=1),
+                {**T(title_name, None, TPLATE_W - 36, TITLE_PX, font="display", samples=title_samples,
+                     pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 3},
+                *gems]}
 
 
 def feature_card(prefix, name, colours, keyline, art, theme, behind, front, title_name, title_samples, perks,
@@ -368,12 +450,12 @@ def feature_card(prefix, name, colours, keyline, art, theme, behind, front, titl
               size=[1, 0, 0, FEAT_H - TITLE_Y + 30], pos=[0, 0, 1, 0], anchor=[0, 1], corner=16),
         sheen(corner=18, opacity=0.1, z=1),
         *behind,
-        hero_frame(f"{prefix}Frame", FF_W, FF_H, [0.5, 0, 0, FF_Y], theme, inner, viewport, rim=rim),
+        hero_frame(f"{prefix}Frame", FF_W, FF_H, [0.5, 0, 0, FF_Y], theme, inner, viewport, rim=rim,
+                   feet=FF_FEET_Y),
         *front,
-        vfx("TitleGlow", "EnergyCloud", 60, [0.5, 0, 0, TITLE_Y + 15], w=250, h=52, tint=theme["glow"], alpha=0.5,
-            z=2, breath=0.25, period=3.0),
-        {**T(title_name, None, FEAT_W - 24, 24, font="display", samples=title_samples, pos=[0.5, 0, 0, TITLE_Y],
-             anchor=[0.5, 0]), "z": 4},
+        vfx("TitleGlow", "EnergyCloud", 60, [0.5, 0, 0, TITLE_Y + TPLATE_H // 2], w=TPLATE_W + 40, h=TPLATE_H + 26,
+            tint=theme["glow"], alpha=0.45, z=5, breath=0.25, period=3.0),
+        title_plate(title_name, title_samples, theme),
         perks,
         vfx("BuyGlow", "EnergyCloud", 60, [0.5, 0, 1, -BUY_PAD - BUY_H // 2], w=BUY_W + 50, h=BUY_H + 12, tint=theme["buyGlow"], alpha=0.55, z=2,
             breath=0.3, period=2.4),
@@ -388,11 +470,11 @@ def feature_card(prefix, name, colours, keyline, art, theme, behind, front, titl
 BLOOD = {"glass": ["#2A040C", "#0A0103"], "rim": "#FF5A6A", "glow": "#C8102E", "pattern": "BgStars",
          "patternTint": "#FF3B4E", "patternAlpha": 0.88, "alpha": 0.5, "scrim": "#120206",
          "chip": ["#5A0A18", "#1E0308"], "chipRim": "#FF6B7A", "well": ["#FF4D5E", "#8A0016"],
-         "buyGlow": "#FF3048"}
+         "buyGlow": "#FF3048", "plate": ["#7A0E22", "#24030A"]}
 SUN = {"glass": ["#3A1404", "#0E0402"], "rim": "#FFC36B", "glow": "#FF7A1A", "pattern": "BgRays",
        "patternTint": "#FFB347", "patternAlpha": 0.86, "alpha": 0.5, "scrim": "#140602",
        "chip": ["#5C2408", "#1E0A02"], "chipRim": "#FFB25C", "well": ["#FFD27A", "#D9480F"],
-       "buyGlow": "#FF9A2E"}
+       "buyGlow": "#FF9A2E", "plate": ["#8A3A0C", "#2A0C02"]}
 
 
 def spear(name, cx, cy, rot, w, h, tint, period):
@@ -432,15 +514,14 @@ def starter_card():
         *drip("VfxDrip5", 9, 14, 8, 52, 0, 4.8, 1.9, z=5),
         *drip("VfxDrip6", W - 9, 18, 8, 46, 0, 5.4, 3.6, z=5),
     ]
+    # v6: the two drips that hung off the frame's bottom edge went with the title plate that now covers it
     front = [
         vfx("VfxSplatTL", "BloodSplat", 70, [0, L + 10, 0, T_ + 10], z=7, alpha=0.08, rot=20),
-        vfx("VfxSplatBR", "BloodSplat", 58, [0, R - 8, 0, B - 8], z=7, alpha=0.08, rot=-35),
-        *drip("VfxDrip1", L + 22, B - 2, 12, 34, 22, 3.6, 0.0),
-        *drip("VfxDrip2", R - 26, B - 2, 10, 28, 20, 4.4, 1.7),
+        vfx("VfxSplatBR", "BloodSplat", 58, [0, R - 8, 0, B - 30], z=7, alpha=0.08, rot=-35),
         *embers("VfxSpark", 6, FF_W, -(FEAT_H - FF_Y - FF_H) - 4, "#FF3B4E", size=10, rise=120),
     ]
     inner = [vfx("VfxInnerRing", "BloodRing", 150, [0.5, 0, 0.5, 0], tint="#FF2A40", alpha=0.55, z=2, turn=9)]
-    perks = perk_rows("Starter", [["Blood Fiend hero", "Cosplay Star hero"], ["5 Lucky Throws", "25 Lucky Throws"],
+    perks = perk_rows("Starter", [["Instinct Warrior hero", "Blood Fiend hero", "Cosplay Star hero"], ["5 Lucky Throws", "25 Lucky Throws"],
                                   ["30 min 2x Yen", "120 min 2x Yen"]], ["IconStar", "IconLuckyThrow", "IconYen"],
                       BLOOD)
     return feature_card("Starter", "StarterPackBanner", ["#B3262E", "#3A0610"], "#FFD45C", "BgBloodChains", BLOOD,
@@ -469,10 +550,9 @@ def limited_card():
         vfx("VfxFireD", "FireWisp", 112, [0, W - 10, 1, -54], (0.5, 1), tint="#FFB04D", alpha=0.05, z=4),
     ]
     front = [*embers("VfxSpark", 8, FF_W + 30, -(FEAT_H - FF_Y - FF_H) - 4, "#FFB04D", size=12, rise=150, seed=5)]
-    inner = [
-        vfx("VfxFlameRing", "FlameSwirl", 150, [0.5, 0, 0.5, 0], tint="#FF9A3D", alpha=0.35, z=2, turn=-24),
-        vfx("VfxFeetFire", "FireBlast", 120, [0.5, 0, 1, 18], (0.5, 1), tint="#FF8A2E", alpha=0.15, z=5),
-    ]
+    # v6: his own Sun Breathing aura (sun seal, fire ring, solar flare) replaces the flame ring and the fire
+    # at his feet that stood in for it
+    inner = []
     perks = perk_rows("Limited", [["Earns 3x your best", "Earns 12x your best"], ["Store exclusive"],
                                   ["Not in any scroll"]], ["IconYen", "IconLock", "IconScroll"], SUN)
     lim = next(p for p in CFG["PremiumCharacters"] if p["Source"] == "Limited")
@@ -534,10 +614,11 @@ def pass_card_template(name="PassCardTemplate", key="DoubleTraining", robux=149,
 
 # =================================================================== PRODUCTS
 
-CARD_W, CARD_H = 148, 272
-PBAND_Y, PBAND_H = 16, 44
-PSLOT, PSLOT_Y = 84, 16 + 44 + 8
+CARD_W, CARD_H = 148, 304
+PBAND_Y, PBAND_H = 14, 48
+PSLOT, PSLOT_Y = 84, 14 + 48 + 8
 PDESC_Y = PSLOT_Y + 84 + 8
+PWAS_Y = PDESC_Y + 46
 PROD_DESC = {
     "LuckyThrow1": "x12 luck on one throw", "LuckyThrow5": "x12 luck on 5 throws",
     "LuckyThrow25": "x12 luck on 25 throws", "ServerLuck": "Server luck up for 15 min",
@@ -557,12 +638,14 @@ def product_card_template(name="ProductCardTemplate", key="LuckyThrow25", robux=
         v42.card_bg(s["bg"]),
         sheen(corner=16, opacity=0.14, z=1),
         header_band(CARD_W - 16, PBAND_H, s["hex"], [
-            {**T("ProductName", None, CARD_W - 32, 16, lines=2, font="display",
-                 samples=[v4.v1.PRODUCT_NAMES[key][0], "30 min Training"], pos=[0.5, 0, 0.5, 0],
+            {**T("ProductName", None, CARD_W - 44, 18, lines=2, font="display",
+                 samples=[v4.v1.PRODUCT_NAMES[key][0], "2x Training 5 min"], pos=[0.5, 0, 0.5, 0],
                  anchor=[0.5, 0.5]), "z": 4}], pos=[0.5, 0, 0, PBAND_Y], anchor=[0.5, 0], z=2),
         icon_slot(PSLOT, v4.v1.PRODUCT_NAMES[key][1] + "Big", 60, pos=[0.5, 0, 0, PSLOT_Y], anchor=[0.5, 0], z=2),
         {**T("ProductDesc", None, CARD_W - 20, 16, lines=2, samples=[PROD_DESC[key], "Server luck up for 15 min"],
              pos=[0.5, 0, 0, PDESC_Y], anchor=[0.5, 0]), "z": 3},
+        {**was_row("WasRow", CARD_W - 20, pos=[0.5, 0, 0, PWAS_Y], anchor=[0.5, 0], z=3),
+         **({} if stick == "BEST VALUE" else {"visible": False, "mockHide": True})},
         btn,
     ]
     st = centred_ribbon("Sticker", stick or "BEST VALUE", "StickerText", 124,
@@ -612,7 +695,7 @@ def store():
     pass_keys = [p["Key"] for p in CFG["Monetization"]["Passes"]]
     pass_cards = [sample(pass_card_template(key=k, robux=PASSES[k]["Robux"], owned=(k == "DoubleYen")), i + 1)
                   for i, k in enumerate(pass_keys)]
-    boost_keys = ["LuckyThrow1", "LuckyThrow5", "LuckyThrow25", "ServerLuck", "Train5m", "Train30m"]
+    boost_keys = ["LuckyThrow1", "LuckyThrow5", "LuckyThrow25", "ServerLuck"]
     boost_stick = {"LuckyThrow25": "BEST VALUE", "LuckyThrow5": "GOOD VALUE"}
     boosts = [sample(product_card_template(key=k, robux=PRODS[k]["Robux"], stick=boost_stick.get(k)), i + 1)
               for i, k in enumerate(boost_keys)]
@@ -620,10 +703,13 @@ def store():
     yens = [sample(product_card_template(key=k, robux=PRODS[k]["Robux"], section="yen",
                                          stick="BEST VALUE" if k == "YenPack12h" else None), i + 1)
             for i, k in enumerate(yen_keys)]
+    train_keys = ["Train5m", "Train30m"]
+    trains = [sample(product_card_template(key=k, robux=PRODS[k]["Robux"], section="train",
+                                           stick="BEST VALUE" if k == "Train30m" else None), i + 1)
+              for i, k in enumerate(train_keys)]
     hdr = section_header
     scroll = v4.mp3_vscroll("StoreScroll", STORE_W, BODY_H, [
         hdr("FeaturedHeader", "FEATURED", "featured"),
-        frame("FeaturedSpacer", INNER_W, 8),
         frame("FeaturedRow", INNER_W, FEAT_H, [starter_card(), limited_card()], layout=row(14, "center")),
         hdr("PassesHeader", "GAMEPASSES", "passes"),
         frame("PassesSpacer", INNER_W, 8),
@@ -631,6 +717,9 @@ def store():
         hdr("BoostsHeader", "LUCK & BOOSTS", "boosts"),
         frame("BoostsSpacer", INNER_W, 8),
         grid_of("ProductScroller", boosts, 2, (CARD_W, CARD_H), 4),
+        hdr("TrainHeader", "TRAINING", "train"),
+        frame("TrainSpacer", INNER_W, 8),
+        grid_of("TrainScroller", trains, 1, (CARD_W, CARD_H), 4),
         hdr("YenHeader", "YEN PACKS", "yen"),
         frame("YenSpacer", INNER_W, 8),
         grid_of("YenScroller", yens, 1, (CARD_W, CARD_H), 4),

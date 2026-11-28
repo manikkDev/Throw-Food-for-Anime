@@ -685,6 +685,13 @@ end
 --- during the beat.
 export type Beat = { clip: string, hold: number?, once: boolean?, push: number? }
 
+--- How a store hero is framed (UI v6 cards, owner 2026-11-28: "the character should be displayed
+--- properly"): `feet` = where his feet stand, as a share of the frame's height from its top (default:
+--- the hero centred); `lift` = how far above him the camera sits, per stud of distance (default 0.05,
+--- level; 0.15 looks down about 8 degrees, enough to show the aura's seal on the floor); `sway` = degrees
+--- the camera orbits either side (default 16).
+export type Look = { feet: number?, lift: number?, sway: number? }
+
 --- STORE ONLY (UI v5.2, owner's review 6): like heroShowcase, but the hero
 --- performs a sequence instead of one idle on repeat. `beats` cycle in order
 --- (clips this session cannot play are skipped); base clips cross-fade over
@@ -696,7 +703,8 @@ function Viewports.heroSequence(
 	frame: ViewportFrame,
 	id: string?,
 	beats: { Beat },
-	fill: number?
+	fill: number?,
+	look: Look?
 ): Showcase?
 	clear(frame)
 	frame:SetAttribute("Showing", "")
@@ -716,9 +724,15 @@ function Viewports.heroSequence(
 	local aspect = if wide > 0 and high > 0 then wide / high else 1
 	local tanHalf = math.tan(math.rad(FOV / 2))
 	-- room for a flourish's arms and a lean: a little wider than heroShowcase
-	local half = height / 2 / (fill or 0.86)
+	local share = fill or 0.86
+	local half = height / 2 / share
 	local base = math.max(half / tanHalf, size.X * 0.62 / (tanHalf * aspect))
-	local focus = Vector3.new(0, height * 0.5, 0)
+	-- the frame's centre is aimed this high above the feet (the pivot): the hero's middle, or the
+	-- height that puts his feet `look.feet` of the way down the frame
+	local feet = look and look.feet
+	local focus = Vector3.new(0, if feet then height * (feet - 0.5) / share else height * 0.5, 0)
+	local lift0 = (look and look.lift) or 0.05
+	local sway = math.rad((look and look.sway) or 16)
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 
 	local baseTrack: AnimationTrack? = nil
@@ -801,8 +815,8 @@ function Viewports.heroSequence(
 				end
 			end
 			zoom += (zoomTarget - zoom) * (1 - math.exp(-dt * 1.4))
-			local yaw = math.rad(6) + math.rad(16) * math.sin(t * 0.225)
-			local lift = 0.05 + 0.05 * math.sin(t * 0.17)
+			local yaw = math.rad(6) + sway * math.sin(t * 0.225)
+			local lift = lift0 + 0.04 * math.sin(t * 0.17)
 			local d = base * (1.04 + 0.04 * math.sin(t * 0.31)) / zoom
 			local eye = focus + Vector3.new(-math.sin(yaw), lift, -math.cos(yaw)) * d
 			camera.CFrame = CFrame.lookAt(eye, focus + Vector3.new(0, 0.05 * math.sin(t * 0.7), 0))

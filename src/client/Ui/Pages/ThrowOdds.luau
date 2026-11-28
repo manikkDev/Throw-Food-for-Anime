@@ -86,10 +86,22 @@ function ThrowOdds.render(state: any)
 			})
 		end
 	end
-	-- mutations and sizes: bands of one roll each, rarest first (Roll.variant)
+	-- mutations and sizes: bands of one roll each, rarest first (Roll.variant). A Festival (the
+	-- wall clock's or a bought one) multiplies mutation chances exactly as EventService:MutationMult
+	-- does on the server, and the table follows it while it runs.
+	local env = (Knit.GetController("StateController") :: any).Env
+	local mutationMult = if env and env.festival == true
+		then Config.Events.FestivalMutationMult
+		else 1
 	for _, group in
 		{
-			{ title = "MUTATIONS", table = Config.Mutations, mult = state.mutationMult or 1 },
+			{
+				title = if mutationMult > 1
+					then `MUTATIONS  (FESTIVAL x{mutationMult})`
+					else "MUTATIONS",
+				table = Config.Mutations,
+				mult = mutationMult,
+			},
 			{ title = "SIZES", table = Config.Sizes, mult = 1 },
 		}
 	do

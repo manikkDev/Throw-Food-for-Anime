@@ -369,17 +369,17 @@
            {
             "time": 0,
             "color": [
-             0.5137,
-             0.3451,
-             0.8196
+             0.0471,
+             0.0392,
+             0.1647
             ]
            },
            {
             "time": 1,
             "color": [
-             0.7373,
-             0.5922,
-             1.0
+             0.1686,
+             0.1294,
+             0.4392
             ]
            }
           ]
@@ -396,8 +396,8 @@
         "Color": {
          "Color3": [
           1.0,
-          1.0,
-          1.0
+          0.8314,
+          0.3608
          ]
         }
        }
@@ -473,27 +473,32 @@
               "envelope": 0
              },
              {
-              "time": 0.25,
+              "time": 0.07,
               "value": 1.0,
               "envelope": 0
              },
              {
-              "time": 0.3,
-              "value": 0.82,
-              "envelope": 0
-             },
-             {
-              "time": 0.35,
+              "time": 0.1,
               "value": 1.0,
               "envelope": 0
              },
              {
-              "time": 0.4,
-              "value": 0.82,
+              "time": 0.12,
+              "value": 0.86,
               "envelope": 0
              },
              {
-              "time": 0.5,
+              "time": 0.17,
+              "value": 1.0,
+              "envelope": 0
+             },
+             {
+              "time": 0.22,
+              "value": 0.86,
+              "envelope": 0
+             },
+             {
+              "time": 0.34,
               "value": 1.0,
               "envelope": 0
              },
@@ -634,6 +639,212 @@
              }
             ]
            }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "className": "Frame",
+       "name": "PlateGemL",
+       "properties": {
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           10
+          ],
+          [
+           0,
+           10
+          ]
+         ]
+        },
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           0
+          ]
+         ]
+        },
+        "AnchorPoint": {
+         "Vector2": [
+          0.5,
+          0.5
+         ]
+        },
+        "ZIndex": 4,
+        "Rotation": 45.0,
+        "BackgroundColor3": {
+         "Color3": [
+          1.0,
+          1.0,
+          1.0
+         ]
+        }
+       },
+       "children": [
+        {
+         "className": "UICorner",
+         "name": "Corner",
+         "properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            2
+           ]
+          }
+         }
+        },
+        {
+         "className": "UIGradient",
+         "name": "Gradient",
+         "properties": {
+          "Rotation": -90,
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               1.0,
+               0.6902,
+               0.1255
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               1.0,
+               0.898,
+               0.5412
+              ]
+             }
+            ]
+           }
+          }
+         }
+        },
+        {
+         "className": "UIStroke",
+         "name": "Stroke",
+         "properties": {
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "Color": {
+           "Color3": [
+            0.0431,
+            0.051,
+            0.1686
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "className": "Frame",
+       "name": "PlateGemR",
+       "properties": {
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           10
+          ],
+          [
+           0,
+           10
+          ]
+         ]
+        },
+        "Position": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           0.5,
+           0
+          ]
+         ]
+        },
+        "AnchorPoint": {
+         "Vector2": [
+          0.5,
+          0.5
+         ]
+        },
+        "ZIndex": 4,
+        "Rotation": 45.0,
+        "BackgroundColor3": {
+         "Color3": [
+          1.0,
+          1.0,
+          1.0
+         ]
+        }
+       },
+       "children": [
+        {
+         "className": "UICorner",
+         "name": "Corner",
+         "properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            2
+           ]
+          }
+         }
+        },
+        {
+         "className": "UIGradient",
+         "name": "Gradient",
+         "properties": {
+          "Rotation": -90,
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               1.0,
+               0.6902,
+               0.1255
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               1.0,
+               0.898,
+               0.5412
+              ]
+             }
+            ]
+           }
+          }
+         }
+        },
+        {
+         "className": "UIStroke",
+         "name": "Stroke",
+         "properties": {
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "Color": {
+           "Color3": [
+            0.0431,
+            0.051,
+            0.1686
+           ]
           }
          }
         }

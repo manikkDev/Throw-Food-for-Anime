@@ -1023,6 +1023,7 @@ local BUFF_ROWS = {
 	{ "BuffServerLuck", "BuffServerLuckValue", "BuffServerLuckTime" },
 	{ "BuffFestival", "BuffFestivalValue", "BuffFestivalTime" },
 	{ "BuffDoubleYen", "BuffDoubleYenValue", "BuffDoubleYenTime" },
+	{ "BuffDoubleTrain", "BuffDoubleTrainValue", "BuffDoubleTrainTime" },
 	{ "BuffLucky", "BuffLuckyValue", "BuffLuckyTime" },
 }
 function HudController:_refreshEnv()
@@ -1046,10 +1047,15 @@ function HudController:_refreshBuffs()
 		active.BuffFestival =
 			{ value = "2x MUTATIONS", time = Screens.clock(env.festivalEnds - now) }
 	end
-	local passes = state and state.passes
+	-- a timed 2x Yen stacks with the pass (Core/Income), so it shows for pass owners too
 	local yenUntil = if state then tonumber(state.doubleYenUntil) or 0 else 0
-	if yenUntil > now and not (passes and passes.DoubleYen) then
+	if yenUntil > now then
 		active.BuffDoubleYen = { value = "x2 INCOME", time = Screens.clock(yenUntil - now) }
+	end
+	-- the timed 2x Training (plan 16), also stacking with its pass
+	local trainUntil = if state then tonumber(state.doubleTrainUntil) or 0 else 0
+	if trainUntil > now then
+		active.BuffDoubleTrain = { value = "x2 POWER", time = Screens.clock(trainUntil - now) }
 	end
 	local lucky = if state then tonumber(state.luckyThrows) or 0 else 0
 	if lucky > 0 then
@@ -1095,6 +1101,11 @@ function HudController:_refreshBuffs()
 		if data then
 			Screens.label(row, names[2]).Text = data.value
 			Screens.label(row, names[3]).Text = data.time
+			-- v6 tray: the clock sits in its own chip, hidden for a boost with no clock (lucky throws)
+			local chip = row:FindFirstChild(names[1] .. "TimeChip", true)
+			if chip and chip:IsA("GuiObject") then
+				chip.Visible = data.time ~= ""
+			end
 		end
 	end
 	local rows = Screens.frame(hud, "BuffRows")

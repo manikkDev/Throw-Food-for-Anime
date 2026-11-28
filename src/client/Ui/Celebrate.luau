@@ -241,6 +241,31 @@ local function compose(p: any): Card?
 			if kind == "yen" then StoreText.productDesc(product) else "Your away earnings, doubled",
 			"Paid into your yen right now",
 		}
+	elseif kind == "boostyen" then
+		card.color = GOLD
+		card.chip = "2x YEN"
+		card.perks = {
+			StoreText.productDesc(product),
+			`{Screens.clock(tonumber(p.seconds) or product.Minutes * 60)} of 2x Yen left`,
+			"Starts right now",
+		}
+	elseif kind == "boosttrain" then
+		card.color = Color3.fromHex("38BDF8")
+		card.chip = "2x TRAINING"
+		card.perks = {
+			"x2 Power from every rep, stacks with the pass",
+			`{Screens.clock(tonumber(p.seconds) or product.Minutes * 60)} of 2x Training left`,
+			"Buy again any time to add more",
+		}
+	elseif kind == "festival" then
+		card.color = Color3.fromHex("FF7AB6")
+		card.chip = "SERVER BOOST"
+		card.rarity = "Legendary"
+		card.perks = {
+			"Mutations are twice as likely for everyone",
+			`Festival for {Screens.clock(tonumber(p.seconds) or product.Minutes * 60)}`,
+			"Everyone in the server sees your name",
+		}
 	elseif kind == "train" then
 		card.color = Color3.fromHex("38BDF8")
 		card.chip = "POWER"

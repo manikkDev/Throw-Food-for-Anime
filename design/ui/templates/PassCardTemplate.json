@@ -87,11 +87,11 @@
      "type": "frame",
      "name": "HeaderBand",
      "colour": [
-      "#BC97FF",
-      "#8358D1"
+      "#2B2170",
+      "#0C0A2A"
      ],
      "corner": 12,
-     "keyline": "#FFFFFF",
+     "keyline": "#FFD45C",
      "keepKeyline": true,
      "size": [
       0,
@@ -110,15 +110,15 @@
         0
        ],
        "angle": -24,
-       "opacity": 0.18,
+       "opacity": 0.14,
        "bands": [
         [
-         0.3,
+         0.12,
          0.05
         ],
         [
-         0.4,
-         0.1
+         0.22,
+         0.12
         ]
        ],
        "corner": 12,
@@ -157,6 +157,70 @@
        ],
        "maxText": 22,
        "z": 4
+      },
+      {
+       "type": "frame",
+       "name": "PlateGemL",
+       "colour": [
+        "#FFE58A",
+        "#FFB020"
+       ],
+       "corner": 2,
+       "keyline": "#0B0D2B",
+       "keepKeyline": true,
+       "size": [
+        0,
+        10,
+        0,
+        10
+       ],
+       "pos": [
+        0,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "rotation": 45,
+       "z": 4,
+       "overhang": true,
+       "children": [],
+       "strokePx": 2
+      },
+      {
+       "type": "frame",
+       "name": "PlateGemR",
+       "colour": [
+        "#FFE58A",
+        "#FFB020"
+       ],
+       "corner": 2,
+       "keyline": "#0B0D2B",
+       "keepKeyline": true,
+       "size": [
+        0,
+        10,
+        0,
+        10
+       ],
+       "pos": [
+        1,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "rotation": 45,
+       "z": 4,
+       "overhang": true,
+       "children": [],
+       "strokePx": 2
       }
      ],
      "pos": [

@@ -238,10 +238,13 @@ function TrainingService:AddPower(player: Player, amount: number, memory: boolea
 	self._state:Tick(player)
 end
 
--- Power of one rep for this player: gear x Double Training x the rebirth bonus
-function TrainingService:_perRep(player: Player, profile: any): number
+-- Power of one rep for this player: gear x Double Training x the rebirth bonus x a timed 2x Training.
+-- `packed`: the Power of a paid training pack, which the timed boost does NOT double (a 9 R$ boost
+-- would otherwise halve the packs' price).
+function TrainingService:_perRep(player: Player, profile: any, packed: boolean?): number
 	local double = self._store:Has(player, "DoubleTraining")
-	return Progress.powerPerRep(Config, profile.gear, double, profile.rebirth)
+	local boosted = not packed and profile.doubleTrainUntil > os.time()
+	return Progress.powerPerRep(Config, profile.gear, double, profile.rebirth, false, boosted)
 end
 
 --- The Power of `minutes` of training on the player's current gear (the
@@ -253,8 +256,8 @@ function TrainingService:GrantMinutes(player: Player, minutes: number): number
 		return 0
 	end
 	local reps = Progress.repsIn(Config, minutes * 60)
-	-- a paid pack counts at the normal rate: no muscle memory (plan 12, section 8)
-	local power = reps * self:_perRep(player, profile)
+	-- a paid pack counts at the normal rate: no muscle memory (plan 12, section 8), no timed boost
+	local power = reps * self:_perRep(player, profile, true)
 	self:AddPower(player, power)
 	return power
 end

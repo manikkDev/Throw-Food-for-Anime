@@ -2,6 +2,8 @@
 
 Prices and keys: `config.Monetization`. Product and pass ids are 0 until minted in section 5.
 
+**Superseded prices (2026-11-28):** the passes are now 69-259 R$ and seven products were added (three new purchases and four gift copies); see `plan/16-monetization-v2.md`. The table below is the launch plan.
+
 ## 1. What is sold, and why each one sells
 
 | Key | R$ | What | Why a player wants it |

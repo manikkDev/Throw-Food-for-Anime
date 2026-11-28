@@ -22,6 +22,14 @@ local Screens = require(script.Parent.Parent.Ui.Screens)
 
 local ROWS = 10 -- Row1..10 ship in the Leaderboard tree
 local RESCAN_SECONDS = 2
+-- (plan 17) A board drawn as a live GUI costs ~170 draw calls (its strokes, gradients, corners and text), and
+-- from the bases all three are in view: 514 of the 610 UI draw calls measured there. Further than FLAT_AT studs
+-- a board is flattened into ONE CanvasGroup (one texture, ~3 draw calls, the same picture: its rows cannot be
+-- read from there anyway); nearer than SHARP_AT it is the live GUI again, crisp, exactly as approved. Repaints
+-- reach the rows through the group (Screens' lookups search by name).
+local FLAT_AT = 70
+local SHARP_AT = 55
+local LOD_SECONDS = 0.25
 
 -- board key (as the server sends it) -> its anchor part in the hub, its title
 -- each board's own look: header colour, icon and subtitle (the v4 board ships gold + crown)
@@ -177,6 +185,34 @@ local function unmount(made: Mount?)
 		for _, gui in made.guis do
 			gui:Destroy()
 		end
+	end
+end
+
+-- a board's whole face into one CanvasGroup (on) or back to the live GUI (off); the SurfaceGui is ZIndexBehavior
+-- Sibling, which a CanvasGroup needs to flatten
+local function flatten(gui: LayerCollector, on: boolean)
+	local frame = gui:FindFirstChild("CanvasFrame")
+	if not frame then
+		return
+	end
+	local group = frame:FindFirstChild("FlatBoard")
+	if on and not group then
+		local made = Instance.new("CanvasGroup")
+		made.Name = "FlatBoard"
+		made.Size = UDim2.fromScale(1, 1)
+		made.BackgroundTransparency = 1
+		made.BorderSizePixel = 0
+		for _, child in frame:GetChildren() do
+			if child:IsA("GuiObject") then
+				child.Parent = made
+			end
+		end
+		made.Parent = frame
+	elseif not on and group then
+		for _, child in group:GetChildren() do
+			child.Parent = frame
+		end
+		group:Destroy()
 	end
 end
 
@@ -461,6 +497,28 @@ function WorldUiController:_fitTags()
 	end
 end
 
+-- far boards flat, near boards live (FLAT_AT / SHARP_AT), a few times a second
+function WorldUiController:_lodBoards()
+	local camera = workspace.CurrentCamera
+	if not camera then
+		return
+	end
+	local eye = camera.CFrame.Position
+	for _, made in self._boards do
+		local distance = (made.part.Position - eye).Magnitude
+		for _, gui in made.guis do
+			local flat = gui:GetAttribute("Flat") == true
+			if not flat and distance > FLAT_AT then
+				flatten(gui, true)
+				gui:SetAttribute("Flat", true)
+			elseif flat and distance < SHARP_AT then
+				flatten(gui, false)
+				gui:SetAttribute("Flat", false)
+			end
+		end
+	end
+end
+
 function WorldUiController:_paintSign()
 	local made = self._sign
 	local state = self._state.State
@@ -670,8 +728,17 @@ function WorldUiController:KnitStart()
 		self:_paintSign()
 		self:_paintTags()
 	end)
+	local nextLod = 0
 	RunService.RenderStepped:Connect(function()
 		self:_fitTags()
+		local now = os.clock()
+		if now >= nextLod then
+			nextLod = now + LOD_SECONDS
+			local ok, err = pcall(self._lodBoards, self)
+			if not ok then
+				warn(`[WorldUiController] board detail failed inert: {err}`)
+			end
+		end
 	end)
 	self._state:ObservePlots(function(index: number, plot: any?)
 		local ok, err = pcall(function()

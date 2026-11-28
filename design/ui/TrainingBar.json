@@ -2646,6 +2646,428 @@
    },
    "stroke": 3,
    "keyline": "#0B0D2B"
+  },
+  {
+   "type": "panel",
+   "name": "TrainBoostCard",
+   "colour": [
+    "#4FB8FF",
+    "#1747C2"
+   ],
+   "keyline": "#0B0D2B",
+   "depth": 0,
+   "corner": 18,
+   "size": [
+    0,
+    172,
+    0,
+    190
+   ],
+   "pos": [
+    0,
+    112,
+    0,
+    96
+   ],
+   "anchor": [
+    0,
+    0
+   ],
+   "z": 6,
+   "visible": false,
+   "pattern": {
+    "name": "stripes",
+    "colour": "#FFFFFF",
+    "opacity": 0.1,
+    "tile": 64
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "FxSunburst",
+     "name": "Rays",
+     "size": [
+      0,
+      104,
+      0,
+      104
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      52
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "tint": "#BFE8FF",
+     "alphaImg": 0.05,
+     "overhang": true,
+     "centre": false,
+     "attrs": {
+      "FxTurn": 24
+     }
+    },
+    {
+     "type": "icon",
+     "icon": "FxGlow",
+     "name": "Glow",
+     "size": [
+      0,
+      84,
+      0,
+      84
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      52
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 3,
+     "tint": "#9EE6FF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "label",
+     "text": "2x TRAINING",
+     "size": [
+      0,
+      132,
+      0,
+      20
+     ],
+     "textColour": "onDark",
+     "align": "center",
+     "textScale": 0.8,
+     "textStroke": 1.5,
+     "name": "TrainBoostHead",
+     "font": "display",
+     "pos": [
+      0.5,
+      0,
+      0,
+      8
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "maxText": 16,
+     "z": 5
+    },
+    {
+     "type": "icon",
+     "icon": "IconTrainBig",
+     "name": "TrainBoostIcon",
+     "size": [
+      0,
+      44,
+      0,
+      44
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      52
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 4
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "Twinkle1",
+     "size": [
+      0,
+      12,
+      0,
+      12
+     ],
+     "pos": [
+      0,
+      24,
+      0,
+      40
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 5,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "Twinkle2",
+     "size": [
+      0,
+      10,
+      0,
+      10
+     ],
+     "pos": [
+      1,
+      -26,
+      0,
+      62
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 5,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "label",
+     "text": "<unbound>",
+     "size": [
+      0,
+      156,
+      0,
+      28
+     ],
+     "textColour": "buy",
+     "align": "center",
+     "textScale": 0.7857,
+     "textStroke": 2.5,
+     "name": "TrainBoostTitle",
+     "samples": [
+      "x2 POWER",
+      "x4 POWER"
+     ],
+     "font": "display",
+     "pos": [
+      0.5,
+      0,
+      0,
+      78
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "maxText": 22,
+     "z": 5
+    },
+    {
+     "type": "label",
+     "text": "<unbound>",
+     "size": [
+      0,
+      152,
+      0,
+      20
+     ],
+     "textColour": "onDark",
+     "align": "center",
+     "textScale": 0.8,
+     "textStroke": 1.5,
+     "name": "TrainBoostSub",
+     "samples": [
+      "FOR 5 MIN",
+      "ON  14:59 LEFT"
+     ],
+     "font": "display",
+     "pos": [
+      0.5,
+      0,
+      0,
+      108
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "maxText": 16,
+     "z": 5
+    },
+    {
+     "type": "button",
+     "name": "TrainBoostBuy",
+     "size": [
+      0,
+      148,
+      0,
+      48
+     ],
+     "children": [
+      {
+       "type": "icon",
+       "icon": "IconRobuxBig",
+       "name": "Icon",
+       "size": [
+        0,
+        28,
+        0,
+        28
+       ]
+      },
+      {
+       "type": "label",
+       "text": "<unbound>",
+       "size": [
+        0,
+        30,
+        0,
+        32
+       ],
+       "textColour": "onDark",
+       "align": "center",
+       "textScale": 0.75,
+       "textStroke": 2,
+       "name": "TrainBoostPrice",
+       "samples": [
+        "99",
+        "9"
+       ],
+       "font": "display",
+       "maxText": 24,
+       "autoX": true,
+       "capW": 91
+      }
+     ],
+     "layout": {
+      "type": "list",
+      "dir": "x",
+      "gap": 7,
+      "align": "center"
+     },
+     "sizeClass": "S",
+     "depth": 4,
+     "corner": 16,
+     "pos": [
+      0.5,
+      0,
+      1,
+      -8
+     ],
+     "anchor": [
+      0.5,
+      1
+     ],
+     "z": 6,
+     "selfFace": true,
+     "colour": "#48D687",
+     "paintable": true,
+     "gloss": true,
+     "stops": [
+      [
+       0.0,
+       "#48D687"
+      ],
+      [
+       0.49,
+       "#48D687"
+      ],
+      [
+       0.5,
+       "#3EB874"
+      ],
+      [
+       1.0,
+       "#359E64"
+      ]
+     ],
+     "attrs": {
+      "PressLip": 4,
+      "AutoShine": true
+     },
+     "stroke": 3,
+     "keyline": "#0B0D2B"
+    },
+    {
+     "type": "button",
+     "name": "TrainBoostClose",
+     "size": [
+      0,
+      34,
+      0,
+      34
+     ],
+     "children": [
+      {
+       "type": "icon",
+       "icon": "IconClose",
+       "name": "Icon",
+       "size": [
+        0,
+        16,
+        0,
+        16
+       ]
+      }
+     ],
+     "layout": {
+      "type": "list",
+      "dir": "x",
+      "gap": 0,
+      "align": "center"
+     },
+     "sizeClass": "S",
+     "depth": 4,
+     "corner": 17,
+     "pos": [
+      1,
+      8,
+      0,
+      -8
+     ],
+     "anchor": [
+      1,
+      0
+     ],
+     "z": 8,
+     "overhang": true,
+     "selfFace": true,
+     "colour": "#5C6286",
+     "paintable": true,
+     "gloss": true,
+     "stops": [
+      [
+       0.0,
+       "#5C6286"
+      ],
+      [
+       0.49,
+       "#5C6286"
+      ],
+      [
+       0.5,
+       "#4F5473"
+      ],
+      [
+       1.0,
+       "#444963"
+      ]
+     ],
+     "attrs": {
+      "PressLip": 4
+     },
+     "stroke": 2,
+     "keyline": "#0B0D2B"
+    }
+   ],
+   "stroke": 3,
+   "bevel": "#FFD24A"
   }
  ],
  "enabled": false

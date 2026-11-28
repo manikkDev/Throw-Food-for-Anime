@@ -23,7 +23,9 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
+local CardAura = require(script.Parent.Parent.CardAura)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local Screens = require(script.Parent.Parent.Screens)
@@ -40,12 +42,17 @@ local C: any = Config
 local SECTION_OF: { [string]: string } = {
 	lucky = "boosts",
 	serverluck = "boosts",
-	train = "boosts",
+	festival = "boosts",
+	-- v6.1: the training packs and the timed 2x Training have their own section
+	train = "train",
+	boosttrain = "train",
 	yen = "yen",
+	boostyen = "yen",
 }
 local SECTIONS: { [string]: { face: Color3, rim: Color3, bg: string } } = {
 	boosts = { face = Color3.fromHex("2FC48A"), rim = Color3.fromHex("B9F5DD"), bg = "BgSakura" },
 	yen = { face = Color3.fromHex("FFB52E"), rim = Color3.fromHex("FFEFB8"), bg = "BgClouds" },
+	train = { face = Color3.fromHex("38A8F0"), rim = Color3.fromHex("C9ECFF"), bg = "BgStars" },
 }
 local PASS_ICONS = StoreText.PASS_ICONS
 local KIND_ICONS: { [string]: string } = {
@@ -54,6 +61,9 @@ local KIND_ICONS: { [string]: string } = {
 	yen = "IconYen",
 	train = "IconTrain",
 	character = "IconStar",
+	boostyen = "IconYen",
+	boosttrain = "IconTrain",
+	festival = "IconGift",
 }
 -- the scroll pool's tiers, commonest first (as SummonOdds shows them)
 local TIERS = { "COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC" }
@@ -116,6 +126,18 @@ local SEQUENCES: { [string]: { Viewports.Beat } } = {
 		{ clip = "IdleFloat", hold = 4.5 },
 	},
 }
+-- v6 (owner 2026-11-28: "the character should be displayed properly"): how each store hero is framed.
+-- A featured hero stands full length in his glass stage, his feet where the stage's light pool is
+-- (tools/ui/screens_store_v5.py FF_FEET), seen a little from above so his aura's seal shows on the
+-- floor. The summon hero's viewport covers his whole stage: he stands on the name plate's top edge,
+-- under the rarity chip, with room round him for his aura's halo and mirror.
+local FEAT_FILL, FEAT_LOOK = 0.74, { feet = 0.86, lift = 0.15, sway = 14 } :: Viewports.Look
+local SUMMON_FILL, SUMMON_LOOK = 0.56, { feet = 0.68, lift = 0.13, sway = 14 } :: Viewports.Look
+-- each card's aura is a few hundred GUI sprites at most; a phone draws fewer of them (rates scaled)
+local AURA_MAX = if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	then 110
+	else 180
+
 -- the card titles in their theme's colours (a slow sliding gradient)
 local BLOOD_TITLE = {
 	Color3.fromHex("FFFFFF"),
@@ -138,7 +160,7 @@ local ctx: Types.Ctx
 local gui: ScreenGui
 local passCards: Screens.RowSet
 local sectionCards: { [string]: Screens.RowSet } = {}
-local sectionKeys: { [string]: { string } } = { boosts = {}, yen = {} }
+local sectionKeys: { [string]: { string } } = { boosts = {}, train = {}, yen = {} }
 local passKeys: { string } = {}
 local giftProducts: { [string]: any } = {} -- pass key -> its "gift" product
 local stickers: { [string]: string } = {} -- product key -> "BEST VALUE" | "GOOD VALUE" | "LIMITED"
@@ -147,6 +169,7 @@ local bestScrollIsTen = false
 local limitedHero: any = nil -- the "character" product of a Limited hero
 local featured: any = nil -- the rarest scroll hero
 local shows: { Viewports.Showcase } = {}
+local auras: { CardAura.Handle } = {}
 
 local fmt = StoreText.fmt
 
@@ -161,10 +184,83 @@ local productDesc = StoreText.productDesc
 local function units(product: any): number?
 	if product.Kind == "lucky" or product.Kind == "summon" then
 		return product.Amount
-	elseif product.Kind == "yen" or product.Kind == "train" then
+	elseif product.Kind == "yen" or product.Kind == "train" or product.Kind == "boostyen" then
 		return product.Minutes
 	end
 	return nil
+end
+
+-- A BULK buy (v6.1, owner 2026-11-28): what the same amount costs bought in the kind's smallest
+-- size, and the saving. Nil for the smallest size, a kind sold in one size, or no saving. A real,
+-- permanent volume price (never a "sale"): the single is on sale beside it at that price.
+local function bulk(product: any): (number?, number?)
+	local mine = units(product)
+	if not mine then
+		return nil, nil
+	end
+	local base: any, baseUnits = nil, math.huge
+	for _, other in Config.Monetization.Products do
+		local n = if other.Kind == product.Kind then units(other) else nil
+		if n and n > 0 and n < baseUnits then
+			base, baseUnits = other, n
+		end
+	end
+	if not base or base == product or mine <= baseUnits then
+		return nil, nil
+	end
+	local was = math.floor(mine / baseUnits * base.Robux + 0.5)
+	if was <= product.Robux then
+		return nil, nil
+	end
+	return was, math.floor((1 - product.Robux / was) * 100 + 0.5)
+end
+
+-- 1392 -> "1,392"
+local function commas(n: number): string
+	local s = tostring(math.floor(n))
+	while true do
+		local nextS, k = s:gsub("^(%d+)(%d%d%d)", "%1,%2")
+		s = nextS
+		if k == 0 then
+			return s
+		end
+	end
+end
+
+-- dress a WasRow / ScrollWas: the single-size total struck through on the dark chip, the saving on
+-- the red one, the pair fitted to the number and centred; hidden when the product is not a bulk buy
+local function dressWas(row: GuiObject, product: any)
+	local was, save = bulk(product)
+	row.Visible = was ~= nil
+	if not was then
+		return
+	end
+	local tag = Screens.frame(row, "OldTag")
+	local pill = Screens.frame(row, "SavePill")
+	local old = Screens.label(row, "OldPrice")
+	local strike = Screens.frame(row, "Strike")
+	old.Text = commas(was)
+	Screens.label(row, "SaveText").Text = `-{save}%`
+	-- TextBounds is in screen pixels and known only once laid out; sizes here are canvas pixels
+	local function fit()
+		local scale = row.AbsoluteSize.X / math.max(1, row.Size.X.Offset)
+		local textW = old.TextBounds.X / math.max(scale, 0.01)
+		if textW <= 0 then
+			return
+		end
+		local tagW = math.max(46, math.ceil(textW) + 18)
+		tag.Size = UDim2.fromOffset(tagW, tag.Size.Y.Offset)
+		old.Size = UDim2.fromOffset(tagW - 6, old.Size.Y.Offset)
+		strike.Size = UDim2.fromOffset(math.ceil(textW) + 8, 3)
+		local total = tagW + pill.Size.X.Offset - 4
+		tag.AnchorPoint = Vector2.new(0, 0.5)
+		pill.AnchorPoint = Vector2.new(0, 0.5)
+		tag.Position = UDim2.new(0.5, -total // 2, 0.5, 0)
+		pill.Position = UDim2.new(0.5, -total // 2 + tagW - 4, 0.5, 0)
+	end
+	fit()
+	old:GetPropertyChangedSignal("TextBounds"):Connect(fit)
+	row:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 end
 
 -- Stickers say only what the config says: in a kind sold in more than one
@@ -220,6 +316,7 @@ local function dressProduct(card: GuiObject, key: string, section: string)
 	Screens.label(card, "ProductName").Text = productName(product)
 	Screens.label(card, "ProductDesc").Text = productDesc(product)
 	Screens.label(card, "ProductPrice").Text = tostring(product.Robux)
+	dressWas(Screens.frame(card, "WasRow"), product)
 	Screens.setIcon(Screens.image(card, "CardIcon"), KIND_ICONS[product.Kind] or "IconStar")
 	local sticker = stickers[key]
 	Screens.frame(card, "StickerCell").Visible = sticker ~= nil
@@ -327,6 +424,11 @@ end
 
 local function stopShows()
 	StoreFx.stop()
+	-- the auras first: their layers and plates sit round and inside the showcase's world
+	for _, aura in auras do
+		aura.stop()
+	end
+	table.clear(auras)
 	for _, show in shows do
 		show.stop()
 	end
@@ -338,7 +440,8 @@ local function showcase(
 	id: string?,
 	beats: { Viewports.Beat },
 	fill: number,
-	rounded: boolean
+	rounded: boolean,
+	look: Viewports.Look
 )
 	local frame = Screens.viewport(gui, name)
 	-- rounded like its glass frame (ClipsDescendants clips a rectangle);
@@ -348,9 +451,24 @@ local function showcase(
 		corner.CornerRadius = UDim.new(0, 14)
 		corner.Parent = frame
 	end
-	local show = Viewports.heroSequence(frame, id, beats, fill)
-	if show then
-		table.insert(shows, show)
+	-- studio light from in front, so his face and clothes read in full colour (his aura tints it)
+	Viewports.bright(frame)
+	local show = Viewports.heroSequence(frame, id, beats, fill, look)
+	if not show or not id then
+		return
+	end
+	table.insert(shows, show)
+	-- v6 (owner 2026-11-28): the aura this hero wears in the world, round him on the card
+	local aura = CardAura.attach(frame, show.model, show.camera, id, { maxLive = AURA_MAX })
+	if aura then
+		table.insert(auras, aura)
+		local step = show.step
+		local auraStep = aura.step
+		StoreFx.stage(frame, function(t: number)
+			step(t)
+			auraStep(t)
+		end)
+	else
 		StoreFx.stage(frame, show.step)
 	end
 end
@@ -358,16 +476,16 @@ end
 function Store.opened()
 	stopShows()
 	if featured then
-		showcase("SummonViewport", featured.Id, SEQUENCES.summon, 0.84, false)
+		showcase("SummonViewport", featured.Id, SEQUENCES.summon, SUMMON_FILL, false, SUMMON_LOOK)
 	end
 	local starter = MAPS.product.StarterPack
 	local starterHero = if starter then MAPS.premium[starter.Hero] else nil
 	if starterHero then
-		showcase("StarterViewport", starterHero.Id, SEQUENCES.starter, 0.84, true)
+		showcase("StarterViewport", starterHero.Id, SEQUENCES.starter, FEAT_FILL, true, FEAT_LOOK)
 	end
 	local limited = if limitedHero then MAPS.premium[limitedHero.Hero] else nil
 	if limited then
-		showcase("LimitedHeroViewport", limited.Id, SEQUENCES.limited, 0.84, true)
+		showcase("LimitedHeroViewport", limited.Id, SEQUENCES.limited, FEAT_FILL, true, FEAT_LOOK)
 	end
 	StoreFx.start()
 end
@@ -413,7 +531,6 @@ local function dressSummon()
 		then `EARNS {fmt(featured.BestIncomeMult)}x YOUR BEST`
 		else ""
 
-	local single = MAPS.product.SummonScroll1
 	for _, amount in { 1, 3, 10 } do
 		local product = MAPS.product["SummonScroll" .. amount]
 		local tile = Screens.frame(gui, "ScrollTile" .. amount)
@@ -423,11 +540,15 @@ local function dressSummon()
 			Screens.label(tile, "ScrollCount").Text = `x{product.Amount}`
 			Screens.label(button, "Price").Text = tostring(product.Robux)
 			Screens.setButtonState(button, "afford", nil, "IconRobux")
+			-- x1 says its price each; a bulk tile shows x1's price times the count struck through
+			-- and the saving (dressWas)
 			local note = Screens.label(tile, "ScrollNote")
-			local save = if single and product.Amount > 1
-				then math.floor((1 - product.Robux / (product.Amount * single.Robux)) * 100 + 0.5)
-				else 0
-			note.Text = if save > 0 then `SAVE {save}%` else `{product.Robux} EACH`
+			note.Text = `{product.Robux} EACH`
+			local was = tile:FindFirstChild("ScrollWas", true)
+			note.Visible = was == nil or bulk(product) == nil
+			if was then
+				dressWas(was :: GuiObject, product)
+			end
 		end
 		button.Activated:Connect(function()
 			local state = ctx.state()
@@ -476,6 +597,8 @@ local function dressFeatured()
 		StoreFx.border(frame, Color3.fromHex("FF2A40"), 55, Color3.fromHex("4A0008"))
 		StoreFx.shine(frame, 5, nil, nil, UDim.new(0, 18), 9)
 		StoreFx.shimmer(Screens.label(banner, "StarterTitle"), BLOOD_TITLE, 0.18)
+		-- v6: a slow glint across the title plate, behind the letters
+		StoreFx.shine(Screens.frame(banner, "TitlePlate"), 4.6, nil, nil, UDim.new(0, 14), 2)
 	end
 
 	local limited = Screens.frame(gui, "LimitedHeroBanner")
@@ -510,6 +633,7 @@ local function dressFeatured()
 		StoreFx.border(frame, Color3.fromHex("FFB347"), 90, Color3.fromHex("7A1E00"))
 		StoreFx.shine(frame, 5.8, nil, nil, UDim.new(0, 18), 9)
 		StoreFx.shimmer(Screens.label(limited, "LimitedHeroName"), SUN_TITLE, 0.18)
+		StoreFx.shine(Screens.frame(limited, "TitlePlate"), 5.2, nil, nil, UDim.new(0, 14), 2)
 	end
 end
 
@@ -520,6 +644,7 @@ function Store.init(context: Types.Ctx)
 	passCards = Screens.rows(Screens.frame(gui, "PassScroller"), "PassCardTemplate")
 	sectionCards.boosts = Screens.rows(Screens.frame(gui, "ProductScroller"), "ProductCardTemplate")
 	sectionCards.yen = Screens.rows(Screens.frame(gui, "YenScroller"), "ProductCardTemplate")
+	sectionCards.train = Screens.rows(Screens.frame(gui, "TrainScroller"), "ProductCardTemplate")
 	for _, pass in Config.Monetization.Passes do
 		table.insert(passKeys, pass.Key)
 	end

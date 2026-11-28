@@ -69,6 +69,25 @@ return {
 		assert(Support.near(reborn, base * (1 + 2 * C.Rebirth.Tiers[1].IncomeBonus), 1e-9))
 	end,
 
+	["a timed 2x Yen doubles alone and stacks with the pass"] = function()
+		local heroes = { h1 = hero(COMMON.Id, 1) }
+		local base = Income.player(C, M, heroes, MODS)
+		local boosted = Income.player(
+			C,
+			M,
+			heroes,
+			{ doubleYen = false, boostYen = true, rebirthTier = 0, eventMult = 1 }
+		)
+		assert(boosted == base * 2)
+		local both = Income.player(
+			C,
+			M,
+			heroes,
+			{ doubleYen = true, boostYen = true, rebirthTier = 0, eventMult = 1 }
+		)
+		assert(both == base * 4)
+	end,
+
 	["each zone's common out-earns the previous zone's rare"] = function()
 		-- the reason to push for the next gate: its worst catch beats most of
 		-- what the last zone could give

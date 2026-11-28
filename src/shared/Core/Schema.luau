@@ -47,6 +47,8 @@ export type Profile = {
 	starterPack: boolean,
 	groupReward: boolean,
 	doubleYenUntil: number,
+	-- a timed 2x Training (the TrainBoost product), os.time() it ends; stacks with the pass
+	doubleTrainUntil: number,
 }
 
 --- A brand-new profile.
@@ -91,6 +93,8 @@ function Schema.default(cfg: any): Profile
 			sfx = 0.8,
 			fastReveal = false,
 			lowDetail = false,
+			-- (plan 17) Low detail was switched on ONCE by the frame-rate watch (DetailController): never again
+			autoLow = false,
 			hideOthers = false,
 			autoSellCommon = false,
 			autoSellUncommon = false,
@@ -104,6 +108,7 @@ function Schema.default(cfg: any): Profile
 		starterPack = false,
 		groupReward = false,
 		doubleYenUntil = 0,
+		doubleTrainUntil = 0,
 	}
 end
 

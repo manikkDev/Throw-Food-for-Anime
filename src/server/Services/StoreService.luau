@@ -131,6 +131,18 @@ function StoreService:GrantProduct(player: Player, product: any): Player?
 		local amount = self._economy:MinutesOfIncome(player, product.Minutes)
 		self._economy:Add(player, amount, "yenpack")
 		shown.yen = amount
+	elseif kind == "boostyen" then
+		-- timed 2x Yen: added after any boost already running; stacks with the pass (Core/Income)
+		local now = os.time()
+		profile.doubleYenUntil = math.max(profile.doubleYenUntil, now) + product.Minutes * 60
+		shown.seconds = profile.doubleYenUntil - now
+	elseif kind == "boosttrain" then
+		-- timed 2x Training: added after any boost already running; stacks with the pass (Core/Progress)
+		local now = os.time()
+		profile.doubleTrainUntil = math.max(profile.doubleTrainUntil, now) + product.Minutes * 60
+		shown.seconds = profile.doubleTrainUntil - now
+	elseif kind == "festival" then
+		shown.seconds = self._events:BuyFestival(player.DisplayName, product.Minutes)
 	elseif kind == "train" then
 		shown.power = self._training:GrantMinutes(player, product.Minutes)
 	elseif kind == "offline2x" then

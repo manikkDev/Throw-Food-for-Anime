@@ -69,6 +69,12 @@ return {
 		assert(Progress.powerPerRep(C, 2, true) == Progress.powerPerRep(C, 2, false) * 2)
 	end,
 
+	["a timed 2x Training doubles alone and stacks with the pass"] = function()
+		local base = Progress.powerPerRep(C, 2, false)
+		assert(Progress.powerPerRep(C, 2, false, 0, false, true) == base * 2)
+		assert(Progress.powerPerRep(C, 2, true, 0, false, true) == base * 4)
+	end,
+
 	["each rebirth adds its training bonus, and muscle memory multiplies"] = function()
 		local base = Progress.powerPerRep(C, 3, false)
 		local bonus = C.Rebirth.Tiers[1].TrainBonus

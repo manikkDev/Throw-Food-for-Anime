@@ -35,6 +35,9 @@ StoreText.KIND_ICONS = {
 	summon = "IconScroll",
 	starter = "IconStore",
 	gift = "IconGift",
+	boostyen = "IconYen",
+	boosttrain = "IconTrain",
+	festival = "IconGift",
 } :: { [string]: string }
 
 -- 12 -> "12", 1.75 -> "1.75", 1.5 -> "1.5"
@@ -90,6 +93,12 @@ function StoreText.productName(product: any): string
 		return if minutes >= 60 then `{minutes // 60} hour Yen` else `{minutes} min Yen`
 	elseif product.Kind == "train" then
 		return `{product.Minutes} min Training`
+	elseif product.Kind == "boostyen" then
+		return `2x Yen {StoreText.duration(product.Minutes)}`
+	elseif product.Kind == "boosttrain" then
+		return `2x Training {StoreText.duration(product.Minutes)}`
+	elseif product.Kind == "festival" then
+		return "Festival"
 	elseif product.Kind == "character" then
 		local hero = MAPS.premium[product.Hero]
 		return if hero then hero.Name else product.Key
@@ -108,6 +117,13 @@ function StoreText.productDesc(product: any): string
 		return `{product.Minutes} min of training Power`
 	elseif product.Kind == "yen" then
 		return `{StoreText.duration(product.Minutes)} of your income`
+	elseif product.Kind == "boostyen" then
+		-- short: a longer line shrinks below the other cards' text (seen in game, 2026-11-28)
+		return `x2 income {StoreText.duration(product.Minutes)}, stacks with pass`
+	elseif product.Kind == "boosttrain" then
+		return `x2 Power {StoreText.duration(product.Minutes)}, stacks with pass`
+	elseif product.Kind == "festival" then
+		return `2x mutations for the server, {StoreText.duration(product.Minutes)}`
 	end
 	return ""
 end

@@ -146,6 +146,14 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   for Roblox's purchase dialog to close) + `Ui/CardReveal` (tap-to-reveal card, one tier per tap; a single item then slides
   aside for the PerkList details panel). Card art: `tools/ui/cards_art.py` -> `assets/ui/cards/` + `assets/ui/ids_cards.json`
   (`--upload-only`, then `tools/gen_icons.py`). Screens are now `tools/ui/screens_v50.py` (imported by `build_ui.py`).
+- STORE CARDS v6 (2026-11-28, owner: the heroes' REAL auras on the store cards, heroes displayed properly; NOT yet approved):
+  the Store screen is still `tools/ui/screens_store_v5.py` (passed through by screens_v43; `build_ui.py --only Store`; an
+  AssertionError in that module makes build_ui SILENTLY fall back to the old v3 store: import it alone to check). Featured
+  cards 468 tall, hero stage 282 x 244 with a `StandGlow` at the feet, the title on a `TitlePlate` across the stage's foot;
+  the summon viewport covers its whole stage. `Ui/CardAura` puts the hero's own `Assets.Auras` template on the card hero
+  (via `HeroAura.attach`) and replays it: SurfaceGui plates as Decals in the viewport, every ParticleEmitter as GUI sprites
+  in `AuraBack` / `AuraFront` layers (scale units, so UIScale-proof), stepped by StoreFx's loop. Framing: Store.luau
+  `FEAT_LOOK` / `SUMMON_LOOK` (`Viewports.Look`: feet, lift, sway). Additive-only textures (no alpha) need a `STAND_IN`.
 - FUSE MOMENT (owner 2026-11-28, committed at the owner's word): a fuse that lands (stars rise in a snapshot, `Pages/Squad`) plays
   `Ui/FuseMoment` (own ScreenGui, DisplayOrder 55): the identical cards deal in, charge, burst, the FUSED card (rank
   AWAKENED / ASCENDED / TRANSCENDENT = 1/2/3 stars: gold / platinum / prism rim, holo foil, the hero posing in his aura,
@@ -155,6 +163,15 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   rarity's colour (`FACES`: fill gradient, glass gloss, light bevel, a shine sweep from Rare, `Sparkle<n>` stars from Epic);
   Squad rows use it. The shines run on UiFx's loop (`sheens`), only while the page shows.
 - Gear and slot purchases go through a client confirmation (`Controllers/UpgradeController`, `HudController:Confirm`); prompts never spend. Prompts are drawn by `Controllers/PromptController` (Style Custom).
+- ROBUX PRICES (monetization v2, `design/plan/16-monetization-v2.md`, live 2026-11-28): the Store shows
+  `config.Monetization`'s Robux, but Roblox charges its OWN price. After any price edit in `design/game.json`:
+  `python tools/mint_monetization.py --prices --apply` (new rows: `--create` first), then `--prices` must print
+  "same" on every line. A timed 2x Yen (`boostyen`, `profile.doubleYenUntil`) STACKS with the pass
+  (`Income.Mods.boostYen`); a bought Festival is `EventService:BuyFestival`, and ThrowOdds follows it.
+  A timed 2x Training (`boosttrain`, `profile.doubleTrainUntil`, 9 R$ / 5 min) stacks with its pass but NOT with
+  the instant training packs (`TrainingService:_perRep(..., packed)`); it is offered on the training screen by
+  `TrainBoostCard` (UI v6.0 `tools/ui/screens_v60.py`, build_ui imports it). Store bulk buys show the smallest
+  size's price x the amount struck through (`Store.luau` `bulk()` / `dressWas`).
 - The throw spot (the old pad's code and names) is held by the server (`ThrowService:SetPad`, remote `ThrowPad`), like training.
 - Training: two courts per base, each showing one training GROUND (see TRAINING GROUNDS below; the old stations and
   gear models are gone since plan 13 phase D). Power per rep is the gear's, not the ground's; the server snaps and locks
@@ -507,6 +524,15 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   `LuckText` "x1.45 LUCK" + a `HalfTag`. Hotbar: "$150/s", the tile's face gradient in its rarity colour, the tag
   = mutation, else size, else rarity. Hero Index location cards: `Ui/ZoneStyle` (a palette per zone; a turning
   gradient outline, the fill, a wash, motes and a shine, animated only while the Index is open).
+- PERF PASS (plan `design/plan/17-performance-pass.md`, 2026-11-28; NOT yet approved or saved): `WorldUiController`
+  flattens a leaderboard into ONE CanvasGroup (`FlatBoard`) when the camera is over 70 studs away (live GUI again
+  under 55): the three boards were 514 of the 610 UI draw calls seen from the bases. `Controllers/DetailController`
+  is the world side of Low detail (shadows, bloom, sun rays off; map emitters at half rate) and switches Low detail
+  on ONCE for a device under 25 fps for 2 x 20 s (`settings.autoLow`; Studio test: workspace attribute
+  `TFAAutoLowTest` = grace seconds). A live server drops `ReplicatedStorage.Assets.Anims` KeyframeSequences whose
+  clip has an uploaded id (`init.server.luau`; Studio keeps them, attribute `TFAStripAnims` tests it): ~34k
+  instances no player downloads. Compare draw calls / triangles (`SceneAnalysisService:GetTriangleCompositionAsync`):
+  they repeat exactly; MicroProfiler milliseconds are only valid with Studio in front.
 - Driving a playtest over MCP: move the character on the SERVER datamodel (a client-side teleport does not
   replicate; the throw is then refused "not on own throw pad", printed only with workspace attribute `TFADebug`),
   then fire the remotes from the Client datamodel in a `task.spawn` and log into a StringValue (output from a
@@ -540,6 +566,10 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   build a glowing ball as a lit ball under a transparent Neon shell. A particle is always SQUARE, and VelocityParallel
   runs the texture's UP along its travel: a line that must fall or rise straight needs an upright line in a square
   image (`tfa/speed_line`), not the library's slanted streak. A ProximityPrompt can be pressed with `prompt:InputHoldBegin()` / `InputHoldEnd()`.
+- VIEWPORTS AND PARTICLES (measured 2026-11-28): a ViewportFrame draws no ParticleEmitter, Beam or SurfaceGui; a Decal
+  draws in one only on a part with Transparency below 1 (0.999 works), and `Decal.Color3` above 1 brightens it. A particle
+  of Size s is drawn 2 s studs across; Squash q scales width by 2^-q, height by 2^q. In this Studio build a CanvasGroup
+  did NOT clip its children at all, while a plain Frame's ClipsDescendants clipped rotated children and rounded corners.
 
 - A `GeometryService:UnionAsync` result keeps its FIRST part's CFrame: its Position and Size do not say where the geometry
   is. Measure a model BEFORE merging (attribute `TrueSize`, pivot at the base centre) and place it by its pivot, never by
@@ -577,6 +607,13 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
 - Studio MCP drops every 5-15 min and its "Enable Studio as MCP server" toggle can turn off after a
   Studio update: re-enable it (Assistant > ... > Manage MCP Servers), don't debug your code.
 - `execute_luau` output is capped at 100 KB: dump big data in groups.
+- `video_capture` showed only sky at a far-lane landing that `screen_capture` and the renderer's counters showed fully
+  drawn: never judge rendering from it. While Studio is throttled, `screen_capture` frames can arrive seconds late and
+  out of order: label a capture by where the camera was. Leaving the throw spot by the remote alone (`ThrowPad`
+  false) leaves the client's throw camera running: use Backspace before scripting the camera.
+- ROJO'S LIVE SYNC KEEPS A PROPERTY THE JSON STOPS NAMING (2026-11-28: StationTag v1's `Plate` shipped
+  BackgroundTransparency 1; v2's Plate, a frame with no such key, synced in still transparent and drew hollow). When a
+  rebuilt tree reuses a name, state such properties explicitly in the spec (`props`).
 - `require` in execute_luau is CACHED for the whole Studio session: a config edited and synced by Rojo after the
   first require is NOT seen (lane_slim's first run read the old lane width: stage, spots, margins wrong). Builders
   that read config require a clone: `require(module:Clone())`.
@@ -603,9 +640,6 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   of captures. `screen_capture` takes `camera_position` / `look_at_position`: no camera script needed.
 - A scaled TextLabel stops growing at 100 px: on a SurfaceGui size the canvas so 100 px is the face's short side
   (`zone_lib.words`), or a glyph on a 24-stud board comes out 5 studs tall.
-- ROJO'S LIVE SYNC KEEPS A PROPERTY THE JSON STOPS NAMING (2026-11-28: StationTag v1's `Plate` shipped
-  BackgroundTransparency 1; v2's Plate, a frame with no such key, synced in still transparent and drew hollow). When a
-  rebuilt tree reuses a name, state such properties explicitly in the spec (`props`).
 - Workspace is itself a Model: `FindFirstAncestorWhichIsA("Model")` is always true. Filter on the parent's class.
 - `screen_capture` WITH a camera position is taken at once, while the terrain is still in its coarse far-away form: flat
   ground then shows as raised blocks that swallow paving and plinths. For anything about the ground, park the camera

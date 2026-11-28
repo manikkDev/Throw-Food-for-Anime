@@ -11,6 +11,11 @@
 -- pulsing gold UPGRADE READY chip says where to buy it (the ground's board, F),
 -- with a chime the first time; a new piece of gear (bought anywhere) is an
 -- unboxing reward (ctx.reward) with its model, never a banner or a toast.
+--
+-- The 2x TRAINING card (plan 16, owner 2026-11-28): the timed boost (TrainBoost5m, a few Robux, can
+-- be bought again to add time) offered while the player trains. It slides in from the left a moment
+-- after a session starts, in the open space left of the trainee (never over the game or the bar);
+-- its X puts it away until the next session. While the boost runs it counts down.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
@@ -21,6 +26,7 @@ local Levels = require(ReplicatedStorage.Shared.Core.Levels)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
 local Screens = require(script.Parent.Parent.Screens)
 local GroundLook = require(script.Parent.Parent.GroundLook)
+local UiFx = require(script.Parent.Parent.UiFx)
 local Types = require(script.Parent.Types)
 
 local TrainingBar = { name = "TrainingBar", overlay = true } :: Types.Page
@@ -42,6 +48,51 @@ local barStrokeColor = Color3.new(1, 1, 1)
 local barStrokeThick = 2
 local readyFor: number? = nil -- the gear tier the UPGRADE READY chime last rang for
 local pulse: Tween? = nil
+
+-- the 2x TRAINING card
+local BOOST_KEY = "TrainBoost5m"
+local SLIDE_IN = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local SLIDE_OUT = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local boostProduct: any = nil
+local boostCard: GuiObject? = nil
+local boostHome = UDim2.new()
+local boostShown = false
+local boostDismissed = false
+
+-- slide the card in from the screen's left edge, or back out
+local function showBoost(on: boolean)
+	local card = boostCard
+	if not card or boostShown == on then
+		return
+	end
+	boostShown = on
+	local away = boostHome - UDim2.fromOffset(card.AbsolutePosition.X + card.AbsoluteSize.X + 40, 0)
+	if on then
+		card.Position = away
+		card.Visible = true
+		TweenService:Create(card, SLIDE_IN, { Position = boostHome }):Play()
+	else
+		local tween = TweenService:Create(card, SLIDE_OUT, { Position = away })
+		tween.Completed:Connect(function()
+			if not boostShown then
+				card.Visible = false
+			end
+		end)
+		tween:Play()
+	end
+end
+
+-- the card's words: what the boost gives, and the time left while it runs
+local function dressBoost(state: any, now: number)
+	if not boostCard or not boostProduct then
+		return
+	end
+	local left = (tonumber(state.doubleTrainUntil) or 0) - now
+	Screens.label(gui, "TrainBoostTitle").Text = "x2 POWER"
+	Screens.label(gui, "TrainBoostSub").Text = if left > 0
+		then `ON  {Screens.clock(left)} LEFT`
+		else `FOR {boostProduct.Minutes} MIN`
+end
 
 -- the UPGRADE READY chip: shown pulsing, or hidden
 local function showReady(on: boolean)
@@ -174,15 +225,34 @@ function TrainingBar.render(state: any)
 	local training = state.training == true
 	if gui.Enabled ~= training then
 		gui.Enabled = training
+		-- a session starts: the 2x TRAINING card comes in after a moment (not on top of the start)
+		boostDismissed = false
+		if training then
+			task.delay(1.5, function()
+				local now = ctx.state()
+				if now and now.training == true and not boostDismissed then
+					showBoost(true)
+				end
+			end)
+		else
+			boostShown = false
+			if boostCard then
+				boostCard.Visible = false
+			end
+		end
 	end
 	if not training then
 		return
 	end
+	local serverNow = workspace:GetServerTimeNow()
+	dressBoost(state, serverNow)
 	local double = state.passes ~= nil and state.passes.DoubleTraining == true
 	showLevel(math.max(state.power, lastPower or 0))
 	-- muscle memory: x4 while below the player's own record (after a rebirth)
 	local catchingUp = Progress.catchingUp(state.power, state.powerRecord or state.power)
-	local perRep = Progress.powerPerRep(Config, state.gear, double, state.rebirth or 0, catchingUp)
+	local boosted = (tonumber(state.doubleTrainUntil) or 0) > serverNow
+	local perRep =
+		Progress.powerPerRep(Config, state.gear, double, state.rebirth or 0, catchingUp, boosted)
 	Screens.label(gui, "PowerPerRep").Text = if catchingUp
 		then `+{Format.short(perRep)} / REP  X{Config.Training.MuscleMemory}`
 		else `+{Format.short(perRep)} / REP`
@@ -220,6 +290,37 @@ function TrainingBar.init(context: Types.Ctx)
 		barStrokeThick = barStroke.Thickness
 	end
 	Screens.frame(gui, "UpgradeReady").Visible = false
+	-- the 2x TRAINING card: price, buy (Roblox's dialog; the grant is the server's receipt), X to put away
+	for _, row in Config.Monetization.Products do
+		if row.Key == BOOST_KEY then
+			boostProduct = row
+		end
+	end
+	local card = gui:FindFirstChild("TrainBoostCard", true)
+	if card and card:IsA("GuiObject") and boostProduct then
+		boostCard = card
+		boostHome = card.Position
+		card.Visible = false
+		card.Active = true
+		-- lift what is inside over the card's own face, order kept (as the throw spot's luck card)
+		for _, d in card:GetDescendants() do
+			if d:IsA("GuiObject") then
+				d.ZIndex += card.ZIndex
+			end
+		end
+		UiFx.scan(card)
+		UiFx.setRarity(card, "Rare")
+		Screens.label(gui, "TrainBoostPrice").Text = tostring(boostProduct.Robux)
+		Screens.label(gui, "TrainBoostTitle").Text = "x2 POWER"
+		Screens.label(gui, "TrainBoostSub").Text = `FOR {boostProduct.Minutes} MIN`
+		Screens.button(gui, "TrainBoostBuy").Activated:Connect(function()
+			ctx.prompt(boostProduct, false)
+		end)
+		Screens.button(gui, "TrainBoostClose").Activated:Connect(function()
+			boostDismissed = true
+			showBoost(false)
+		end)
+	end
 	-- STOP leaves the ground (UI v5.6: the round X is gone)
 	Screens.button(gui, "StopButton").Activated:Connect(function()
 		ctx.fire("TrainSet", false)
