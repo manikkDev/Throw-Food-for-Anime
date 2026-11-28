@@ -1531,6 +1531,286 @@
    },
    "stroke": 3,
    "keyline": "#0B0D2B"
+  },
+  {
+   "type": "panel",
+   "name": "LuckPassCard",
+   "colour": [
+    "#B85CFF",
+    "#6A2BD9"
+   ],
+   "keyline": "#0B0D2B",
+   "depth": 0,
+   "corner": 20,
+   "size": [
+    0,
+    184,
+    0,
+    218
+   ],
+   "pos": [
+    0,
+    1268,
+    0,
+    150
+   ],
+   "anchor": [
+    1,
+    0
+   ],
+   "z": 6,
+   "pattern": {
+    "name": "stripes",
+    "colour": "#FFFFFF",
+    "opacity": 0.1,
+    "tile": 64
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "IconLuckBig",
+     "name": "LuckPassIcon",
+     "size": [
+      0,
+      48,
+      0,
+      48
+     ],
+     "pos": [
+      0,
+      12,
+      0,
+      10
+     ],
+     "z": 4
+    },
+    {
+     "type": "label",
+     "text": "<unbound>",
+     "size": [
+      0,
+      108,
+      0,
+      30
+     ],
+     "textColour": "buy",
+     "align": "left",
+     "textScale": 0.8,
+     "textStroke": 2.5,
+     "name": "LuckPassTitle",
+     "samples": [
+      "x1.5 LUCK",
+      "x10 LUCK"
+     ],
+     "font": "display",
+     "pos": [
+      0,
+      66,
+      0,
+      12
+     ],
+     "maxText": 24,
+     "z": 4
+    },
+    {
+     "type": "label",
+     "text": "FOREVER",
+     "size": [
+      0,
+      108,
+      0,
+      20
+     ],
+     "textColour": "soft",
+     "align": "left",
+     "textScale": 0.8,
+     "textStroke": 1.5,
+     "name": "LuckPassSub",
+     "font": "display",
+     "pos": [
+      0,
+      66,
+      0,
+      44
+     ],
+     "maxText": 16,
+     "z": 4
+    },
+    {
+     "type": "button",
+     "name": "LuckPassBuy",
+     "size": [
+      0,
+      156,
+      0,
+      48
+     ],
+     "children": [
+      {
+       "type": "icon",
+       "icon": "IconRobuxBig",
+       "name": "Icon",
+       "size": [
+        0,
+        28,
+        0,
+        28
+       ]
+      },
+      {
+       "type": "label",
+       "text": "<unbound>",
+       "size": [
+        0,
+        43,
+        0,
+        32
+       ],
+       "textColour": "onDark",
+       "align": "center",
+       "textScale": 0.75,
+       "textStroke": 2.5,
+       "name": "LuckPassPrice",
+       "samples": [
+        "999",
+        "299"
+       ],
+       "font": "display",
+       "maxText": 24,
+       "autoX": true,
+       "capW": 99
+      }
+     ],
+     "layout": {
+      "type": "list",
+      "dir": "x",
+      "gap": 7,
+      "align": "center"
+     },
+     "sizeClass": "S",
+     "depth": 4,
+     "corner": 16,
+     "pos": [
+      0.5,
+      0,
+      0,
+      86
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "z": 4,
+     "selfFace": true,
+     "colour": "#48D687",
+     "paintable": true,
+     "gloss": true,
+     "stops": [
+      [
+       0.0,
+       "#48D687"
+      ],
+      [
+       0.49,
+       "#48D687"
+      ],
+      [
+       0.5,
+       "#3EB874"
+      ],
+      [
+       1.0,
+       "#359E64"
+      ]
+     ],
+     "attrs": {
+      "PressLip": 4,
+      "AutoShine": true
+     },
+     "stroke": 3,
+     "keyline": "#0B0D2B"
+    },
+    {
+     "type": "button",
+     "name": "LuckPassDetails",
+     "size": [
+      0,
+      156,
+      0,
+      48
+     ],
+     "children": [
+      {
+       "type": "label",
+       "text": "DETAILS",
+       "size": [
+        0,
+        67,
+        0,
+        32
+       ],
+       "textColour": "onDark",
+       "align": "center",
+       "textScale": 0.5625,
+       "textStroke": 2,
+       "name": "Label",
+       "font": "display",
+       "maxText": 18,
+       "autoX": true,
+       "capW": 134
+      }
+     ],
+     "layout": {
+      "type": "list",
+      "dir": "x",
+      "gap": 0,
+      "align": "center"
+     },
+     "sizeClass": "S",
+     "depth": 4,
+     "corner": 16,
+     "pos": [
+      0.5,
+      0,
+      1,
+      -12
+     ],
+     "anchor": [
+      0.5,
+      1
+     ],
+     "z": 4,
+     "selfFace": true,
+     "colour": "#4CC4F9",
+     "paintable": true,
+     "gloss": true,
+     "stops": [
+      [
+       0.0,
+       "#4CC4F9"
+      ],
+      [
+       0.49,
+       "#4CC4F9"
+      ],
+      [
+       0.5,
+       "#41A9D6"
+      ],
+      [
+       1.0,
+       "#3891B8"
+      ]
+     ],
+     "attrs": {
+      "PressLip": 4
+     },
+     "stroke": 3,
+     "keyline": "#0B0D2B"
+    }
+   ],
+   "stroke": 3,
+   "bevel": "#0B0D2B"
   }
  ],
  "enabled": false,

@@ -437,7 +437,11 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   The flight camera stays above the hub's floor while it is over the hub/stage (zone-1 throws were filmed from
   below the ground). THROW METER v5.8: the OLD gradient tube (the owner rejected a framed case), 84 wide, corner 18, a gold
   `PerfectBand` with a star and a `PerfectChip` 14 px to its left, `MeterMarker` inside the tube (4 px in),
-  `FoodIcon` left of the tube above ODDS: nothing touches the tube (`GAP` 14). A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
+  `FoodIcon` left of the tube above ODDS: nothing touches the tube (`GAP` 14). ODDS beside the tube's foot, the
+  close X above the zone arrow. LUCK PASS CARD (`LuckPassCard`, right strip under the X): the LuckyAura pass's
+  luck, a Robux button (`MenuController:Prompt`) and DETAILS (opens the Store, lifting the spot's page block);
+  hidden once the pass is owned. `IconRobux` now points at IconRobuxBig's upload (the small one's upload
+  drew BLANK on every Robux button). A tile or key 1-5 sends SquadAction "hold" (hotbar heroes only,
   into the hands, `PlotService:SetCarry(..., keep)` = no timeout), the held tile again "drop"; PUT IN BACKPACK
   ("bench") takes it off the bar; the Squad page's EQUIP ("equip") brings a backpack hero onto the bar (UNEQUIP =
   "bench"). Placing from the bar clears `bar`; a swapped-out hero takes its place on the bar. Going to the throw

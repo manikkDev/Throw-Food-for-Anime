@@ -38,6 +38,8 @@ local FoodFx = require(script.Parent.Parent.Fx.FoodFx)
 local FoodHold = require(script.Parent.Parent.Fx.FoodHold)
 local Vfx = require(script.Parent.Parent.Fx.Vfx)
 local ScreenFade = require(script.Parent.Parent.Fx.ScreenFade)
+
+local LUCK_PASS = "LuckyAura" -- the luck game pass sold on the throw screen
 local FoodLook = require(script.Parent.Parent.Ui.FoodLook)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 local Theme = require(script.Parent.Parent.Ui.Theme)
@@ -377,9 +379,56 @@ function ThrowController:_bindUi()
 		end
 		Screens.open("ThrowOdds")
 	end)
+	-- THE LUCK PASS on the throw screen (owner, 2026-11-28, after the reference's "100x LUCK" card): the green
+	-- Robux button opens Roblox's purchase dialog for it, DETAILS the Store (lifting the spot's page block like
+	-- ODDS does); the card goes once the pass is owned (_refreshUi)
+	local luckPass = nil
+	for _, row in Config.Monetization.Passes do
+		if row.Key == LUCK_PASS then
+			luckPass = row
+		end
+	end
+	self._luckCard = gui:FindFirstChild("LuckPassCard", true)
+	-- a tap on the card's face must not reach the full-screen tap area under it (that would throw)
+	if self._luckCard and self._luckCard:IsA("GuiObject") then
+		local card = self._luckCard
+		card.Active = true
+		-- the meter's screen draws on one global layer: whatever is inside the card is lifted over the card's
+		-- own face, order kept (the Robux icon shipped at layer 0 and drew under it)
+		for _, d in card:GetDescendants() do
+			if d:IsA("GuiObject") then
+				d.ZIndex += card.ZIndex
+			end
+		end
+	end
+	if luckPass then
+		Screens.label(gui, "LuckPassTitle").Text = `x{luckPass.Luck or 1} LUCK`
+		Screens.label(gui, "LuckPassPrice").Text = tostring(luckPass.Robux)
+	end
+	Screens.button(gui, "LuckPassBuy").Activated:Connect(function()
+		local menu = Knit.GetController("MenuController") :: any
+		if luckPass and menu and menu.Prompt then
+			menu:Prompt(luckPass, true)
+		end
+	end)
+	Screens.button(gui, "LuckPassDetails").Activated:Connect(function()
+		if self._busy or self._playing then
+			return
+		end
+		local hud = self._hud :: any
+		if hud and hud.SetCinematic then
+			hud:SetCinematic("throwpad", false)
+		end
+		Screens.open("Store")
+	end)
 	Screens.Closed:Connect(function(name: string)
 		local hud = self._hud :: any
-		if name == "ThrowOdds" and self._locked and hud and hud.SetCinematic then
+		if
+			(name == "ThrowOdds" or name == "Store")
+			and self._locked
+			and hud
+			and hud.SetCinematic
+		then
 			hud:SetCinematic("throwpad", true)
 		end
 	end)
@@ -444,6 +493,10 @@ function ThrowController:_refreshUi()
 	Screens.setButtonState(self._luckyButton, if self._useLucky then "gold" else "shipped")
 	self._luckyCell.Visible = throws > 0
 	self._autoCell.Visible = state.passes ~= nil and state.passes.AutoThrow == true
+	local luckCard = self._luckCard
+	if luckCard and luckCard:IsA("GuiObject") then
+		luckCard.Visible = not (state.passes ~= nil and state.passes[LUCK_PASS] == true)
+	end
 	Screens.setButtonState(self._autoButton, if self._auto then "afford" else "shipped")
 	self._autoState.Text = if self._auto then "ON" else "OFF"
 	-- the food this throw will use: the best one owned for the aimed zone, or the pinned one

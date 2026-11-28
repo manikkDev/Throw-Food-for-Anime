@@ -319,6 +319,25 @@ def throw_meter():
     # the food that will be thrown: above ODDS, its right edge on ODDS's, GAP over it
     food = v4.find(root, "FoodIcon")
     food.update({"size": [0, 48, 0, 48], "pos": [0, left - GAP - 48, 0, top + height - odds["size"][3] - GAP - 48]})
+    # THE LUCK PASS, on sale where the player throws (owner, 2026-11-28, after the reference's "100x LUCK" card):
+    # the clover, what it gives, a green Robux button that opens Roblox's purchase dialog, DETAILS for the Store.
+    # Top-right, clear of the close X and the zone arrow; the client hides it once the pass is owned.
+    # (the strip right of the luck label, below the close X: the marker's "+N% LUCK" sweeps x 880..1080)
+    card_w, card_h = 184, 218
+    buy = mp4.vbtn("LuckPassBuy", "confirm", "S", icon="IconRobuxBig", samples=["999", "299"],
+                   text_name="LuckPassPrice", w=card_w - 28, pos=[0.5, 0, 0, 86], anchor=[0.5, 0], z=4)
+    details = mp4.vbtn("LuckPassDetails", "info", "S", text="DETAILS", w=card_w - 28, px=18,
+                       pos=[0.5, 0, 1, -12], anchor=[0.5, 1], z=4)
+    card = {"type": "panel", "name": "LuckPassCard", "colour": ["#B85CFF", "#6A2BD9"], "keyline": mp4.INK,
+            "depth": 0, "corner": 20, "size": [0, card_w, 0, card_h], "pos": [0, 1268, 0, 150], "anchor": [1, 0],
+            "z": 6, "pattern": {"name": "stripes", "colour": "#FFFFFF", "opacity": 0.1, "tile": 64}, "children": [
+                {**ico("IconLuckBig", 48, name="LuckPassIcon", pos=[0, 12, 0, 10]), "z": 4},
+                {**T("LuckPassTitle", None, card_w - 76, 24, font="display", colour="buy", align="left",
+                     samples=["x1.5 LUCK", "x10 LUCK"], pos=[0, 66, 0, 12]), "z": 4},
+                {**T("LuckPassSub", "FOREVER", card_w - 76, 14, font="display", colour="soft",
+                     align="left", pos=[0, 66, 0, 44]), "z": 4},
+                buy, details]}
+    spec["children"].append(card)
     return spec
 
 
