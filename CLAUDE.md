@@ -454,6 +454,13 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   announcements drain a `TimerBar`. FoodShop: a category rail (`Cat<All|Snack|Meal|Signature|Owned>`) and AUTO
   PICK (`AutoPick`). Rebirth keep/lose are tiles (`LoseYen` / `LosePower`; tile colours set by `Pages/Rebirth`).
   The SlotSign canvas is 736 x 964 = the anchor's face (the cream board is 6.24 x 4 of it).
+  Later the same day: a toast's TimerBar is INSIDE its pill (`Face` holds `Row` + `TimerBar`, gold on a dark
+  track) and the pill fades in a frame late (no sideways drift); toasts have their own lane under the
+  announcement's slot (`TOAST_TOP` 146). FoodShop shows ALL 51 foods (locked ones name their zone), `WORLD n`
+  chips, `CategoryHint` over the cards, kind chips painted by role (Snack green, Meal blue, Signature gold),
+  `LuckText` "x1.45 LUCK" + a `HalfTag`. Hotbar: "$150/s", the tile's face gradient in its rarity colour, the tag
+  = mutation, else size, else rarity. Hero Index location cards: `Ui/ZoneStyle` (a palette per zone; a turning
+  gradient outline, the fill, a wash, motes and a shine, animated only while the Index is open).
 - Driving a playtest over MCP: move the character on the SERVER datamodel (a client-side teleport does not
   replicate; the throw is then refused "not on own throw pad", printed only with workspace attribute `TFADebug`),
   then fire the remotes from the Client datamodel in a `task.spawn` and log into a StringValue (output from a

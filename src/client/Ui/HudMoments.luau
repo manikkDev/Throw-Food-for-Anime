@@ -197,20 +197,16 @@ function HudMoments.toastIn(toast: GuiObject, kind: string)
 		rim.Color = look.color:Lerp(TOAST_NAVY, 0.25)
 	end
 	UiFx.level(toast)
-	-- the draining timer bar under the pill (UI v5.8) takes the kind's colour; HudController runs it
-	local bar = toast:FindFirstChild("TimerBar")
-	local barFill = bar and bar:FindFirstChild("Fill")
-	if bar and bar:IsA("GuiObject") then
-		bar.Visible = true
-	end
-	if barFill and barFill:IsA("GuiObject") then
-		barFill.BackgroundColor3 = look.color
-	end
+	-- (UI v5.8) the draining timer bar is inside the pill: it slides and fades with it (gold, as shipped)
 	local at = home(face)
 	fadeTree(face, false, 0)
 	face.Position = at - UDim2.fromOffset(0, TOAST_DROP)
-	tween(face, 0.32, { Position = at }, Enum.EasingStyle.Quint)
-	fadeTree(face, true, 0.24)
+	-- one frame for the pill to take its text's width (AutomaticSize), so it comes straight down in
+	-- place instead of drifting across while the stack re-centres it
+	task.defer(function()
+		tween(face, 0.32, { Position = at }, Enum.EasingStyle.Quint)
+		fadeTree(face, true, 0.24)
+	end)
 	Screens.sound(look.sound)
 end
 
@@ -218,10 +214,6 @@ end
 function HudMoments.toastOut(toast: GuiObject, done: () -> ())
 	local face = faceOf(toast)
 	local at = home(face)
-	local bar = toast:FindFirstChild("TimerBar")
-	if bar and bar:IsA("GuiObject") then
-		bar.Visible = false
-	end
 	fadeTree(face, false, 0.2)
 	tween(
 		face,

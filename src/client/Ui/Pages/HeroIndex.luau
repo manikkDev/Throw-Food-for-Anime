@@ -22,13 +22,13 @@ local Roll = require(ReplicatedStorage.Shared.Core.Roll)
 local Throw = require(ReplicatedStorage.Shared.Core.Throw)
 local FoodLook = require(script.Parent.Parent.FoodLook)
 local Screens = require(script.Parent.Parent.Screens)
+local ZoneStyle = require(script.Parent.Parent.ZoneStyle)
 local Theme = require(script.Parent.Parent.Theme)
 local UiFx = require(script.Parent.Parent.UiFx)
 local Viewports = require(script.Parent.Parent.Viewports)
 local Types = require(script.Parent.Types)
 
 local MAPS = Lookup.of(Config)
-local TAB_GOLD = Color3.fromHex("FFC93C")
 
 local HeroIndex = { name = "HeroIndex" } :: Types.Page
 
@@ -109,11 +109,9 @@ function HeroIndex.render(state: any)
 			end
 			bg.ImageColor3 = if picked then Color3.new(1, 1, 1) else Color3.fromRGB(205, 205, 225)
 			Screens.frame(tab, "NameWash").BackgroundTransparency = if picked then 0.82 else 0.62
-			local stroke = tab:FindFirstChildOfClass("UIStroke")
-			if stroke then
-				stroke.Color = if picked then TAB_GOLD else Color3.new(1, 1, 1)
-				stroke.Thickness = if picked then 4 else 3
-			end
+			-- (owner, 2026-11-28) each location in its own world's colours: a turning gradient outline,
+			-- the fill, motes and a shine (Ui/ZoneStyle)
+			ZoneStyle.apply(tab, index, picked)
 			Screens.label(tab, "ZoneName").Text = zone.Name
 			Screens.label(tab, "ZoneProgress").Text = `{have}/{total}`
 			Screens.fill(Screens.frame(tab, "Fill"), if total > 0 then have / total else 0)
@@ -191,6 +189,9 @@ function HeroIndex.render(state: any)
 end
 
 function HeroIndex.init(context: Types.Ctx)
+	ZoneStyle.run(function(): boolean
+		return Screens.isOpen("HeroIndex")
+	end)
 	ctx = context
 	gui = Screens.get("HeroIndex")
 	grid = Screens.scroller(gui, "HeroGrid")

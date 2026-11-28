@@ -38,6 +38,20 @@ local MAPS = Lookup.of(Config)
 local CATEGORIES = { "All", "Snack", "Meal", "Signature", "Owned" }
 local CATEGORY_ICON: { [string]: string } =
 	{ Snack = "onigiri", Meal = "tricolor_dango", Signature = "legend_ramen" }
+-- (owner, 2026-11-28: "what is W1, W2, how are players supposed to understand, also the signature foods") one line
+-- over the cards says what the chosen category is; a card's kind chip wears its kind's colour
+local CATEGORY_HINT: { [string]: string } = {
+	All = "Every world has 3 dishes: a Snack, a Meal and its Signature",
+	Snack = "Snacks: the cheapest luck of each world",
+	Meal = "Meals: more luck than the world's snack",
+	Signature = "Signatures: each world's star dish, the most luck",
+	Owned = "Your foods: tap PIN to always throw that one",
+}
+local KIND_COLOR: { [string]: Color3 } = {
+	Snack = Color3.fromHex("2FBF71"),
+	Meal = Color3.fromHex("2F7BE0"),
+	Signature = Color3.fromHex("F0A21A"),
+}
 
 local FoodShop = { name = "FoodShop" } :: Types.Page
 
@@ -73,7 +87,6 @@ function FoodShop.render(state: any)
 			craving[character.Favourite] = (craving[character.Favourite] or 0) + 1
 		end
 	end
-	local best = state.bestZone or 1
 	local inUse, target = FoodLook.current(state)
 	-- the first food the player does not own is the next one to buy
 	nextId = nil
@@ -99,6 +112,7 @@ function FoodShop.render(state: any)
 			then `{owned} FOOD{if owned == 1 then "" else "S"}`
 			else `{owned} / {total} OWNED`
 	end
+	Screens.label(Screens.get("FoodShop"), "CategoryHint").Text = CATEGORY_HINT[filter] or ""
 	-- AUTO PICK: on unless the player pinned a food
 	local auto = state.autoFood ~= false
 	Screens.setButtonState(autoButton, if auto then "afford" else "panel")
@@ -111,7 +125,8 @@ function FoodShop.render(state: any)
 		local face = Screens.frame(card, "Face")
 		local stroke = face:FindFirstChildOfClass("UIStroke")
 		if isNew then
-			Screens.label(card, "TierText").Text = `W{food.Zone}`
+			Screens.label(card, "TierText").Text = `WORLD {food.Zone}`
+			Screens.tint(Screens.frame(card, "PowerStat"), KIND_COLOR[food.Role])
 			Screens.label(card, "FoodName").Text = food.Name
 			Screens.label(card, "PowerText").Text = food.Role:upper()
 			Screens.image(card, "FlavorIcon").Visible = false
@@ -125,16 +140,17 @@ function FoodShop.render(state: any)
 				press(foodId)
 			end)
 		end
-		-- the worlds reached, and the next one as a teaser; only the chosen category
+		-- every food of the chosen category (owner, 2026-11-28: ALL must show all 51); the ones not open yet
+		-- say which zone opens them on their button
 		local inCategory = filter == "All"
 			or (filter == "Owned" and state.foods[foodId] == true)
 			or food.Role == filter
-		card.Visible = food.Zone <= best + 1 and inCategory
+		card.Visible = inCategory
 		-- its luck where the next throw goes: half past its own world
 		local stale = Foods.isStale(food, target)
-		Screens.label(card, "LuckText").Text = "LUCK "
-			.. Format.mult(Foods.luckAt(Config, food, target))
-			.. (if stale then " (HALF)" else "")
+		Screens.label(card, "LuckText").Text =
+			`{Format.mult(Foods.luckAt(Config, food, target))} LUCK`
+		Screens.frame(card, "HalfTag").Visible = stale
 
 		local isNext = foodId == nextId
 		Screens.frame(card, "NextTagCell").Visible = isNext

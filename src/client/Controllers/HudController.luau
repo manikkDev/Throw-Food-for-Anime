@@ -359,7 +359,7 @@ end
 
 -- the top-centre pieces (any order: the lowest visible one counts)
 local TOP_STACK = { "TutorialHint", "Announcement", "NoticeCard" }
-local TOAST_TOP = 12 -- the stack's top when nothing else is up there
+local TOAST_TOP = 146 -- (2026-11-28) the stack's own lane, under the announcement's slot (y 62..136): an announcement never lands on a toast or shoves it
 local TOAST_CLEAR = 10 -- px between the lowest top-centre piece and the stack
 
 -- v4.4: the toasts stack at the top centre, under whatever top-centre piece

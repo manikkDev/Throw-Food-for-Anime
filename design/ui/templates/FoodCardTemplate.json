@@ -27,7 +27,7 @@
      "colour": "panel",
      "size": [
       0,
-      48,
+      98,
       0,
       28
      ],
@@ -41,7 +41,7 @@
        "text": "<unbound>",
        "size": [
         0,
-        38,
+        88,
         0,
         22
        ],
@@ -51,8 +51,8 @@
        "textStroke": 2,
        "name": "TierText",
        "samples": [
-        "T3",
-        "T12"
+        "WORLD 17",
+        "WORLD 1"
        ],
        "font": "display",
        "pos": [
@@ -303,33 +303,27 @@
       0,
       196,
       0,
-      66
+      68
      ],
      "children": [
       {
-       "type": "frame",
+       "type": "panel",
        "name": "PowerStat",
        "colour": [
-        "#F1E3C2",
-        "#F1E3C2"
+        "#5BA8FF",
+        "#2F6FE0"
        ],
-       "paint": "#F1E3C2",
-       "corner": 15,
-       "keyline": "#D8C69C",
-       "keepKeyline": true,
+       "paintable": true,
+       "keyline": "#0B0D2B",
+       "depth": 0,
+       "corner": 14,
        "size": [
         0,
-        167,
+        150,
         0,
         30
        ],
-       "autoW": 12,
-       "layout": {
-        "type": "list",
-        "dir": "x",
-        "gap": 6,
-        "align": "center"
-       },
+       "noBevel": true,
        "children": [
         {
          "type": "icon",
@@ -337,60 +331,68 @@
          "name": "PowerIcon",
          "size": [
           0,
-          22,
+          18,
           0,
-          22
-         ]
+          18
+         ],
+         "pos": [
+          0,
+          8,
+          0.5,
+          0
+         ],
+         "anchor": [
+          0,
+          0.5
+         ],
+         "visible": false,
+         "mockHide": true
         },
         {
          "type": "label",
          "text": "<unbound>",
          "size": [
           0,
-          115,
+          136,
           0,
-          23
+          22
          ],
-         "textColour": "powerInk",
+         "textColour": "onDark",
          "align": "center",
-         "textScale": 0.7826,
-         "textStroke": 0,
+         "textScale": 0.7727,
+         "textStroke": 1.5,
          "name": "PowerText",
          "samples": [
-          "POWER x1.5",
-          "POWER x5.00"
+          "SIGNATURE",
+          "SNACK"
          ],
          "font": "display",
-         "maxText": 18,
-         "autoX": true
+         "pos": [
+          0.5,
+          0,
+          0.5,
+          0
+         ],
+         "anchor": [
+          0.5,
+          0.5
+         ],
+         "maxText": 17,
+         "z": 3
         }
        ],
-       "strokePx": 2
+       "stroke": 2
       },
       {
        "type": "frame",
        "name": "LuckStat",
-       "colour": [
-        "#F1E3C2",
-        "#F1E3C2"
-       ],
-       "paint": "#F1E3C2",
-       "corner": 15,
-       "keyline": "#D8C69C",
-       "keepKeyline": true,
+       "transparent": true,
        "size": [
         0,
-        147,
+        196,
         0,
         30
        ],
-       "autoW": 12,
-       "layout": {
-        "type": "list",
-        "dir": "x",
-        "gap": 6,
-        "align": "center"
-       },
        "children": [
         {
          "type": "icon",
@@ -398,9 +400,9 @@
          "name": "LuckIcon",
          "size": [
           0,
-          22,
+          24,
           0,
-          22
+          24
          ]
         },
         {
@@ -408,31 +410,84 @@
          "text": "<unbound>",
          "size": [
           0,
-          95,
+          122,
           0,
-          23
+          27
          ],
          "textColour": "luckInk",
          "align": "center",
-         "textScale": 0.7826,
+         "textScale": 0.7778,
          "textStroke": 0,
          "name": "LuckText",
          "samples": [
-          "LUCK x2",
-          "LUCK x5.50"
+          "x99.99 LUCK",
+          "x1.45 LUCK"
          ],
          "font": "display",
-         "maxText": 18,
+         "maxText": 21,
          "autoX": true
+        },
+        {
+         "type": "panel",
+         "name": "HalfTag",
+         "colour": "#8A8FA8",
+         "size": [
+          0,
+          62,
+          0,
+          20
+         ],
+         "selfFace": true,
+         "paintable": true,
+         "depth": 0,
+         "corner": 10,
+         "children": [
+          {
+           "type": "label",
+           "text": "HALF",
+           "size": [
+            0,
+            52,
+            0,
+            20
+           ],
+           "textColour": "onDark",
+           "align": "center",
+           "textScale": 0.9286,
+           "textStroke": 1.5,
+           "name": "HalfText",
+           "font": "display",
+           "pos": [
+            0.5,
+            0,
+            0.5,
+            0
+           ],
+           "anchor": [
+            0.5,
+            0.5
+           ],
+           "maxText": 16
+          }
+         ],
+         "visible": false,
+         "mockHide": true,
+         "stroke": 2,
+         "keyline": "#0B0D2B"
         }
        ],
-       "strokePx": 2
+       "layout": {
+        "type": "list",
+        "dir": "x",
+        "gap": 6,
+        "align": "center"
+       }
       }
      ],
      "layout": {
       "type": "list",
       "dir": "y",
-      "gap": 6,
+      "gap": 8,
       "align": "center"
      },
      "pos": [

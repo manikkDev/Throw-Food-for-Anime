@@ -79,12 +79,24 @@ def hud():
 
 
 def toast_template(name="ToastTemplate", text=None, kind="info"):
+    """(owner, 2026-11-28: the pill "comes from left to centre and the bar from right to centre", the bar hard to
+    see) The bar lives INSIDE the pill now, along its bottom edge, so it slides and fades with it: the pill is a
+    plain Face (no layout) holding the icon-and-text Row and the TimerBar, a gold fill on a dark track."""
     node = v44.toast_template(name, text, kind)
     face = node["children"][0]
-    bar = timer_bar(h=4, pos=[0, 18, 1, 0], anchor=[0, 1])
-    bar["size"] = [1, -36, 0, 4]
-    node["children"].append(bar)
     assert face["name"] == "Face"
+    row_kids = face["children"]
+    h = v44.TOAST_H + 8
+    w = face["size"][1]
+    row = {"type": "frame", "name": "Row", "transparent": True, "size": [0, w, 0, v44.TOAST_H],
+           "pos": [0, 0, 0, 0], "autoW": 0, "layout": face.get("layout"), "children": row_kids}
+    face.pop("layout", None)
+    bar = timer_bar(h=5, pos=[0.5, 0, 1, -6], colour="#FFD24A")
+    bar["size"] = [1, -36, 0, 5]
+    bar["alpha"] = 0.0
+    bar["colour"] = ["#0B0D29", "#0B0D29"]
+    face.update({"size": [0, w, 0, h], "corner": h // 2, "children": [row, bar]})
+    node["size"] = [0, w, 0, h + 4]
     return node
 
 
@@ -171,19 +183,22 @@ RAIL_W = 196
 TAB_H = 56
 SHOP_W = 1040
 CARD_H = v4.FOOD_CARD_H
+HINT_H = 30
 CATEGORIES = [("All", "ALL", "IconShop"), ("Snack", "SNACKS", "IconShop"), ("Meal", "MEALS", "IconShop"),
               ("Signature", "SIGNATURES", "IconShop"), ("Owned", "OWNED", "IconTick")]
 
 
 def cat_tab(key, label, icon, on):
+    # (owner: the words "feel like they're coming out of the text box") a taller tab, the two lines centred as
+    # one block with room above and below, the count a size smaller
     colour = ["#4C8DFF", "#2459D8"] if on else ["#343B8F", "#20255E"]
     node = {"type": "button", "name": f"Cat{key}", "colour": colour, "size": [0, RAIL_W, 0, TAB_H], "corner": 16,
             "depth": 3, "sizeClass": "M", "centre": False, "children": [
                 {**ico(icon, 34, name="CatIcon", pos=[0, 12, 0.5, -1], anchor=[0, 0.5]), "z": 3},
-                {**frame("CatText", RAIL_W - 76, 42, [
-                    T("CatName", label, RAIL_W - 76, 18, font="display", align="left"),
-                    T("CatCount", None, RAIL_W - 76, 14, font="display", align="left", colour="soft",
-                      samples=["17 / 17 OWNED", "0 / 51 OWNED"])], layout=v4.col(0, "start"),
+                {**frame("CatText", RAIL_W - 80, 38, [
+                    T("CatName", label, RAIL_W - 80, 17, font="display", align="left"),
+                    T("CatCount", None, RAIL_W - 80, 13, font="display", align="left", colour="soft",
+                      samples=["17 / 17 OWNED", "0 / 51 OWNED"])], layout=v4.col(1, "start"),
                          pos=[0, 56, 0.5, -1], anchor=[0, 0.5]), "z": 3},
             ]}
     mp4.mp3.gloss(node, colour[1])
@@ -191,38 +206,72 @@ def cat_tab(key, label, icon, on):
     return node
 
 
+def food_card_template(name="FoodCardTemplate", food=None, state="afford", nxt=False, dim=False):
+    """(owner, 2026-11-28: "what is W1, W2", "better layouts for the meal and luck text") The world chip says
+    WORLD 3; the dish's kind is a SOLID chip in its kind's colour (the client paints it: Snack green, Meal blue,
+    Signature gold); the luck is one bold green line with the clover, and a small grey HALF tag when the dish
+    is thrown in a later world than its own (it then counts half)."""
+    food = food or v4.FOODS[2]
+    node = v4.food_card_template(name=name, food=food, state=state, nxt=nxt, dim=dim)
+    tier = v4.find(node, "TierTag")
+    fresh = v4.rchip("TierTag", "TierText", ["WORLD 17", "WORLD 1"], "panel", pos=tier.get("pos"))
+    tier.clear()
+    tier.update(fresh)
+    stat = v4.find(node, "StatRow")
+    kind = {"type": "panel", "name": "PowerStat", "colour": ["#5BA8FF", "#2F6FE0"], "paintable": True,
+            "keyline": mp4.INK, "depth": 0, "corner": 14, "size": [0, 150, 0, 30], "noBevel": True, "children": [
+                {**ico("IconPower", 18, name="PowerIcon", pos=[0, 8, 0.5, 0], anchor=[0, 0.5]), "visible": False,
+                 "mockHide": True},
+                {**T("PowerText", None, 136, 17, font="display", samples=["SIGNATURE", "SNACK"],
+                     pos=[0.5, 0, 0.5, 0], anchor=[0.5, 0.5]), "z": 3}]}
+    luck = frame("LuckStat", 196, 30, [
+        ico("IconLuck", 24, name="LuckIcon"),
+        mp4.auto_label("LuckText", ["x99.99 LUCK", "x1.45 LUCK"], 21, colour="luckInk"),
+        {**mp4.chip("HalfTag", "HalfText", None, "#8A8FA8", px=13, h=20, static="HALF"), "visible": False,
+         "mockHide": True},
+    ], layout=row(6, "center"))
+    stat.update({"children": [kind, luck], "layout": v4.col(8, "center"), "size": [0, 196, 0, 68]})
+    return node
+
+
+CATEGORY_HINTS = ["Every world has 3 dishes: a Snack, a Meal and its Signature", "Signatures: each world's star dish"]
+
+
 def food_shop():
-    body_h = CARD_H + 60
+    body_h = CARD_H + 60 + HINT_H
     gap = 8
     tabs = [cat_tab(k, lab, icon, k == "All") for k, lab, icon in CATEGORIES]
     tabs_h = len(tabs) * TAB_H + (len(tabs) - 1) * gap
     rail = frame("CategoryRail", RAIL_W, tabs_h, tabs, layout=v4.col(gap, "start"), pos=[0, 0, 0, 0])
-    auto_h = body_h - tabs_h - 14
+    auto_h = body_h - tabs_h - 12
     auto_btn = mp4.vbtn("AutoPick", "confirm", "S", icon="IconAuto", samples=["AUTO: ON", "AUTO: OFF"],
-                        text_name="AutoText", w=RAIL_W - 20, pos=[0.5, 0, 1, -7], anchor=[0.5, 1], z=3)
+                        text_name="AutoText", w=RAIL_W - 20, pos=[0.5, 0, 1, -8], anchor=[0.5, 1], z=3)
     auto = {"type": "panel", "name": "AutoCard", "colour": "panelHi", "keyline": mp4.PANEL_EDGE, "depth": 0,
             "corner": 16, "size": [0, RAIL_W, 0, auto_h], "pos": [0, 0, 1, 0], "anchor": [0, 1], "children": [
-                {**T("AutoTitle", "AUTO PICK", RAIL_W - 20, 18, font="display", pos=[0.5, 0, 0, 6],
+                {**T("AutoTitle", "AUTO PICK", RAIL_W - 20, 18, font="display", pos=[0.5, 0, 0, 8],
                      anchor=[0.5, 0]), "z": 3},
-                {**T("AutoHint", "Best food for your aim", RAIL_W - 24, 14,
-                     colour="soft", pos=[0.5, 0, 0, 29], anchor=[0.5, 0]), "z": 3},
+                {**T("AutoHint", "ON: your best food for the world you aim at", RAIL_W - 24, 14,
+                     colour="soft", lines=2, pos=[0.5, 0, 0, 34], anchor=[0.5, 0]), "z": 3},
                 auto_btn]}
-    assert auto_h >= 34 + 18 + 4 + mp4.SIZE_H["S"] + 10, auto_h
+    assert auto_h >= 8 + 23 + 8 + mp4.SIZE_H["S"] + 8, auto_h
     cards_w = SHOP_W - RAIL_W - 14
-    cards = [mp.sample(v4.food_card_template(food=v4.FOODS[0], state="equipped"), 1),
-             mp.sample(v4.food_card_template(food=v4.FOODS[1], state="equip"), 2),
-             mp.sample(v4.food_card_template(food=v4.FOODS[2], state="afford", nxt=True), 3),
-             mp.sample(v4.food_card_template(food=v4.FOODS[3], state="locked", dim=True), 4)]
+    hint = {**T("CategoryHint", None, cards_w - 20, 18, font="display", colour="soft", samples=CATEGORY_HINTS,
+                pos=[1, -(cards_w // 2), 0, 4], anchor=[0.5, 0]), "z": 3}
+    cards = [mp.sample(food_card_template(food=v4.FOODS[0], state="equipped"), 1),
+             mp.sample(food_card_template(food=v4.FOODS[1], state="equip"), 2),
+             mp.sample(food_card_template(food=v4.FOODS[2], state="afford", nxt=True), 3),
+             mp.sample(food_card_template(food=v4.FOODS[3], state="locked", dim=True), 4)]
     scroller = {"type": "frame", "name": "FoodScroller", "transparent": True, "cls": "ScrollingFrame", "scroll": "X",
-                "scrollXok": True, "size": [0, cards_w, 0, body_h], "padding": 14, "layout": row(14, "start"),
+                "scrollXok": True, "size": [0, cards_w, 0, body_h - HINT_H], "padding": 14,
+                "layout": row(14, "start"),
                 "props": {"ScrollBarThickness": 8, "HorizontalScrollBarInset": "ScrollBar"},
-                "attrs": {"WheelScrollsX": True}, "pos": [1, 0, 0, 0], "anchor": [1, 0], "children": cards}
+                "attrs": {"WheelScrollsX": True}, "pos": [1, 0, 0, HINT_H], "anchor": [1, 0], "children": cards}
     # the old flavour filter row: kept (hidden) so nothing that looks for it breaks
     filt = {**frame("FlavourFilter", 10, 10, [v4.vbtn(f"Filter{n}", "panelHi", "S", text=n.upper())
                                               for n in ("All", "Savory", "Sweet", "Spicy", "Seafood")],
                     layout=row(4, "start"), pos=[0, 0, 0, 0]), "visible": False, "mockHide": True}
     side = frame("Side", RAIL_W, body_h, [rail, auto], pos=[0, 0, 0, 0])
-    return page("FoodShop", mp4.window("FOOD SHOP", SHOP_W, body_h, [side, scroller, filt], colour="orange",
+    return page("FoodShop", mp4.window("FOOD SHOP", SHOP_W, body_h, [side, hint, scroller, filt], colour="orange",
                                        icon="IconShopBig"))
 
 
@@ -340,6 +389,6 @@ _REPLACE = {"hud": hud, "hud_fx": hud_fx, "training": training, "rebirth": rebir
             "slot_sign": slot_sign, "throw_meter": throw_meter}
 SCREENS = [_REPLACE.get(getattr(fn, "__name__", ""), fn) for fn in v56.SCREENS]
 SCREENS.append(plot_badge)
-TEMPLATES = [((toast_template if getattr(f, "__name__", "") == "toast_template" else f), o)
-             for f, o in v56.TEMPLATES]
+_TEMPLATE_REPLACE = {"toast_template": toast_template, "food_card_template": food_card_template}
+TEMPLATES = [(_TEMPLATE_REPLACE.get(getattr(f, "__name__", ""), f), o) for f, o in v56.TEMPLATES]
 _ = (WHITE, v43, page)

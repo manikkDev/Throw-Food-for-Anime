@@ -155,14 +155,29 @@ function HeroBarController:_render()
 			if hero.mut then
 				tag.Text = string.upper(hero.mut)
 				tag.TextColor3 = Theme.mutation(hero.mut)
+			elseif hero.size then
+				-- a bigger catch (BIG, HUGE, TITAN...) says so too (owner: "if they have further type")
+				tag.Text = string.upper(hero.size)
+				tag.TextColor3 = Color3.fromHex("FFD24A")
 			elseif tier >= 3 then
 				tag.Text = if rarity == "Legendary" then "LEGEND" else string.upper(rarity)
 				tag.TextColor3 = Theme.rarity(rarity)
 			else
 				tag.Text = ""
 			end
-			-- what it earns a second (what it WOULD earn, for one in the backpack)
-			Screens.label(tile, "Earn").Text = `{Format.short(worth[uid])}/s`
+			-- what it earns a second (what it WOULD earn, for one in the backpack), money-signed
+			Screens.label(tile, "Earn").Text = `${Format.short(worth[uid])}/s`
+			-- (owner, 2026-11-28) the tile wears the hero's rarity: its face's gradient in that colour
+			local tileFace = tile:FindFirstChild("Face")
+			local gradient = tileFace and tileFace:FindFirstChildOfClass("UIGradient")
+			if tileFace and tileFace:IsA("GuiObject") and gradient then
+				local tint = Theme.rarity(rarity)
+				tileFace.BackgroundColor3 = Color3.new(1, 1, 1)
+				gradient.Color = ColorSequence.new(
+					tint:Lerp(Color3.new(1, 1, 1), 0.18),
+					tint:Lerp(Color3.fromHex("161A48"), 0.55)
+				)
+			end
 		end
 	end
 	-- the page buttons only when there is more than one page
