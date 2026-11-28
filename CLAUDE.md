@@ -454,9 +454,12 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   announcements drain a `TimerBar`. FoodShop: a category rail (`Cat<All|Snack|Meal|Signature|Owned>`) and AUTO
   PICK (`AutoPick`). Rebirth keep/lose are tiles (`LoseYen` / `LosePower`; tile colours set by `Pages/Rebirth`).
   The SlotSign canvas is 736 x 964 = the anchor's face (the cream board is 6.24 x 4 of it).
-  Later the same day: a toast's TimerBar is INSIDE its pill (`Face` holds `Row` + `TimerBar`, gold on a dark
-  track) and the pill fades in a frame late (no sideways drift); toasts have their own lane under the
-  announcement's slot (`TOAST_TOP` 146). FoodShop shows ALL 51 foods (locked ones name their zone), `WORLD n`
+  TIMER BARS follow ONE rule (screens_v58 `timer_bar(x0, x1)`): 4 px (`BAR_H`), gold fill on a dark track, its
+  bottom 9 px (`BAR_BOTTOM`) above the container's, from the container's TEXT column (`x0`) to its content's
+  right edge (`x1`): toast 38..text end (the pill hugs its words: HudController zeroes the template's minimum
+  widths), announcement (86 tall, text lifted to the top) 94..-24, NEW FOOD card (118 tall, button lifted)
+  76..-14. The pill fades in a frame late (no sideways drift); toasts have their own lane under the
+  announcement's slot (`TOAST_TOP` 158). FoodShop shows ALL 51 foods (locked ones name their zone), `WORLD n`
   chips, `CategoryHint` over the cards, kind chips painted by role (Snack green, Meal blue, Signature gold),
   `LuckText` "x1.45 LUCK" + a `HalfTag`. Hotbar: "$150/s", the tile's face gradient in its rarity colour, the tag
   = mutation, else size, else rarity. Hero Index location cards: `Ui/ZoneStyle` (a palette per zone; a turning

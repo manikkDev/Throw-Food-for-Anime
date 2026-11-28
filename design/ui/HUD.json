@@ -1815,7 +1815,7 @@
     0,
     400,
     0,
-    112
+    118
    ],
    "children": [
     {
@@ -1951,7 +1951,7 @@
       1,
       -14,
       1,
-      -14
+      -20
      ],
      "anchor": [
       1,
@@ -2064,26 +2064,26 @@
      "type": "frame",
      "name": "TimerBar",
      "colour": [
-      "#0B0D29",
-      "#0B0D29"
+      "#070920",
+      "#070920"
      ],
-     "alpha": 0.25,
-     "corner": 3,
+     "alpha": 0.35,
+     "corner": 1,
      "outline": false,
      "size": [
       1,
-      -28,
+      -90,
       0,
-      6
+      4
      ],
      "pos": [
-      0.5,
       0,
+      76,
       1,
-      -7
+      -9
      ],
      "anchor": [
-      0.5,
+      0,
       1
      ],
      "z": 7,
@@ -2093,10 +2093,10 @@
        "type": "frame",
        "name": "Fill",
        "colour": [
-        "#FFD66D",
-        "#FFC93C"
+        "#FFE38A",
+        "#FFC21A"
        ],
-       "corner": 3,
+       "corner": 1,
        "outline": false,
        "size": [
         1,
@@ -2811,7 +2811,7 @@
     0,
     760,
     0,
-    74
+    86
    ],
    "pos": [
     0.5,
@@ -3051,12 +3051,12 @@
      "pos": [
       0,
       94,
-      0.5,
-      0
+      0,
+      6
      ],
      "anchor": [
       0,
-      0.5
+      0
      ],
      "z": 3
     },
@@ -3166,26 +3166,26 @@
      "type": "frame",
      "name": "TimerBar",
      "colour": [
-      "#0B0D29",
-      "#0B0D29"
+      "#070920",
+      "#070920"
      ],
-     "alpha": 0.25,
-     "corner": 3,
+     "alpha": 0.35,
+     "corner": 1,
      "outline": false,
      "size": [
       1,
-      -40,
+      -118,
       0,
-      6
+      4
      ],
      "pos": [
-      0.5,
       0,
+      94,
       1,
-      -5
+      -9
      ],
      "anchor": [
-      0.5,
+      0,
       1
      ],
      "z": 7,
@@ -3195,10 +3195,10 @@
        "type": "frame",
        "name": "Fill",
        "colour": [
-        "#FFD66D",
-        "#FFC93C"
+        "#FFE38A",
+        "#FFC21A"
        ],
-       "corner": 3,
+       "corner": 1,
        "outline": false,
        "size": [
         1,

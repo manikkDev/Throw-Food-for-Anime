@@ -254,7 +254,7 @@ function HudMoments.dressAnnouncement(banner: GuiObject, kind: string, rarity: s
 	if kind == "catch" and rarity == "Secret" then
 		color = Color3.fromHex("E9E6FF") -- the secret colour is black: a pale moonlight accent on the dark bar
 	end
-	for _, name in { "AccentLeft", "AccentRight", "RarityWash", "Fill" } do
+	for _, name in { "AccentLeft", "AccentRight", "RarityWash" } do
 		local part = banner:FindFirstChild(name, true)
 		if part and part:IsA("GuiObject") then
 			part.BackgroundColor3 = color

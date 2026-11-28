@@ -35,14 +35,20 @@ CX, CY = v56.CX, v56.CY
 
 # =================================================================== a draining timer bar
 
-def timer_bar(w=None, h=6, pos=None, anchor=None, colour="#FFC93C", **kw):
-    """A thin dark track with a gold Fill the client runs from full to empty."""
-    fill = {"type": "frame", "name": "Fill", "colour": [mp4.light(colour, 0.25), colour], "corner": h // 2,
-            "outline": False, "size": [1, 0, 1, 0], "pos": [0, 0, 0, 0], "children": [], "overhang": True}
-    return {"type": "frame", "name": "TimerBar", "colour": ["#0B0D29", "#0B0D29"], "alpha": 0.25,
-            "corner": h // 2, "outline": False,
-            "size": [0, w, 0, h] if w else [1, -40, 0, h], "pos": pos or [0.5, 0, 1, -6],
-            "anchor": anchor or [0.5, 1], "z": 7, "overhang": True, "children": [fill], **kw}
+BAR_H = 4          # every timer bar: 4 px, gold on a dark track
+BAR_BOTTOM = 9     # its bottom edge this far above its container's bottom
+GOLD_FILL = ["#FFE38A", "#FFC21A"]
+
+
+def timer_bar(x0, x1, **kw):
+    """(owner, 2026-11-28: the bars "don't feel perfectly placed and aligned") ONE rule for every timer bar: it
+    starts where the container's text column starts (`x0` px from its left edge) and ends where its content ends
+    (`x1` px from its right edge), BAR_BOTTOM above the bottom, BAR_H thick, a gold fill on a dark track."""
+    fill = {"type": "frame", "name": "Fill", "colour": list(GOLD_FILL), "corner": 1, "outline": False,
+            "size": [1, 0, 1, 0], "pos": [0, 0, 0, 0], "children": [], "overhang": True}
+    return {"type": "frame", "name": "TimerBar", "colour": ["#070920", "#070920"], "alpha": 0.35, "corner": 1,
+            "outline": False, "size": [1, -(x0 + x1), 0, BAR_H], "pos": [0, x0, 1, -BAR_BOTTOM],
+            "anchor": [0, 1], "z": 7, "overhang": True, "children": [fill], **kw}
 
 
 # =================================================================== HUD
@@ -67,14 +73,21 @@ def hud():
         thumb = v4.find(v4.find(root, f"HeroTile{i}"), "Thumb")
         thumb.update({"size": [1, -12, 1, -24], "pos": [0.5, 0, 1, -6], "anchor": [0.5, 1]})
         thumb.pop("overhang", None)
-    # the NEW FOOD / NEW GEAR notice card: the same draining bar along its bottom (owner, 2026-11-28, after the
-    # reference's NEW EQUIPMENT! card), its time runs out with the bar
-    notice_face = v4.find(root, "NoticeCard")
-    bar = timer_bar(h=6, pos=[0.5, 0, 1, -7])
-    bar["size"] = [1, -28, 0, 6]
-    notice_face["children"].append(bar)
+    # the NEW FOOD / NEW GEAR notice card: a draining bar under its text (owner, 2026-11-28, after the reference's
+    # NEW EQUIPMENT! card). The card is 6 px taller and its button lifted 6 px, so the bar runs from the text's
+    # left edge (76) to the button's right edge (14 from the side) with clear space above it
+    notice = v4.find(root, "NoticeCard")
+    notice["size"] = [notice["size"][0], notice["size"][1], notice["size"][2], notice["size"][3] + 6]
+    nbutton = v4.find(notice, "NoticeButton")
+    nbutton["pos"] = [nbutton["pos"][0], nbutton["pos"][1], nbutton["pos"][2], nbutton["pos"][3] - 6]
+    notice["children"].append(timer_bar(76, 14))
+    # the announcement: 12 px taller, the two lines lifted to the top so the bar runs under them from the text's
+    # left edge (94) to the meta row's right edge (24 from the side); the portrait and the meta stay centred
     banner = v4.find(root, "Announcement")
-    banner["children"].append(timer_bar(pos=[0.5, 0, 1, -5]))
+    banner["size"] = [banner["size"][0], banner["size"][1], banner["size"][2], banner["size"][3] + 12]
+    column = v4.find(banner, "TextColumn")
+    column.update({"pos": [0, column["pos"][1], 0, 6], "anchor": [0, 0]})
+    banner["children"].append(timer_bar(94, 24))
     return spec
 
 
@@ -86,15 +99,15 @@ def toast_template(name="ToastTemplate", text=None, kind="info"):
     face = node["children"][0]
     assert face["name"] == "Face"
     row_kids = face["children"]
-    h = v44.TOAST_H + 8
     w = face["size"][1]
     row = {"type": "frame", "name": "Row", "transparent": True, "size": [0, w, 0, v44.TOAST_H],
            "pos": [0, 0, 0, 0], "autoW": 0, "layout": face.get("layout"), "children": row_kids}
     face.pop("layout", None)
-    bar = timer_bar(h=5, pos=[0.5, 0, 1, -6], colour="#FFD24A")
-    bar["size"] = [1, -36, 0, 5]
-    bar["alpha"] = 0.0
-    bar["colour"] = ["#0B0D29", "#0B0D29"]
+    # the bar starts under the TEXT (padding 6 is outside the children's frame: icon well 28 + gap 10) and ends
+    # where the text does (gap 10 + tail 4); the row is 38 tall at the top, so the text sits clear of the bar
+    h = 38 + 3 + BAR_H + BAR_BOTTOM
+    row["size"] = [0, w, 0, 38]
+    bar = timer_bar(28 + 10, 10 + 4)
     face.update({"size": [0, w, 0, h], "corner": h // 2, "children": [row, bar]})
     node["size"] = [0, w, 0, h + 4]
     return node
