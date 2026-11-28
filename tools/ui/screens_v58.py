@@ -306,10 +306,19 @@ def throw_meter():
                    "corner": 7, "size": [1, -8, 0, 14], "pos": [0.5, 0, 0.38, 0], "anchor": [0.5, 0.5], "z": 8,
                    "overhang": True, "noBevel": True, "children": [
                        {**bonus, "pos": [1, GAP + 4, 0.5, 0], "anchor": [0, 0.5], "z": 9, "overhang": True}]})
-    # the food that will be thrown: off the tube's foot, to the left above ODDS
+    # the close X straight above the zone arrow ">" (owner, 2026-11-28): same centre line, a clear gap over it
+    further = v4.find(root, "AimFurther")
+    exit_ = v4.find(root, "ExitButton")
+    arrow_cx = further["pos"][1] + further["size"][1] // 2
+    arrow_top = further["pos"][3] - further["size"][3] // 2
+    exit_.update({"pos": [0, arrow_cx, 0, arrow_top - 10], "anchor": [0.5, 1]})
+    # ODDS beside the tube's foot: its bottom on the tube's bottom, GAP to its left (owner, 2026-11-28)
+    odds = v4.find(root, "OddsButton")
+    # (+3: the tube's ink outline reaches 3 px past its edge; the two outlines' bottoms meet)
+    odds.update({"pos": [0, left - GAP, 0, top + height + 3], "anchor": [1, 1]})
+    # the food that will be thrown: above ODDS, its right edge on ODDS's, GAP over it
     food = v4.find(root, "FoodIcon")
-    odds_right = left - 20
-    food.update({"size": [0, 48, 0, 48], "pos": [0, odds_right - 48, 0, top + height - 124]})
+    food.update({"size": [0, 48, 0, 48], "pos": [0, left - GAP - 48, 0, top + height - odds["size"][3] - GAP - 48]})
     return spec
 
 
