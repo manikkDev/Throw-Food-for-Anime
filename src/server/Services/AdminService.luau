@@ -7,8 +7,8 @@
 --       broadcast a message, hand everyone Lucky Throws.
 --   DEV (Studio sessions only): yen, power, hero, product, pass, wipe, away, nextrarity,
 --     nextmut, nextsize, rebirthready, gear, slots, allfoods, rarityhero, fuseset, luckythrows,
---     resetdaily, clearcarry, announce, zone, rebirthnow, guide (the TEST panel, Ui/DevPanel, drives
---     all of them)
+--     resetdaily, clearcarry, announce, zone, rebirthnow, best, guide (the TEST panel, Ui/DevPanel,
+--     drives these), and receipt, restricted (pre-release audit test hooks, driven by scripts)
 --     - shortcuts so every system can be tested without playing fifteen hours.
 --       These refuse outright in a live server, owner or not.
 
@@ -213,6 +213,31 @@ function AdminService:_dev(player: Player, command: string, arg: any): boolean
 		-- the beginner guide (plan 18) from step `arg` + 1 again, switched back on
 		profile.guide = math.min(arg, 9)
 		profile.guideOff = false
+	elseif command == "receipt" and typeof(arg) == "table" then
+		-- (pre-release audit) a made-up receipt through the real ProcessReceipt path: { key, id? }. The
+		-- decision lands in the player attribute TFAReceipt as "<id>|<decision>" (it yields: saves)
+		local key, id = arg.key, arg.id
+		if typeof(key) == "string" and MAPS.product[key] then
+			local purchaseId = if typeof(id) == "string"
+					and #id > 0
+					and #id <= 64
+				then id
+				else game:GetService("HttpService"):GenerateGUID(false)
+			task.spawn(function()
+				local ok, decision = pcall(function()
+					return self._store:TestReceipt(player, key, purchaseId)
+				end)
+				if player.Parent then
+					player:SetAttribute(
+						"TFAReceipt",
+						`{purchaseId}|{if ok then decision else "error: " .. tostring(decision)}`
+					)
+				end
+			end)
+		end
+	elseif command == "restricted" and typeof(arg) == "boolean" then
+		-- (pre-release audit) act as if PolicyService restricted paid random items for this player
+		self._store:TestRestrict(player, arg)
 	elseif command == "away" and Guard.number(arg) then
 		-- pretend the player was away for `arg` seconds (offline-pay test)
 		self._economy:BankAway(player, math.max(0, arg))
