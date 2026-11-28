@@ -29,6 +29,7 @@ local Net = require(ReplicatedStorage.Shared.Net)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
+local Guide = require(ReplicatedStorage.Shared.Core.Guide)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
 local Throw = require(ReplicatedStorage.Shared.Core.Throw)
 local World = require(ReplicatedStorage.Shared.Core.World)
@@ -136,6 +137,8 @@ local ThrowController = Knit.CreateController({
 	_zoneColors = {} :: { [number]: Color3 },
 	_bestZone = 0,
 	_sweep = -1,
+	-- the beginner guide slows the meter for a player's first throws (plan 18): 1 = the normal pace
+	_sweepScale = 1,
 	_charge = nil :: Sound?,
 	_luckyFx = nil :: Vfx.Handle?,
 })
@@ -166,7 +169,7 @@ function ThrowController:_value(): number
 	if frozen then
 		return frozen
 	end
-	local phase = (os.clock() - self._sweepStart) / T.ChargeSeconds
+	local phase = (os.clock() - self._sweepStart) / (T.ChargeSeconds * self._sweepScale)
 	return 1 - math.abs((phase % 2) - 1)
 end
 
@@ -525,6 +528,11 @@ function ThrowController:_refreshUi()
 	if throws <= 0 then
 		self._useLucky = false
 	end
+	-- the Lucky Throw card stays away while the beginner guide runs (owner, 2026-11-28: sell it after)
+	local luckCard = self._gui:FindFirstChild("LuckBoostCard", true)
+	if luckCard and luckCard:IsA("GuiObject") then
+		luckCard.Visible = not Guide.active(state)
+	end
 	self._luckyCount.Text = `x{throws}`
 	Screens.setButtonState(self._luckyButton, if self._useLucky then "gold" else "shipped")
 	self._luckyCell.Visible = throws > 0
@@ -588,7 +596,8 @@ end
 -- armed (it goes when the food leaves the hand).
 function ThrowController:_tickCharge()
 	if not self._frozen and not self._busy then
-		local sweep = math.floor((os.clock() - self._sweepStart) / (2 * T.ChargeSeconds))
+		local sweep =
+			math.floor((os.clock() - self._sweepStart) / (2 * T.ChargeSeconds * self._sweepScale))
 		if sweep ~= self._sweep then
 			self._sweep = sweep
 			self._charge = Sound:Play("throw_charge")
@@ -1235,7 +1244,10 @@ function ThrowController:_afterCatch(result: any, carrying: boolean?)
 		Motion.play(humanoid, "Celebrate")
 	end
 	-- a hand throw's catch is in the hands (and on the hotbar): say how to set it down
-	if result.action == "bench" and result.bar and not self._autoThrown then
+	-- (not during the beginner guide: its own box is saying exactly this, plan 18)
+	local state = self._state.State
+	local guided = state ~= nil and Guide.active(state)
+	if result.action == "bench" and result.bar and not self._autoThrown and not guided then
 		local hud = self._hud :: any
 		if hud and hud.Toast then
 			hud:Toast("Walk to a pedestal and press E to place it!", "good")
@@ -1548,6 +1560,29 @@ end
 function ThrowController:AimZone(): number
 	local reach = self:_reach()
 	return if self._aim > 0 then math.min(self._aim, reach) else reach
+end
+
+--- The meter's pace: 1 normal, more is slower (the beginner guide's first throws, plan 18). The sweep
+--- restarts from the bottom so the marker never jumps.
+function ThrowController:SetSweepScale(scale: number)
+	local value = math.clamp(scale, 1, 3)
+	if value ~= self._sweepScale then
+		self._sweepScale = value
+		if not self._frozen then
+			self._sweepStart = os.clock()
+			self._sweep = -1
+		end
+	end
+end
+
+--- True while the player is held on the throw spot (throw mode or a throw's sequence).
+function ThrowController:Locked(): boolean
+	return self._locked
+end
+
+--- True while a throw's sequence (wind-up, flight, reveal) plays.
+function ThrowController:Playing(): boolean
+	return self._playing
 end
 
 --- True while a Lucky Throw is switched on for the next throw.

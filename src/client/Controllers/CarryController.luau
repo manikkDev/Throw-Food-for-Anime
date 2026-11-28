@@ -291,9 +291,18 @@ function CarryController:_refresh(owner: Player)
 		self:_setPrompts(uid, id, stars)
 		-- a full plot: the catch was saved on the bench. Say what to do with it, once per catch
 		-- (owner's review of section 5: "what if the plots are full?")
+		-- (since UI v5.8 every hand catch waits on the hotbar, slot 0: only a plot with every slot taken is
+		-- "full"; the old slot-0 test said it on every catch, an empty plot too, found by the beginner guide)
 		local state = self._state.State
 		local hero = state and state.heroes and state.heroes[uid]
-		if hero and hero.slot == 0 and self._toldFull ~= uid then
+		local seated = 0
+		for _, other in if state and state.heroes then state.heroes else {} do
+			if type(other.slot) == "number" and other.slot > 0 then
+				seated += 1
+			end
+		end
+		local full = state ~= nil and seated >= (state.slots or 0)
+		if hero and hero.slot == 0 and full and self._toldFull ~= uid then
 			self._toldFull = uid
 			local hud = Knit.GetController("HudController") :: any
 			hud:Toast("Plot full! Press E on a hero to swap it", "info")

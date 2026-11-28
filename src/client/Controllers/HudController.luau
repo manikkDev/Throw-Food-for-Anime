@@ -89,6 +89,10 @@ local HudController = Knit.CreateController({
 	_noticeStamp = 0,
 	_noticeDrain = nil :: Tween?,
 	_topPush = 0,
+	-- the beginner guide (plan 18): while it runs the notices stay away, and the top-centre pieces step down
+	-- under its box (`_guideReserve` canvas px from the top of the screen)
+	_guideOn = false,
+	_guideReserve = 0,
 	_buffCount = 0,
 	_buffOpen = false,
 	_buffPinned = false,
@@ -354,6 +358,7 @@ end
 local TOP_STACK = { "TutorialHint", "Announcement", "NoticeCard" }
 local TOAST_TOP = 12 -- the toast lane's top edge (canvas px)
 local TOAST_CLEAR = 10 -- px between the toasts and what steps down under them
+local GUIDE_TOP = 16 -- the guide box's own top (Ui/GuideUi BOX_TOP)
 
 -- the height of the live toasts, in canvas px (0 when none shows)
 function HudController:_toastHeight(): number
@@ -398,6 +403,11 @@ function HudController:_placeToasts()
 	end
 	-- the hint and the announcement step down under the toasts (together, keeping their own spacing)
 	local height = if atBottom then 0 else self:_toastHeight()
+	-- what the stack must clear: the toasts, and the guide's box (which itself steps down under the toasts)
+	local below = if height > 0 then TOAST_TOP + height + TOAST_CLEAR else 0
+	if self._guideReserve > 0 then
+		below = self._guideReserve + math.max(0, below - GUIDE_TOP) + TOAST_CLEAR
+	end
 	-- measured from the highest of them that shows: the announcement alone (y 62) clears one toast as it is
 	local first = math.huge
 	for _, name in TOP_STACK do
@@ -408,9 +418,7 @@ function HudController:_placeToasts()
 			first = math.min(first, at.Y.Offset - part.AnchorPoint.Y * part.Size.Y.Offset)
 		end
 	end
-	local push = if height > 0 and first < math.huge
-		then math.max(0, TOAST_TOP + height + TOAST_CLEAR - first)
-		else 0
+	local push = if below > 0 and first < math.huge then math.max(0, below - first) else 0
 	push = math.floor(push + 0.5)
 	if push == self._topPush then
 		return
@@ -524,6 +532,9 @@ function HudController:Notice(
 	if self._mode ~= "normal" or next(self._cinematic) ~= nil then
 		return -- it is raised again when the HUD is back
 	end
+	if self._guideOn then
+		return -- one voice at a time: it is raised again when the beginner guide is done
+	end
 	self._noticeSeen[id] = true
 	self._notice = id
 	self._noticePage = spec.page
@@ -563,6 +574,41 @@ function HudController:SetObjective(text: string)
 		label.Text = text
 	end
 	self:_layout()
+end
+
+--- The beginner guide is running (or not), and how much of the top of the screen its box takes (canvas px,
+--- 0 when it is hidden or off to the side). While it runs no notice card comes up (a notice already up is
+--- taken down and may come back afterwards), and the hint, the announcement and the notice step down under it.
+function HudController:SetGuide(on: boolean, reserve: number)
+	local changed = false
+	if on ~= self._guideOn then
+		self._guideOn = on
+		changed = true
+		local id = self._notice
+		if on and id then
+			self._noticeSeen[id] = nil
+			self:_closeNotice()
+		end
+	end
+	local want = math.max(0, math.floor(reserve + 0.5))
+	if want ~= self._guideReserve then
+		self._guideReserve = want
+		changed = true
+	end
+	if changed then
+		self:_placeToasts()
+		-- pages lay themselves out under the guide's box
+		Screens.setTopReserve(if want > 0 then want + 6 else 0)
+	end
+end
+
+--- The live toasts' height in canvas px (0 when none shows): the beginner guide's card steps down under
+--- them like the top-centre pieces here do.
+function HudController:ToastHeight(): number
+	if Screens.isOpen() then
+		return 0 -- the toasts drop to the bottom centre while a page is open
+	end
+	return self:_toastHeight()
 end
 
 --- One big line that fades by itself ("RANK UP!  FIGHTER").
@@ -942,6 +988,8 @@ function HudController:_bind()
 
 	-- the notice card: one button that opens a page, and a close
 	local card = Screens.frame(hud, "NoticeCard")
+	-- (owner, 2026-11-28: "make the text of this bigger") its words follow the screen's scale
+	Screens.followScale(card)
 	for _, name in { "NoticeTitle", "NoticeBody", "NoticeButtonText" } do
 		Screens.label(card, name).Text = ""
 	end

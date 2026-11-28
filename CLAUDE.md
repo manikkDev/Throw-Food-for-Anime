@@ -274,12 +274,15 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   (`Garapon` turns about its attribute `Axle` on a claimed gift; its template is laid on its side: attribute
   `Turned`, which square_templates.luau leaves alone) and the ema wall (`EmaWall.Plaques.Plaque<i>`, attribute
   ZoneId: the client paints the zone picture, dim / pulsing glow / gold tassel); client `HubAmbienceController`.
-  World UI: `StationTag` v2 over every station (owner-approved 2026-11-28; v1 "looks ass"): a gradient
-  banner in the station's own colour (`WorldUiController.STATIONS` top/bottom), an icon medallion on its top edge, a
-  status pill with a pointer; sized 5.5 studs + 160 px; it STANDS ON its point (SizeOffset (0, 0.5): the pointer's
-  tip at the anchor's `TagY`, or `TagOffset` (Vector3), which wins), so set TagY just above what the station is,
-  never one shared height (near tags left the screen). SUMMON hangs on the torii; FoodCart / SellBooth have an
-  interim TagY (tip at y 16.5) until their builders run. Status from `MenuController:StationStatus()`. Landscape `Leaderboard` v3 (1000 x 700, UI v5.9 `tools/ui/screens_v59.py`: ten cards in two columns, the
+  World UI: `StationTag` v3 over every station (owner 2026-11-28, NOT yet approved; v1 and v2 rejected: a navy pill,
+  then a big coloured banner): a FLOATING LABEL, no plate (the station's icon with a drop shadow, the name 34 px
+  shaded to the station's colour, `WorldUiController.STATIONS` top/bottom, a compact status pill; while READY the
+  HUD's red "!" badge, a breathing icon, a glow and a light sweeping the pill); 5.2 studs + 150 px, the pixel part
+  gone by 120 studs (`TAG_NEAR` / `TAG_FAR`), sized from the camera every frame (never from AbsoluteSize). It
+  STANDS ON its point (SizeOffset (0, 0.5), canvas on the billboard's foot): the anchor's `TagY`, or `TagOffset`
+  (Vector3), which wins; set it just above what the station is AND clear of the station's own signs (a name over a
+  neon sign clashes), never one shared height. SUMMON hangs on the torii; FoodCart / SellBooth have an interim
+  TagY (tips at y 20.1 / 21.6, over HOT RAMEN / HEROES) until their builders run. Status from `MenuController:StationStatus()`. Landscape `Leaderboard` v3 (1000 x 700, UI v5.9 `tools/ui/screens_v59.py`: ten cards in two columns, the
   avatar in a ring, the value in a pill under the name, a YOU bar; the owner rejected v2's thin rows; every
   element keeps PAD 12 inside its card, clear of the card's inner Bevel rim: after any change run
   `python tools/ui/board_fit_check.py` (edit mode: Roblox's own layout, the longest strings, 0 past a rim)),
@@ -546,6 +549,21 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   then fire the remotes from the Client datamodel in a `task.spawn` and log into a StringValue (output from a
   yielding call is dropped). In the Device Simulator `user_mouse_input` clicks off-target: hit-test with
   `PlayerGui:GetGuiObjectsAtPosition` instead.
+
+- BEGINNER GUIDE (plan `design/plan/18-beginner-tutorial.md`, 2026-11-28; NOT yet approved or saved): a guide
+  character (the owner's avatar FROZEN as the picture `GuidePortrait`: `assets/ui/guide/src/guide_avatar_bust.png` ->
+  `python tools/ui/guide_art.py --upload [--force]` -> `tools/gen_icons.py`; name `config.Guide.Name`) talks a new
+  player through nine steps (`Core/Guide`: stage, throw, place, 3 catches, train to level `Guide.TrainLevel`, buy
+  food + AUTO PICK on, squad/backpack, claim daily, index). `profile.guide` / `guideOff`; the server only moves it
+  past steps whose fact is on the save (`StateService:_guide`) and gives 1 Lucky Throw at the end. Client:
+  `Controllers/TutorialController` (the step's view is worked out from live state every 0.2 s), `Ui/GuideUi` (the
+  dialogue box with typewriter, the tapping hand, the one-hole spotlight; screen `Guide`, `tools/ui/screens_v61.py`,
+  which build_ui imports), `Fx/GuidePath` (the ground trail along DESIGNED routes, never pathfinding). A new profile
+  starts with AUTO PICK OFF. While the guide runs: no notice cards, no pedestal toast, no Lucky Throw / 2x Training
+  cards; pages open under the box (`Screens.setTopReserve`). Test: TEST menu > GUIDE RESTART, or `wipe`.
+  Traps found: a Beam's texture TOP lies at Attachment0; any Beam LightEmission draws it additively (dark outlines
+  vanish); the hub walk's paving is non-collidable (raycast for the first VISIBLE part); a frame with ZIndex below 0
+  on a ScreenGui drew far too faint.
 
 ## Known traps on this machine
 

@@ -7803,7 +7803,7 @@
        "UDim2": [
         [
          0,
-         400
+         460
         ],
         [
          0,
@@ -7980,11 +7980,11 @@
            "UDim2": [
             [
              0,
-             200
+             232
             ],
             [
              0,
-             24
+             28
             ]
            ]
           },
@@ -7996,7 +7996,7 @@
             ],
             [
              0,
-             12
+             10
             ]
            ]
           },
@@ -8031,7 +8031,7 @@
            "className": "UIStroke",
            "name": "Stroke",
            "properties": {
-            "Thickness": 2,
+            "Thickness": 2.5,
             "ApplyStrokeMode": "Contextual",
             "Color": {
              "Color3": [
@@ -8047,7 +8047,7 @@
            "className": "UITextSizeConstraint",
            "name": "SizeCap",
            "properties": {
-            "MaxTextSize": 18,
+            "MaxTextSize": 22,
             "MinTextSize": 9
            }
           },
@@ -8058,7 +8058,7 @@
             "PaddingTop": {
              "UDim": [
               0,
-              4
+              5
              ]
             }
            }
@@ -8110,11 +8110,11 @@
            "UDim2": [
             [
              0,
-             168
+             232
             ],
             [
              0,
-             46
+             50
             ]
            ]
           },
@@ -8126,7 +8126,7 @@
             ],
             [
              0,
-             44
+             42
             ]
            ]
           },
@@ -8162,7 +8162,7 @@
            "className": "UIStroke",
            "name": "Stroke",
            "properties": {
-            "Thickness": 2,
+            "Thickness": 2.5,
             "ApplyStrokeMode": "Contextual",
             "Color": {
              "Color3": [
@@ -8178,7 +8178,7 @@
            "className": "UITextSizeConstraint",
            "name": "SizeCap",
            "properties": {
-            "MaxTextSize": 18,
+            "MaxTextSize": 20,
             "MinTextSize": 9
            }
           }

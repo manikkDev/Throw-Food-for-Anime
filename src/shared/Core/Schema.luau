@@ -40,6 +40,9 @@ export type Profile = {
 	gifts: { day: number, claimed: { [string]: boolean } },
 	codes: { [string]: boolean },
 	tutorial: number,
+	-- the beginner guide (plan 18): steps done, and switched off by SKIP
+	guide: number,
+	guideOff: boolean,
 	settings: { [string]: any },
 	stats: { [string]: any },
 	lastSeen: number,
@@ -71,7 +74,9 @@ function Schema.default(cfg: any): Profile
 		foods = { [starter] = true },
 		-- the pinned food; with autoFood on, every throw uses the best owned food for its world
 		food = starter,
-		autoFood = true,
+		-- OFF for a new player (owner, 2026-11-28): the beginner guide has them switch it on in the Food Shop;
+		-- skipping the guide switches it on for them (StateService:_guide). Buying a food equips it either way.
+		autoFood = false,
 		-- worlds whose three dishes are all owned and rewarded (zone id -> true)
 		cookbook = {},
 		gear = 1,
@@ -87,7 +92,11 @@ function Schema.default(cfg: any): Profile
 		daily = { day = 0, streak = 0 },
 		gifts = { day = 0, claimed = {} },
 		codes = {},
+		-- the old objective line's progress (before plan 18); read only to spot veterans
 		tutorial = 0,
+		-- the beginner guide (Core/Guide): steps done (0 .. Guide.COUNT), and SKIP
+		guide = 0,
+		guideOff = false,
 		settings = {
 			music = 0.6,
 			sfx = 0.8,

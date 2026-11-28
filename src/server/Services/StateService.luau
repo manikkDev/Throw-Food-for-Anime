@@ -18,6 +18,7 @@ local Knit = require(ReplicatedStorage.Packages.Knit)
 local Net = require(ReplicatedStorage.Shared.Net)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Collection = require(ReplicatedStorage.Shared.Core.Collection)
+local Guide = require(ReplicatedStorage.Shared.Core.Guide)
 local Income = require(ReplicatedStorage.Shared.Core.Income)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local Luck = require(ReplicatedStorage.Shared.Core.Luck)
@@ -34,16 +35,6 @@ local PRIVATE = {
 	away = true, -- sent as view.offline
 	v = true,
 	nextUid = true,
-}
-
--- Onboarding funnel step names, in order (TutorialController drives them).
-local TUTORIAL_STEPS = {
-	"OnThrowPad",
-	"FirstCatch",
-	"ThreeCatches",
-	"BoughtSecondFood",
-	"Trained",
-	"ReachedZoneTwo",
 }
 
 -- Settings a client may change, and the type each must be.
@@ -196,6 +187,40 @@ function StateService:_countFriends(player: Player, leaver: Player?)
 	end
 end
 
+-- The beginner guide's progress (plan 18). `value` is the number of steps the client says are done,
+-- or "skip". It only moves forward, and only past steps whose fact is true on the save (Core/Guide):
+-- the reward at the end cannot be had by sending a number.
+function StateService:_guide(player: Player, profile: any, value: unknown)
+	if value == "skip" then
+		if not profile.guideOff and profile.guide < Guide.COUNT then
+			profile.guideOff = true
+			-- the guide would have had them switch AUTO PICK on (it starts off): do it for them
+			profile.autoFood = true
+			self._telemetry:Custom(player, "GuideSkipped", profile.guide)
+			self:MarkDirty(player)
+		end
+		return
+	end
+	if
+		profile.guideOff
+		or not Guard.integer(value, 1, Guide.COUNT)
+		or (value :: number) <= profile.guide
+		or not Guide.allowed(Config, profile, value :: number)
+	then
+		return
+	end
+	local upTo = value :: number
+	for step = profile.guide + 1, upTo do
+		self._telemetry:Funnel(player, step, Guide.STEPS[step].funnel)
+	end
+	profile.guide = upTo
+	if upTo == Guide.COUNT then
+		-- the first reward: one Lucky Throw (the client shows the GUIDE COMPLETE card when it sees this)
+		profile.luckyThrows += Config.Guide.RewardLuckyThrows
+	end
+	self:MarkDirty(player)
+end
+
 function StateService:KnitStart()
 	self._data = Knit.GetService("DataService")
 	self._store = Knit.GetService("StoreService")
@@ -209,6 +234,16 @@ function StateService:KnitStart()
 	self._data:OnLoaded(function(player: Player)
 		self._joinedAt[player] = os.clock()
 		self._friends[player] = 0
+		-- a save from before the guide that is clearly past it never sees it (and gets no reward)
+		local profile = self._data:Get(player)
+		if
+			profile
+			and profile.guide == 0
+			and not profile.guideOff
+			and Guide.veteran(Config, profile)
+		then
+			profile.guide = Guide.COUNT
+		end
 	end)
 	self._data:OnReady(function(player: Player)
 		self:MarkDirty(player)
@@ -254,18 +289,8 @@ function StateService:KnitStart()
 		if not profile or typeof(key) ~= "string" then
 			return
 		end
-		if key == "tutorial" then
-			-- the tutorial only ever moves forward
-			if
-				Guard.integer(value, 0, #TUTORIAL_STEPS)
-				and (value :: number) > profile.tutorial
-			then
-				for step = profile.tutorial + 1, value :: number do
-					self._telemetry:Funnel(player, step, TUTORIAL_STEPS[step])
-				end
-				profile.tutorial = value
-				self:MarkDirty(player)
-			end
+		if key == "guide" then
+			self:_guide(player, profile, value)
 			return
 		end
 		local wanted = SETTINGS[key]

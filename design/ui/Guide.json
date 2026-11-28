@@ -1,0 +1,1083 @@
+{
+ "name": "Guide",
+ "theme": "theme.json",
+ "resolution": [
+  1280,
+  720
+ ],
+ "kind": "hud",
+ "ignoreGuiInset": true,
+ "children": [
+  {
+   "type": "icon",
+   "icon": "FxRing",
+   "name": "PointerRipple",
+   "size": [
+    0,
+    90,
+    0,
+    90
+   ],
+   "pos": [
+    0,
+    300,
+    0,
+    400
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "z": 12,
+   "visible": false,
+   "tint": "#FFD24A"
+  },
+  {
+   "type": "icon",
+   "icon": "GuideHand",
+   "name": "PointerHand",
+   "size": [
+    0,
+    76,
+    0,
+    76
+   ],
+   "pos": [
+    0,
+    420,
+    0,
+    400
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "z": 13,
+   "visible": false
+  },
+  {
+   "type": "frame",
+   "name": "EdgeArrow",
+   "transparent": true,
+   "size": [
+    0,
+    80,
+    0,
+    78
+   ],
+   "children": [
+    {
+     "type": "icon",
+     "icon": "IconArrow",
+     "name": "Arrow",
+     "size": [
+      0,
+      48,
+      0,
+      48
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      0
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "z": 13
+    },
+    {
+     "type": "label",
+     "text": "<unbound>",
+     "size": [
+      0,
+      80,
+      0,
+      20
+     ],
+     "textColour": "onDark",
+     "align": "center",
+     "textScale": 0.8,
+     "textStroke": 1.5,
+     "name": "EdgeText",
+     "samples": [
+      "38m",
+      "250m"
+     ],
+     "font": "display",
+     "maxText": 16,
+     "pos": [
+      0.5,
+      0,
+      1,
+      0
+     ],
+     "anchor": [
+      0.5,
+      1
+     ],
+     "z": 13
+    }
+   ],
+   "pos": [
+    0,
+    560,
+    0,
+    400
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "z": 12,
+   "visible": false
+  },
+  {
+   "type": "panel",
+   "name": "GuideCard",
+   "colour": "panel",
+   "keyline": "#FFC93C",
+   "depth": 0,
+   "corner": 16,
+   "size": [
+    0,
+    560,
+    0,
+    130
+   ],
+   "children": [
+    {
+     "type": "frame",
+     "name": "DoneGlow",
+     "colour": [
+      "#5BE37D",
+      "#1FB46A"
+     ],
+     "outline": false,
+     "corner": 16,
+     "alpha": 1.0,
+     "size": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "z": 2,
+     "children": [],
+     "mockHide": true
+    },
+    {
+     "type": "icon",
+     "icon": "GuidePortrait",
+     "name": "GuidePortrait",
+     "size": [
+      0,
+      132,
+      0,
+      132
+     ],
+     "pos": [
+      0,
+      -52,
+      0,
+      -8
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "z": 8,
+     "overhang": true
+    },
+    {
+     "type": "panel",
+     "name": "GuideNameTag",
+     "colour": "coral",
+     "size": [
+      0,
+      94,
+      0,
+      24
+     ],
+     "selfFace": true,
+     "paintable": true,
+     "depth": 0,
+     "corner": 12,
+     "children": [
+      {
+       "type": "label",
+       "text": "<unbound>",
+       "size": [
+        0,
+        84,
+        0,
+        18
+       ],
+       "textColour": "onDark",
+       "align": "center",
+       "textScale": 0.8889,
+       "textStroke": 1.5,
+       "name": "GuideName",
+       "samples": [
+        "SWERTZ",
+        "GUIDE"
+       ],
+       "font": "display",
+       "pos": [
+        0.5,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "maxText": 16
+      }
+     ],
+     "pos": [
+      0,
+      92,
+      0,
+      8
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "z": 5,
+     "stroke": 2,
+     "keyline": "#0B0D2B"
+    },
+    {
+     "type": "frame",
+     "name": "StepPips",
+     "transparent": true,
+     "size": [
+      0,
+      167,
+      0,
+      12
+     ],
+     "children": [
+      {
+       "type": "frame",
+       "name": "Pip1",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Pip2",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        19,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Pip3",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        38,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Pip4",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        57,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Pip5",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        76,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Pip6",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        95,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Pip7",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        114,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Pip8",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        133,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Pip9",
+       "colour": [
+        "#3A4196",
+        "#323881"
+       ],
+       "paint": "#3A4196",
+       "children": [],
+       "size": [
+        0,
+        15,
+        0,
+        8
+       ],
+       "corner": 4,
+       "outline": false,
+       "pos": [
+        0,
+        152,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0,
+        0.5
+       ]
+      }
+     ],
+     "pos": [
+      1,
+      -56,
+      0,
+      14
+     ],
+     "anchor": [
+      1,
+      0
+     ],
+     "z": 5
+    },
+    {
+     "type": "label",
+     "text": "<unbound>",
+     "size": [
+      0,
+      414,
+      0,
+      30
+     ],
+     "textColour": "gold",
+     "align": "left",
+     "textScale": 0.8,
+     "textStroke": 2.5,
+     "name": "StepTitle",
+     "samples": [
+      "TO THE THROW STAGE!",
+      "YOU CAUGHT LIGHTNING AVENGER!",
+      "TURN ON AUTO PICK"
+     ],
+     "font": "display",
+     "maxText": 24,
+     "pos": [
+      0,
+      92,
+      0,
+      36
+     ],
+     "z": 4
+    },
+    {
+     "type": "label",
+     "text": "<unbound>",
+     "size": [
+      0,
+      454,
+      0,
+      47
+     ],
+     "textColour": "onDark",
+     "align": "left",
+     "textScale": 0.4255,
+     "textStroke": 2.5,
+     "name": "StepDetail",
+     "samples": [
+      "Follow the gold arrows, or tap THROW. I'll wait for you there!",
+      "Heroes on pedestals pay you yen every second. Let's catch more!",
+      "Tap as the ring lands. A PERFECT hit gives double power!"
+     ],
+     "wrap": true,
+     "font": "display",
+     "maxText": 20,
+     "pos": [
+      0,
+      92,
+      0,
+      70
+     ],
+     "z": 4
+    },
+    {
+     "type": "panel",
+     "name": "StepChip",
+     "colour": "info",
+     "size": [
+      0,
+      84,
+      0,
+      28
+     ],
+     "selfFace": true,
+     "paintable": true,
+     "depth": 0,
+     "corner": 14,
+     "children": [
+      {
+       "type": "label",
+       "text": "<unbound>",
+       "size": [
+        0,
+        74,
+        0,
+        22
+       ],
+       "textColour": "onDark",
+       "align": "center",
+       "textScale": 0.7273,
+       "textStroke": 1.5,
+       "name": "StepChipText",
+       "samples": [
+        "312/520",
+        "1/3",
+        "LV 4/5"
+       ],
+       "font": "display",
+       "pos": [
+        0.5,
+        0,
+        0.5,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "maxText": 16
+      }
+     ],
+     "pos": [
+      1,
+      -12,
+      0,
+      37
+     ],
+     "anchor": [
+      1,
+      0
+     ],
+     "z": 5,
+     "visible": false,
+     "overhang": true,
+     "stroke": 2,
+     "keyline": "#0B0D2B"
+    },
+    {
+     "type": "button",
+     "name": "GuideSkip",
+     "size": [
+      0,
+      34,
+      0,
+      34
+     ],
+     "children": [
+      {
+       "type": "icon",
+       "icon": "IconClose",
+       "name": "Icon",
+       "size": [
+        0,
+        14,
+        0,
+        14
+       ]
+      }
+     ],
+     "layout": {
+      "type": "list",
+      "dir": "x",
+      "gap": 0,
+      "align": "center"
+     },
+     "sizeClass": "S",
+     "depth": 4,
+     "corner": 17,
+     "pos": [
+      1,
+      -10,
+      0,
+      6
+     ],
+     "anchor": [
+      1,
+      0
+     ],
+     "z": 6,
+     "selfFace": true,
+     "colour": "#5C6286",
+     "paintable": true,
+     "gloss": true,
+     "stops": [
+      [
+       0.0,
+       "#5C6286"
+      ],
+      [
+       0.49,
+       "#5C6286"
+      ],
+      [
+       0.5,
+       "#4F5473"
+      ],
+      [
+       1.0,
+       "#444963"
+      ]
+     ],
+     "attrs": {
+      "PressLip": 4
+     },
+     "stroke": 2,
+     "keyline": "#0B0D2B"
+    }
+   ],
+   "pos": [
+    0.5,
+    0,
+    0,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0
+   ],
+   "z": 10,
+   "visible": false,
+   "pattern": {
+    "name": "dots",
+    "colour": "#FFFFFF",
+    "opacity": 0.05,
+    "tile": 28
+   },
+   "stroke": 3
+  },
+  {
+   "type": "frame",
+   "name": "FinaleStage",
+   "transparent": true,
+   "size": [
+    0,
+    1280,
+    0,
+    720
+   ],
+   "children": [
+    {
+     "type": "icon",
+     "icon": "FxSunburst",
+     "name": "FinaleRays",
+     "size": [
+      0,
+      520,
+      0,
+      520
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      286
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "tint": "#FFD24A",
+     "alphaImg": 0.25,
+     "overhang": true,
+     "centre": false,
+     "z": 1
+    },
+    {
+     "type": "icon",
+     "icon": "FxStarburst",
+     "name": "FinaleRays2",
+     "size": [
+      0,
+      400,
+      0,
+      400
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      286
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "tint": "#FFFFFF",
+     "alphaImg": 0.45,
+     "overhang": true,
+     "centre": false,
+     "z": 2
+    },
+    {
+     "type": "icon",
+     "icon": "FxGlow",
+     "name": "FinaleGlow",
+     "size": [
+      0,
+      440,
+      0,
+      440
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      286
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "tint": "#FFE680",
+     "alphaImg": 0.2,
+     "overhang": true,
+     "centre": false,
+     "z": 3
+    },
+    {
+     "type": "icon",
+     "icon": "GuidePortrait",
+     "name": "FinalePortrait",
+     "size": [
+      0,
+      250,
+      0,
+      250
+     ],
+     "pos": [
+      0.5,
+      0,
+      0,
+      286
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 5,
+     "overhang": true
+    },
+    {
+     "type": "label",
+     "text": "GUIDE COMPLETE!",
+     "size": [
+      0,
+      900,
+      0,
+      80
+     ],
+     "textColour": "gold",
+     "align": "center",
+     "textScale": 0.8,
+     "textStroke": 3,
+     "name": "FinaleTitle",
+     "font": "display",
+     "maxText": 64,
+     "pos": [
+      0.5,
+      0,
+      0,
+      432
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "z": 6
+    },
+    {
+     "type": "label",
+     "text": "<unbound>",
+     "size": [
+      0,
+      900,
+      0,
+      35
+     ],
+     "textColour": "onDark",
+     "align": "center",
+     "textScale": 0.8,
+     "textStroke": 3,
+     "name": "FinaleSub",
+     "samples": [
+      "You're ready, XX_LONGNAME_XX! Go catch them all!",
+      "You're ready, Swertz! Go catch them all!"
+     ],
+     "font": "display",
+     "maxText": 28,
+     "pos": [
+      0.5,
+      0,
+      0,
+      520
+     ],
+     "anchor": [
+      0.5,
+      0
+     ],
+     "z": 6
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "FinaleStar1",
+     "size": [
+      0,
+      34,
+      0,
+      34
+     ],
+     "pos": [
+      0.5,
+      -190,
+      0,
+      166
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 6,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "FinaleStar2",
+     "size": [
+      0,
+      26,
+      0,
+      26
+     ],
+     "pos": [
+      0.5,
+      200,
+      0,
+      196
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 6,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "FinaleStar3",
+     "size": [
+      0,
+      22,
+      0,
+      22
+     ],
+     "pos": [
+      0.5,
+      -230,
+      0,
+      346
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 6,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "FinaleStar4",
+     "size": [
+      0,
+      30,
+      0,
+      30
+     ],
+     "pos": [
+      0.5,
+      236,
+      0,
+      370
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 6,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "FinaleStar5",
+     "size": [
+      0,
+      20,
+      0,
+      20
+     ],
+     "pos": [
+      0.5,
+      -120,
+      0,
+      96
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 6,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    },
+    {
+     "type": "icon",
+     "icon": "FxTwinkle",
+     "name": "FinaleStar6",
+     "size": [
+      0,
+      24,
+      0,
+      24
+     ],
+     "pos": [
+      0.5,
+      130,
+      0,
+      90
+     ],
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "z": 6,
+     "tint": "#FFFFFF",
+     "overhang": true,
+     "centre": false
+    }
+   ],
+   "pos": [
+    0.5,
+    0,
+    0.5,
+    0
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "z": 20,
+   "visible": false
+  }
+ ],
+ "displayOrder": 16
+}

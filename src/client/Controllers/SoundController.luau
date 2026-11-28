@@ -211,6 +211,8 @@ export type Opts = {
 	cap: number?,
 	--- Fade in over this many seconds.
 	fadeIn: number?,
+	--- Louder or quieter than the bank's own volume (1 = as it is).
+	volume: number?,
 }
 
 local SoundController = Knit.CreateController({
@@ -289,6 +291,9 @@ function SoundController:Play(role: string, parent: Instance?, opts: Opts?): Sou
 		local start = STARTS[role]
 		if start then
 			sound.TimePosition = start
+		end
+		if o.volume then
+			sound.Volume *= math.clamp(o.volume, 0, 2)
 		end
 		if o.fadeIn and o.fadeIn > 0 then
 			local full = sound.Volume

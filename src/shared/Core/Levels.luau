@@ -58,4 +58,16 @@ function Levels.of(cfg: any, power: number): Level
 	}
 end
 
+--- The Power at which `level` begins (the inverse of Levels.of for a level's first point).
+function Levels.start(cfg: any, level: number): number
+	local ranks = cfg.Training.Ranks
+	local n = Levels.PER_RANK
+	local index = math.clamp(math.ceil(level / n), 1, #ranks)
+	local k = math.clamp(level - (index - 1) * n - 1, 0, n - 1)
+	local lo = ranks[index].Power
+	local nextRank = ranks[index + 1]
+	local hi = if nextRank then nextRank.Power else math.max(lo, 1) * 12
+	return lo + (hi - lo) * (k / n) ^ 2
+end
+
 return Levels

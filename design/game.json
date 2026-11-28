@@ -4222,6 +4222,14 @@
         2480
       ]
     },
+    "Guide": {
+      "_note": "The beginner guide (design/plan/18-beginner-tutorial.md). Name: the guide character's name on the dialogue box (the portrait is the picture GuidePortrait, tools/ui/guide_art.py). TrainLevel: the training LEVEL (the one the training bar shows) that finishes the training step. RewardLuckyThrows: given once, when the guide is finished (not skipped). FirstSweepScale: the first throw's meter runs this much slower. VeteranCatches: a save from before the guide with this many catches counts as done.",
+      "Name": "Swertz",
+      "TrainLevel": 5,
+      "RewardLuckyThrows": 1,
+      "FirstSweepScale": 1.6,
+      "VeteranCatches": 25
+    },
     "Sim": {
       "TrainShare": 0.5,
       "TapBonus": 1.5,

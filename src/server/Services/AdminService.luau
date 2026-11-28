@@ -7,7 +7,7 @@
 --       broadcast a message, hand everyone Lucky Throws.
 --   DEV (Studio sessions only): yen, power, hero, product, pass, wipe, away, nextrarity,
 --     nextmut, nextsize, rebirthready, gear, slots, allfoods, rarityhero, fuseset, luckythrows,
---     resetdaily, clearcarry, announce, zone, rebirthnow (the TEST panel, Ui/DevPanel, drives
+--     resetdaily, clearcarry, announce, zone, rebirthnow, guide (the TEST panel, Ui/DevPanel, drives
 --     all of them)
 --     - shortcuts so every system can be tested without playing fifteen hours.
 --       These refuse outright in a live server, owner or not.
@@ -209,6 +209,10 @@ function AdminService:_dev(player: Player, command: string, arg: any): boolean
 			profile[key] = value
 		end
 		self._plots:Refresh(player)
+	elseif command == "guide" and Guard.integer(arg, 0, 99) then
+		-- the beginner guide (plan 18) from step `arg` + 1 again, switched back on
+		profile.guide = math.min(arg, 9)
+		profile.guideOff = false
 	elseif command == "away" and Guard.number(arg) then
 		-- pretend the player was away for `arg` seconds (offline-pay test)
 		self._economy:BankAway(player, math.max(0, arg))

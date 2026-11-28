@@ -790,6 +790,38 @@ local function hugEdges(canvas: GuiObject, extra: number)
 	end
 end
 
+local topReserve = 0
+local fitNow: (() -> ())? = nil
+-- text caps that follow the screen's scale (Screens.followScale): constraint -> its authored MaxTextSize
+local scaledCaps: { [UITextSizeConstraint]: number } = {}
+local lastScale = 1
+
+--- Make every text cap under `root` follow the UI scale. A UITextSizeConstraint's MaxTextSize is in SCREEN
+--- pixels and a UIScale does not touch it (measured 2026-11-28: on a 1928 px wide window, scale 1.44, a 24 px
+--- title was drawn at 24 screen px, a third smaller than designed). The labels under `root` are then the
+--- size the mockup shows on every screen. (Only the screens that ask: the rest keep the look they were
+--- approved with.)
+function Screens.followScale(root: Instance)
+	for _, item in root:GetDescendants() do
+		if item:IsA("UITextSizeConstraint") and not scaledCaps[item] then
+			scaledCaps[item] = item.MaxTextSize
+			item.MaxTextSize =
+				math.max(item.MinTextSize, math.floor(item.MaxTextSize * lastScale + 0.5))
+		end
+	end
+end
+
+--- Canvas px at the top of the screen that pages must leave free (the beginner guide's box; 0 = none).
+function Screens.setTopReserve(px: number)
+	local want = math.max(0, math.floor(px + 0.5))
+	if want ~= topReserve then
+		topReserve = want
+		if fitNow then
+			fitNow()
+		end
+	end
+end
+
 --- How much wider than the 16:9 canvas the screen is, in canvas pixels.
 function Screens.extraWidth(): number
 	return extraWidth
@@ -803,6 +835,14 @@ local function fit()
 	end
 	local scale = math.min(view.X / REF_WIDTH, view.Y / REF_HEIGHT)
 	extraWidth = math.max(0, view.X / scale - REF_WIDTH)
+	lastScale = scale
+	for cap, authored in scaledCaps do
+		if cap.Parent then
+			cap.MaxTextSize = math.max(cap.MinTextSize, math.floor(authored * scale + 0.5))
+		else
+			scaledCaps[cap] = nil
+		end
+	end
 	for name, gui in screens do
 		local canvas = gui:FindFirstChild("CanvasFrame")
 		local uiScale = canvas and canvas:FindFirstChild("Scale")
@@ -839,6 +879,28 @@ local function fit()
 				)
 				factor = PAGE_SCALE * math.min(1, math.max(1 / scale, cap))
 			end
+			-- (plan 18) while the beginner guide's box holds the top of the screen, a page lays itself out in
+			-- the room under it: a little smaller if it must be, centred in what is left
+			local home = window:GetAttribute("HomeY")
+			if typeof(home) ~= "number" then
+				home = window.Position.Y.Offset
+				window:SetAttribute("HomeY", home)
+			end
+			local shift = 0
+			if topReserve > 0 and height > 0 and gui:GetAttribute("UIKind") == "page" then
+				local room = REF_HEIGHT - topReserve - 8
+				factor = math.min(factor, room / height)
+				shift = topReserve / 2
+			end
+			local wantY = (home :: number) + shift
+			if window.Position.Y.Offset ~= wantY then
+				window.Position = UDim2.new(
+					window.Position.X.Scale,
+					window.Position.X.Offset,
+					window.Position.Y.Scale,
+					wantY
+				)
+			end
 			touchFactor[gui] = factor
 			local touch = window:FindFirstChild("TouchScale")
 			if touch and touch:IsA("UIScale") and gui.Enabled and not closing[gui] then
@@ -848,6 +910,8 @@ local function fit()
 	end
 	Screens.Fitted:Fire(extraWidth)
 end
+
+fitNow = fit
 
 -- touch or not, from the last thing the player used; other input kinds
 -- (focus, text, sensors) leave it as it was

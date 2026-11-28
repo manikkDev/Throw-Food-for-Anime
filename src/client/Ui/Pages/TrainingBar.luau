@@ -21,6 +21,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
+local Guide = require(ReplicatedStorage.Shared.Core.Guide)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Levels = require(ReplicatedStorage.Shared.Core.Levels)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
@@ -230,7 +231,13 @@ function TrainingBar.render(state: any)
 		if training then
 			task.delay(1.5, function()
 				local now = ctx.state()
-				if now and now.training == true and not boostDismissed then
+				-- (not while the beginner guide runs: owner, 2026-11-28, "we can show that later")
+				if
+					now
+					and now.training == true
+					and not boostDismissed
+					and not Guide.active(now)
+				then
 					showBoost(true)
 				end
 			end)

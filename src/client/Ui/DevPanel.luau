@@ -874,6 +874,24 @@ local function build(state: any, run: (command: string, arg: any) -> (), tools: 
 			button(dailyRow, "Reset daily reward + gifts", Make.BUY, function()
 				send("resetdaily", nil)
 			end)
+			-- the beginner guide (plan 18): from the start again, or from a step
+			heading(p, "Beginner guide", 13, "Restart it, or jump to a step (1 to 9).")
+			local guideRow = flow(p, 14)
+			button(guideRow, "GUIDE RESTART", Make.GOOD, function()
+				send("guide", 0)
+			end, { LayoutOrder = 0 })
+			for step = 2, 9 do
+				button(guideRow, `{step}`, Make.PANEL, function()
+					send("guide", step - 1)
+				end, { LayoutOrder = step, Size = UDim2.fromOffset(40, 40) })
+			end
+			-- replay the celebration that ends the guide (client only: nothing is granted)
+			button(guideRow, "PLAY FINALE", Make.BUY, function()
+				local replay = Players.LocalPlayer:FindFirstChild("GuideTestFinale")
+				if replay and replay:IsA("BindableEvent") then
+					replay:Fire()
+				end
+			end, { LayoutOrder = 10 })
 		end
 	end
 
