@@ -1,3 +1,8 @@
+-- RETIRED 2026-11-28 (design/plan/15-hub-districts-v2.md, step 0). DO NOT RUN.
+-- It rebuilds Map.Hub.Sanctuary round the OLD centre (0, -100), before hub_forward/2/3 moved the hub 72
+-- forward: it would wreck the shrine precinct built by tools/studio/hub/district_sanctuary.luau. Kept
+-- only as a record of what the old summon plaza was.
+error("sanctuary.luau is retired: see design/plan/15-hub-districts-v2.md")
 -- sanctuary.luau - Studio EDIT mode, safe to run again. The summon shrine's plaza, the hub's heart.
 --
 -- Owner (2026-11-22): "can you make this place even better". It was a flat pink ring, a small kit

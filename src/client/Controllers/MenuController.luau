@@ -65,6 +65,14 @@ local HOTKEYS: { [Enum.KeyCode]: string } = {
 -- HUD buttons that can carry a "!" badge
 local BADGED = { "BtnShop", "BtnRebirth", "BtnGift", "BtnDaily", "BtnIndex" }
 
+-- the heroes the summon shrine sells (its tag says how many)
+local SUMMON_HEROES = 0
+for _, hero in Config.PremiumCharacters or {} do
+	if hero.Source == "Summon" then
+		SUMMON_HEROES += 1
+	end
+end
+
 -- ProximityPrompt `Action` attribute on a hub station -> the screen it opens
 local STATIONS: { [string]: string } = {
 	food = "FoodShop",
@@ -85,7 +93,14 @@ local MenuController = Knit.CreateController({
 	_giftTimer = nil :: TextLabel?,
 	_giftTimerCell = nil :: GuiObject?,
 	_giftCaption = nil :: GuiObject?,
+	_stationStatus = {} :: { [string]: { text: string, tone: string } },
 })
+
+--- What each hub station's tag says, by the prompt's Action (food, daily, gift, index, summon): its text and
+--- tone ("ready" green, "wait" grey, "info" the station's own colour). A station with nothing to say is absent.
+function MenuController:StationStatus(): { [string]: { text: string, tone: string } }
+	return self._stationStatus
+end
 
 function MenuController:_fire(name: string, ...: any)
 	local remote = self._remotes[name]
@@ -222,15 +237,42 @@ function MenuController:_refreshBadges()
 		end
 	end
 	flags.BtnGift = ready
+	local toClaim = 0
 	for _, zone in Config.Zones do
 		local have, total = Collection.zoneProgress(state.index, MAPS.zoneCharacters[zone.Id])
 		if have == total and not state.zonesClaimed[zone.Id] then
 			flags.BtnIndex = true
+			toClaim += 1
 		end
 	end
 	for name, badge in self._badges do
 		badge.Visible = flags[name] == true
 	end
+	-- the same facts for the hub stations' tags (plan 15, 4.1): WorldUiController reads StationStatus()
+	local giftsReady = if state.offline ~= nil then 1 else 0
+	for i in Config.Rewards.PlaytimeMinutes do
+		if Collection.giftClaimable(Config, state.gifts, today, session, i) then
+			giftsReady += 1
+		end
+	end
+	local status: { [string]: { text: string, tone: string } } = {}
+	status.daily = if flags.BtnDaily
+		then { text = "READY", tone = "ready" }
+		else { text = Screens.clock((today + 1) * 86400 - self:_now()), tone = "wait" }
+	if giftsReady > 0 then
+		status.gift =
+			{ text = if giftsReady > 1 then `{giftsReady} READY` else "READY", tone = "ready" }
+	elseif nextGift then
+		status.gift = { text = Screens.clock(nextGift), tone = "wait" }
+	end
+	if toClaim > 0 then
+		status.index = { text = `{toClaim} TO CLAIM`, tone = "ready" }
+	end
+	if flags.BtnShop then
+		status.food = { text = "NEW", tone = "ready" }
+	end
+	status.summon = { text = `{SUMMON_HEROES} HEROES`, tone = "info" }
+	self._stationStatus = status
 	-- the timer chip on the Gifts button: READY!, or the wait for the next gift
 	local timer, cell = self._giftTimer, self._giftTimerCell
 	if timer and cell then

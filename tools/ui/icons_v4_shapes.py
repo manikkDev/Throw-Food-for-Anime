@@ -323,6 +323,26 @@ def speaker_full(d):
     wave2(d)
 
 
+def magatama(d):
+    """Summon (plan 15): the curved jewel of the Imperial Regalia, drawn as the tomoe it is: half of a big disc, plus
+    a head disc on its open side, minus a tail disc below it (the tail then tapers to a point), with the cord hole
+    in the head; tilted so the head sits up and the tail sweeps round under it."""
+    R, r, tilt = 0.44, 0.22, math.radians(-38)
+
+    def arc(cx, cy, rad, a0, a1, n=90):
+        return [(cx + rad * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
+                 cy + rad * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+    pts = arc(0.5, 0.5, R, 270, 90) + arc(0.5, 0.5 + r, r, 90, 270) + arc(0.5, 0.5 - r, r, 90, -90)
+
+    def turn(x, y):
+        x, y = x - 0.5, y - 0.5
+        return (0.5 + x * math.cos(tilt) - y * math.sin(tilt), 0.5 + x * math.sin(tilt) + y * math.cos(tilt))
+
+    d.polygon(P([turn(x, y) for x, y in pts]), fill=255)
+    hx, hy = turn(0.5, 0.5 - r)
+    ell(d, hx - 0.065, hy - 0.065, hx + 0.065, hy + 0.065, fill=0)  # the cord hole
+
 SHAPES = {
     "tick": (tick, 22), "close": (close, 22), "plus": (plus, 22), "arrow_up": (arrow_up, 26),
     "star5": (star5, 30), "sparkle4": (sparkle4, 10), "heart": (heart, 10), "gear": (gear, 14),
@@ -335,6 +355,7 @@ SHAPES = {
     "fin": (fin, 16), "bolt": (bolt, 18), "speed_line": (speed_line, 4), "swirl": (swirl, 4),
     "chili": (chili, 10), "star5_small": (star5, 40),
     "cal_page": (cal_page, 10), "cal_fold": (cal_fold, 6), "one": (glyph("1"), 6),
+    "magatama": (magatama, 10),
 }
 
 

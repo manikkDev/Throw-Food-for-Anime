@@ -592,6 +592,13 @@ def b_daily(mark="one"):
     return (-16, 6, 0)
 
 
+def b_summon():
+    """Summon (plan 15): a violet magatama with a gold sparkle, the jewel the hub's summon altar shows."""
+    slab("magatama", M(VIOLET), size=2.0, depth=0.42, bevel=0.12, loc=(0, 0.02, 0))
+    slab("sparkle4", M(GOLD), size=0.72, depth=0.3, bevel=0.08, loc=(0.62, 0.62, 0.1))
+    return (-14, 0, 0)
+
+
 BUILDERS = {
     "Tick": b_tick, "Close": b_close, "Plus": b_plus, "Arrow": b_arrow, "Info": b_info, "Star": b_star,
     "Yen": b_yen, "RobuxBig": b_robux_big, "Power": b_dumbbell, "Luck": b_luck, "LuckyThrow": b_lucky_throw,
@@ -600,7 +607,7 @@ BUILDERS = {
     "Fuse": b_fuse, "Bench": b_bench, "Place": b_place, "Scroll": b_scroll, "Throw": b_throw, "Auto": b_auto,
     "Hide": b_hide, "LowDetail": b_lowdetail, "Music": b_music, "Sfx": b_sfx, "Fast": b_fast,
     "FlavorSavory": b_savory, "FlavorSweet": b_sweet, "FlavorSpicy": b_spicy, "FlavorSeafood": b_seafood,
-    "Daily": b_daily,
+    "Daily": b_daily, "Summon": b_summon,
 }
 
 

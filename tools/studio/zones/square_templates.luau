@@ -2,13 +2,13 @@
 -- Studio's mesh generator inserts its model TURNED TO FACE THE CAMERA, so a stored template carries
 -- whatever yaw the camera had (zone 2's were all 15 degrees off: the mansion sat skewed and every
 -- carriage pointed off the rails; zone 1's gate keeps were 3.6 off). This squares every single-mesh
--- template in ServerStorage.StoreAssets.Zone* to the world axes and puts its pivot at the middle of
+-- template in ServerStorage.StoreAssets.Zone* (and .HubDistricts, plan 15) to the world axes and puts its pivot at the middle of
 -- its base. After it, a generated mesh fronts to -Z, like the harvested buildings.
 -- Run: python ~/.claude/skills/create-roblox-game/scripts/studio_mcp.py luau --dm Edit --file <this file>
 local store = game:GetService("ServerStorage").StoreAssets
 local out = {}
 for _, folder in store:GetChildren() do
-	if folder.Name:sub(1, 4) == "Zone" then
+	if folder.Name:sub(1, 4) == "Zone" or folder.Name == "HubDistricts" then
 		for _, template in folder:GetChildren() do
 			local mesh = template:FindFirstChildWhichIsA("MeshPart")
 			if template:IsA("Model") and mesh and #template:GetChildren() == 1 then

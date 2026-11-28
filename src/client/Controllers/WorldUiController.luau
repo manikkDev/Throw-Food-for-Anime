@@ -11,6 +11,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
@@ -55,12 +56,42 @@ local PILL_GOLD = Color3.fromHex("F5A524")
 
 local SIGN_FACES = { Enum.NormalId.Front, Enum.NormalId.Back }
 
+-- THE STATION TAGS (design/plan/15-hub-districts-v2.md, 4.1): one authored tag over every hub station, in place of
+-- the builders' emoji pills (the map's `Title` stays as the edit-mode fallback and is switched off here). Anchor
+-- (Map.Hub.<name>) -> its icon, name, colour (the district's accent) and the prompt Action its status comes from
+-- (MenuController:StationStatus()). The tag hangs at the anchor's attribute TagY (studs over the anchor's centre,
+-- written by the district builders), else where the old title hung.
+local STATIONS: { [string]: { icon: string, title: string, colour: string, action: string } } = {
+	Shrine = { icon = "IconSummonBig", title = "SUMMON", colour = "8E5BFF", action = "summon" },
+	FoodCart = { icon = "IconShopBig", title = "FOOD SHOP", colour = "FF8C32", action = "food" },
+	SellBooth = { icon = "IconSquadBig", title = "MY SQUAD", colour = "3B5BDB", action = "squad" },
+	DailyChest = {
+		icon = "IconDailyBig",
+		title = "DAILY REWARD",
+		colour = "F5A524",
+		action = "daily",
+	},
+	GiftBox = { icon = "IconGiftBig", title = "GIFTS", colour = "F5A524", action = "gift" },
+	IndexBoard = {
+		icon = "IconIndexBig",
+		title = "HERO INDEX",
+		colour = "F5A524",
+		action = "index",
+	},
+}
+local TAG_CANVAS = Vector2.new(400, 112) -- the StationTag tree's authored size (tools/ui/screens_v59.py)
+local TAG_DEFAULT_Y = 3 -- studs over the anchor's top when nothing says where
+local STATUS_TONE = { ready = PILL_GREEN, wait = PILL_GREY }
+
 type Mount = { part: BasePart, guis: { SurfaceGui } }
+type Tag = { part: BasePart, gui: BillboardGui, scale: UIScale, chip: GuiObject }
 
 local WorldUiController = Knit.CreateController({
 	Name = "WorldUiController",
 	_state = nil :: any,
+	_menu = nil :: any,
 	_boards = {} :: { [string]: Mount },
+	_tags = {} :: { [string]: Tag },
 	_sign = nil :: Mount?,
 	_badges = {} :: { [number]: { gui: BillboardGui, at: Attachment, owner: number } },
 })
@@ -118,29 +149,186 @@ function WorldUiController:_paintBoard(key: string)
 	local data = if boards then boards[key] else nil
 	local rows = if data and data.rows then data.rows else {}
 	local look = BOARDS[key]
+	local colour = Color3.fromHex(look.colour)
 	for _, gui in made.guis do
 		if not gui:GetAttribute("Painted") then
 			gui:SetAttribute("Painted", true)
 			pcall(function()
-				Screens.tint(Screens.frame(gui, "BoardHeader"), Color3.fromHex(look.colour))
+				Screens.tint(Screens.frame(gui, "BoardHeader"), colour)
 				Screens.setIcon(Screens.image(gui, "BoardIcon"), look.icon)
 				Screens.label(gui, "BoardSub").Text = look.sub
+				-- every value pill wears the board's own icon and colour; every avatar is round in its ring
+				for _, d in gui:GetDescendants() do
+					if
+						d:IsA("ImageLabel") and (d.Name == "ScoreIcon" or d.Name == "YouScoreIcon")
+					then
+						Screens.setIcon(d, look.icon)
+					elseif d:IsA("TextLabel") and (d.Name == "Score" or d.Name == "YouScore") then
+						d.TextColor3 = colour:Lerp(Color3.new(1, 1, 1), 0.25)
+					elseif
+						d:IsA("ImageLabel") and (d.Name == "Avatar" or d.Name == "YouAvatar")
+					then
+						local round = Instance.new("UICorner")
+						round.CornerRadius = UDim.new(1, 0)
+						round.Parent = d
+					end
+				end
 			end)
 		end
 		Screens.label(gui, "BoardTitle").Text = if data and data.title
 			then tostring(data.title)
 			else BOARDS[key].title
+		-- Leaderboard v3 (plan 15, 4.2; owner's review of v2): ten cards, every one up. A player's card shows
+		-- the headshot in its ring and the value in a pill under the name; an empty one an empty ring with a "?"
+		-- and OPEN SPOT (the first: BE THE FIRST!), so a quiet server never shows a dead board
 		for index = 1, ROWS do
 			local row = Screens.frame(gui, "Row" .. index)
 			local entry = rows[index]
-			row.Visible = entry ~= nil
-			Screens.label(row, "RankText").Text = if entry then tostring(entry.rank) else ""
-			Screens.label(row, "PlayerName").Text = if entry then tostring(entry.name) else ""
+			row.Visible = true
+			Screens.label(row, "RankText").Text = tostring(index)
+			local name = Screens.label(row, "PlayerName")
+			name.Text = if entry
+				then tostring(entry.name)
+				elseif index == 1 then "BE THE FIRST!"
+				else "OPEN SPOT"
+			name.TextTransparency = if entry then 0 else 0.45
 			Screens.label(row, "Score").Text = if entry then tostring(entry.text) else ""
+			Screens.frame(row, "ScoreCell").Visible = entry ~= nil
+			Screens.label(row, "EmptyMark").Visible = entry == nil
 			-- IconKey=PlayerHeadshot: the player's own thumbnail, not an icon
 			Screens.image(row, "Avatar").Image = if entry and entry.userId
-				then `rbxthumb://type=AvatarHeadShot&id={entry.userId}&w=48&h=48`
+				then `rbxthumb://type=AvatarHeadShot&id={entry.userId}&w=150&h=150`
 				else ""
+		end
+	end
+	self:_paintYou(key)
+end
+
+-- the YOU bar: the viewer's name, headshot, rank among the ten and own value. Painted with the board and again on
+-- every change of the viewer's state (their value can arrive after the board did)
+function WorldUiController:_paintYou(key: string)
+	local made = self._boards[key]
+	if not made then
+		return
+	end
+	local boards = self._state.Boards
+	local data = if boards then boards[key] else nil
+	local me = Players.LocalPlayer
+	local myRank: number? = nil
+	local myText: string? = nil
+	for _, entry in (if data and data.rows then data.rows else {}) do
+		if entry.userId == me.UserId then
+			myRank = entry.rank
+			myText = tostring(entry.text)
+		end
+	end
+	for _, gui in made.guis do
+		Screens.label(gui, "YouName").Text = me.Name
+		Screens.image(gui, "YouAvatar").Image =
+			`rbxthumb://type=AvatarHeadShot&id={me.UserId}&w=150&h=150`
+		Screens.label(gui, "YouEmpty").Visible = false
+		Screens.label(gui, "YouRank").Text = if myRank then `RANK #{myRank}` else "NOT IN TOP 10"
+		Screens.tint(
+			Screens.frame(gui, "YouRankChip"),
+			if myRank then Color3.fromHex("1FB46A") else Color3.fromHex("5B64C9")
+		)
+		-- on the board: exactly what the viewer's card says (the board's stored value can differ from the save's in
+		-- its last digit: "1 in 9,999,999" against "1 in 10,000,000", found in play); off it: the save's own value
+		Screens.label(gui, "YouScore").Text = myText or self:_yours(key)
+	end
+end
+
+-- the viewer's own value on a board, as the server's board writes it (LeaderboardService's `show`)
+function WorldUiController:_yours(key: string): string
+	local state = self._state.State
+	if not state then
+		return "-"
+	end
+	local ok, text = pcall(function(): string
+		if key == "yen" then
+			return Format.short(state.yenLifetime or 0) .. " yen"
+		elseif key == "caught" then
+			return Format.comma(state.stats.caught or 0)
+		end
+		local oneIn = state.stats.rarestOneIn or 0
+		return if oneIn > 0 then Format.oneIn(oneIn) else "-"
+	end)
+	return if ok then text else "-"
+end
+
+-- ------------------------------------------------------------------ station tags --
+
+-- where a station's tag hangs from its anchor's centre (world studs): the builder's TagOffset (a tag that must hang
+-- in front of its station, like the summon hall's eave), else straight up by TagY, else the old title's height
+local function tagOffset(part: BasePart): Vector3
+	local offset = part:GetAttribute("TagOffset")
+	if typeof(offset) == "Vector3" then
+		return offset
+	end
+	local y = part:GetAttribute("TagY")
+	if typeof(y) == "number" then
+		return Vector3.new(0, y, 0)
+	end
+	local old = part:FindFirstChild("Title")
+	if old and old:IsA("BillboardGui") and old.StudsOffsetWorldSpace.Y > 0 then
+		return Vector3.new(0, old.StudsOffsetWorldSpace.Y, 0)
+	end
+	return Vector3.new(0, part.Size.Y / 2 + TAG_DEFAULT_Y, 0)
+end
+
+function WorldUiController:_mountTag(name: string, part: BasePart): Tag?
+	local gui = Screens.world("StationTag")
+	if not gui or not gui:IsA("BillboardGui") then
+		if gui then
+			gui:Destroy()
+		end
+		return nil
+	end
+	local look = STATIONS[name]
+	-- the tag is sized in studs (it shrinks with distance like a sign); its canvas is authored in pixels, so it
+	-- keeps its authored size and a UIScale fits it to the billboard every frame (_fitTags)
+	local canvas = gui:FindFirstChild("CanvasFrame") :: Frame?
+	local scale = Instance.new("UIScale")
+	if canvas then
+		canvas.AnchorPoint = Vector2.new(0.5, 0.5)
+		canvas.Position = UDim2.fromScale(0.5, 0.5)
+		canvas.Size = UDim2.fromOffset(TAG_CANVAS.X, TAG_CANVAS.Y)
+		scale.Parent = canvas
+	end
+	gui.Adornee = part
+	gui.StudsOffsetWorldSpace = tagOffset(part)
+	gui.ResetOnSpawn = false
+	Screens.label(gui, "StationName").Text = look.title
+	Screens.setIcon(Screens.image(gui, "StationIcon"), look.icon)
+	Screens.tint(Screens.frame(gui, "IconWell"), Color3.fromHex(look.colour))
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	local old = part:FindFirstChild("Title")
+	if old and (old:IsA("BillboardGui") or old:IsA("SurfaceGui")) then
+		old.Enabled = false
+	end
+	return { part = part, gui = gui, scale = scale, chip = Screens.frame(gui, "StatusChip") }
+end
+
+-- the status chip under each tag's name: what MenuController's badges know, shown where the station is
+function WorldUiController:_paintTags()
+	local status = if self._menu then self._menu:StationStatus() else {}
+	for name, tag in self._tags do
+		local look = STATIONS[name]
+		local say = status[look.action]
+		tag.chip.Visible = say ~= nil
+		if say then
+			Screens.label(tag.chip, "StatusText").Text = say.text
+			Screens.tint(tag.chip, STATUS_TONE[say.tone] or Color3.fromHex(look.colour))
+		end
+	end
+end
+
+-- a billboard sized in studs changes its pixel size with distance: keep each tag's canvas filling it
+function WorldUiController:_fitTags()
+	for _, tag in self._tags do
+		local width = tag.gui.AbsoluteSize.X
+		if width > 0 then
+			tag.scale.Scale = width / TAG_CANVAS.X
 		end
 	end
 end
@@ -263,6 +451,21 @@ function WorldUiController:_scan()
 			self:_badge(index, plot)
 		end
 	end
+	for name in STATIONS do
+		local part = anchor("Map", "Hub", name)
+		local tag = self._tags[name]
+		-- an anchor that went away, was replaced, or was given a new tag place by a rebuild: mount again
+		if tag and (tag.part ~= part or tag.gui.StudsOffsetWorldSpace ~= tagOffset(tag.part)) then
+			tag.gui:Destroy()
+			self._tags[name] = nil
+			tag = nil
+		end
+		if part and not tag then
+			self._tags[name] = self:_mountTag(name, part)
+		end
+	end
+	self:_paintTags()
+
 	for key, board in BOARDS do
 		local part = anchor("Map", "Hub", board.anchor)
 		local made = self._boards[key]
@@ -319,6 +522,7 @@ end
 
 function WorldUiController:KnitStart()
 	self._state = Knit.GetController("StateController")
+	self._menu = Knit.GetController("MenuController")
 	Screens.init()
 
 	self._state.BoardsChanged:Connect(function()
@@ -328,9 +532,18 @@ function WorldUiController:KnitStart()
 	end)
 	self._state:Observe(function()
 		self:_paintSign()
+		-- the boards' YOU bar shows the viewer's own value: it can arrive after the boards were painted (found in
+		-- play: the bar read "-" until the next board refresh)
+		for key in BOARDS do
+			self:_paintYou(key)
+		end
 	end)
 	self._state.Ticked:Connect(function()
 		self:_paintSign()
+		self:_paintTags()
+	end)
+	RunService.RenderStepped:Connect(function()
+		self:_fitTags()
 	end)
 	self._state:ObservePlots(function(index: number, plot: any?)
 		local ok, err = pcall(function()

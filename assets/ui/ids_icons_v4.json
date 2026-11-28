@@ -71,6 +71,8 @@
   "IconStar": 134469348072974,
   "IconStore": 78573657529890,
   "IconStoreBig": 78573657529890,
+  "IconSummon": 103981204767252,
+  "IconSummonBig": 103981204767252,
   "IconThrow": 101621234157110,
   "IconThrowBig": 101621234157110,
   "IconTick": 133487619198108,
@@ -132,7 +134,8 @@
     "IconTick": "9283df50895673ac",
     "IconTimer": "ebf0052c45f715fd",
     "IconYen": "2c5e328f2a5c0495",
-    "IconDaily": "98a32da02427f511"
+    "IconDaily": "98a32da02427f511",
+    "IconSummon": "e46d3a571742bb78"
   },
   "_aliases": {
     "IconTrain": "IconPower",
@@ -163,6 +166,7 @@
     "IconTimerBig": "IconTimer",
     "IconTrainBig": "IconPower",
     "IconYenBig": "IconYen",
-    "IconDailyBig": "IconDaily"
+    "IconDailyBig": "IconDaily",
+    "IconSummonBig": "IconSummon"
   }
 }

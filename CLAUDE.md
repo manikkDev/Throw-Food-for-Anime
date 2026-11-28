@@ -212,13 +212,15 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   LedgeWingCaps stayed; LedgePiers, LedgeWings and HubV2.LedgeWall lost 12 at the bottom. WARNING: the zone builders
   (side_lib / zone_lib numbers, every zone_NN file), lane_border, finale, zone_gates, lane_thresholds still write
   the OLD heights (terrace -46, shelf -14, floor -52 ...): rerunning one builds 12 too LOW. Add the 12 to that
-  builder first (runtime code reads LaneY from config and is fine). `tools/studio/hub_forward.luau` (rerunnable:
-  each piece remembers where it left it, attribute `HubZAt`; the terrain copy runs once, attribute `HubForwardTerrain`).
-  plaza_districts.luau and sanctuary.luau still build at their OLD fixed positions: after rerunning either, rerun
-  lobby_wall.luau (district x moves) and then hub_forward.luau. Config's hub z numbers (PlotBackZ -4, PlotFrontZ 61,
+  builder first (runtime code reads LaneY from config and is fine). `tools/studio/hub_forward.luau` (each piece
+  remembers where it left it, attribute `HubZAt`; the terrain copy runs once, attribute `HubForwardTerrain`).
+  DO NOT RERUN hub_forward.luau OR hub_forward2.luau: a dry run (2026-11-28) shows each would move 479 pieces (the
+  plots, rebuilt since without their stamps); hub_forward3.luau is a no-op. plaza_districts.luau and sanctuary.luau
+  are RETIRED (`tools/studio/retired/`, plan 15): the hub districts are rebuilt by `tools/studio/hub/` (HUB DISTRICTS
+  V2 below). Config's hub z numbers (PlotBackZ -4, PlotFrontZ 61,
   PedestalCenterZ 28.5, SlotSignZ 66, CourtZ 85, stations Z 80) moved with it. Bases z -4..61, courts 74..96, stage 135.
 - PLAZA DISTRICTS (2026-11-22, owner: stalls, gifts, boards "look ass", make them flashy and professional):
-  `tools/studio/plaza_districts.luau` (rerunnable) builds `Map.Hub.Districts`: a lit gateway per district (top 30, sign in
+  `tools/studio/plaza_districts.luau` (RETIRED by plan 15: never rerun) built `Map.Hub.Districts`: a lit gateway per district (top 30, sign in
   the district's colour) and RAMEN ALLEY (the food cart as a yatai: wheels, steaming pot, noren, striped awning; noodle
   shop, sweet shop, market stall, vending row, lantern strings), HALL OF LEGENDS (hall front with 英雄殿, the six hub
   statues on lit pedestals with gold name plates, the squad booth as a hero registry with glowing cards), REWARDS (daily
@@ -227,7 +229,26 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   the trophy on the middle frame, a low podium, red carpet, searchlights). Station anchors (Hub.FoodCart, SellBooth,
   DailyChest, GiftBox, IndexBoard) were MOVED into the new pieces with their prompts; each Title is now a coloured pill
   (label still named Text). Leaderboard anchors keep names/sizes/faces. Old props and signs: `MapArchive.Plaza_v1`.
-- SANCTUARY (2026-11-22, owner: make the summon plaza "even better"): `tools/studio/sanctuary.luau` (rerunnable) builds
+- HUB DISTRICTS V2 (plan `design/plan/15-hub-districts-v2.md`, approved 2026-11-28, one district at a time, the owner
+  looks after each; build log in its section 11): `tools/studio/hub/hub_lib.luau` + `district_<name>.luau`, run by
+  `python tools/studio/hub/run_hub.py build|audit|look|camera|quality|store <district>`. Builders work in a frame read
+  from the place (deck or spawn), move (never rebuild) the station anchors, archive once to
+  `MapArchive.HubDistricts_v2.<District>`, stamp ShiftX / HubZAt / HubZAt2 / HubZAt3. Templates
+  `StoreAssets.HubDistricts` (never delete). DONE: the Sanctuary (`district_sanctuary.luau`: torii, sando, komainu,
+  temizuya, ema rack, platform, generated hall at 1.6 with the mirror altar, seal and orbiting magatama, the six summon
+  heroes on plinths (Persistent, LOD off: streamed out they drew as grey stand-ins), the sacred tree; `Hub.Shrine`
+  moved over the seal, its tag at `TagOffset` (0, 7.5, 12.1): under the curtain, the only place the torii leaves
+  clear from the walk and the spawn; the wish dragon is archived). The Rankings (`district_rankings.luau`: three
+  kosatsu with the 20 x 14 board anchors, attribute `StatueOffset` = the roof plinth where `LeaderboardService`
+  stands each board's #1 avatar, or `StoreAssets.HubDistricts.Trophy`). A game script cannot write
+  `Model.LevelOfDetail`; anchor only a fresh avatar's root, or its head stays where the model was made.
+  World UI: `StationTag` over every station (`WorldUiController.STATIONS`, height = anchor attribute `TagY`, status
+  from `MenuController:StationStatus()`; an anchor's `TagOffset` (Vector3) wins over `TagY`), landscape `Leaderboard` v3 (1000 x 700, UI v5.9 `tools/ui/screens_v59.py`: ten cards in two columns, the
+  avatar in a ring, the value in a pill under the name, a YOU bar; the owner rejected v2's thin rows; every
+  element keeps PAD 12 inside its card, clear of the card's inner Bevel rim: after any change run
+  `python tools/ui/board_fit_check.py` (edit mode: Roblox's own layout, the longest strings, 0 past a rim)),
+  client `Controllers/HubAmbienceController`. The two entries below describe what the Sanctuary replaced.
+- SANCTUARY (2026-11-22, superseded by plan 15; builder retired) (owner: make the summon plaza "even better"): `tools/studio/sanctuary.luau` builds
   `Map.Hub.Sanctuary` round the untouched prompt anchor `Hub.Shrine` (summon prompt, reach raised to 16, title lifted
   to +28): a gold-rimmed stone dais (d 50, top 0.2, level with HubSpawn's edge), a magic circle of gold/cyan light with a
   hexagram, runes and rising motes, an ornate pavilion (scaled 1.35: red pillars, corner-wedge pyramid roof with gold hips,

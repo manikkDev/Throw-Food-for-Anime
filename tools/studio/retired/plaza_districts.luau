@@ -1,3 +1,8 @@
+-- RETIRED 2026-11-28 (design/plan/15-hub-districts-v2.md, step 0). DO NOT RUN.
+-- It DESTROYS Map.Hub.Districts and rebuilds all four districts at their 2026-11-22 positions (before
+-- lobby_wall.luau's ShiftX moves and hub_forward/2/3): it would wreck every district rebuilt by
+-- tools/studio/hub/district_*.luau. Kept only as a record of what the old districts were.
+error("plaza_districts.luau is retired: see design/plan/15-hub-districts-v2.md")
 -- plaza_districts.luau - Studio EDIT mode, safe to run again. The hub plaza's four districts.
 --
 -- Owner (2026-11-22): the districts' stalls, gifts and boards "look ass"; make them "advanced, flashy

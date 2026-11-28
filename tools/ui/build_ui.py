@@ -25,7 +25,7 @@ import mangapop as mp  # noqa: E402  (applies the patches)
 from mangapop import ub  # noqa: E402
 import mp3  # noqa: E402,F401  (v3 system: emitter additions)
 import mp4  # noqa: E402,F401  (v4 system: thin strokes, lip only on buttons, type scale)
-import screens_v58 as screens  # noqa: E402  (UI v5.8: v5.6 + v5.7 look, + categories in the food shop, keep/lose tiles, timer bars, STOP AUTO, the fitted slot sign)
+import screens_v59 as screens  # noqa: E402  (UI v5.9: v5.8 + the StationTag world tag and the landscape Leaderboard v2, plan 15)
 import verify_ui as vu  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
