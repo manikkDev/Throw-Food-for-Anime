@@ -5348,9 +5348,9 @@
    "name": "ThrowButton",
    "size": [
     0,
-    176,
+    158,
     0,
-    56
+    50
    ],
    "children": [
     {
@@ -5359,9 +5359,9 @@
      "name": "Icon",
      "size": [
       0,
-      32,
+      29,
       0,
-      32
+      29
      ]
     },
     {
@@ -5369,9 +5369,9 @@
      "text": "THROW",
      "size": [
       0,
-      91,
+      82,
       0,
-      38
+      34
      ],
      "textColour": "onDark",
      "align": "center",
@@ -5379,7 +5379,7 @@
      "textStroke": 2.5,
      "name": "Label",
      "font": "display",
-     "maxText": 26,
+     "maxText": 23,
      "autoX": true,
      "capW": 114
     }
@@ -5392,12 +5392,12 @@
    },
    "sizeClass": "M",
    "depth": 4,
-   "corner": 19,
+   "corner": 17,
    "pos": [
     0.5,
     0,
     1,
-    -100
+    -94
    ],
    "anchor": [
     0.5,

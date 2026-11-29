@@ -12,6 +12,7 @@
          Roblox's REAL jump button allows (measured at run time; a phone's lies lower than the gate's zone).
          The left column keeps SHOP and SQUAD; the stat rows under it move up by the cell INDEX left (72 + its
          gap) less STATS_DROP, which stays as room under SQUAD.
+         THROW (2026-11-30): 90 % of its size (158 x 50) and 6 px lower, 10 px over the hotbar.
   Guide  seven progress pips (the guide has seven steps since 2026-11-29: one throw, no backpack lesson). The
          dialogue line (StepDetail) is in the theme's FREDOKA ONE instead of Luckiest Guy (owner: "a font even
          better and suitable" for the message box): Luckiest Guy is all capitals and heavy, hard to read as two
@@ -32,6 +33,8 @@ RIGHT_K = 64 / 72    # the right column as authored; Ui/Screens RIGHT_GROW = 1 /
 RIGHT_GAP = 14       # the house gap between HUD buttons (fit_gate "gap")
 RIGHT_Y = 113        # 8 under the Store window's close button (it ends at y 105)
 RIGHT_ORDER = ("BtnStoreCell", "BtnDailyCell", "BtnGiftCell", "BtnIndexCell", "BtnRebirthCell")
+THROW_K = 0.9       # the THROW button against its v6.3 size (176 x 56)
+THROW_Y = -94       # its foot over the canvas bottom (was -100; the hotbar's top is at -84)
 LEFT_STATS = ("FoodChip", "PowerCounter", "YenCounter", "LuckChip")
 STATS_DROP = 40      # px of the freed cell kept between SQUAD and the food chip
 
@@ -90,6 +93,13 @@ def hud():
     layout = right.get("layout")
     if isinstance(layout, dict):
         layout["gap"] = RIGHT_GAP
+    # THROW a little smaller and a little lower (owner, 2026-11-30): 90 % of every size in it, its foot 6 px nearer
+    # the hotbar (10 px clear of the bar's top instead of 16). Ui/Screens still lifts it with the bar on a phone.
+    for i, k in enumerate(spec["children"]):
+        if k.get("name") == "ThrowButton":
+            small = _scaled(k, THROW_K)
+            small["pos"] = [0.5, 0, 1, THROW_Y]
+            spec["children"][i] = small
     return spec
 
 
