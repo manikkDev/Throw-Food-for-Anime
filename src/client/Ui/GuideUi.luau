@@ -289,7 +289,10 @@ function GuideUi.init(name: string, onSkip: () -> (), onBlip: (() -> ())?)
 			item.Active = false
 		end
 	end
-	Screens.button(made, "GuideSkip").Activated:Connect(onSkip)
+	local skip = Screens.button(made, "GuideSkip")
+	skip.Activated:Connect(onSkip)
+	-- the SKIP X is small: a phone gets a full-size tap area round it (Screens.touchPad)
+	Screens.touchPad(skip, onSkip)
 	made.Enabled = true
 end
 

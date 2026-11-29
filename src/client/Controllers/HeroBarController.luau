@@ -380,6 +380,10 @@ function HeroBarController:KnitStart()
 	throwButton.Activated:Connect(function()
 		throw:GoThrow()
 	end)
+	-- a phone gets a full-size tap area round the slim pill (Screens.touchPad)
+	Screens.touchPad(throwButton, function()
+		throw:GoThrow()
+	end)
 	-- the one button a new player must find: it breathes
 	local pulse = Instance.new("UIScale")
 	pulse.Name = "Pulse"
@@ -389,13 +393,16 @@ function HeroBarController:KnitStart()
 		TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
 		{ Scale = 1.06 }
 	):Play()
-	Screens.button(gui, "StoreButton").Activated:Connect(function()
+	local function storeHeld()
 		local uid = carried()
 		if uid and self._action then
 			self._action:FireServer("bench", uid)
 			Screens.sound("ui_close")
 		end
-	end)
+	end
+	local storeButton = Screens.button(gui, "StoreButton")
+	storeButton.Activated:Connect(storeHeld)
+	Screens.touchPad(storeButton, storeHeld)
 	local function carrying()
 		if hudController.SetCarrying then
 			hudController:SetCarrying(carried() ~= nil)

@@ -1044,6 +1044,160 @@ function Screens.isPhone(): boolean
 	return phoneOn
 end
 
+-- TOUCH PADS (owner, 2026-11-29: the small buttons on a phone, "do what professional games do"): on a touch screen
+-- a registered button gets a tap area of at least TOUCH_MIN screen px (Apple: 44 pt, Material: 48 dp) WITHOUT
+-- changing how it looks, as mobile games do ("hit slop"):
+--   * a CONTAINER button (transparent, its look in child frames: the HUD's round buttons, the food chip) grows
+--     its own box and gets a UIPadding of the same amount, so every child keeps its size and place;
+--   * a PAINTED button (its own face, stroke and list layout: THROW, STORE HERO, the guide's SKIP) gets an
+--     invisible sibling "TouchHit" in its cell, centred on it, which runs the same action (`onTap`).
+-- Recomputed on every fit (a phone's layout, a rotation, a switch between touch and a mouse); off a touch screen
+-- everything is back to the authored layout.
+local TOUCH_MIN = 44
+type TouchPad = {
+	size: UDim2,
+	pos: UDim2,
+	added: Vector2, -- canvas units currently added to a container's box
+	padding: UIPadding?,
+	hit: TextButton?,
+}
+local touchPads: { [GuiButton]: TouchPad } = {}
+
+-- screen px per local unit of `object`: every UIScale on it and above it, to its ScreenGui
+local function screenPerUnit(object: GuiObject): number
+	local k = 1
+	local node: Instance? = object
+	while node and not node:IsA("LayerCollector") do
+		for _, c in node:GetChildren() do
+			if c:IsA("UIScale") then
+				k *= c.Scale
+			end
+		end
+		node = node.Parent
+	end
+	return if k > 0 then k else 1
+end
+
+local function isContainer(button: GuiButton): boolean
+	if button.BackgroundTransparency < 0.99 then
+		return false
+	end
+	if button:IsA("TextButton") and button.Text ~= "" then
+		return false
+	end
+	if button:IsA("ImageButton") and button.Image ~= "" then
+		return false
+	end
+	for _, c in button:GetChildren() do
+		if
+			c:IsA("UIStroke")
+			or c:IsA("UIGridStyleLayout")
+			or (c:IsA("UIPadding") and c.Name ~= "TouchPadding")
+		then
+			return false
+		end
+	end
+	return true
+end
+
+local function padOne(button: GuiButton, pad: TouchPad)
+	local on = touchMode and button.Parent ~= nil
+	local k = screenPerUnit(button)
+	if pad.padding then
+		-- a container: the box the button would have without its pad, in screen px
+		local base = button.AbsoluteSize - pad.added * k
+		local want = if on
+			then Vector2.new(math.max(0, TOUCH_MIN - base.X), math.max(0, TOUCH_MIN - base.Y)) / k
+			else Vector2.zero
+		want = Vector2.new(math.ceil(want.X), math.ceil(want.Y))
+		if want ~= pad.added then
+			pad.added = want
+			local a = button.AnchorPoint
+			button.Size = pad.size + UDim2.fromOffset(want.X, want.Y)
+			button.Position = pad.pos
+				+ UDim2.fromOffset(want.X / 2 * (2 * a.X - 1), want.Y / 2 * (2 * a.Y - 1))
+			local padding = pad.padding :: UIPadding
+			padding.PaddingLeft = UDim.new(0, want.X / 2)
+			padding.PaddingRight = UDim.new(0, want.X / 2)
+			padding.PaddingTop = UDim.new(0, want.Y / 2)
+			padding.PaddingBottom = UDim.new(0, want.Y / 2)
+		end
+	elseif pad.hit then
+		local hit = pad.hit :: TextButton
+		local cell = button.Parent
+		local abs = button.AbsoluteSize
+		if not on or not cell or not cell:IsA("GuiObject") then
+			hit.Visible = false
+			return
+		end
+		local kc = screenPerUnit(cell)
+		local w = math.max(abs.X, TOUCH_MIN) / kc
+		local h = math.max(abs.Y, TOUCH_MIN) / kc
+		local centre = (button.AbsolutePosition + abs / 2 - cell.AbsolutePosition) / kc
+		hit.Size = UDim2.fromOffset(w, h)
+		hit.Position = UDim2.fromOffset(centre.X, centre.Y)
+		hit.Visible = button.Visible and (abs.X < TOUCH_MIN or abs.Y < TOUCH_MIN)
+	end
+end
+
+local function applyTouchPads()
+	for button, pad in touchPads do
+		if button.Parent then
+			padOne(button, pad)
+		else
+			touchPads[button] = nil
+		end
+	end
+end
+
+--- Give `button` a tap area of at least TOUCH_MIN screen px on a touch screen, same look. A PAINTED button (its
+--- own face) needs `onTap`: the invisible pad beside it runs that. Safe to call more than once.
+function Screens.touchPad(button: GuiButton, onTap: (() -> ())?)
+	if touchPads[button] then
+		return
+	end
+	local pad: TouchPad = {
+		size = button.Size,
+		pos = button.Position,
+		added = Vector2.zero,
+	}
+	if isContainer(button) then
+		local padding = button:FindFirstChild("TouchPadding")
+		if not padding then
+			local made = Instance.new("UIPadding")
+			made.Name = "TouchPadding"
+			made.Parent = button
+			padding = made
+		end
+		pad.padding = padding :: UIPadding
+	elseif onTap and button.Parent and button.Parent:IsA("GuiObject") then
+		local hit = Instance.new("TextButton")
+		hit.Name = "TouchHit"
+		hit.Text = ""
+		hit.AutoButtonColor = false
+		hit.BackgroundTransparency = 1
+		hit.AnchorPoint = Vector2.new(0.5, 0.5)
+		hit.ZIndex = button.ZIndex + 1
+		hit.Visible = false
+		hit.Parent = button.Parent
+		hit.Activated:Connect(function()
+			if button.Visible and button.Active then
+				Screens.sound("ui_click")
+				onTap()
+			end
+		end)
+		-- follow the button: hidden with it, never a tap area over nothing
+		button:GetPropertyChangedSignal("Visible"):Connect(function()
+			padOne(button, pad)
+		end)
+		pad.hit = hit
+	else
+		return
+	end
+	touchPads[button] = pad
+	padOne(button, pad)
+end
+
 local function fit()
 	local camera = workspace.CurrentCamera
 	local view = if camera then camera.ViewportSize else Vector2.new(REF_WIDTH, REF_HEIGHT)
@@ -1141,6 +1295,7 @@ local function fit()
 			end
 		end
 	end
+	applyTouchPads()
 	Screens.Fitted:Fire(extraWidth)
 end
 

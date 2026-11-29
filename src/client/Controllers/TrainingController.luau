@@ -401,6 +401,8 @@ function TrainingController:_begin(session: any)
 				)
 			end
 		end
+		-- keyboard A / S / D or the arrows; a controller's D-pad (the rods' < ^ > glyphs) or its face
+		-- buttons where they sit: X left, Y top, B right (A stays the plain tap of the other games)
 		local keys = {
 			[Enum.KeyCode.A] = 1,
 			[Enum.KeyCode.Left] = 1,
@@ -409,6 +411,13 @@ function TrainingController:_begin(session: any)
 			[Enum.KeyCode.Down] = 2,
 			[Enum.KeyCode.D] = 3,
 			[Enum.KeyCode.Right] = 3,
+			[Enum.KeyCode.DPadLeft] = 1,
+			[Enum.KeyCode.DPadUp] = 2,
+			[Enum.KeyCode.DPadDown] = 2,
+			[Enum.KeyCode.DPadRight] = 3,
+			[Enum.KeyCode.ButtonX] = 1,
+			[Enum.KeyCode.ButtonY] = 2,
+			[Enum.KeyCode.ButtonB] = 3,
 		}
 		ContextActionService:BindActionAtPriority(
 			"TrainLane",
@@ -431,7 +440,14 @@ function TrainingController:_begin(session: any)
 			Enum.KeyCode.Left,
 			Enum.KeyCode.Up,
 			Enum.KeyCode.Down,
-			Enum.KeyCode.Right
+			Enum.KeyCode.Right,
+			Enum.KeyCode.DPadLeft,
+			Enum.KeyCode.DPadUp,
+			Enum.KeyCode.DPadDown,
+			Enum.KeyCode.DPadRight,
+			Enum.KeyCode.ButtonX,
+			Enum.KeyCode.ButtonY,
+			Enum.KeyCode.ButtonB
 		)
 	end
 	local hint = find("TapHint")

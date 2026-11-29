@@ -18,22 +18,34 @@
 --     (GetUsersPriceLevelsAsync, asked fresh for every gift; unknown = no), so
 --     nobody buys passes for others at a cheaper region's price. The server
 --     answers every gift request; the client opens the dialog only on a yes.
+--   * a gift is never lost and never charged for nothing (Core/Gifts): a receiver
+--     who is not in this server gets it through their GIFT INBOX (its own data
+--     store, opened on their next join, or at once in their server through
+--     MessagingService); a receiver who already owns the pass, or a gift with no
+--     receiver, turns into Lucky Throws worth what was paid
 
+local DataStoreService = game:GetService("DataStoreService")
+local HttpService = game:GetService("HttpService")
 local MarketplaceService = game:GetService("MarketplaceService")
+local MessagingService = game:GetService("MessagingService")
 local Players = game:GetService("Players")
 local PolicyService = game:GetService("PolicyService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Net = require(ReplicatedStorage.Shared.Net)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Collection = require(ReplicatedStorage.Shared.Core.Collection)
+local Gifts = require(ReplicatedStorage.Shared.Core.Gifts)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local Pricing = require(ReplicatedStorage.Shared.Core.Pricing)
 local Roll = require(ReplicatedStorage.Shared.Core.Roll)
 local Guard = require(script.Parent.Parent.Logic.Guard)
 
 local MAPS = Lookup.of(Config)
+local GIFT_TOPIC = "TFAGiftInbox" -- MessagingService: "player <userId> has a gift waiting"
+local NO_TARGET = { userId = 0, key = "", name = "", at = 0 }
 
 local SUMMON_ODDS = {}
 for _, hero in Config.PremiumCharacters do
@@ -46,11 +58,14 @@ local StoreService = Knit.CreateService({
 	Name = "StoreService",
 	_owned = {} :: { [Player]: { [string]: boolean } },
 	_restricted = {} :: { [Player]: boolean },
-	_giftTarget = {} :: { [Player]: { userId: number, key: string } },
+	_giftTarget = {} :: { [Player]: { userId: number, key: string, name: string } },
 	-- each gift request's number: an answer that arrives after a newer request is dropped
 	_giftSeq = {} :: { [Player]: number },
 	-- receipts granted in memory whose save has not been confirmed yet
 	_unsaved = {} :: { [Player]: { [string]: { also: Player? } } },
+	-- players whose gift inbox is being opened right now
+	_claiming = {} :: { [Player]: boolean },
+	_inbox = nil :: any,
 	_random = Random.new(),
 })
 
@@ -124,7 +139,12 @@ end
 --- the purchase was handled. Returns a second player whose profile also
 --- changed (the receiver of a gift) and must be saved too. `spent` is the Robux
 --- the receipt says were paid (regional prices differ from the config's).
-function StoreService:GrantProduct(player: Player, product: any, spent: number?): Player?
+function StoreService:GrantProduct(
+	player: Player,
+	product: any,
+	spent: number?,
+	receiptId: string?
+): Player?
 	local profile = self._data:Get(player)
 	assert(profile, "no profile")
 	local also: Player? = nil
@@ -184,23 +204,89 @@ function StoreService:GrantProduct(player: Player, product: any, spent: number?)
 		local grant = self._squad:GrantAndShow(player, product.Hero, nil, nil, "store")
 		shown.heroes = { self:_heroShown(product.Hero, grant) }
 	elseif kind == "gift" then
-		local target = self._giftTarget[player]
-		assert(target and target.key == product.Key, "no gift target chosen")
-		local receiver = Players:GetPlayerByUserId(target.userId)
-		local theirs = receiver and self._data:Get(receiver)
-		assert(receiver and theirs, "gift receiver left the server")
 		local passKey = product.Pass
-		theirs.grantedPasses[passKey] = true
+		assert(MAPS.pass[passKey], `gift of unknown pass {passKey}`)
+		-- who it is for: chosen in this server, or (a receipt retried after a rejoin or a crash) saved on the buyer
+		local live = self._giftTarget[player]
+		local saved = profile.giftTarget
+		local targetId, targetName = 0, ""
+		if live and live.key == product.Key then
+			targetId, targetName = live.userId, live.name
+		elseif saved.userId > 0 and saved.key == product.Key then
+			targetId, targetName = saved.userId, saved.name
+		end
+		local worth = Gifts.compensation(Config, spent or product.Robux)
+		local receiver = if targetId > 0 then Players:GetPlayerByUserId(targetId) else nil
+		local theirs = if receiver then self._data:Get(receiver) else nil
+		if targetId == 0 or targetId == player.UserId then
+			-- nobody to give it to: the buyer keeps the pass, or its worth when they own it already
+			if self:Has(player, passKey) then
+				profile.luckyThrows += worth
+				shown = {
+					kind = "product",
+					key = product.Key,
+					amount = worth,
+					total = profile.luckyThrows,
+				}
+				self._state:Toast(
+					player,
+					`Your gift had no friend to go to: +{worth} Lucky Throws`,
+					"info"
+				)
+			else
+				profile.grantedPasses[passKey] = true
+				self:ApplyPass(player, passKey)
+				shown = { kind = "pass", key = passKey }
+				self._state:Toast(
+					player,
+					"Your gift had no friend to go to: the pass is yours",
+					"info"
+				)
+			end
+		elseif receiver and theirs then
+			if self:Has(receiver, passKey) then
+				-- they got it a moment ago (another gift, or bought it): the buyer gets its worth
+				profile.luckyThrows += worth
+				shown = {
+					kind = "product",
+					key = product.Key,
+					amount = worth,
+					total = profile.luckyThrows,
+				}
+				self._state:Toast(
+					player,
+					`{receiver.DisplayName} already had it: +{worth} Lucky Throws for you`,
+					"info"
+				)
+			else
+				theirs.grantedPasses[passKey] = true
+				self:ApplyPass(receiver, passKey)
+				also = receiver
+				shown.kind = "gift"
+				shown.key = passKey
+				shown.to = receiver.DisplayName
+				self._purchased:FireClient(
+					receiver,
+					{ kind = "giftReceived", key = passKey, from = player.DisplayName }
+				)
+			end
+		else
+			-- not in this server: their gift inbox, opened on their next join (or now, in their server). An
+			-- error here returns NotProcessedYet and Roblox retries; the purchase id keeps it to one gift.
+			local id = receiptId or HttpService:GenerateGUID(false)
+			local sent = self:_sendGift(
+				targetId,
+				{ id = id, pass = passKey, from = player.DisplayName, at = os.time() }
+			)
+			assert(sent, "the gift inbox could not be written")
+			shown.kind = "gift"
+			shown.key = passKey
+			shown.to = if targetName ~= "" then targetName else "your friend"
+			shown.pending = true
+			self._state:Toast(player, `Gift sent! {shown.to} gets it when they next join`, "good")
+		end
 		self._giftTarget[player] = nil
-		self:ApplyPass(receiver, passKey)
-		also = receiver
-		shown.kind = "gift"
-		shown.key = passKey
-		shown.to = receiver.DisplayName
-		self._purchased:FireClient(
-			receiver,
-			{ kind = "giftReceived", key = passKey, from = player.DisplayName }
-		)
+		profile.giftTarget = table.clone(NO_TARGET)
 	else
 		error(`unknown product kind {kind}`)
 	end
@@ -262,7 +348,7 @@ function StoreService:_processReceipt(info: any): Enum.ProductPurchaseDecision
 	end
 	local spent = tonumber(info.CurrencySpent)
 	local ok, result = pcall(function()
-		return self:GrantProduct(player, product, spent)
+		return self:GrantProduct(player, product, spent, receiptId)
 	end)
 	if not ok then
 		warn(`[StoreService] grant of {product.Key} failed for {player.Name}: {result}`)
@@ -365,6 +451,102 @@ function StoreService:_passBought(player: Player, pass: any)
 	self._telemetry:Custom(player, "PurchaseUnconfirmed", pass.Robux, pass.Key)
 end
 
+-- Put a gift in player `userId`'s inbox (Core/Gifts). True once it is stored (or was already there: a
+-- retried purchase). Their server, if they are online, is told to open it now.
+function StoreService:_sendGift(userId: number, entry: Gifts.Entry): boolean
+	local store = self._inbox
+	if not store then
+		return false
+	end
+	local ok, err = pcall(function()
+		store:UpdateAsync("g_" .. tostring(userId), function(old: any): any
+			local list, changed = Gifts.add(old, entry)
+			if list == nil then
+				error("the gift inbox is full")
+			end
+			return if changed then list else nil
+		end)
+	end)
+	if not ok then
+		warn(`[StoreService] gift inbox write failed for {userId}: {err}`)
+		return false
+	end
+	task.spawn(function()
+		pcall(function()
+			MessagingService:PublishAsync(GIFT_TOPIC, { userId = userId })
+		end)
+	end)
+	return true
+end
+
+-- Open `player`'s gift inbox: each new gift becomes theirs (or Lucky Throws worth it when they own the pass
+-- already), the save is written, and only THEN are the opened gifts taken out of the inbox. Ids recorded on
+-- the save keep a gift from being opened twice if taking them out fails.
+function StoreService:_claimGifts(player: Player)
+	local store = self._inbox
+	if not store or self._claiming[player] then
+		return
+	end
+	self._claiming[player] = true
+	local key = "g_" .. tostring(player.UserId)
+	local ok, list = pcall(function()
+		return store:GetAsync(key)
+	end)
+	local profile = self._data:Get(player)
+	if not ok or type(list) ~= "table" or #list == 0 or not profile or not player.Parent then
+		self._claiming[player] = nil
+		return
+	end
+	local opened: { string } = {}
+	local fresh = 0
+	for _, item in list do
+		local gift = Gifts.valid(item)
+		if gift then
+			table.insert(opened, gift.id)
+			local pass = MAPS.pass[gift.pass]
+			if pass and not Collection.receiptSeen(profile.giftsClaimed, gift.id) then
+				Collection.recordReceipt(
+					profile.giftsClaimed,
+					gift.id,
+					Config.Server.ReceiptHistory
+				)
+				fresh += 1
+				if self:Has(player, gift.pass) then
+					local worth = Gifts.compensation(Config, pass.Robux)
+					profile.luckyThrows += worth
+					self._state:Toast(
+						player,
+						`{gift.from} sent you a pass you have: +{worth} Lucky Throws`,
+						"good"
+					)
+				else
+					profile.grantedPasses[gift.pass] = true
+					self:ApplyPass(player, gift.pass)
+					self._purchased:FireClient(
+						player,
+						{ kind = "giftReceived", key = gift.pass, from = gift.from }
+					)
+				end
+			end
+		end
+	end
+	if fresh > 0 then
+		self._state:MarkDirty(player)
+		self._plots:Refresh(player)
+		if not self._data:SaveNow(player) then
+			-- not on disk yet: the inbox keeps them, and the ids on the save stop a second opening
+			self._claiming[player] = nil
+			return
+		end
+	end
+	pcall(function()
+		store:UpdateAsync(key, function(old: any): any
+			return Gifts.remove(old, opened)
+		end)
+	end)
+	self._claiming[player] = nil
+end
+
 function StoreService:KnitStart()
 	self._data = Knit.GetService("DataService")
 	self._state = Knit.GetService("StateService")
@@ -404,7 +586,34 @@ function StoreService:KnitStart()
 			profile.slots += Config.Plot.VipBonusSlots
 		end
 	end)
+	-- the gift inbox (Core/Gifts): its own store, so a gift can wait for a player who is not here
+	pcall(function()
+		self._inbox = DataStoreService:GetDataStore(
+			if RunService:IsStudio() then Config.Server.GiftStoreStudio else Config.Server.GiftStore
+		)
+	end)
+	self._data:OnReady(function(player: Player)
+		task.spawn(function()
+			self:_claimGifts(player)
+		end)
+	end)
+	task.spawn(function()
+		pcall(function()
+			MessagingService:SubscribeAsync(GIFT_TOPIC, function(message: any)
+				local data = message.Data
+				local userId = if type(data) == "table" then data.userId else nil
+				local player = if type(userId) == "number"
+					then Players:GetPlayerByUserId(userId)
+					else nil
+				if player and self._data:Get(player) then
+					self:_claimGifts(player)
+				end
+			end)
+		end)
+	end)
+
 	self._data:OnReleasing(function(player: Player)
+		self._claiming[player] = nil
 		self._owned[player] = nil
 		self._restricted[player] = nil
 		self._giftTarget[player] = nil
@@ -481,7 +690,21 @@ function StoreService:KnitStart()
 			answer(false)
 			return
 		end
-		self._giftTarget[player] = { userId = userId :: number, key = key :: string }
+		self._giftTarget[player] =
+			{ userId = userId :: number, key = key :: string, name = receiver.DisplayName }
+		-- kept on the buyer's save too: Roblox may deliver the receipt after a rejoin or a crash
+		local buyerProfile = self._data:Get(player)
+		if buyerProfile then
+			buyerProfile.giftTarget = {
+				userId = userId :: number,
+				key = key :: string,
+				name = receiver.DisplayName,
+				at = os.time(),
+			}
+			task.spawn(function()
+				self._data:SaveNow(player)
+			end)
+		end
 		answer(true)
 	end)
 

@@ -19,6 +19,8 @@ local GameConfig = {
 		ReceiptHistory = 100,
 		ProfileStore = "Profiles_v4",
 		ProfileStoreStudio = "Profiles_Dev_v4",
+		GiftStore = "GiftInbox_v1",
+		GiftStoreStudio = "GiftInbox_Dev_v1",
 		LeaderboardSeconds = 60,
 	},
 	Throw = {

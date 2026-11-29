@@ -810,6 +810,7 @@ end
 -- lucky throw after the tutorial") The server's RewardShown, as the unboxing reward popup (Ui/Moments: the plate,
 -- the turning light, the shine sweep), gold, with the cash register on the yen ones.
 local REWARD_GOLD = Color3.fromHex("FFC93C")
+local REWARD_HOLD = 7 -- seconds these stay up (owner, 2026-11-29: "it should stay longer on the screen"); a tap closes it
 local YEN_CHIP = Color3.fromHex("C98A00")
 local THROW_CHIP = Color3.fromHex("2E9E5B")
 function HudController:_rewardShown(p: any)
@@ -833,6 +834,7 @@ function HudController:_rewardShown(p: any)
 			color = REWARD_GOLD,
 			rarity = "Legendary",
 			sound = "buy_success",
+			hold = REWARD_HOLD,
 		})
 	elseif p.kind == "gift" then
 		self:Reward({
@@ -849,6 +851,28 @@ function HudController:_rewardShown(p: any)
 			color = REWARD_GOLD,
 			rarity = "Legendary",
 			sound = "buy_success",
+			hold = REWARD_HOLD,
+		})
+	elseif p.kind == "code" then
+		local chips = {
+			{
+				text = `CODE: {tostring(p.code or "")}`,
+				icon = "IconCodes",
+				color = Color3.fromHex("6D28D9"),
+			},
+		}
+		if yen > 0 and throws > 0 then
+			table.insert(chips, { text = throwText, icon = "IconLuckyThrow", color = THROW_CHIP })
+		end
+		self:Reward({
+			title = "CODE REDEEMED!",
+			name = if yen > 0 then yenText else throwText,
+			chips = chips,
+			image = if yen > 0 then "IconYenBig" else "IconLuckyThrowBig",
+			color = REWARD_GOLD,
+			rarity = "Legendary",
+			sound = if yen > 0 then "buy_success" else "daily_claim",
+			hold = REWARD_HOLD,
 		})
 	elseif p.kind == "cookbook" then
 		self:Reward({
@@ -866,6 +890,7 @@ function HudController:_rewardShown(p: any)
 			color = REWARD_GOLD,
 			rarity = "Legendary",
 			sound = "daily_claim",
+			hold = REWARD_HOLD,
 		})
 	end
 end
@@ -1090,6 +1115,27 @@ function HudController:_bind()
 	end
 
 	self:_mountAimGear(hud)
+	-- phones: every small HUD button gets a full-size tap area, same look (Screens.touchPad)
+	for _, name in
+		{
+			"BtnShop",
+			"BtnSquad",
+			"BtnIndex",
+			"BtnStore",
+			"BtnDaily",
+			"BtnGift",
+			"BtnRebirth",
+			"BtnSettings",
+			"FoodChip",
+			"BuffToggle",
+			"AimGear",
+		}
+	do
+		local button = hud:FindFirstChild(name, true)
+		if button and button:IsA("GuiButton") then
+			Screens.touchPad(button)
+		end
+	end
 
 	-- the boosts tray: the header opens and closes it; it stays as the player left it
 	Screens.button(hud, "BuffToggle").Activated:Connect(function()

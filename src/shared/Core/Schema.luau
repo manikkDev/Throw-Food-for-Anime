@@ -36,6 +36,11 @@ export type Profile = {
 	luckyThrows: number,
 	grantedPasses: { [string]: boolean },
 	receipts: { string },
+	-- the last receiver a gift purchase was approved for (StoreService): Roblox may retry the receipt after a
+	-- rejoin or a crash, and the gift must still know who it is for. userId 0 = none.
+	giftTarget: { userId: number, key: string, name: string, at: number },
+	-- ids of inbox gifts this player has opened (Core/Gifts), newest last: a gift is never opened twice
+	giftsClaimed: { string },
 	daily: { day: number, streak: number },
 	gifts: { day: number, claimed: { [string]: boolean } },
 	codes: { [string]: boolean },
@@ -91,6 +96,8 @@ function Schema.default(cfg: any): Profile
 		luckyThrows = 0,
 		grantedPasses = {},
 		receipts = {},
+		giftTarget = { userId = 0, key = "", name = "", at = 0 },
+		giftsClaimed = {},
 		daily = { day = 0, streak = 0 },
 		gifts = { day = 0, claimed = {} },
 		codes = {},
@@ -147,6 +154,7 @@ local OPAQUE = {
 	zonesClaimed = true,
 	grantedPasses = true,
 	receipts = true,
+	giftsClaimed = true,
 	codes = true,
 }
 

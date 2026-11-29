@@ -643,7 +643,16 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   (StateService OnLoaded), longestSession (OnReleasing), robuxSpent (Roblox's CurrencySpent) / purchases (StoreService
   receipts), passesBought. Counters and unix times only, never a growing log; per-event detail goes to AnalyticsService
   (TelemetryService). RIGHT TO ERASURE: everything about a player is the key `p_{UserId}` in `Profiles_v4` plus the key
-  `{UserId}` in the three LB stores; the owner sets those as Creator Hub erasure templates. Pre-release test hooks
+  `{UserId}` in the three LB stores, plus `g_{UserId}` in `GiftInbox_v1`; the owner sets those as Creator Hub
+  erasure templates (Data stores manager > RTBF Deletion).
+- GIFTS (2026-11-29, launch): a gift whose receiver is not in the buyer's server goes to their GIFT INBOX
+  (`GiftInbox_v1` / `GiftInbox_Dev_v1`, Core/Gifts, StoreService `_sendGift` / `_claimGifts`: opened on join
+  or at once via MessagingService `TFAGiftInbox`); entries carry the purchase id, opened ids live in
+  `profile.giftsClaimed`. The approved receiver is saved on the buyer (`profile.giftTarget`) so a retried
+  receipt still knows them. A receiver who already owns the pass, or no receiver, = Lucky Throws worth the
+  price (`Gifts.compensation`). Touch: `Screens.touchPad` gives small buttons a 44 px tap area on touch
+  screens (containers grow + UIPadding; painted buttons get a `TouchHit` sibling). Thunder Peak's lanes take
+  the D-pad and X / Y / B. Pre-release test hooks
   (TFADataFail, receipt, restricted) and the trailer Director were removed before launch (git history has them).
 
 ## Known traps on this machine

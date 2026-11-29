@@ -1169,6 +1169,25 @@ function Screen.start()
 	end)
 
 	skipButton.Activated:Connect(skip)
+	-- a phone shows SKIP only ~16 px tall: an invisible tap area round it, at least ~44 screen px (the canvas is
+	-- 720 tall, so 100 units are 44 px on the smallest phones), the same look
+	if game:GetService("UserInputService").TouchEnabled then
+		local hit = Instance.new("TextButton")
+		hit.Name = "SkipHit"
+		hit.Text = ""
+		hit.AutoButtonColor = false
+		hit.BackgroundTransparency = 1
+		hit.AnchorPoint = Vector2.new(1, 0)
+		hit.Position = UDim2.fromOffset(1244, 529)
+		hit.Size = UDim2.fromOffset(164, 100)
+		hit.ZIndex = 8
+		hit.Visible = false
+		hit.Parent = skipButton.Parent
+		hit.Activated:Connect(skip)
+		skipButton:GetPropertyChangedSignal("Visible"):Connect(function()
+			hit.Visible = skipButton.Visible
+		end)
+	end
 	task.delay(SKIP_AFTER, function()
 		if not finished and not skipped then
 			skipButton.Visible = true
