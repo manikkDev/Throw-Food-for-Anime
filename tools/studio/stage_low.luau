@@ -22,7 +22,9 @@ local trims = {}
 for _, part in stage:GetChildren() do
 	if part:IsA("BasePart") then
 		if part.Name == "Rim" then
-			sit(part, RIM_TOP, Vector3.new(2 * HALF + 4, 3.6, depth), mid)
+			-- 0.2 short of the lane's lip: its lane face sat exactly on HubV2.LedgeWall's (z 163) and the two
+			-- fought, a dark flickering line along the top of the ledge seen from the lane (owner, 2026-11-29)
+			sit(part, RIM_TOP, Vector3.new(2 * HALF + 4, 3.6, depth - 0.2), mid - 0.1)
 		elseif part.Name == "Deck" then
 			sit(part, DECK_TOP, Vector3.new(2 * HALF, 4, depth - 3), mid)
 		elseif part.Name == "Trim" then

@@ -197,8 +197,11 @@ for _, side in { -1, 1 } do
 	block(
 		entrance,
 		"LedgeWingCap",
-		Vector3.new(TOWER_IN - HALF, 2.2, 8),
-		CFrame.new(X((HALF + TOWER_IN) / 2), top + 1.1, 163),
+		-- between the two ledge posts (in by 4 from the stage's end, 3 from the tower: world x 76..129) and 0.2
+		-- under the parapet's foot: running into the posts and topping out level with the foot, its faces
+		-- fought theirs (a jittery grey band, owner 2026-11-29)
+		Vector3.new((TOWER_IN - 3) - (HALF + 4), 2.0, 8),
+		CFrame.new(X((HALF + 4 + TOWER_IN - 3) / 2), top + 1.0, 163),
 		STONE_DARK,
 		Enum.Material.Slate
 	)
