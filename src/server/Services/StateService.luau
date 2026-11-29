@@ -293,6 +293,15 @@ function StateService:KnitStart()
 			self:_guide(player, profile, value)
 			return
 		end
+		-- (plan 21) the zone picker: the zone the next throws aim at (0 = as far as the Power reaches). The
+		-- throw itself still clamps it to the reach, as it does the aim a ThrowRequest carries.
+		if key == "aim" then
+			if Guard.integer(value, 0, #Config.Zones) and profile.aim ~= value then
+				profile.aim = value :: number
+				self:MarkDirty(player)
+			end
+			return
+		end
 		local wanted = SETTINGS[key]
 		if not wanted or typeof(value) ~= wanted then
 			return

@@ -61,11 +61,51 @@ local boostHome = UDim2.new()
 local boostShown = false
 local boostDismissed = false
 
+-- (plan 21, owner 2026-11-29: Roblox's chat / mic buttons covered the card on a phone, "bring it towards the left
+-- more so it won't block the view") The card's home is worked out from the HUD's REAL left column, not this
+-- screen's centred 16:9 canvas (on a wide phone that left it far from the column, under the top bar): its top on
+-- the column's top (which keeps clear of Roblox's buttons), BOOST_GAP canvas px right of it.
+local BOOST_GAP = 14
+local function placeBoost()
+	local card = boostCard
+	local holder = card and card.Parent
+	local hud = Screens.get("HUD")
+	local column = hud and hud:FindFirstChild("LeftColumn", true)
+	if
+		not card
+		or not holder
+		or not holder:IsA("GuiObject")
+		or not column
+		or not column:IsA("GuiObject")
+		or holder.Size.X.Offset <= 0
+	then
+		return
+	end
+	-- screen px per canvas px of the card's holder (its UIScale included)
+	local per = holder.AbsoluteSize.X / holder.Size.X.Offset
+	if per <= 0 or column.AbsoluteSize.X <= 0 then
+		return
+	end
+	local x = (column.AbsolutePosition.X + column.AbsoluteSize.X - holder.AbsolutePosition.X) / per
+		+ BOOST_GAP
+	local y = (column.AbsolutePosition.Y - holder.AbsolutePosition.Y) / per
+	local home = UDim2.fromOffset(math.floor(x + 0.5), math.floor(y + 0.5))
+	if home ~= boostHome then
+		boostHome = home
+		if boostShown then
+			card.Position = home
+		end
+	end
+end
+
 -- slide the card in from the screen's left edge, or back out
 local function showBoost(on: boolean)
 	local card = boostCard
 	if not card or boostShown == on then
 		return
+	end
+	if on then
+		placeBoost()
 	end
 	boostShown = on
 	local away = boostHome - UDim2.fromOffset(card.AbsolutePosition.X + card.AbsoluteSize.X + 40, 0)
@@ -308,6 +348,10 @@ function TrainingBar.init(context: Types.Ctx)
 	if card and card:IsA("GuiObject") and boostProduct then
 		boostCard = card
 		boostHome = card.Position
+		-- after every rescale (the HUD's column moves with the phone layout): once the layout has settled
+		Screens.PhoneLaid:Connect(function()
+			task.defer(placeBoost)
+		end)
 		card.Visible = false
 		card.Active = true
 		-- lift what is inside over the card's own face, order kept (as the throw spot's luck card)

@@ -44,6 +44,8 @@ local PAGES: { Types.Page } = {
 	require(Ui.Pages.Store),
 	require(Ui.Pages.SummonOdds),
 	require(Ui.Pages.ThrowOdds),
+	require(Ui.Pages.AimPicker),
+	require(Ui.Pages.Gift),
 	require(Ui.Pages.OfflineEarnings),
 	require(Ui.Pages.Rebirth),
 	require(Ui.Pages.DailyRewards),
@@ -334,6 +336,7 @@ function MenuController:KnitStart()
 		"SettingSet",
 		"TrainSet",
 		"StoreGiftTarget",
+		"StoreGiftInfo",
 		"AdminCommand",
 	}
 	for _, name in names do

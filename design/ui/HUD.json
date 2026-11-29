@@ -4193,15 +4193,15 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        -12,
+        -10,
         1,
-        -24
+        -37
        ],
        "pos": [
         0.5,
         0,
         1,
-        -6
+        -17
        ],
        "anchor": [
         0.5,
@@ -4214,15 +4214,15 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        6,
         0,
-        82,
-        0,
-        25
+        18
        ],
        "textColour": "confirm",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 2,
        "name": "Earn",
        "samples": [
         "999.9Qi/s",
@@ -4233,7 +4233,7 @@
         0.5,
         0,
         0,
-        2
+        1
        ],
        "anchor": [
         0.5,
@@ -4248,9 +4248,9 @@
        "text": "1",
        "size": [
         0,
-        20,
+        16,
         0,
-        28
+        18
        ],
        "textColour": "onDark",
        "align": "left",
@@ -4262,7 +4262,7 @@
         0,
         5,
         1,
-        0
+        -16
        ],
        "anchor": [
         0,
@@ -4276,13 +4276,13 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        -6,
         0,
-        48,
-        0,
-        20
+        15
        ],
        "textColour": "buy",
-       "align": "right",
+       "align": "center",
        "textScale": 0.8,
        "textStroke": 1.5,
        "name": "Tag",
@@ -4292,18 +4292,17 @@
        ],
        "font": "display",
        "pos": [
-        1,
-        -5,
+        0.5,
+        0,
         1,
         -2
        ],
        "anchor": [
-        1,
+        0.5,
         1
        ],
        "maxText": 16,
-       "z": 5,
-       "overhang": true
+       "z": 5
       },
       {
        "type": "frame",
@@ -4322,13 +4321,13 @@
        ],
        "pos": [
         1,
-        5,
-        0,
-        -5
+        7,
+        0.5,
+        0
        ],
        "anchor": [
         1,
-        0
+        0.5
        ],
        "z": 6,
        "overhang": true,
@@ -4416,15 +4415,15 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        -12,
+        -10,
         1,
-        -24
+        -37
        ],
        "pos": [
         0.5,
         0,
         1,
-        -6
+        -17
        ],
        "anchor": [
         0.5,
@@ -4437,15 +4436,15 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        6,
         0,
-        82,
-        0,
-        25
+        18
        ],
        "textColour": "confirm",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 2,
        "name": "Earn",
        "samples": [
         "999.9Qi/s",
@@ -4456,7 +4455,7 @@
         0.5,
         0,
         0,
-        2
+        1
        ],
        "anchor": [
         0.5,
@@ -4471,9 +4470,9 @@
        "text": "2",
        "size": [
         0,
-        20,
+        16,
         0,
-        28
+        18
        ],
        "textColour": "onDark",
        "align": "left",
@@ -4485,7 +4484,7 @@
         0,
         5,
         1,
-        0
+        -16
        ],
        "anchor": [
         0,
@@ -4499,13 +4498,13 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        -6,
         0,
-        48,
-        0,
-        20
+        15
        ],
        "textColour": "buy",
-       "align": "right",
+       "align": "center",
        "textScale": 0.8,
        "textStroke": 1.5,
        "name": "Tag",
@@ -4515,18 +4514,17 @@
        ],
        "font": "display",
        "pos": [
-        1,
-        -5,
+        0.5,
+        0,
         1,
         -2
        ],
        "anchor": [
-        1,
+        0.5,
         1
        ],
        "maxText": 16,
-       "z": 5,
-       "overhang": true
+       "z": 5
       },
       {
        "type": "frame",
@@ -4545,13 +4543,13 @@
        ],
        "pos": [
         1,
-        5,
-        0,
-        -5
+        7,
+        0.5,
+        0
        ],
        "anchor": [
         1,
-        0
+        0.5
        ],
        "z": 6,
        "overhang": true,
@@ -4639,15 +4637,15 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        -12,
+        -10,
         1,
-        -24
+        -37
        ],
        "pos": [
         0.5,
         0,
         1,
-        -6
+        -17
        ],
        "anchor": [
         0.5,
@@ -4660,15 +4658,15 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        6,
         0,
-        82,
-        0,
-        25
+        18
        ],
        "textColour": "confirm",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 2,
        "name": "Earn",
        "samples": [
         "999.9Qi/s",
@@ -4679,7 +4677,7 @@
         0.5,
         0,
         0,
-        2
+        1
        ],
        "anchor": [
         0.5,
@@ -4694,9 +4692,9 @@
        "text": "3",
        "size": [
         0,
-        20,
+        16,
         0,
-        28
+        18
        ],
        "textColour": "onDark",
        "align": "left",
@@ -4708,7 +4706,7 @@
         0,
         5,
         1,
-        0
+        -16
        ],
        "anchor": [
         0,
@@ -4722,13 +4720,13 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        -6,
         0,
-        48,
-        0,
-        20
+        15
        ],
        "textColour": "buy",
-       "align": "right",
+       "align": "center",
        "textScale": 0.8,
        "textStroke": 1.5,
        "name": "Tag",
@@ -4738,18 +4736,17 @@
        ],
        "font": "display",
        "pos": [
-        1,
-        -5,
+        0.5,
+        0,
         1,
         -2
        ],
        "anchor": [
-        1,
+        0.5,
         1
        ],
        "maxText": 16,
-       "z": 5,
-       "overhang": true
+       "z": 5
       },
       {
        "type": "frame",
@@ -4768,13 +4765,13 @@
        ],
        "pos": [
         1,
-        5,
-        0,
-        -5
+        7,
+        0.5,
+        0
        ],
        "anchor": [
         1,
-        0
+        0.5
        ],
        "z": 6,
        "overhang": true,
@@ -4862,15 +4859,15 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        -12,
+        -10,
         1,
-        -24
+        -37
        ],
        "pos": [
         0.5,
         0,
         1,
-        -6
+        -17
        ],
        "anchor": [
         0.5,
@@ -4883,15 +4880,15 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        6,
         0,
-        82,
-        0,
-        25
+        18
        ],
        "textColour": "confirm",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 2,
        "name": "Earn",
        "samples": [
         "999.9Qi/s",
@@ -4902,7 +4899,7 @@
         0.5,
         0,
         0,
-        2
+        1
        ],
        "anchor": [
         0.5,
@@ -4917,9 +4914,9 @@
        "text": "4",
        "size": [
         0,
-        20,
+        16,
         0,
-        28
+        18
        ],
        "textColour": "onDark",
        "align": "left",
@@ -4931,7 +4928,7 @@
         0,
         5,
         1,
-        0
+        -16
        ],
        "anchor": [
         0,
@@ -4945,13 +4942,13 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        -6,
         0,
-        48,
-        0,
-        20
+        15
        ],
        "textColour": "buy",
-       "align": "right",
+       "align": "center",
        "textScale": 0.8,
        "textStroke": 1.5,
        "name": "Tag",
@@ -4961,18 +4958,17 @@
        ],
        "font": "display",
        "pos": [
-        1,
-        -5,
+        0.5,
+        0,
         1,
         -2
        ],
        "anchor": [
-        1,
+        0.5,
         1
        ],
        "maxText": 16,
-       "z": 5,
-       "overhang": true
+       "z": 5
       },
       {
        "type": "frame",
@@ -4991,13 +4987,13 @@
        ],
        "pos": [
         1,
-        5,
-        0,
-        -5
+        7,
+        0.5,
+        0
        ],
        "anchor": [
         1,
-        0
+        0.5
        ],
        "z": 6,
        "overhang": true,
@@ -5085,15 +5081,15 @@
        "cls": "ViewportFrame",
        "size": [
         1,
-        -12,
+        -10,
         1,
-        -24
+        -37
        ],
        "pos": [
         0.5,
         0,
         1,
-        -6
+        -17
        ],
        "anchor": [
         0.5,
@@ -5106,15 +5102,15 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        6,
         0,
-        82,
-        0,
-        25
+        18
        ],
        "textColour": "confirm",
        "align": "center",
        "textScale": 0.8,
-       "textStroke": 2.5,
+       "textStroke": 2,
        "name": "Earn",
        "samples": [
         "999.9Qi/s",
@@ -5125,7 +5121,7 @@
         0.5,
         0,
         0,
-        2
+        1
        ],
        "anchor": [
         0.5,
@@ -5140,9 +5136,9 @@
        "text": "5",
        "size": [
         0,
-        20,
+        16,
         0,
-        28
+        18
        ],
        "textColour": "onDark",
        "align": "left",
@@ -5154,7 +5150,7 @@
         0,
         5,
         1,
-        0
+        -16
        ],
        "anchor": [
         0,
@@ -5168,13 +5164,13 @@
        "type": "label",
        "text": "<unbound>",
        "size": [
+        1,
+        -6,
         0,
-        48,
-        0,
-        20
+        15
        ],
        "textColour": "buy",
-       "align": "right",
+       "align": "center",
        "textScale": 0.8,
        "textStroke": 1.5,
        "name": "Tag",
@@ -5184,18 +5180,17 @@
        ],
        "font": "display",
        "pos": [
-        1,
-        -5,
+        0.5,
+        0,
         1,
         -2
        ],
        "anchor": [
-        1,
+        0.5,
         1
        ],
        "maxText": 16,
-       "z": 5,
-       "overhang": true
+       "z": 5
       },
       {
        "type": "frame",
@@ -5214,13 +5209,13 @@
        ],
        "pos": [
         1,
-        5,
-        0,
-        -5
+        7,
+        0.5,
+        0
        ],
        "anchor": [
         1,
-        0
+        0.5
        ],
        "z": 6,
        "overhang": true,

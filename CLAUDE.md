@@ -573,6 +573,20 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   vanish); the hub walk's paving is non-collidable (raycast for the first VISIBLE part); a frame with ZIndex below 0
   on a ScreenGui drew far too faint.
 
+- MOBILE HUD, PLOT BADGE, GIFT, ZONE PICKER (plan `design/plan/21-mobile-hud-gift-aim.md`, 2026-11-29; NOT yet
+  approved or committed). `Ui/Screens.coreArea` = Roblox's top-left buttons in canvas px (TopbarInset is SCREEN px,
+  AbsolutePosition counts from under the bar: add GetGuiInset; measure on the HUD's ScreenGui, a closed page's box
+  is stale); the HUD's left stack starts under it and page windows keep its room free. On a touch screen under 600
+  px tall `layoutHud` grows the HUD (UIScale `PhoneScale`: buttons 1.18, stats 1.06, hotbar/THROW 1.12). The 2x
+  TRAINING card is placed from the HUD's real LeftColumn. Plot badge: 18 studs, clamped by screen height, tap =
+  `ThrowPad("base", i)` under a fade. Aim gear (clone of BtnSettings in PowerCounter) -> `Pages/AimPicker`,
+  `SettingSet("aim")`. Gift screen `Pages/Gift` (+ remote `StoreGiftInfo`), screens `tools/ui/screens_v62.py`.
+  Studio tests: `Players.LocalPlayer.UiTestOpen:Fire("<Page>")` opens a page (simulator taps land off target),
+  player attribute `TFAGiftSelf` (true / "items") lists yourself on the Gift screen.
+  HOTBAR v6.2: tiles keep 72 in the spec (16:9 thumbstick rule); `layoutHud` grows the bar (phone 1.3, mouse 1.15,
+  touch: left edge right of 27%); money / tag TextScaled inside the tile; `HeroBarController` `TierRim` = a turning
+  gradient in the mutation's colours, else the rarity's from Rare up, plus a light sweep from Legendary / any mutation.
+
 ## Known traps on this machine
 
 - STUDIO DIES WHEN THE PC RUNS OUT OF MEMORY (2026-11-27: another app held 36 GB; "paging file is too small", then

@@ -30,6 +30,7 @@ local Income = require(ReplicatedStorage.Shared.Core.Income)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 local Theme = require(script.Parent.Parent.Ui.Theme)
+local UiFx = require(script.Parent.Parent.Ui.UiFx)
 local Viewports = require(script.Parent.Parent.Ui.Viewports)
 
 local MAPS = Lookup.of(Config)
@@ -37,12 +38,64 @@ local TILES = 5
 local HELD_GOLD = Color3.fromHex("FFC93C")
 local player = Players.LocalPlayer
 
+-- (owner, 2026-11-29: "depending on rarity mutation give them cool shiny border gradient") THE TILE RIM: a turning
+-- gradient just inside the ink outline, in the hero's mutation colours (a mutation outranks the rarity) or its
+-- rarity's (the Squad cards' tier colours, UiFx.tierColours) from Rare up; Common / Uncommon keep the plain
+-- outline. From Legendary up, and on every mutation, a light sweeps across the tile now and then.
+local W = Color3.new(1, 1, 1)
+local MUTATION_RIM: { [string]: { Color3 } } = {
+	Golden = {
+		Color3.fromHex("FFF3B0"),
+		Color3.fromHex("FFC93C"),
+		W,
+		Color3.fromHex("F59E0B"),
+		Color3.fromHex("FFF3B0"),
+	},
+	Flame = {
+		Color3.fromHex("FFE14D"),
+		Color3.fromHex("FF7A1A"),
+		Color3.fromHex("FF2E1A"),
+		Color3.fromHex("FFB020"),
+		Color3.fromHex("FFE14D"),
+	},
+	Lightning = {
+		Color3.fromHex("E0F7FF"),
+		Color3.fromHex("38BDF8"),
+		W,
+		Color3.fromHex("7DD3FC"),
+		Color3.fromHex("E0F7FF"),
+	},
+	Galaxy = {
+		Color3.fromHex("7C3AED"),
+		Color3.fromHex("EC4899"),
+		Color3.fromHex("38BDF8"),
+		Color3.fromHex("A855F7"),
+		Color3.fromHex("7C3AED"),
+	},
+}
+local RIM_SPIN: { [string]: number } =
+	{ Rare = 40, Epic = 150, Legendary = 90, Mythic = 120, Secret = 160, Premium = 90 }
+local MUTATION_SPIN = 130
+local SHINY: { [string]: boolean } =
+	{ Legendary = true, Mythic = true, Secret = true, Premium = true }
+local RIM_THICK = 4
+local SWEEP_EVERY = 3.2 -- seconds between two lights across a shiny tile
+
+local function sequence(colours: { Color3 }): ColorSequence
+	local points = {}
+	for i, c in colours do
+		table.insert(points, ColorSequenceKeypoint.new((i - 1) / (#colours - 1), c))
+	end
+	return ColorSequence.new(points)
+end
+
 local HeroBarController = Knit.CreateController({
 	Name = "HeroBarController",
 	_page = 1,
 	_order = {} :: { string },
 	_signature = "",
 	_newest = nil :: string?,
+	_shiny = {} :: { [GuiButton]: Frame },
 })
 
 local function incomeOf(state: any): (any) -> number
@@ -74,6 +127,54 @@ function HeroBarController:_toggle(uid: string)
 	else
 		self._action:FireServer("hold", uid)
 		Screens.sound("ui_open")
+	end
+end
+
+-- the rim and the shine of one tile (see THE TILE RIM)
+function HeroBarController:_rim(tile: GuiButton, rarity: string, mutation: string?)
+	local face = tile:FindFirstChild("Face")
+	if not face or not face:IsA("GuiObject") then
+		return
+	end
+	local colours = if mutation then MUTATION_RIM[mutation] else nil
+	if not colours and RIM_SPIN[rarity] then
+		colours = UiFx.tierColours(rarity)
+	end
+	local rim = face:FindFirstChild("TierRim") :: UIStroke?
+	if not rim then
+		local made = Instance.new("UIStroke")
+		made.Name = "TierRim"
+		made.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		made.LineJoinMode = Enum.LineJoinMode.Round
+		made.BorderStrokePosition = Enum.BorderStrokePosition.Inner
+		made.Thickness = RIM_THICK
+		made.Color = W
+		local spin = Instance.new("UIGradient")
+		spin.Name = "Spin"
+		spin.Parent = made
+		made.Parent = face
+		rim = made
+	end
+	local stroke = rim :: UIStroke
+	local spin = stroke:FindFirstChild("Spin") :: UIGradient
+	local bevel = face:FindFirstChild("Bevel")
+	stroke.Enabled = colours ~= nil
+	-- the pale inner bevel steps aside for the rim (both would sit just inside the outline)
+	if bevel and bevel:IsA("UIStroke") then
+		bevel.Enabled = colours == nil
+	end
+	if colours and spin then
+		local key = mutation or rarity
+		if spin:GetAttribute("Look") ~= key then
+			spin:SetAttribute("Look", key)
+			spin.Color = sequence(colours)
+			UiFx.spinGradient(spin, if mutation then MUTATION_SPIN else RIM_SPIN[rarity] or 60)
+		end
+	end
+	if mutation ~= nil or SHINY[rarity] then
+		self._shiny[tile] = UiFx.makeShine(face, face)
+	else
+		self._shiny[tile] = nil
 	end
 end
 
@@ -167,6 +268,13 @@ function HeroBarController:_render()
 			end
 			-- what it earns a second (what it WOULD earn, for one in the backpack), money-signed
 			Screens.label(tile, "Earn").Text = `${Format.short(worth[uid])}/s`
+			-- fitted to their boxes inside the tile (set on every render: something at start-up resets it)
+			for _, name in { "Earn", "Tag" } do
+				local label = Screens.label(tile, name)
+				if not label.TextScaled then
+					label.TextScaled = true
+				end
+			end
 			-- (owner, 2026-11-28) the tile wears the hero's rarity: its face's gradient in that colour
 			local tileFace = tile:FindFirstChild("Face")
 			local gradient = tileFace and tileFace:FindFirstChildOfClass("UIGradient")
@@ -178,6 +286,9 @@ function HeroBarController:_render()
 					tint:Lerp(Color3.fromHex("161A48"), 0.55)
 				)
 			end
+			self:_rim(tile, rarity, hero.mut)
+		else
+			self._shiny[tile] = nil
 		end
 	end
 	-- the page buttons only when there is more than one page
@@ -203,6 +314,30 @@ function HeroBarController:KnitStart()
 	end
 	self._gui = gui
 	local bar = Screens.frame(gui, "HeroBar")
+	-- (owner, 2026-11-29: "make sure the texts don't go out of the box") the money and the tag fill their boxes
+	-- inside the tile (TextScaled, set in _render) and shrink for a long "$230Qa/s" or "LIGHTNING"; their caps
+	-- follow the screen's scale
+	Screens.followScale(bar)
+	-- the rims turn on UiFx's loop while the bar is on screen
+	UiFx.activate("hotbar", bar.Visible)
+	bar:GetPropertyChangedSignal("Visible"):Connect(function()
+		UiFx.activate("hotbar", bar.Visible)
+	end)
+	-- a light across every shiny tile now and then, one after another
+	task.spawn(function()
+		while true do
+			task.wait(SWEEP_EVERY)
+			if bar.Visible then
+				local order = 0
+				for tile, shine in self._shiny do
+					if tile.Visible and shine.Parent then
+						order += 1
+						task.delay(order * 0.12, UiFx.sweep, shine, 0.7)
+					end
+				end
+			end
+		end
+	end)
 	for i = 1, TILES do
 		local tile = Screens.button(bar, "HeroTile" .. i)
 		tile.Visible = false

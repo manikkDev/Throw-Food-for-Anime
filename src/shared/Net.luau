@@ -27,7 +27,9 @@ export type EventName =
 	-- client -> server: (on: boolean) start or stop training on the dojo pad.
 	| "TrainSet"
 	-- client -> server: (on: boolean) hold me on my throw pad / let me off it (server snaps,
-	-- anchors and releases the character, like training).
+	-- anchors and releases the character, like training). Also "go" (to the spot from anywhere), "home"
+	-- (let go in front of the own base) and ("base", plotIndex): a tapped plot badge (plan 21) sets the
+	-- player down at that base's entrance.
 	| "ThrowPad"
 	| "TrainTap"
 	-- client -> server: (kind: "food" | "gear" | "slot", id: string?) spend Yen.
@@ -49,6 +51,10 @@ export type EventName =
 	-- server -> that client: (giftKey, ok: boolean, targetUserId) the answer (price
 	-- levels checked); the client opens Roblox's dialog only on ok.
 	| "StoreGiftTarget"
+	-- client -> server: (receiverUserId: number, check: boolean?) the Gift screen asks about one receiver.
+	-- server -> that client: (receiverUserId, { owned = { passKey }, check = "pending" | "ok" | "region" |
+	-- "unknown" | nil, gone = boolean? }) what they already have and whether a gift may go to them (plan 21).
+	| "StoreGiftInfo"
 	-- client -> server: (command: string, arg) owner-only event controls, and
 	-- Studio-only test grants. Refused for everyone else.
 	| "AdminCommand"

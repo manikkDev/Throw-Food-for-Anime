@@ -57,6 +57,7 @@ local StoreService = Knit.CreateService({
 
 function StoreService:KnitInit()
 	self._giftRemote = Net.server("StoreGiftTarget")
+	self._giftInfo = Net.server("StoreGiftInfo")
 	self._purchased = Net.server("Purchased")
 end
 
@@ -497,6 +498,44 @@ function StoreService:KnitStart()
 		end
 		self._giftTarget[player] = { userId = userId :: number, key = key :: string }
 		answer(true)
+	end)
+
+	-- (plan 21) the Gift screen asks about one receiver: which passes they already have (a pass they own
+	-- cannot be gifted to them) and, when `check` is set, whether a gift may go to them at all (price levels,
+	-- asked fresh). Answers (userId, info); grants nothing: the purchase still goes through StoreGiftTarget
+	-- and ProcessReceipt, which check everything again.
+	self._giftInfo.OnServerEvent:Connect(function(player: Player, userId: unknown, check: unknown)
+		if not Guard.allow(player, "StoreGiftInfo", 3, 8) then
+			return
+		end
+		if not Guard.integer(userId, 1, 2 ^ 53) then
+			return
+		end
+		local receiver = Players:GetPlayerByUserId(userId :: number)
+		if not receiver or receiver == player or not self._data:Get(receiver) then
+			self._giftInfo:FireClient(player, userId, { gone = true })
+			return
+		end
+		local owned: { string } = {}
+		for _, pass in Config.Monetization.Passes do
+			if self:Has(receiver, pass.Key) then
+				table.insert(owned, pass.Key)
+			end
+		end
+		if check ~= true then
+			self._giftInfo:FireClient(player, userId, { owned = owned })
+			return
+		end
+		self._giftInfo:FireClient(player, userId, { owned = owned, check = "pending" })
+		local allowed, why = self:_giftAllowed(player, receiver)
+		if not player.Parent then
+			return
+		end
+		self._giftInfo:FireClient(player, userId, {
+			owned = owned,
+			check = if allowed then "ok" else (why or "unknown"),
+			gone = not receiver.Parent,
+		})
 	end)
 end
 

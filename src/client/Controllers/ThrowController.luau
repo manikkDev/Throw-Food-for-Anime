@@ -551,11 +551,7 @@ function ThrowController:_refreshUi()
 		Screens.setIcon(self._foodIcon, FoodLook.iconKey(thrownId))
 	end
 
-	-- the aim the server remembers, once
-	if not self._aimSynced then
-		self._aimSynced = true
-		self._aim = if typeof(state.aim) == "number" then state.aim else 0
-	end
+	self:_syncAim()
 	-- the meter is a DEPTH meter now: the old zone marks are gone
 	for _, band in self._zoneBands do
 		band.Visible = false
@@ -796,6 +792,25 @@ function ThrowController:GoThrow()
 		self._snapCamera = true
 		self:_lock(true, "go")
 	end)
+end
+
+--- (plan 21) A tapped plot badge: to that base's entrance under a fade (the server moves the character, off the
+--- throw spot and out of training). Refused while a throw plays or the player is on the spot (the stage's
+--- camera is this controller's: leave with X first).
+function ThrowController:GoBase(index: number): boolean
+	if self._locked or self._gliding or self._playing then
+		return false
+	end
+	local remote = self._padRemote
+	if not remote then
+		return false
+	end
+	self._gliding = true
+	ScreenFade.dip(0.25, 0.35, 0.45, function()
+		self._gliding = false
+		remote:FireServer("base", index)
+	end)
+	return true
 end
 
 -- Everyone throws from the same spot, so whoever stands on it is hidden from everyone else
@@ -1557,9 +1572,39 @@ function ThrowController:KnitStart()
 	end)
 end
 
---- True while the player is standing on their own throw pad.
+-- the aim the server remembers, taken once (the stage, the zone picker and the HUD chip all read it)
+function ThrowController:_syncAim()
+	local state = self._state.State
+	if not self._aimSynced and state then
+		self._aimSynced = true
+		self._aim = if typeof(state.aim) == "number" then state.aim else 0
+	end
+end
+
+--- The aim the player chose: a zone number, or 0 = as far as the Power reaches (AUTO).
+function ThrowController:Aim(): number
+	self:_syncAim()
+	return self._aim
+end
+
+--- (plan 21) The zone picker: aim the next throws at `zone` (0 = AUTO, the furthest in reach). An aim past the
+--- reach is kept (it is the reach until the Power gets there, as the server treats it) and saved at once.
+function ThrowController:SetAim(zone: number)
+	self:_syncAim()
+	self._aimSynced = true
+	self._aim = math.clamp(math.floor(zone), 0, #Config.Zones)
+	self._zoneText = ""
+	task.spawn(function()
+		local remote = Net.client("SettingSet")
+		if remote then
+			remote:FireServer("aim", self._aim)
+		end
+	end)
+end
+
 --- The zone the next throw is aimed at (the furthest in reach when no aim is set).
 function ThrowController:AimZone(): number
+	self:_syncAim()
 	local reach = self:_reach()
 	return if self._aim > 0 then math.min(self._aim, reach) else reach
 end

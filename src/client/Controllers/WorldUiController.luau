@@ -18,6 +18,7 @@ local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
 local Screens = require(script.Parent.Parent.Ui.Screens)
+local Sound = require(script.Parent.SoundController)
 
 local ROWS = 10 -- Row1..10 ship in the Leaderboard tree
 local RESCAN_SECONDS = 2
@@ -125,6 +126,17 @@ local TAG_SWEEP = 2.6 -- seconds between the lights sweeping across a READY pill
 -- the tag's screen-pixel part (its Size.X.Offset) holds up to TAG_NEAR studs and is gone by TAG_FAR: further off it
 -- shrinks like a real sign (two stations' tags ran into each other seen from the bases, about 100 studs away)
 local TAG_NEAR, TAG_FAR = 60, 120
+-- (plan 21, owner 2026-11-29: the badge was "too big and it grows even bigger when I move far away ... way more
+-- bigger than the map") It was a FIXED 260 x 172 px billboard: a far plot got the pixels of a near one. Now it is
+-- sized like a sign BADGE_STUDS across (smaller with distance), clamped between a readable minimum and a near
+-- maximum, both a share of the screen's height (a phone and a monitor read alike).
+local BADGE_CANVAS = Vector2.new(260, 172) -- the PlotBadge tree's authored size (tools/ui/screens_v58.py)
+local BADGE_STUDS = 18
+local BADGE_MIN, BADGE_MAX = 0.3, 0.42 -- of the screen's height, in px across
+local BADGE_MIN_PX, BADGE_MIN_CAP = 110, 180 -- the minimum's floor and ceiling
+local BADGE_POP = 0.25 -- seconds a tapped badge takes to spring back
+
+type Badge = { gui: BillboardGui, at: Attachment, owner: number, fit: UIScale, tapped: number }
 local STATUS_TONE = { ready = PILL_GREEN, wait = PILL_GREY }
 
 type Mount = { part: BasePart, guis: { SurfaceGui } }
@@ -152,7 +164,7 @@ local WorldUiController = Knit.CreateController({
 	_boards = {} :: { [string]: Mount },
 	_tags = {} :: { [string]: Tag },
 	_sign = nil :: Mount?,
-	_badges = {} :: { [number]: { gui: BillboardGui, at: Attachment, owner: number } },
+	_badges = {} :: { [number]: any },
 })
 
 -- Put a clone of a SurfaceGui tree on one face of a part, keeping the tree's
@@ -551,6 +563,32 @@ function WorldUiController:_fitTags()
 	end
 end
 
+-- (plan 21) every plot badge's pixel size from this frame's camera (see BADGE_STUDS): run with the tags' fit
+function WorldUiController:_fitBadges()
+	local camera = workspace.CurrentCamera
+	if not camera then
+		return
+	end
+	local eye = camera.CFrame
+	local tall = camera.ViewportSize.Y
+	local focal = tall / (2 * math.tan(math.rad(camera.FieldOfView) / 2))
+	local least = math.clamp(BADGE_MIN * tall, BADGE_MIN_PX, BADGE_MIN_CAP)
+	local most = math.max(least, BADGE_MAX * tall)
+	for _, badge in self._badges do
+		local depth = (badge.at.WorldPosition - eye.Position):Dot(eye.LookVector)
+		if depth > 0.5 then
+			local k = math.clamp(BADGE_STUDS * focal / depth, least, most) / BADGE_CANVAS.X
+			-- a tapped badge dips and springs back
+			local since = os.clock() - badge.tapped
+			if since < BADGE_POP then
+				k *= 0.9 + 0.1 * math.sin(since / BADGE_POP * math.pi / 2)
+			end
+			badge.fit.Scale = k
+			badge.gui.Size = UDim2.fromOffset(BADGE_CANVAS.X * k, BADGE_CANVAS.Y * k)
+		end
+	end
+end
+
 -- far boards flat, near boards live (FLAT_AT / SHARP_AT), a few times a second
 function WorldUiController:_lodBoards()
 	local camera = workspace.CurrentCamera
@@ -664,15 +702,45 @@ function WorldUiController:_badge(index: number, plot: any?)
 		at.WorldPosition = centre
 		gui.Adornee = at
 		gui.ResetOnSpawn = false
+		-- (plan 21) sized from the camera every frame (_fitBadges): the authored canvas, scaled by a UIScale from
+		-- its top-left corner, fills a billboard whose pixel size follows the distance
+		local fit = Instance.new("UIScale")
+		fit.Name = "Fit"
+		local canvas = gui:FindFirstChild("CanvasFrame")
+		if canvas and canvas:IsA("GuiObject") then
+			canvas.AnchorPoint = Vector2.zero
+			canvas.Position = UDim2.new()
+			canvas.Size = UDim2.fromOffset(BADGE_CANVAS.X, BADGE_CANVAS.Y)
+			fit.Parent = canvas
+			-- (owner, 2026-11-29: "when I click it I should get teleported to my map properly smoothly") the whole
+			-- badge is a button: to that base's entrance under a fade
+			local tap = Instance.new("TextButton")
+			tap.Name = "Tap"
+			tap.BackgroundTransparency = 1
+			tap.Text = ""
+			tap.AutoButtonColor = false
+			tap.Size = UDim2.fromScale(1, 1)
+			tap.ZIndex = 50
+			tap.Parent = canvas
+			tap.Activated:Connect(function()
+				local throw = Knit.GetController("ThrowController") :: any
+				local badge = self._badges[index]
+				if throw:GoBase(index) and badge then
+					Sound:Play("ui_click")
+					badge.tapped = os.clock()
+				end
+			end)
+		end
+		gui.Active = true
 		gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 		local avatar = Screens.image(gui, "Avatar")
 		local round = Instance.new("UICorner")
 		round.CornerRadius = UDim.new(1, 0)
 		round.Parent = avatar
-		made = { gui = gui, at = at, owner = 0 }
+		made = { gui = gui, at = at, owner = 0, fit = fit, tapped = 0 }
 		self._badges[index] = made
 	end
-	local badge = made :: { gui: BillboardGui, at: Attachment, owner: number }
+	local badge = made :: Badge
 	if badge.owner ~= plot.owner then
 		badge.owner = plot.owner
 		-- the headshot comes through the rbxthumb scheme: no web call, a transparent background
@@ -788,6 +856,9 @@ function WorldUiController:KnitStart()
 	local lastTagError: string? = nil
 	RunService:BindToRenderStep("StationTagFit", Enum.RenderPriority.Camera.Value + 1, function()
 		local ok, err = pcall(self._fitTags, self)
+		if ok then
+			ok, err = pcall(self._fitBadges, self)
+		end
 		if not ok then
 			local text = tostring(err)
 			if text ~= lastTagError then

@@ -24,14 +24,12 @@
 -- away (SEE ODDS) before any scroll can be bought, and the scroll tiles are
 -- not shown where paid random items are restricted (state.randomRestricted).
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local CardAura = require(script.Parent.Parent.CardAura)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
-local Net = require(ReplicatedStorage.Shared.Net)
 local Pricing = require(ReplicatedStorage.Shared.Core.Pricing)
 local Prices = require(script.Parent.Parent.Prices)
 local Screens = require(script.Parent.Parent.Screens)
@@ -41,7 +39,6 @@ local Viewports = require(script.Parent.Parent.Viewports)
 local Types = require(script.Parent.Types)
 
 local MAPS = Lookup.of(Config)
-local player = Players.LocalPlayer
 local C: any = Config
 
 -- where each product kind is sold
@@ -168,11 +165,7 @@ local passCards: Screens.RowSet
 local sectionCards: { [string]: Screens.RowSet } = {}
 local sectionKeys: { [string]: { string } } = { boosts = {}, train = {}, yen = {} }
 local passKeys: { string } = {}
-local giftProducts: { [string]: any } = {} -- pass key -> its "gift" product
 local stickers: { [string]: string } = {} -- product key -> "BEST VALUE" | "GOOD VALUE" | "LIMITED"
-local giftTo: Player? = nil
--- a gift waiting for the server's yes (StoreGiftTarget answers: price levels checked there)
-local pendingGift: { key: string, userId: number, at: number }? = nil
 local productCards: { [string]: GuiObject } = {} -- product key -> its card
 local wasRows: { [GuiObject]: any } = {} -- a strike-through row -> its product
 local scrollNotes: { [TextLabel]: any } = {} -- the "23 EACH" notes -> their scroll product
@@ -316,25 +309,7 @@ end
 
 local function buyPass(key: string)
 	local state = ctx.state()
-	if not state then
-		return
-	end
-	local target = giftTo
-	local gift = giftProducts[key]
-	if target and target.Parent and gift then
-		-- tell the server who the gift is for; Roblox's dialog opens only on its yes (it checks
-		-- the two players' price levels: a gift never goes to a player who pays more). The grant
-		-- itself only ever happens in the server's receipt handler.
-		local ask = { key = gift.Key, userId = target.UserId, at = os.clock() }
-		pendingGift = ask
-		ctx.fire("StoreGiftTarget", target.UserId, gift.Key)
-		task.delay(6, function()
-			if pendingGift == ask then
-				pendingGift = nil
-				ctx.toast("The gift did not go through. Try again.", "info")
-			end
-		end)
-	elseif state.passes[key] ~= true then
+	if state and state.passes[key] ~= true then
 		ctx.prompt(MAPS.pass[key], true)
 	end
 end
@@ -387,14 +362,8 @@ local function perks(card: Instance, prefix: string, lines: { string })
 end
 
 function Store.render(state: any)
-	local target = giftTo
-	if target and not target.Parent then
-		target = nil
-		giftTo = nil
-	end
-	Screens.label(gui, "GiftTargetText").Text = if target
-		then `FOR: {target.DisplayName}`
-		else "GIFT A FRIEND"
+	-- (plan 21) GIFT A FRIEND opens the Gift screen (Pages/Gift): who, then which pass
+	Screens.label(gui, "GiftTargetText").Text = "GIFT A FRIEND"
 
 	-- no paid random item is offered where they are restricted; the odds stay
 	Screens.frame(gui, "BuyRow").Visible = not state.randomRestricted
@@ -428,17 +397,10 @@ function Store.render(state: any)
 				buyPass(key)
 			end)
 		end
-		local gift = if target then giftProducts[key] else nil
 		local owned = state.passes[key] == true
 		local price = Screens.label(buy, "PassPrice")
-		if gift then
-			price.Text = `GIFT {Prices.text(gift)}`
-		elseif owned then
-			price.Text = "OWNED"
-		else
-			price.Text = Prices.text(pass)
-		end
-		if owned and not gift then
+		price.Text = if owned then "OWNED" else Prices.text(pass)
+		if owned then
 			Screens.setButtonState(buy, "state")
 		else
 			Screens.setButtonState(buy, "afford", nil, "IconRobux")
@@ -689,7 +651,7 @@ function Store.init(context: Types.Ctx)
 	end
 	for _, product in Config.Monetization.Products do
 		if product.Kind == "gift" then
-			giftProducts[product.Pass] = product
+			continue -- sold on the Gift screen (Pages/Gift)
 		elseif product.Kind == "character" then
 			local hero = MAPS.premium[product.Hero]
 			if hero and hero.Source == "Limited" then
@@ -703,25 +665,6 @@ function Store.init(context: Types.Ctx)
 		end
 	end
 	deriveStickers()
-	-- the server's answer to a gift target: (giftKey, ok, receiverUserId). Only a yes for the gift
-	-- still waiting opens Roblox's dialog; a no comes with the server's toast saying why.
-	task.spawn(function()
-		local remote = Net.client("StoreGiftTarget")
-		if not remote then
-			return
-		end
-		remote.OnClientEvent:Connect(function(key: unknown, ok: unknown, userId: unknown)
-			local ask = pendingGift
-			if not ask or ask.key ~= key or ask.userId ~= userId then
-				return
-			end
-			pendingGift = nil
-			local gift = MAPS.product[ask.key]
-			if ok == true and gift and os.clock() - ask.at < 10 then
-				ctx.prompt(gift, false)
-			end
-		end)
-	end)
 	-- prices are THIS player's (Ui/Prices): stickers, strike-throughs and notes follow them
 	Prices.changed(function()
 		deriveStickers()
@@ -741,26 +684,9 @@ function Store.init(context: Types.Ctx)
 	dressSummon()
 	dressFeatured()
 
-	-- GIFT A FRIEND steps through the other players in this server
+	-- GIFT A FRIEND: the Gift screen (closing it comes back here)
 	Screens.button(gui, "GiftTarget").Activated:Connect(function()
-		local others = {}
-		for _, other in Players:GetPlayers() do
-			if other ~= player then
-				table.insert(others, other)
-			end
-		end
-		table.sort(others, function(a: Player, b: Player): boolean
-			return a.UserId < b.UserId
-		end)
-		local at = if giftTo then table.find(others, giftTo) or 0 else 0
-		giftTo = others[at + 1]
-		if #others == 0 then
-			ctx.toast("Nobody else is here to gift to", "info")
-		end
-		local state = ctx.state()
-		if state then
-			Store.render(state)
-		end
+		Screens.open("Gift", "Store")
 	end)
 end
 

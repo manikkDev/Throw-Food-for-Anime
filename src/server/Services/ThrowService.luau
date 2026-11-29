@@ -418,6 +418,31 @@ function ThrowService:SetPad(player: Player, on: boolean, how: string?)
 	end
 end
 
+--- (plan 21) A tapped plot badge: set `player` down at the entrance of base `index` (their own or anyone's),
+--- facing it, from anywhere. Off the throw spot and out of training first. The client has faded its screen.
+function ThrowService:SendToBase(player: Player, index: number)
+	if self._pad[player] then
+		self:SetPad(player, false, "home")
+	end
+	self._training:Stop(player)
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if
+		not humanoid
+		or humanoid.Health <= 0
+		or not root
+		or not root:IsA("BasePart")
+		or root.Anchored
+	then
+		return
+	end
+	local x, z = World.home(Config.World, index, COUNT)
+	local y = floorAt(x, z, 12, character) + humanoid.HipHeight + root.Size.Y / 2
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.CFrame = CFrame.lookAt(Vector3.new(x, y, z), Vector3.new(x, y, z - 10))
+end
+
 --- True while `player` is held on their throw pad.
 function ThrowService:OnPad(player: Player): boolean
 	return self._pad[player] ~= nil
@@ -456,7 +481,7 @@ function ThrowService:KnitStart()
 		end
 	)
 	self._padRemote = Net.server("ThrowPad")
-	self._padRemote.OnServerEvent:Connect(function(player: Player, on: unknown)
+	self._padRemote.OnServerEvent:Connect(function(player: Player, on: unknown, index: unknown)
 		if not Guard.allow(player, "ThrowPad", 4, 4) then
 			return
 		end
@@ -466,6 +491,8 @@ function ThrowService:KnitStart()
 			self:SetPad(player, true, "go")
 		elseif on == "home" then
 			self:SetPad(player, false, "home")
+		elseif on == "base" and Guard.integer(index, 1, COUNT) then
+			self:SendToBase(player, index :: number)
 		end
 	end)
 	local function watch(player: Player)

@@ -96,6 +96,7 @@ local HudController = Knit.CreateController({
 	_buffCount = 0,
 	_buffOpen = false,
 	_buffPinned = false,
+	_aimGear = nil :: any,
 	_buffSeen = {} :: { [string]: boolean },
 	_buffStamp = 0,
 	_labels = {} :: { [string]: TextLabel },
@@ -1022,6 +1023,8 @@ function HudController:_bind()
 		end)
 	end
 
+	self:_mountAimGear(hud)
+
 	-- the boosts tray: the header opens and closes it; it stays as the player left it
 	Screens.button(hud, "BuffToggle").Activated:Connect(function()
 		Screens.sound("ui_click")
@@ -1032,7 +1035,90 @@ function HudController:_bind()
 	self:_layout()
 end
 
+-- (plan 21, owner 2026-11-29: "add a gear icon near the strength icon ... with which we can switch between
+-- zones") THE AIM GEAR: the settings gear's own button, cloned into the Power counter, sitting just after the
+-- number (it follows the number's width) and opening THROW TARGET (Pages/AimPicker). Its corner badge shows the
+-- zone aimed at while one is chosen (AUTO shows none).
+local AIM_GEAR_SIDE = 46
+local AIM_GEAR_GAP = 10 -- canvas px after the number
+local AIM_TINT = Color3.fromHex("A855F7")
+
+function HudController:_mountAimGear(hud: ScreenGui)
+	local source = hud:FindFirstChild("BtnSettings", true)
+	local counter = hud:FindFirstChild("PowerCounter", true)
+	local amount = counter and counter:FindFirstChild("PowerAmount")
+	if
+		not source
+		or not source:IsA("GuiButton")
+		or not counter
+		or not counter:IsA("GuiObject")
+		or not amount
+		or not amount:IsA("TextLabel")
+	then
+		return
+	end
+	local cell = Instance.new("Frame")
+	cell.Name = "AimGearCell"
+	cell.BackgroundTransparency = 1
+	cell.AnchorPoint = Vector2.new(0, 0.5)
+	cell.Size = UDim2.fromOffset(AIM_GEAR_SIDE, AIM_GEAR_SIDE)
+	local gear = source:Clone()
+	gear.Name = "AimGear"
+	gear:SetAttribute("OpensPage", "AimPicker")
+	gear.AnchorPoint = Vector2.new(0.5, 0.5)
+	gear.Position = UDim2.fromScale(0.5, 0.5)
+	gear.Size = UDim2.fromScale(1, 1)
+	for _, d in gear:GetDescendants() do
+		if d:IsA("UIScale") then
+			d:Destroy() -- the original's motion scales: Screens makes fresh ones
+		end
+	end
+	gear.Parent = cell
+	cell.Parent = counter
+	-- wire it like every shipped button (motion, click sound, OpensPage)
+	Screens.prepare(cell)
+	local badge = gear:FindFirstChild("BadgeCell")
+	if badge and badge:IsA("GuiObject") then
+		badge.Visible = false
+		local face = badge:FindFirstChild("Badge")
+		if face and face:IsA("GuiObject") then
+			Screens.tint(face, AIM_TINT)
+		end
+	end
+	self._aimGear = { cell = cell, badge = badge, text = gear:FindFirstChild("BadgeText", true) }
+	-- just after the number: TextBounds is in screen px, the counter's children in canvas px
+	local function place()
+		local per = counter.AbsoluteSize.X / math.max(1, counter.Size.X.Offset)
+		local width = if per > 0 then amount.TextBounds.X / per else 0
+		local x = amount.Position.X.Offset + math.max(width, 24) + AIM_GEAR_GAP
+		cell.Position = UDim2.fromOffset(
+			math.floor(x + 0.5),
+			amount.Position.Y.Offset + amount.Size.Y.Offset / 2
+		)
+	end
+	amount:GetPropertyChangedSignal("TextBounds"):Connect(place)
+	counter:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+	place()
+end
+
+-- the gear's corner badge: the zone aimed at (none on AUTO)
+function HudController:_paintAimGear()
+	local made = self._aimGear
+	if not made then
+		return
+	end
+	local throw = Knit.GetController("ThrowController") :: any
+	local aim: number = throw:Aim()
+	if made.badge then
+		made.badge.Visible = aim > 0
+	end
+	if made.text and made.text:IsA("TextLabel") then
+		made.text.Text = tostring(aim)
+	end
+end
+
 function HudController:_refresh()
+	self:_paintAimGear()
 	local state = self._state.State
 	local hud = self._hud
 	if not state or not hud then

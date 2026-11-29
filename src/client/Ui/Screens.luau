@@ -16,6 +16,7 @@
 -- does not carry warns once and yields a detached instance, so a renamed
 -- label costs one feature and never the whole client.
 
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TextService = game:GetService("TextService")
@@ -827,6 +828,197 @@ function Screens.extraWidth(): number
 	return extraWidth
 end
 
+-- (plan 21) ROBLOX'S OWN TOP-LEFT BUTTONS (logo, chat, voice) are drawn over every ScreenGui: the top bar is about
+-- 58 SCREEN px on every device, so on a phone in landscape (canvas scale ~0.55) it covers ~105 canvas px and cut
+-- into the HUD's SHOP button, the 2x TRAINING card and every page window. `coreArea(gui, scale, w, h)` = the
+-- canvas px of its right edge and its bottom, for a w x h canvas centred in `gui` at `scale` (0, 0 when the bar is
+-- hidden). Everything at the top LEFT keeps clear of it.
+local CORE_PAD = 10 -- canvas px kept free under the bar
+local function coreArea(
+	gui: ScreenGui,
+	scale: number,
+	width: number,
+	height: number
+): (number, number)
+	local inset = GuiService.TopbarInset
+	if inset.Max.Y <= 0 or scale <= 0 then
+		return 0, 0
+	end
+	-- TopbarInset is in SCREEN px; AbsolutePosition counts from under the top bar (an IgnoreGuiInset gui reports
+	-- y -58 on a phone): add the inset back to put the canvas's corner in screen px (measured 2026-11-29)
+	local topLeft = GuiService:GetGuiInset()
+	-- a disabled ScreenGui (every closed page) reports a zero or STALE box (a page closed once kept y 0 where an
+	-- open one says -58: measured 2026-11-29): measure on the HUD's, which has the same insets and is always on
+	local hud = screens.HUD
+	local box: ScreenGui = if hud and hud.AbsoluteSize.X > 0 then hud else gui
+	if box.AbsoluteSize.X <= 0 then
+		return 0, 0
+	end
+	local origin = box.AbsolutePosition
+		+ topLeft
+		+ (box.AbsoluteSize - Vector2.new(width, height) * scale) / 2
+	return (inset.Min.X - origin.X) / scale, (inset.Max.Y - origin.Y) / scale
+end
+Screens.coreArea = coreArea
+
+-- (plan 21) THE PHONE HUD (owner, 2026-11-29: "on mobile the ui buttons are too small", a reference game's
+-- buttons beside ours): on a touch screen shorter than PHONE_HEIGHT screen px the menu buttons grow PHONE_BUTTONS,
+-- the stat rows PHONE_STATS, the hotbar and THROW PHONE_BAR. The left stack starts under Roblox's buttons and
+-- closes the dead gap under INDEX so it still ends above the bottom edge (the scales give way on a very short
+-- screen). Desktop and tablets keep the approved layout. Each piece grows by a UIScale named PhoneScale about its
+-- own anchor; its authored place is remembered once.
+local PHONE_HEIGHT = 600
+local PHONE_BUTTONS, PHONE_STATS = 1.18, 1.06
+-- (owner, 2026-11-29: "make these hotbar icons lil bigger") the hotbar grows up to PHONE_BAR on a phone and DESK_BAR
+-- with a mouse; on a touch screen never so wide that it reaches far into the thumbstick's zone (its left edge stays right of
+-- 27% of the screen: BAR_SHARE of the width for the whole bar; a tap on a button never moves the stick). THROW / STORE
+-- HERO grow at most THROW_MAX.
+local PHONE_BAR, DESK_BAR, BAR_SHARE, THROW_MAX = 1.3, 1.15, 0.46, 1.15
+local LEFT_STACK: { { name: string, kind: string, gap: number } } = {
+	{ name = "LeftColumn", kind = "buttons", gap = 0 },
+	{ name = "FoodChip", kind = "stats", gap = 16 },
+	{ name = "PowerCounter", kind = "stats", gap = 8 },
+	{ name = "YenCounter", kind = "stats", gap = 8 },
+	{ name = "LuckChip", kind = "stats", gap = 8 },
+}
+local BOTTOM_PAD = 12 -- canvas px left under the stack
+local authoredY: { [GuiObject]: UDim } = {}
+local phoneOn = false
+Screens.PhoneLaid = Signal.new() -- (phone: boolean) after the HUD's phone layout ran
+
+local function phoneScale(part: GuiObject, value: number)
+	local scale = part:FindFirstChild("PhoneScale")
+	if not scale then
+		if value == 1 then
+			return
+		end
+		local made = Instance.new("UIScale")
+		made.Name = "PhoneScale"
+		made.Parent = part
+		scale = made
+	end
+	if scale:IsA("UIScale") then
+		scale.Scale = value
+	end
+end
+
+local function placeY(part: GuiObject, y: number)
+	part.Position =
+		UDim2.new(part.Position.X.Scale, part.Position.X.Offset, part.Position.Y.Scale, y)
+end
+
+local function hudPart(canvas: Instance, name: string): GuiObject?
+	local part = canvas:FindFirstChild(name)
+	return if part and part:IsA("GuiObject") then part else nil
+end
+
+local function layoutHud(gui: ScreenGui, canvas: GuiObject, scale: number, view: Vector2)
+	local phone = touchMode and view.Y < PHONE_HEIGHT
+	phoneOn = phone
+	local _, coreBottom = coreArea(gui, scale, canvas.Size.X.Offset, canvas.Size.Y.Offset)
+	local parts: { GuiObject } = {}
+	local kinds: { string } = {}
+	local gaps: { number } = {}
+	for _, item in LEFT_STACK do
+		local part = hudPart(canvas, item.name)
+		if part then
+			if not authoredY[part] then
+				authoredY[part] = part.Position.Y
+			end
+			table.insert(parts, part)
+			table.insert(kinds, item.kind)
+			table.insert(gaps, item.gap)
+		end
+	end
+	if #parts == 0 then
+		return
+	end
+	local first = authoredY[parts[1]]
+	local top = math.max(first.Offset, coreBottom + CORE_PAD)
+	if not phone and top == first.Offset then
+		-- the approved layout, untouched
+		for _, part in parts do
+			phoneScale(part, 1)
+			placeY(part, authoredY[part].Offset)
+		end
+	else
+		local kb = if phone then PHONE_BUTTONS else 1
+		local ks = if phone then PHONE_STATS else 1
+		-- the stack's height at (kb, ks); keep the authored gaps off a phone
+		local function height(b: number, s: number): number
+			local total = 0
+			for i, part in parts do
+				local gap = if phone
+					then gaps[i]
+					elseif i > 1 then authoredY[part].Offset
+						- (authoredY[parts[i - 1]].Offset + parts[i - 1].Size.Y.Offset)
+					else 0
+				total += gap + part.Size.Y.Offset * (if kinds[i] == "buttons" then b else s)
+			end
+			return total
+		end
+		local room = REF_HEIGHT - BOTTOM_PAD - top
+		local need = height(kb, ks)
+		if need > room then
+			-- a short screen: shrink both scales together (never below the authored size) and the gaps with them
+			local fit = room / need
+			kb, ks = math.max(1, kb * fit), math.max(1, ks * fit)
+		end
+		local y = top
+		for i, part in parts do
+			local k = if kinds[i] == "buttons" then kb else ks
+			if i > 1 then
+				y += if phone
+					then gaps[i]
+					else authoredY[part].Offset
+						- (authoredY[parts[i - 1]].Offset + parts[i - 1].Size.Y.Offset)
+			end
+			phoneScale(part, k)
+			placeY(part, y)
+			y += part.Size.Y.Offset * k
+		end
+	end
+	-- the right column, the gear and the bottom bar grow with the buttons on a phone
+	local kb = if phone then PHONE_BUTTONS else 1
+	for _, name in { "RightColumn", "BtnSettings" } do
+		local part = hudPart(canvas, name)
+		if part then
+			phoneScale(part, kb)
+		end
+	end
+	local bar = hudPart(canvas, "HeroBar")
+	local kbar = 1
+	if bar and bar.Size.X.Offset > 0 then
+		local want = if phone then PHONE_BAR elseif not touchMode then DESK_BAR else 1
+		if touchMode then
+			want = math.min(want, BAR_SHARE * canvas.Size.X.Offset / bar.Size.X.Offset)
+		end
+		kbar = math.max(1, want)
+	end
+	if bar then
+		phoneScale(bar, kbar)
+	end
+	-- THROW / STORE HERO stand on the hotbar: the gap between them is kept as the bar grows
+	for _, name in { "ThrowButtonCell", "StoreButtonCell" } do
+		local part = hudPart(canvas, name)
+		if part then
+			if not authoredY[part] then
+				authoredY[part] = part.Position.Y
+			end
+			phoneScale(part, math.min(kbar, THROW_MAX))
+			local home = authoredY[part]
+			local lift = if bar then bar.Size.Y.Offset * (kbar - 1) else 0
+			placeY(part, home.Offset - lift)
+		end
+	end
+	Screens.PhoneLaid:Fire(phone)
+end
+
+--- True while the HUD wears its phone layout (bigger buttons).
+function Screens.isPhone(): boolean
+	return phoneOn
+end
+
 local function fit()
 	local camera = workspace.CurrentCamera
 	local view = if camera then camera.ViewportSize else Vector2.new(REF_WIDTH, REF_HEIGHT)
@@ -851,6 +1043,9 @@ local function fit()
 		end
 		if EDGE_HUGGING[name] and canvas and canvas:IsA("GuiObject") then
 			hugEdges(canvas, extraWidth)
+		end
+		if name == "HUD" and canvas and canvas:IsA("GuiObject") then
+			layoutHud(gui, canvas, scale, view)
 		end
 		-- the canvas is letterboxed on anything that is not 16:9; the scrim
 		-- behind a page still has to cover the whole screen
@@ -887,10 +1082,22 @@ local function fit()
 				window:SetAttribute("HomeY", home)
 			end
 			local shift = 0
-			if topReserve > 0 and height > 0 and gui:GetAttribute("UIKind") == "page" then
-				local room = REF_HEIGHT - topReserve - 8
+			local reserve = if gui:GetAttribute("UIKind") == "page" then topReserve else 0
+			-- (plan 21) a window whose top-left corner would run under Roblox's own buttons (a phone: the touch
+			-- fill reaches 5% from the top, the bar covers ~15%) keeps that room free the same way
+			if width > 0 and height > 0 and canvas and canvas:IsA("GuiObject") then
+				local coreRight, coreBottom =
+					coreArea(gui, scale, canvas.Size.X.Offset, canvas.Size.Y.Offset)
+				local left = canvas.Size.X.Offset / 2 - width * factor / 2
+				local top = canvas.Size.Y.Offset / 2 + (home :: number) - height * factor / 2
+				if coreBottom > 0 and left < coreRight and top < coreBottom + CORE_PAD then
+					reserve = math.max(reserve, coreBottom + CORE_PAD)
+				end
+			end
+			if reserve > 0 and height > 0 then
+				local room = REF_HEIGHT - reserve - 8
 				factor = math.min(factor, room / height)
-				shift = topReserve / 2
+				shift = reserve / 2
 			end
 			local wantY = (home :: number) + shift
 			if window.Position.Y.Offset ~= wantY then
@@ -972,6 +1179,8 @@ local function show(gui: ScreenGui)
 		closing[gui] = nil
 		pending:Cancel()
 	end
+	-- (plan 21) laid out against Roblox's top bar as it is now (a fit at start can run before the HUD has a size)
+	fit()
 	local scale = windowScale(gui)
 	local from = gui:GetAttribute("OpenFrom")
 	local seconds = gui:GetAttribute("OpenTime")
@@ -1234,6 +1443,22 @@ function Screens.init()
 	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(watchCamera)
 	touchMode = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 	watchCamera()
+	-- (plan 21) Roblox's top bar changes (chat or voice switched on, the bar shown or hidden): keep clear of it
+	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(fit)
+	-- Studio test only: open a page by name from the Client datamodel (the Device Simulator's taps land off
+	-- target): `Players.LocalPlayer.UiTestOpen:Fire("FoodShop")`, `Fire()` closes
+	if game:GetService("RunService"):IsStudio() then
+		local hook = Instance.new("BindableEvent")
+		hook.Name = "UiTestOpen"
+		hook.Event:Connect(function(name: string?)
+			if name then
+				Screens.open(name)
+			else
+				Screens.close()
+			end
+		end)
+		hook.Parent = player
+	end
 	UserInputService.LastInputTypeChanged:Connect(readInput)
 	readInput(UserInputService:GetLastInputType())
 	UserInputService.InputChanged:Connect(function(input: InputObject)
