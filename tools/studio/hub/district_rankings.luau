@@ -137,11 +137,12 @@ end
 -- the viewing spot: a granite medallion with the 番付 crest and a bronze ring
 do
 	local m = group(root, "ViewingSpot")
-	local disc = part(m, "Medallion", Vector3.new(0.12, 6, 6), C(SPOT.X, PAVE_Y + 0.06, SPOT.Z) * CFrame.Angles(0, 0, math.rad(90)), PAL.GRANITE_DARK, MAT.Granite, Enum.PartType.Cylinder)
+	-- (owner, 2026-11-29: "jittery") the disc's top stands 0.04 over the ring's: both tops at PAVE_Y + 0.12 z-fought
+	local disc = part(m, "Medallion", Vector3.new(0.16, 6, 6), C(SPOT.X, PAVE_Y + 0.08, SPOT.Z) * CFrame.Angles(0, 0, math.rad(90)), PAL.GRANITE_DARK, MAT.Granite, Enum.PartType.Cylinder)
 	floor(disc)
 	local ring = part(m, "Ring", Vector3.new(0.14, 6.4, 6.4), C(SPOT.X, PAVE_Y + 0.05, SPOT.Z) * CFrame.Angles(0, 0, math.rad(90)), PAL.BRONZE, MAT.Metal, Enum.PartType.Cylinder)
 	ring.CastShadow = false
-	local crest = part(m, "Crest", Vector3.new(4.2, 0.02, 4.2), C(SPOT.X, PAVE_Y + 0.13, SPOT.Z), PAL.GRANITE_DARK, MAT.Granite)
+	local crest = part(m, "Crest", Vector3.new(4.2, 0.02, 4.2), C(SPOT.X, PAVE_Y + 0.18, SPOT.Z), PAL.GRANITE_DARK, MAT.Granite)
 	crest.Transparency = 1
 	words(crest, Enum.NormalId.Top, "番付", PAL.GOLD, Enum.Font.Antique, 0.7)
 	reserve(SPOT.X - 3.2, SPOT.X + 3.2, SPOT.Z - 3.2, SPOT.Z + 3.2, "the viewing spot")

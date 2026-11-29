@@ -205,7 +205,16 @@ return {
 	["a new profile starts every lifetime stat at zero"] = function()
 		local stats = Schema.default(C).stats
 		for _, key in
-			{ "playSeconds", "sessions", "firstJoin", "lastJoin", "longestSession", "robuxSpent", "purchases", "passesBought" }
+			{
+				"playSeconds",
+				"sessions",
+				"firstJoin",
+				"lastJoin",
+				"longestSession",
+				"robuxSpent",
+				"purchases",
+				"passesBought",
+			}
 		do
 			assert(stats[key] == 0, `stats.{key} does not start at 0`)
 		end
@@ -215,10 +224,19 @@ return {
 		local old: any = Schema.default(C)
 		old.stats = { caught = 42, rarestOneIn = 900, rarestId = "x" }
 		local p = Schema.upgrade(old, C)
-		assert(p.stats.caught == 42 and p.stats.rarestOneIn == 900 and p.stats.rarestId == "x", "old stats lost")
-		assert(p.stats.playSeconds == 0 and p.stats.sessions == 0 and p.stats.robuxSpent == 0, "new stats missing")
+		assert(
+			p.stats.caught == 42 and p.stats.rarestOneIn == 900 and p.stats.rarestId == "x",
+			"old stats lost"
+		)
+		assert(
+			p.stats.playSeconds == 0 and p.stats.sessions == 0 and p.stats.robuxSpent == 0,
+			"new stats missing"
+		)
 		local again = Schema.upgrade(p, C)
-		assert(again.stats.caught == 42 and again.stats.sessions == 0, "a second load changed the stats")
+		assert(
+			again.stats.caught == 42 and again.stats.sessions == 0,
+			"a second load changed the stats"
+		)
 	end,
 
 	["retries back off 1, 2, 4, 8 and stop growing"] = function()

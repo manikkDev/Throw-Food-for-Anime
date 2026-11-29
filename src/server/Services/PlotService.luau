@@ -375,9 +375,10 @@ function PlotService:_dress(index: number, player: Player?, profile: any?, incom
 			if pedestal:IsA("BasePart") then
 				local slot = pedestal:GetAttribute("Slot") or 0
 				local open = slot <= slots
+				-- (owner, 2026-11-29: the open white pedestals "glowing a lot": they are Neon, so a softer white)
 				pedestal.Color = if not open
 					then Color3.fromRGB(70, 70, 80)
-					else seated[slot] or Color3.fromRGB(235, 235, 245)
+					else seated[slot] or Color3.fromRGB(196, 200, 214)
 				pedestal.Transparency = if open then 0 else 0.6
 			end
 		end

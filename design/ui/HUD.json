@@ -151,7 +151,7 @@
     0,
     76,
     0,
-    244
+    158
    ],
    "children": [
     {
@@ -455,157 +455,6 @@
        "keyline": "#0B0D2B"
       }
      ]
-    },
-    {
-     "type": "frame",
-     "name": "BtnIndexCell",
-     "transparent": true,
-     "size": [
-      0,
-      72,
-      0,
-      72
-     ],
-     "children": [
-      {
-       "type": "button",
-       "name": "BtnIndex",
-       "colour": "violet",
-       "size": [
-        0,
-        72,
-        0,
-        72
-       ],
-       "children": [
-        {
-         "type": "icon",
-         "icon": "IconIndexBig",
-         "name": "Icon",
-         "size": [
-          0,
-          40,
-          0,
-          40
-         ],
-         "pos": [
-          0.5,
-          0,
-          0,
-          1
-         ],
-         "anchor": [
-          0.5,
-          0
-         ]
-        },
-        {
-         "type": "panel",
-         "name": "Badge",
-         "colour": "danger",
-         "size": [
-          0,
-          26,
-          0,
-          26
-         ],
-         "selfFace": true,
-         "paintable": true,
-         "depth": 0,
-         "children": [
-          {
-           "type": "label",
-           "text": "!",
-           "size": [
-            0,
-            18,
-            0,
-            20
-           ],
-           "textColour": "onDark",
-           "align": "center",
-           "textScale": 0.8,
-           "textStroke": 1.5,
-           "name": "BadgeText",
-           "font": "display",
-           "pos": [
-            0.5,
-            0,
-            0.5,
-            0
-           ],
-           "anchor": [
-            0.5,
-            0.5
-           ],
-           "maxText": 16
-          }
-         ],
-         "pos": [
-          1,
-          6,
-          0,
-          -6
-         ],
-         "anchor": [
-          1,
-          0
-         ],
-         "overhang": true,
-         "z": 4,
-         "corner": 13,
-         "visible": false,
-         "stroke": 2,
-         "keyline": "#0B0D2B"
-        },
-        {
-         "type": "label",
-         "text": "INDEX",
-         "size": [
-          0,
-          70,
-          0,
-          22
-         ],
-         "textColour": "onDark",
-         "align": "center",
-         "textScale": 0.8182,
-         "textStroke": 2,
-         "name": "Caption",
-         "font": "display",
-         "pos": [
-          0.5,
-          0,
-          1,
-          -2
-         ],
-         "anchor": [
-          0.5,
-          1
-         ],
-         "z": 4,
-         "maxText": 18,
-         "overhang": true
-        }
-       ],
-       "opens": "HeroIndex",
-       "corner": 20,
-       "sizeClass": "HUD",
-       "pos": [
-        0.5,
-        0,
-        0,
-        0
-       ],
-       "anchor": [
-        0.5,
-        0
-       ],
-       "depth": 4,
-       "stroke": 3,
-       "keyline": "#0B0D2B"
-      }
-     ]
     }
    ],
    "layout": {
@@ -627,9 +476,9 @@
    "transparent": true,
    "size": [
     0,
-    76,
+    68,
     0,
-    330
+    376
    ],
    "children": [
     {
@@ -638,9 +487,9 @@
      "transparent": true,
      "size": [
       0,
-      72,
+      64,
       0,
-      72
+      64
      ],
      "children": [
       {
@@ -649,9 +498,9 @@
        "colour": "premium",
        "size": [
         0,
-        72,
+        64,
         0,
-        72
+        64
        ],
        "children": [
         {
@@ -660,9 +509,9 @@
          "name": "Icon",
          "size": [
           0,
-          40,
+          36,
           0,
-          40
+          36
          ],
          "pos": [
           0.5,
@@ -681,9 +530,9 @@
          "colour": "danger",
          "size": [
           0,
-          26,
+          23,
           0,
-          26
+          23
          ],
          "selfFace": true,
          "paintable": true,
@@ -694,13 +543,13 @@
            "text": "!",
            "size": [
             0,
-            18,
+            16,
             0,
             20
            ],
            "textColour": "onDark",
            "align": "center",
-           "textScale": 0.8,
+           "textScale": 0.8025,
            "textStroke": 1.5,
            "name": "BadgeText",
            "font": "display",
@@ -719,9 +568,9 @@
          ],
          "pos": [
           1,
-          6,
+          5,
           0,
-          -6
+          -5
          ],
          "anchor": [
           1,
@@ -729,7 +578,7 @@
          ],
          "overhang": true,
          "z": 4,
-         "corner": 13,
+         "corner": 12,
          "visible": false,
          "stroke": 2,
          "keyline": "#0B0D2B"
@@ -739,14 +588,14 @@
          "text": "STORE",
          "size": [
           0,
-          70,
+          62,
           0,
-          22
+          20
          ],
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8182,
-         "textStroke": 2,
+         "textStroke": 1.5,
          "name": "Caption",
          "font": "display",
          "pos": [
@@ -760,12 +609,12 @@
           1
          ],
          "z": 4,
-         "maxText": 18,
+         "maxText": 16,
          "overhang": true
         }
        ],
        "opens": "Store",
-       "corner": 20,
+       "corner": 18,
        "sizeClass": "HUD",
        "pos": [
         0.5,
@@ -789,9 +638,9 @@
      "transparent": true,
      "size": [
       0,
-      72,
+      64,
       0,
-      72
+      64
      ],
      "children": [
       {
@@ -800,9 +649,9 @@
        "colour": "info",
        "size": [
         0,
-        72,
+        64,
         0,
-        72
+        64
        ],
        "children": [
         {
@@ -811,9 +660,9 @@
          "name": "Icon",
          "size": [
           0,
-          40,
+          36,
           0,
-          40
+          36
          ],
          "pos": [
           0.5,
@@ -832,9 +681,9 @@
          "colour": "danger",
          "size": [
           0,
-          26,
+          23,
           0,
-          26
+          23
          ],
          "selfFace": true,
          "paintable": true,
@@ -845,13 +694,13 @@
            "text": "!",
            "size": [
             0,
-            18,
+            16,
             0,
             20
            ],
            "textColour": "onDark",
            "align": "center",
-           "textScale": 0.8,
+           "textScale": 0.8025,
            "textStroke": 1.5,
            "name": "BadgeText",
            "font": "display",
@@ -870,9 +719,9 @@
          ],
          "pos": [
           1,
-          6,
+          5,
           0,
-          -6
+          -5
          ],
          "anchor": [
           1,
@@ -880,7 +729,7 @@
          ],
          "overhang": true,
          "z": 4,
-         "corner": 13,
+         "corner": 12,
          "visible": false,
          "stroke": 2,
          "keyline": "#0B0D2B"
@@ -890,14 +739,14 @@
          "text": "DAILY",
          "size": [
           0,
-          70,
+          62,
           0,
-          22
+          20
          ],
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8182,
-         "textStroke": 2,
+         "textStroke": 1.5,
          "name": "Caption",
          "font": "display",
          "pos": [
@@ -911,12 +760,12 @@
           1
          ],
          "z": 4,
-         "maxText": 18,
+         "maxText": 16,
          "overhang": true
         }
        ],
        "opens": "DailyRewards",
-       "corner": 20,
+       "corner": 18,
        "sizeClass": "HUD",
        "pos": [
         0.5,
@@ -940,9 +789,9 @@
      "transparent": true,
      "size": [
       0,
-      72,
+      64,
       0,
-      72
+      64
      ],
      "children": [
       {
@@ -951,9 +800,9 @@
        "colour": "confirm",
        "size": [
         0,
-        72,
+        64,
         0,
-        72
+        64
        ],
        "children": [
         {
@@ -962,9 +811,9 @@
          "name": "Icon",
          "size": [
           0,
-          40,
+          36,
           0,
-          40
+          36
          ],
          "pos": [
           0.5,
@@ -983,9 +832,9 @@
          "colour": "danger",
          "size": [
           0,
-          26,
+          23,
           0,
-          26
+          23
          ],
          "selfFace": true,
          "paintable": true,
@@ -996,13 +845,13 @@
            "text": "!",
            "size": [
             0,
-            18,
+            16,
             0,
             20
            ],
            "textColour": "onDark",
            "align": "center",
-           "textScale": 0.8,
+           "textScale": 0.8025,
            "textStroke": 1.5,
            "name": "BadgeText",
            "font": "display",
@@ -1021,9 +870,9 @@
          ],
          "pos": [
           1,
-          6,
+          5,
           0,
-          -6
+          -5
          ],
          "anchor": [
           1,
@@ -1031,7 +880,7 @@
          ],
          "overhang": true,
          "z": 4,
-         "corner": 13,
+         "corner": 12,
          "visible": false,
          "stroke": 2,
          "keyline": "#0B0D2B"
@@ -1041,14 +890,14 @@
          "text": "GIFTS",
          "size": [
           0,
-          70,
+          62,
           0,
-          22
+          20
          ],
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8182,
-         "textStroke": 2,
+         "textStroke": 1.5,
          "name": "Caption",
          "font": "display",
          "pos": [
@@ -1062,7 +911,7 @@
           1
          ],
          "z": 4,
-         "maxText": 18,
+         "maxText": 16,
          "overhang": true
         },
         {
@@ -1071,9 +920,9 @@
          "colour": "panelDeep",
          "size": [
           0,
-          68,
+          60,
           0,
-          22
+          20
          ],
          "selfFace": true,
          "paintable": true,
@@ -1084,13 +933,13 @@
            "text": "<unbound>",
            "size": [
             0,
-            62,
+            55,
             0,
             20
            ],
            "textColour": "onDark",
            "align": "center",
-           "textScale": 0.8,
+           "textScale": 0.8025,
            "textStroke": 1.5,
            "name": "GiftTimer",
            "samples": [
@@ -1129,7 +978,158 @@
         }
        ],
        "opens": "PlaytimeGifts",
-       "corner": 20,
+       "corner": 18,
+       "sizeClass": "HUD",
+       "pos": [
+        0.5,
+        0,
+        0,
+        0
+       ],
+       "anchor": [
+        0.5,
+        0
+       ],
+       "depth": 4,
+       "stroke": 3,
+       "keyline": "#0B0D2B"
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "BtnIndexCell",
+     "transparent": true,
+     "size": [
+      0,
+      64,
+      0,
+      64
+     ],
+     "children": [
+      {
+       "type": "button",
+       "name": "BtnIndex",
+       "colour": "violet",
+       "size": [
+        0,
+        64,
+        0,
+        64
+       ],
+       "children": [
+        {
+         "type": "icon",
+         "icon": "IconIndexBig",
+         "name": "Icon",
+         "size": [
+          0,
+          36,
+          0,
+          36
+         ],
+         "pos": [
+          0.5,
+          0,
+          0,
+          1
+         ],
+         "anchor": [
+          0.5,
+          0
+         ]
+        },
+        {
+         "type": "panel",
+         "name": "Badge",
+         "colour": "danger",
+         "size": [
+          0,
+          23,
+          0,
+          23
+         ],
+         "selfFace": true,
+         "paintable": true,
+         "depth": 0,
+         "children": [
+          {
+           "type": "label",
+           "text": "!",
+           "size": [
+            0,
+            16,
+            0,
+            20
+           ],
+           "textColour": "onDark",
+           "align": "center",
+           "textScale": 0.8025,
+           "textStroke": 1.5,
+           "name": "BadgeText",
+           "font": "display",
+           "pos": [
+            0.5,
+            0,
+            0.5,
+            0
+           ],
+           "anchor": [
+            0.5,
+            0.5
+           ],
+           "maxText": 16
+          }
+         ],
+         "pos": [
+          1,
+          5,
+          0,
+          -5
+         ],
+         "anchor": [
+          1,
+          0
+         ],
+         "overhang": true,
+         "z": 4,
+         "corner": 12,
+         "visible": false,
+         "stroke": 2,
+         "keyline": "#0B0D2B"
+        },
+        {
+         "type": "label",
+         "text": "INDEX",
+         "size": [
+          0,
+          62,
+          0,
+          20
+         ],
+         "textColour": "onDark",
+         "align": "center",
+         "textScale": 0.8182,
+         "textStroke": 1.5,
+         "name": "Caption",
+         "font": "display",
+         "pos": [
+          0.5,
+          0,
+          1,
+          -2
+         ],
+         "anchor": [
+          0.5,
+          1
+         ],
+         "z": 4,
+         "maxText": 16,
+         "overhang": true
+        }
+       ],
+       "opens": "HeroIndex",
+       "corner": 18,
        "sizeClass": "HUD",
        "pos": [
         0.5,
@@ -1153,9 +1153,9 @@
      "transparent": true,
      "size": [
       0,
-      72,
+      64,
       0,
-      72
+      64
      ],
      "children": [
       {
@@ -1164,9 +1164,9 @@
        "colour": "buy",
        "size": [
         0,
-        72,
+        64,
         0,
-        72
+        64
        ],
        "children": [
         {
@@ -1175,9 +1175,9 @@
          "name": "Icon",
          "size": [
           0,
-          40,
+          36,
           0,
-          40
+          36
          ],
          "pos": [
           0.5,
@@ -1196,9 +1196,9 @@
          "colour": "danger",
          "size": [
           0,
-          26,
+          23,
           0,
-          26
+          23
          ],
          "selfFace": true,
          "paintable": true,
@@ -1209,13 +1209,13 @@
            "text": "!",
            "size": [
             0,
-            18,
+            16,
             0,
             20
            ],
            "textColour": "onDark",
            "align": "center",
-           "textScale": 0.8,
+           "textScale": 0.8025,
            "textStroke": 1.5,
            "name": "BadgeText",
            "font": "display",
@@ -1234,9 +1234,9 @@
          ],
          "pos": [
           1,
-          6,
+          5,
           0,
-          -6
+          -5
          ],
          "anchor": [
           1,
@@ -1244,7 +1244,7 @@
          ],
          "overhang": true,
          "z": 4,
-         "corner": 13,
+         "corner": 12,
          "visible": false,
          "stroke": 2,
          "keyline": "#0B0D2B"
@@ -1254,14 +1254,14 @@
          "text": "REBIRTH",
          "size": [
           0,
-          70,
+          62,
           0,
-          22
+          20
          ],
          "textColour": "onDark",
          "align": "center",
          "textScale": 0.8182,
-         "textStroke": 2,
+         "textStroke": 1.5,
          "name": "Caption",
          "font": "display",
          "pos": [
@@ -1275,12 +1275,12 @@
           1
          ],
          "z": 4,
-         "maxText": 18,
+         "maxText": 16,
          "overhang": true
         }
        ],
        "opens": "Rebirth",
-       "corner": 20,
+       "corner": 18,
        "sizeClass": "HUD",
        "pos": [
         0.5,
@@ -1309,7 +1309,7 @@
     1,
     -20,
     0,
-    140
+    113
    ],
    "anchor": [
     1,
@@ -1331,7 +1331,7 @@
     0,
     20,
     0,
-    390
+    344
    ],
    "attrs": {
     "OpensPage": "FoodShop"
@@ -1561,7 +1561,7 @@
     0,
     20,
     0,
-    456
+    410
    ]
   },
   {
@@ -1654,7 +1654,7 @@
     0,
     20,
     0,
-    526
+    480
    ]
   },
   {
@@ -1721,7 +1721,7 @@
     0,
     20,
     0,
-    596
+    550
    ]
   },
   {

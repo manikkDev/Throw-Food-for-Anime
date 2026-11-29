@@ -258,7 +258,7 @@
      "transparent": true,
      "size": [
       0,
-      167,
+      129,
       0,
       12
      ],
@@ -458,62 +458,6 @@
         0,
         0.5
        ]
-      },
-      {
-       "type": "frame",
-       "name": "Pip8",
-       "colour": [
-        "#3A4196",
-        "#323881"
-       ],
-       "paint": "#3A4196",
-       "children": [],
-       "size": [
-        0,
-        15,
-        0,
-        8
-       ],
-       "corner": 4,
-       "outline": false,
-       "pos": [
-        0,
-        133,
-        0.5,
-        0
-       ],
-       "anchor": [
-        0,
-        0.5
-       ]
-      },
-      {
-       "type": "frame",
-       "name": "Pip9",
-       "colour": [
-        "#3A4196",
-        "#323881"
-       ],
-       "paint": "#3A4196",
-       "children": [],
-       "size": [
-        0,
-        15,
-        0,
-        8
-       ],
-       "corner": 4,
-       "outline": false,
-       "pos": [
-        0,
-        152,
-        0.5,
-        0
-       ],
-       "anchor": [
-        0,
-        0.5
-       ]
       }
      ],
      "pos": [
@@ -564,11 +508,11 @@
       0,
       454,
       0,
-      47
+      54
      ],
      "textColour": "onDark",
      "align": "left",
-     "textScale": 0.4255,
+     "textScale": 0.4259,
      "textStroke": 2.5,
      "name": "StepDetail",
      "samples": [
@@ -577,8 +521,7 @@
       "Tap as the ring lands. A PERFECT hit gives double power!"
      ],
      "wrap": true,
-     "font": "display",
-     "maxText": 20,
+     "maxText": 23,
      "pos": [
       0,
       92,

@@ -967,7 +967,7 @@
              "UDim2": [
               [
                0,
-               167
+               129
               ],
               [
                0,
@@ -1605,180 +1605,6 @@
                }
               }
              ]
-            },
-            {
-             "className": "Frame",
-             "name": "Pip8",
-             "properties": {
-              "Size": {
-               "UDim2": [
-                [
-                 0,
-                 15
-                ],
-                [
-                 0,
-                 8
-                ]
-               ]
-              },
-              "Position": {
-               "UDim2": [
-                [
-                 0,
-                 133
-                ],
-                [
-                 0.5,
-                 0
-                ]
-               ]
-              },
-              "AnchorPoint": {
-               "Vector2": [
-                0,
-                0.5
-               ]
-              },
-              "ZIndex": 0,
-              "BackgroundColor3": {
-               "Color3": [
-                0.2275,
-                0.2549,
-                0.5882
-               ]
-              }
-             },
-             "children": [
-              {
-               "className": "UICorner",
-               "name": "Corner",
-               "properties": {
-                "CornerRadius": {
-                 "UDim": [
-                  0,
-                  4
-                 ]
-                }
-               }
-              },
-              {
-               "className": "UIGradient",
-               "name": "Gradient",
-               "properties": {
-                "Rotation": -90,
-                "Color": {
-                 "ColorSequence": {
-                  "keypoints": [
-                   {
-                    "time": 0,
-                    "color": [
-                     0.8588,
-                     0.8588,
-                     0.8588
-                    ]
-                   },
-                   {
-                    "time": 1,
-                    "color": [
-                     1.0,
-                     1.0,
-                     1.0
-                    ]
-                   }
-                  ]
-                 }
-                }
-               }
-              }
-             ]
-            },
-            {
-             "className": "Frame",
-             "name": "Pip9",
-             "properties": {
-              "Size": {
-               "UDim2": [
-                [
-                 0,
-                 15
-                ],
-                [
-                 0,
-                 8
-                ]
-               ]
-              },
-              "Position": {
-               "UDim2": [
-                [
-                 0,
-                 152
-                ],
-                [
-                 0.5,
-                 0
-                ]
-               ]
-              },
-              "AnchorPoint": {
-               "Vector2": [
-                0,
-                0.5
-               ]
-              },
-              "ZIndex": 0,
-              "BackgroundColor3": {
-               "Color3": [
-                0.2275,
-                0.2549,
-                0.5882
-               ]
-              }
-             },
-             "children": [
-              {
-               "className": "UICorner",
-               "name": "Corner",
-               "properties": {
-                "CornerRadius": {
-                 "UDim": [
-                  0,
-                  4
-                 ]
-                }
-               }
-              },
-              {
-               "className": "UIGradient",
-               "name": "Gradient",
-               "properties": {
-                "Rotation": -90,
-                "Color": {
-                 "ColorSequence": {
-                  "keypoints": [
-                   {
-                    "time": 0,
-                    "color": [
-                     0.8588,
-                     0.8588,
-                     0.8588
-                    ]
-                   },
-                   {
-                    "time": 1,
-                    "color": [
-                     1.0,
-                     1.0,
-                     1.0
-                    ]
-                   }
-                  ]
-                 }
-                }
-               }
-              }
-             ]
             }
            ]
           },
@@ -1924,7 +1750,7 @@
               ],
               [
                0,
-               47
+               54
               ]
              ]
             },
@@ -1952,7 +1778,7 @@
             "TextScaled": true,
             "FontFace": {
              "Font": {
-              "family": "rbxasset://fonts/families/LuckiestGuy.json",
+              "family": "rbxasset://fonts/families/FredokaOne.json",
               "weight": "Regular",
               "style": "Normal"
              }
@@ -1988,57 +1814,8 @@
              "className": "UITextSizeConstraint",
              "name": "SizeCap",
              "properties": {
-              "MaxTextSize": 20,
+              "MaxTextSize": 23,
               "MinTextSize": 9
-             }
-            },
-            {
-             "className": "UIPadding",
-             "name": "Nudge",
-             "properties": {
-              "PaddingTop": {
-               "UDim": [
-                0,
-                5
-               ]
-              }
-             }
-            },
-            {
-             "className": "UIGradient",
-             "name": "TextShade",
-             "properties": {
-              "Rotation": 90,
-              "Color": {
-               "ColorSequence": {
-                "keypoints": [
-                 {
-                  "time": 0,
-                  "color": [
-                   1,
-                   1,
-                   1
-                  ]
-                 },
-                 {
-                  "time": 0.55,
-                  "color": [
-                   1,
-                   1,
-                   1
-                  ]
-                 },
-                 {
-                  "time": 1,
-                  "color": [
-                   0.78,
-                   0.82,
-                   0.9
-                  ]
-                 }
-                ]
-               }
-              }
              }
             }
            ]

@@ -421,7 +421,7 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   food has its own model and icon since 2026-11-27). Food art: `design/foods.json` (size, turn, throw class) ->
   generate_mesh with the prompt starting `FOOD_<id>:` -> `tools/studio/foods/food_lab.luau` (judging row) ->
   `install_foods.py` -> `tools/ui/food_icons_v2.py` (then `--sheet` and LOOK, then `--upload`). Flight by the
-  template's `Throw` attribute: heave = level, spin = end over end, else a slow tumble. Saves: `Profiles_v4` / `Profiles_Dev_v4` (fresh for the public launch, 2026-11-29; the test-era `_v3` stores and `LB_*_v1`/`LB_Rarest_v2` are kept, unused).
+  template's `Throw` attribute: heave = level, spin = end over end, else a slow tumble. Saves: `Profiles_v3` (live) / `Profiles_Dev_v4` (Studio). NEVER rename a live store: real players' bases are in it (see PLAYER STATS + LAUNCH DATA).
 - THROW FEEL (plan 13 phase C, 2026-11-27; log in the plan's section 11). `src/client/Fx/FoodFx.luau` is the ONE
   place that says how a food is thrown: Snack = `ThrowTrail_Basic` + `Land_Impact`; Meal = `ThrowTrail_Meal` +
   `Land_Meal` + `Aroma_Meal`; Signature = its own `Sig_<id>_Trail` / `Sig_<id>_Land` + `Aroma_Signature`, a sting
@@ -566,8 +566,10 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
 - BEGINNER GUIDE (plan `design/plan/18-beginner-tutorial.md`, 2026-11-28; NOT yet approved or saved): a guide
   character (the owner's avatar FROZEN as the picture `GuidePortrait`: `assets/ui/guide/src/guide_avatar_bust.png` ->
   `python tools/ui/guide_art.py --upload [--force]` -> `tools/gen_icons.py`; name `config.Guide.Name`) talks a new
-  player through nine steps (`Core/Guide`: stage, throw, place, 3 catches, train to level `Guide.TrainLevel`, buy
-  food + AUTO PICK on, squad/backpack, claim daily, index). `profile.guide` / `guideOff`; the server only moves it
+  player through SEVEN steps (`Core/Guide`, owner 2026-11-29: stage, ONE throw, place, train to level
+  `Guide.TrainLevel`, claim daily, buy food + AUTO PICK on, index; no backpack lesson; the daily comes before the
+  food because its yen (5 min at the 5 yen/s floor) pays for the dish; old nine-step counts are remapped by
+  Schema v3). `profile.guide` / `guideOff`; the server only moves it
   past steps whose fact is on the save (`StateService:_guide`) and gives 1 Lucky Throw at the end. Client:
   `Controllers/TutorialController` (the step's view is worked out from live state every 0.2 s), `Ui/GuideUi` (the
   dialogue box with typewriter, the tapping hand, the one-hole spotlight; screen `Guide`, `tools/ui/screens_v61.py`,
@@ -576,7 +578,10 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   cards; pages open under the box (`Screens.setTopReserve`). Test: TEST menu > GUIDE RESTART, or `wipe`.
   Traps found: a Beam's texture TOP lies at Attachment0; any Beam LightEmission draws it additively (dark outlines
   vanish); the hub walk's paving is non-collidable (raycast for the first VISIBLE part); a frame with ZIndex below 0
-  on a ScreenGui drew far too faint.
+  on a ScreenGui drew far too faint. SPOTLIGHT (2026-11-30): a 4000-px UIStroke cut-out draws MISPLACED on a phone
+  (and its rim not at all); it is four plain sheets round ONE hole, in the Guide canvas like the hand, every edge
+  on WHOLE canvas units (a UDim offset is an integer: a position and a size rounded apart left a hairline), and the
+  Guide ScreenGui has ClipToDeviceSafeArea off so the dim reaches under a notch. The dialogue line is Fredoka One.
 
 - OWNER FIXES (2026-11-29; NOT yet approved or committed): the training "+N" pop rises from the screen's middle
   (`TrainingController` `POP_HEIGHT`, sides alternate). A court shows the ground of the gear's NEXT upgrade when the
@@ -611,6 +616,11 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   its own Text: put the words in a child label.
   Trap: `rojo serve` does not pick up a change to default.project.json: restart it and press Connect in the plugin.
 
+- UI V6.4 (owner 2026-11-29, `tools/ui/screens_v64.py`): INDEX is in the RIGHT column (chat covers the top-left).
+  The right column (STORE, DAILY, GIFT, INDEX, REBIRTH, y 113) is AUTHORED at 64 px a button so five fit between the
+  Store's close button and the jump zone at 1280 x 720; `Ui/Screens` draws it x 72/64 (`RIGHT_GROW`), on a touch
+  screen only as far as Roblox's REAL jump button allows (`jumpTop`). A carried hero of ANOTHER player is not drawn
+  while that player stands hidden on the throw spot (CarryController, character attribute `OnThrowSpot`).
 - MOBILE HUD, PLOT BADGE, GIFT, ZONE PICKER (plan `design/plan/21-mobile-hud-gift-aim.md`, 2026-11-29; NOT yet
   approved or committed). `Ui/Screens.coreArea` = Roblox's top-left buttons in canvas px (TopbarInset is SCREEN px,
   AbsolutePosition counts from under the bar: add GetGuiInset; measure on the HUD's ScreenGui, a closed page's box
@@ -637,12 +647,14 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   - Bans use `Players:BanAsync`. Test clicks with `user_mouse_input` x/y are in GUI-inset space (screen y - 58):
     use instance paths (`Window.Rail.Rail_<key>`) where you can.
 
-- PLAYER STATS + LAUNCH DATA (2026-11-29, before the public launch): fresh stores `Profiles_v4` / `Profiles_Dev_v4`
-  and `LB_Yen_v2`, `LB_Caught_v2`, `LB_Rarest_v3` (the test-era stores are kept, unused: nothing was deleted). Lifetime
+- PLAYER STATS + LAUNCH DATA (2026-11-29): the LIVE stores are `Profiles_v3`, `LB_Yen_v1`, `LB_Caught_v1`,
+  `LB_Rarest_v2` (Studio: `Profiles_Dev_v4`, `LB_*_Dev`). A switch to fresh stores was made and UNDONE the same day
+  before it was published (owner: real players had already built their bases): NEVER rename a live store; a save's
+  shape changes through `Core/Schema` (VERSION + a migration step), never a new store. Lifetime
   stats live in the profile's `stats` (Schema): playSeconds (EconomyService tick), sessions / firstJoin / lastJoin
   (StateService OnLoaded), longestSession (OnReleasing), robuxSpent (Roblox's CurrencySpent) / purchases (StoreService
   receipts), passesBought. Counters and unix times only, never a growing log; per-event detail goes to AnalyticsService
-  (TelemetryService). RIGHT TO ERASURE: everything about a player is the key `p_{UserId}` in `Profiles_v4` plus the key
+  (TelemetryService). RIGHT TO ERASURE: everything about a player is the key `p_{UserId}` in `Profiles_v3` plus the key
   `{UserId}` in the three LB stores, plus `g_{UserId}` in `GiftInbox_v1`; the owner sets those as Creator Hub
   erasure templates (Data stores manager > RTBF Deletion).
 - GIFTS (2026-11-29, launch): a gift whose receiver is not in the buyer's server goes to their GIFT INBOX

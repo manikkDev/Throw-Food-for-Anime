@@ -48,7 +48,7 @@ local BOARDS: { Board } = {
 		key = "yen",
 		anchor = "BoardYen",
 		title = "TOP YEN EARNED",
-		store = "LB_Yen_v2",
+		store = "LB_Yen_v1",
 		value = function(profile: any): number
 			return encode(profile.yenLifetime)
 		end,
@@ -60,7 +60,7 @@ local BOARDS: { Board } = {
 		key = "caught",
 		anchor = "BoardCaught",
 		title = "MOST HEROES CAUGHT",
-		store = "LB_Caught_v2",
+		store = "LB_Caught_v1",
 		value = function(profile: any): number
 			return profile.stats.caught
 		end,
@@ -72,7 +72,7 @@ local BOARDS: { Board } = {
 		key = "rarest",
 		anchor = "BoardRarest",
 		title = "RAREST CATCH",
-		store = "LB_Rarest_v3",
+		store = "LB_Rarest_v2",
 		value = function(profile: any): number
 			return encode(profile.stats.rarestOneIn)
 		end,

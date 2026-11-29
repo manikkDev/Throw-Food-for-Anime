@@ -60,6 +60,8 @@ local ENERGY: { [string]: Color3 } = {
 local HUM: { [string]: string } = { peak = "storm_loop", orb = "orb_loop" }
 -- set pieces that are heard from the court: the spot that carries the loop
 local AMBIENCE: { [string]: string } = { Pool = "falls_loop", Hum = "gravity_hum" }
+-- (owner, 2026-11-29: "reduce the sound of waterfall even more") against the bank's own volume
+local AMBIENCE_VOLUME: { [string]: number } = { falls_loop = 0.55 }
 
 -- the grounds where a blow lands on a target: what plays for a rep, through the awakening, and
 -- how the awakening ends (the target bursts; a new one RISES out of the floor or DROPS from the sky)
@@ -939,7 +941,8 @@ function GroundController:_ambience()
 			for name, role in AMBIENCE do
 				local at = spot(piece, name)
 				if at and not at:FindFirstChild(role) then
-					local loop = Sound:Play(role, at, { fadeIn = 0.8 })
+					local loop =
+						Sound:Play(role, at, { fadeIn = 0.8, volume = AMBIENCE_VOLUME[role] })
 					if loop then
 						loop.Name = role
 						loop.RollOffMode = Enum.RollOffMode.InverseTapered

@@ -793,6 +793,7 @@ end
 
 local topReserve = 0
 local bottomReserve = 0
+local testNoReserve = false -- Studio test only (UiTestOpen's 2nd argument): judge a page at its full size
 local fitNow: (() -> ())? = nil
 -- text caps that follow the screen's scale (Screens.followScale): constraint -> its authored MaxTextSize
 local scaledCaps: { [UITextSizeConstraint]: number } = {}
@@ -930,6 +931,35 @@ local function hudPart(canvas: Instance, name: string): GuiObject?
 	return if part and part:IsA("GuiObject") then part else nil
 end
 
+-- (UI v6.4) the right column's growth over its authored size (tools/ui/screens_v64.py RIGHT_K = 64 / 72)
+local RIGHT_GROW = 72 / 64
+local JUMP_PAD = 8 -- canvas px kept free above the jump button
+-- the gate's jump zone (verify_ui JUMPZONE: from 68% of the screen's height) until Roblox's button exists
+local JUMP_ZONE = 0.68
+
+-- The canvas y of the top of Roblox's touch JUMP button, for a w x h canvas centred in `gui` at `scale` (the
+-- gate's zone while the button is not there yet: no character, or touch controls not built).
+local function jumpTop(gui: ScreenGui, scale: number, _width: number, height: number): number
+	local playerGui = player:FindFirstChildOfClass("PlayerGui")
+	local touchGui = playerGui and playerGui:FindFirstChild("TouchGui")
+	local jump = touchGui and touchGui:FindFirstChild("JumpButton", true)
+	local hud = screens.HUD
+	local box: ScreenGui = if hud and hud.AbsoluteSize.X > 0 then hud else gui
+	if
+		not jump
+		or not jump:IsA("GuiObject")
+		or not jump.Visible
+		or jump.AbsoluteSize.Y <= 0
+		or box.AbsoluteSize.X <= 0
+		or scale <= 0
+	then
+		return height * JUMP_ZONE
+	end
+	-- both AbsolutePositions count from under the top bar (see coreArea): the same space, no inset needed
+	local originY = box.AbsolutePosition.Y + (box.AbsoluteSize.Y - height * scale) / 2
+	return (jump.AbsolutePosition.Y - originY) / scale
+end
+
 local function layoutHud(gui: ScreenGui, canvas: GuiObject, scale: number, view: Vector2)
 	local phone = touchMode and view.Y < PHONE_HEIGHT
 	phoneOn = phone
@@ -996,13 +1026,26 @@ local function layoutHud(gui: ScreenGui, canvas: GuiObject, scale: number, view:
 			y += part.Size.Y.Offset * k
 		end
 	end
-	-- the right column, the gear and the bottom bar grow with the buttons on a phone
+	-- the gear and the bottom bar grow with the buttons on a phone
 	local kb = if phone then PHONE_BUTTONS else 1
-	for _, name in { "RightColumn", "BtnSettings" } do
-		local part = hudPart(canvas, name)
-		if part then
-			phoneScale(part, kb)
+	local gear = hudPart(canvas, "BtnSettings")
+	if gear then
+		phoneScale(gear, kb)
+	end
+	-- (UI v6.4) the right column is authored small (five buttons between the Store's close button and the jump
+	-- zone at 1280 x 720) and drawn at the left column's size, x RIGHT_GROW (and the phone's growth on top), as far
+	-- as Roblox's jump button leaves room on a touch screen; with a mouse there is no jump button
+	local right = hudPart(canvas, "RightColumn")
+	if right then
+		local want = RIGHT_GROW * kb
+		local limit = if touchMode
+			then jumpTop(gui, scale, canvas.Size.X.Offset, canvas.Size.Y.Offset)
+			else nil
+		local height = right.Size.Y.Offset
+		if limit and height > 0 then
+			want = math.clamp((limit - JUMP_PAD - right.Position.Y.Offset) / height, 1, want)
 		end
+		phoneScale(right, want)
 	end
 	local bar = hudPart(canvas, "HeroBar")
 	local kbar = 1
@@ -1261,7 +1304,9 @@ local function fit()
 				window:SetAttribute("HomeY", home)
 			end
 			local shift = 0
-			local reserve = if gui:GetAttribute("UIKind") == "page" then topReserve else 0
+			local reserve = if gui:GetAttribute("UIKind") == "page" and not testNoReserve
+				then topReserve
+				else 0
 			-- (plan 21) a window whose top-left corner would run under Roblox's own buttons (a phone: the touch
 			-- fill reaches 5% from the top, the bar covers ~15%) keeps that room free the same way
 			if width > 0 and height > 0 and canvas and canvas:IsA("GuiObject") then
@@ -1273,7 +1318,9 @@ local function fit()
 					reserve = math.max(reserve, coreBottom + CORE_PAD)
 				end
 			end
-			local floorReserve = if gui:GetAttribute("UIKind") == "page" then bottomReserve else 0
+			local floorReserve = if gui:GetAttribute("UIKind") == "page" and not testNoReserve
+				then bottomReserve
+				else 0
 			if (reserve > 0 or floorReserve > 0) and height > 0 then
 				local room = REF_HEIGHT - reserve - floorReserve - 8
 				factor = math.min(factor, room / height)
@@ -1626,12 +1673,48 @@ function Screens.init()
 	watchCamera()
 	-- (plan 21) Roblox's top bar changes (chat or voice switched on, the bar shown or hidden): keep clear of it
 	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(fit)
+	-- (UI v6.4) Roblox's touch JUMP button is built late (with the character) and moves with the screen: the right
+	-- column grows only above it, so lay the HUD out again when it appears or moves (once per frame at most)
+	local refitQueued = false
+	local function refitSoon()
+		if not refitQueued then
+			refitQueued = true
+			task.defer(function()
+				refitQueued = false
+				fit()
+			end)
+		end
+	end
+	local function watchJump(jump: Instance)
+		if jump.Name == "JumpButton" and jump:IsA("GuiObject") then
+			jump:GetPropertyChangedSignal("AbsolutePosition"):Connect(refitSoon)
+			jump:GetPropertyChangedSignal("Visible"):Connect(refitSoon)
+			refitSoon()
+		end
+	end
+	playerGui.DescendantAdded:Connect(function(item: Instance)
+		if item.Name == "JumpButton" and item:FindFirstAncestor("TouchGui") then
+			watchJump(item)
+		end
+	end)
+	local touchGui = playerGui:FindFirstChild("TouchGui")
+	local existing = touchGui and touchGui:FindFirstChild("JumpButton", true)
+	if existing then
+		watchJump(existing)
+	end
 	-- Studio test only: open a page by name from the Client datamodel (the Device Simulator's taps land off
-	-- target): `Players.LocalPlayer.UiTestOpen:Fire("FoodShop")`, `Fire()` closes
+	-- target): `Players.LocalPlayer.UiTestOpen:Fire("FoodShop")`, `Fire()` closes; `Fire("FoodShop", true)`
+	-- lays pages out as if the beginner guide's box were not there (to judge a page at its real size)
 	if game:GetService("RunService"):IsStudio() then
 		local hook = Instance.new("BindableEvent")
 		hook.Name = "UiTestOpen"
-		hook.Event:Connect(function(name: string?)
+		hook.Event:Connect(function(name: string?, full: boolean?)
+			if testNoReserve ~= (full == true) then
+				testNoReserve = full == true
+				if fitNow then
+					fitNow()
+				end
+			end
 			if name then
 				Screens.open(name)
 			else

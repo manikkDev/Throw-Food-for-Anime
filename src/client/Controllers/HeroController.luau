@@ -174,6 +174,13 @@ function HeroController:Build(
 		model:ScaleTo(scale)
 	end
 	settle(model, scale)
+	-- (owner, 2026-11-29) a hero is never solid: the server's collision group "Heroes" (CollisionService) collides
+	-- with nothing, so walking down a pedestal row never shoves a player
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CollisionGroup = "Heroes"
+		end
+	end
 	-- the auras: Aura_<Mutation> on a mutated hero, Aura_Titan under a Titan.
 	-- Fx/Vfx decides which are live (the nearest 24 in the world).
 	local auras: { string } = {}

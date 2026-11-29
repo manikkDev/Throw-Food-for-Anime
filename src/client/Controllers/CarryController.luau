@@ -233,6 +233,13 @@ function CarryController:_refresh(owner: Player)
 		self:_drop(owner)
 		return
 	end
+	-- (owner, 2026-11-29) another player's hand catch is in their hands while they still stand, HIDDEN, on the
+	-- throw spot at the lane's entrance (their reveal plays, ThrowController:_tickGhosts hides them): the hero
+	-- floated there on its own. It comes when they are let off the spot (set down at their base)
+	if owner ~= player and character:GetAttribute("OnThrowSpot") == true then
+		self:_drop(owner)
+		return
+	end
 	-- a respawned character is a new carrier: number each character the first time it is seen
 	local stamp = characterStamp[character]
 	if not stamp then
@@ -280,7 +287,8 @@ function CarryController:_refresh(owner: Player)
 	model:ScaleTo(target * 0.2)
 	self._carried[owner].seat = seatOffset(model)
 	-- no sparkle or aura while it is carried (owner's review 3): the effects wait for the pedestal
-	Sound:Play("hero_pickup", root)
+	-- (owner, 2026-11-29: the equip sound "too loud") a little under the bank's volume
+	Sound:Play("hero_pickup", root, { volume = 0.6 })
 	if owner == player then
 		local humanoid = character:FindFirstChildOfClass("Humanoid")
 		self._hold = Motion.play(
@@ -489,15 +497,24 @@ function CarryController:KnitStart()
 	self._throw = Knit.GetController("ThrowController")
 	self._squadAction = Net.client("SquadAction")
 
+	local function watchCharacter(owner: Player, character: Model)
+		character:GetAttributeChangedSignal("OnThrowSpot"):Connect(function()
+			self:_refresh(owner)
+		end)
+	end
 	local function watch(owner: Player)
 		owner:GetAttributeChangedSignal("Carrying"):Connect(function()
 			self:_refresh(owner)
 		end)
-		owner.CharacterAdded:Connect(function()
+		owner.CharacterAdded:Connect(function(character: Model)
+			watchCharacter(owner, character)
 			task.defer(function()
 				self:_refresh(owner)
 			end)
 		end)
+		if owner.Character then
+			watchCharacter(owner, owner.Character)
+		end
 		self:_refresh(owner)
 	end
 	Players.PlayerAdded:Connect(watch)
@@ -521,6 +538,26 @@ function CarryController:KnitStart()
 		end
 	end)
 
+	-- carriers whose root streamed out: looked for again a few times a second
+	local lost: { [Player]: boolean } = {}
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			for owner in lost do
+				local character = owner.Parent and owner.Character
+				if not character then
+					lost[owner] = nil
+				elseif character:FindFirstChild("HumanoidRootPart") then
+					lost[owner] = nil
+					local ok, err = pcall(self._refresh, self, owner)
+					if not ok then
+						warn(`[CarryController] carry failed inert: {err}`)
+					end
+				end
+			end
+		end
+	end)
+
 	-- every carried hero, every frame: the ride (and the arrival pop)
 	RunService.RenderStepped:Connect(function(dt: number)
 		local shoulder = shoulderRide()
@@ -528,7 +565,15 @@ function CarryController:KnitStart()
 			local character = owner.Character
 			local root = character and character:FindFirstChild("HumanoidRootPart")
 			local model = carried.model
-			if not root or not root:IsA("BasePart") or not model.Parent or carried.placing then
+			if not model.Parent or carried.placing then
+				continue
+			end
+			if not root or not root:IsA("BasePart") then
+				-- the carrier streamed out of this client (far away): the hero goes with them, never left floating
+				-- where they were last seen. It comes back on their next change (the hero set down, a respawn)
+				-- or when they stream in again (below)
+				self:_drop(owner)
+				lost[owner] = true
 				continue
 			end
 			local target = carried.target

@@ -78,6 +78,10 @@ local function fade(ns: NumberSequence, keep: number): NumberSequence
 	return NumberSequence.new(kps)
 end
 
+-- (owner, 2026-11-29: "reduce them all a lil ... only a lil so that they are visible properly") EVERY aura keeps this
+-- share of its light on top of its own `dim`: through the same path, so shapes and colours stay as approved
+local ALL_DIM = 0.85
+
 local function dimEffects(list: { Instance }, dim: number)
 	-- half the cut through brightness, half through opacity: the piece keeps its shape and colour, just less light
 	local part = math.sqrt(dim)
@@ -89,6 +93,11 @@ local function dimEffects(list: { Instance }, dim: number)
 			e.Brightness *= dim
 		end
 	end
+end
+
+--- Dim effects made elsewhere (the mutation auras, Fx/Vfx) the way a glaring hero aura is dimmed.
+function HeroAura.soften(list: { Instance }, dim: number)
+	dimEffects(list, dim)
 end
 
 local function scaleEffects(root: Instance, k: number, rate: number, dim: number)
@@ -142,7 +151,7 @@ function HeroAura.attach(model: Model, key: string, scale: number?, rate: number
 	local spinners: { { weld: Weld, base: CFrame, spin: Vector3 } } = {}
 	local clone = template:Clone()
 	local dims = (AuraConfig :: any).Dim
-	scaleEffects(clone, k, r, if dims and dims[key] then dims[key] else 1)
+	scaleEffects(clone, k, r, (if dims and dims[key] then dims[key] else 1) * ALL_DIM)
 	for _, group in clone:GetChildren() do
 		if group.Name == "Beams" then
 			for _, b in group:GetChildren() do

@@ -2,13 +2,13 @@
 -- TutorialController - the beginner guide's brain (design/plan/18-beginner-tutorial.md).
 --
 -- A GUIDE CHARACTER (the owner's avatar, config Guide.Name) talks the new player through the game's first
--- verbs, nine steps (Core/Guide): reach the throw stage, a first throw, place the hero, three catches, train
--- to a level and stop, buy better food and switch AUTO PICK on, the squad and its backpack, claim the daily
--- reward, the hero index, good luck. Every 0.2 s the step and what it shows are worked out again from the
+-- verbs, seven steps (Core/Guide): reach the throw stage, ONE throw, place the hero, train to a level, claim
+-- the daily reward (its yen buys the dish), buy better food and switch AUTO PICK on, the hero index, good luck.
+-- (Owner, 2026-11-29: one throw, not three; no backpack lesson.) Every 0.2 s the step and what it shows are worked out again from the
 -- LIVE state (where the player is, what they carry, which page is open), so leaving the spot, a respawn, a
 -- page or a rejoin never strands the guide: there is no script to fall out of. What it shows:
 --   * the guide's dialogue box (Ui/GuideUi): portrait, title, a typed line worded for the device in use
---     (touch / keyboard / gamepad), a progress chip, nine progress pips;
+--     (touch / keyboard / gamepad), a progress chip, one progress pip per step;
 --   * a hand that taps the ONE button the step needs, and for menu steps a spotlight on it;
 --   * a trail on the ground along the hub's walks to the place the step needs, a ring and an arrow over it
 --     (Fx/GuidePath), and an arrow on the screen's edge while that place is off the screen;
@@ -52,8 +52,7 @@ local player = Players.LocalPlayer
 
 local TICK = 0.2
 -- PACING (owner, 2026-11-28: "when we visit shops and other ui stuffs it should wait a lil longer")
-local READ_SECONDS = 9 -- a page's short lesson (the backpack, the index) stays this long
-local READ_MIN = 4 -- ... and at least this long when the player taps ahead
+local READ_SECONDS = 9 -- a page's short lesson (the index) stays this long
 local POINT_WAIT = 0.7 -- the hand comes this long after a new line starts (the words first)
 local POINT_WAIT_MENU = 1.4 -- ... and this long for a button in a menu (with its spotlight)
 local TYPE_VOLUME = 0.4 -- the typing blip against the bank's own loudness (owner: "reduce it a lil")
@@ -88,8 +87,6 @@ local TutorialController = Knit.CreateController({
 	_sent = 0,
 	_lastStep = nil :: number?,
 	_beats = {} :: { Beat },
-	_squadSeen = false,
-	_squadTime = 0,
 	_indexSeen = false,
 	_indexTime = 0,
 	_farewell = false,
@@ -101,7 +98,6 @@ local TutorialController = Knit.CreateController({
 	_edgeWorld = nil :: Vector3?,
 	_running = false,
 	_seenGuide = nil :: number?,
-	_squadTapped = false,
 	_ownedSeen = nil :: boolean?,
 	_pointKey = nil :: string?,
 	_pointAt = 0,
@@ -158,7 +154,6 @@ end
 local UI_TARGETS: { [string]: { screen: string, name: string } } = {
 	throw = { screen = "HUD", name = "ThrowButton" },
 	shop = { screen = "HUD", name = "BtnShop" },
-	squad = { screen = "HUD", name = "BtnSquad" },
 	index = { screen = "HUD", name = "BtnIndex" },
 	daily = { screen = "HUD", name = "BtnDaily" },
 	bar1 = { screen = "HUD", name = "HeroTile1" },
@@ -168,7 +163,6 @@ local UI_TARGETS: { [string]: { screen: string, name: string } } = {
 	tap = { screen = "TrainingBar", name = "TapFace" },
 	stop = { screen = "TrainingBar", name = "StopButton" },
 	autoPick = { screen = "FoodShop", name = "AutoPick" },
-	backpack = { screen = "Squad", name = "TabBench" },
 	claim = { screen = "DailyRewards", name = "ClaimButton" },
 }
 
@@ -523,7 +517,6 @@ end
 
 function TutorialController:_view(step: number, state: any): View
 	local id = Guide.STEPS[step].id
-	local caught = Guide.caught(state)
 	if id == "stage" then
 		return self:_goThrow(
 			state,
@@ -548,20 +541,6 @@ function TutorialController:_view(step: number, state: any): View
 			return self:_goThrow(state, "CATCH A HERO", "You need a hero first. Throw some food!")
 		end
 		return self:_place(state)
-	elseif id == "catch3" then
-		local chip = `{math.min(caught, Guide.CATCHES)}/{Guide.CATCHES}`
-		if carried() or (caught >= Guide.CATCHES and onBar(state)) then
-			return self:_place(state, chip)
-		elseif self:_onSpot() then
-			return self:_throwNow("CATCH 3 HEROES", chip)
-		end
-		local view = self:_goThrow(
-			state,
-			"CATCH 3 HEROES",
-			`Throw again! {tap()} THROW. Rarer heroes earn more yen.`
-		)
-		view.chip = chip
-		return view
 	elseif id == "train" then
 		local level = Levels.of(Config, Guide.powerRecord(state)).level
 		local chip = `LV {math.min(level, Config.Guide.TrainLevel)}/{Config.Guide.TrainLevel}`
@@ -644,24 +623,6 @@ function TutorialController:_view(step: number, state: any): View
 				then `{tap()} SHOP again. Let's switch on AUTO PICK.`
 				else `{tap()} SHOP. You can afford a new dish!`
 		)
-	elseif id == "squad" then
-		if Screens.isOpen("Squad") then
-			return {
-				title = "YOUR BACKPACK",
-				detail = "Heroes that are not on a pedestal wait in the BACKPACK. Place them to earn!",
-				ui = "backpack",
-				spot = true,
-			}
-		end
-		local blocked = self:_inTheWay("Squad")
-		if blocked then
-			return self:_closePage("ALL SET!", blocked)
-		end
-		return self:_hudButton(
-			"squad",
-			"MEET YOUR SQUAD",
-			`Every hero you own lives here. {tap()} SQUAD.`
-		)
 	elseif id == "daily" then
 		if Screens.isOpen("DailyRewards") then
 			return {
@@ -675,6 +636,9 @@ function TutorialController:_view(step: number, state: any): View
 		local blocked = self:_inTheWay("DailyRewards")
 		if blocked then
 			return self:_closePage("GOT IT?", blocked)
+		end
+		if carried() then
+			return self:_place(state)
 		end
 		return self:_hudButton(
 			"daily",
@@ -713,13 +677,8 @@ function TutorialController:_stepDone(step: number, state: any): boolean
 	local met = Guide.met(Config, state, step)
 	if id == "stage" then
 		return self._throw:Locked() or self._throw:OnPad() or Guide.caught(state) > 0
-	elseif id == "catch3" then
-		-- the third hero is set down before the guide moves on
-		return met == true and carried() == nil and not onBar(state)
 	elseif id == "food" then
 		return met == true and state.autoFood ~= false
-	elseif id == "squad" then
-		return self._squadSeen
 	elseif id == "index" then
 		return self._indexSeen and self._farewell
 	end
@@ -738,13 +697,7 @@ function TutorialController:_after(step: number, state: any)
 	elseif id == "place" then
 		table.insert(self._beats, {
 			title = "IT EARNS YEN!",
-			detail = `+{Format.short(state.income or 0)} yen every second while it stands there. Let's catch more!`,
-			seconds = 5,
-		})
-	elseif id == "catch3" then
-		table.insert(self._beats, {
-			title = "GREAT PROGRESS!",
-			detail = "Three heroes are earning for you. Now let's make YOU stronger.",
+			detail = `+{Format.short(state.income or 0)} yen every second while it stands there. Now let's make YOU stronger.`,
 			seconds = 5,
 		})
 	elseif id == "train" then
@@ -753,17 +706,17 @@ function TutorialController:_after(step: number, state: any)
 			detail = "More power throws food into further zones, where rarer heroes live.",
 			seconds = 5,
 		})
+	elseif id == "daily" then
+		table.insert(self._beats, {
+			title = "NICE!",
+			detail = "Free yen just for showing up. Now let's spend it on better food!",
+			seconds = 4.5,
+			hold = true,
+		})
 	elseif id == "food" then
 		table.insert(self._beats, {
 			title = "AUTO PICK IS ON!",
 			detail = "From now on your best food is thrown for you, in every zone.",
-			seconds = 4.5,
-			hold = true,
-		})
-	elseif id == "daily" then
-		table.insert(self._beats, {
-			title = "NICE!",
-			detail = "That is free yen just for showing up. Don't miss a day!",
 			seconds = 4.5,
 			hold = true,
 		})
@@ -792,18 +745,10 @@ function TutorialController:_beat(dt: number): Beat?
 	return nil
 end
 
--- the page lessons that pass by reading (the backpack, the index) and the goodbye
+-- the page lesson that passes by reading (the index) and the goodbye
 function TutorialController:_lessons(step: number, dt: number)
 	local id = Guide.STEPS[step].id
-	if id == "squad" and Screens.isOpen("Squad") then
-		self._squadTime += dt
-		if
-			self._squadTime >= READ_SECONDS
-			or (self._squadTapped and self._squadTime >= READ_MIN)
-		then
-			self._squadSeen = true
-		end
-	elseif id == "index" then
+	if id == "index" then
 		if Screens.isOpen("HeroIndex") and not self._indexSeen then
 			self._indexTime += dt
 			if self._indexTime >= READ_SECONDS then
@@ -927,7 +872,6 @@ function TutorialController:_tick(dt: number)
 		self._sent = saved
 		self._lastStep = nil
 		self._beats = {}
-		self._squadSeen, self._squadTime, self._squadTapped = false, 0, false
 		self._ownedSeen = nil
 		self._indexSeen, self._indexTime = false, 0
 		self._farewell, self._farewellQueued = false, false
@@ -1101,18 +1045,6 @@ function TutorialController:KnitStart()
 	self._rewardCard = if rewardCard and rewardCard:IsA("GuiObject") then rewardCard else nil
 	-- the old one-line objective (HUD TutorialHint) stays empty: the guide's box replaces it
 	self._hud:SetObjective("")
-
-	-- looking into the backpack ends its lesson early (after READ_MIN: time to read the line)
-	local tab = Screens.get("Squad"):FindFirstChild("TabBench", true)
-	if tab and tab:IsA("GuiButton") then
-		tab.Activated:Connect(function()
-			local state = self._state.State
-			local step = if state then math.max(state.guide, self._sent) + 1 else 0
-			if Guide.STEPS[step] and Guide.STEPS[step].id == "squad" then
-				self._squadTapped = true
-			end
-		end)
-	end
 
 	task.spawn(function()
 		-- not under the loading screen (plan 19): the guide's first line is typed out for a player who

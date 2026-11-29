@@ -43,6 +43,7 @@ export type Handle = {
 local Vfx = {}
 
 local MAX_AURAS = 24
+local MUTATION_DIM = 0.85 -- the share of its light a mutation aura keeps (HeroAura ALL_DIM for the hero auras)
 local AURA_EVAL = 2
 local ONE_SHOT_LIFE = 4
 local INERT: Handle = { authored = false, stop = function() end }
@@ -362,12 +363,25 @@ local function liveOn(aura: Aura)
 		return
 	end
 	local live = {}
+	-- what the hero already carries: the mutation auras' own pieces are the ones that come after
+	local before: { [Instance]: boolean } = {}
+	for _, d in aura.model:GetDescendants() do
+		before[d] = true
+	end
 	for _, name in aura.names do
 		table.insert(
 			live,
 			Vfx.play(name, root, { loop = true, scale = aura.scale, tint = aura.tint })
 		)
 	end
+	-- (owner, 2026-11-29: the mutations' auras, flame, galaxy, ..., "a lil" less light, like the hero auras)
+	local made: { Instance } = {}
+	for _, d in aura.model:GetDescendants() do
+		if not before[d] then
+			table.insert(made, d)
+		end
+	end
+	HeroAura.soften(made, MUTATION_DIM)
 	aura.live = live
 end
 

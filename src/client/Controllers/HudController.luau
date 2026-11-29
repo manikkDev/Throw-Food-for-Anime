@@ -85,6 +85,7 @@ local HudController = Knit.CreateController({
 	_pendingToasts = {} :: { { text: string, kind: string? } },
 	_notice = nil :: string?,
 	_noticePage = nil :: string?,
+	_noticeAction = nil :: (() -> ())?, -- a notice's button that does something other than open a page
 	_noticeSeen = {} :: { [string]: boolean },
 	_noticeStamp = 0,
 	_noticeDrain = nil :: Tween?,
@@ -508,6 +509,7 @@ end
 function HudController:_closeNotice()
 	self._notice = nil
 	self._noticePage = nil
+	self._noticeAction = nil
 	self:_layout()
 end
 
@@ -522,6 +524,8 @@ function HudController:Notice(
 		button: string?,
 		buttonIcon: string?,
 		page: string?,
+		--- the button runs this instead of opening a page (a NEW ZONE! card's THROW)
+		action: (() -> ())?,
 	}
 )
 	local hud = self._hud
@@ -537,6 +541,7 @@ function HudController:Notice(
 	self._noticeSeen[id] = true
 	self._notice = id
 	self._noticePage = spec.page
+	self._noticeAction = spec.action
 	local card = Screens.frame(hud, "NoticeCard")
 	Screens.label(card, "NoticeTitle").Text = spec.title
 	Screens.label(card, "NoticeBody").Text = spec.body
@@ -544,9 +549,9 @@ function HudController:Notice(
 	local button = Screens.button(card, "NoticeButton")
 	local buttonCell = button.Parent
 	if buttonCell and buttonCell:IsA("GuiObject") and buttonCell.Name == "NoticeButtonCell" then
-		buttonCell.Visible = spec.page ~= nil
+		buttonCell.Visible = spec.page ~= nil or spec.action ~= nil
 	else
-		button.Visible = spec.page ~= nil
+		button.Visible = spec.page ~= nil or spec.action ~= nil
 	end
 	Screens.setIcon(Screens.image(button, "Icon"), spec.buttonIcon or "IconArrow")
 	Screens.setIcon(Screens.image(card, "NoticeIcon"), spec.icon or "IconInfo")
@@ -895,6 +900,43 @@ function HudController:_rewardShown(p: any)
 	end
 end
 
+-- A free gift's hero (RewardsService: gift 1 is a guaranteed hero) as the FREE GIFT! reward popup, with the hero
+-- itself turning on the stage, its rarity and what it earns
+function HudController:_giftHero(p: any)
+	local id = tostring(p.id or "")
+	local row = MAPS.character[id] or MAPS.premium[id]
+	local rarity = tostring(p.rarity or (row and row.Rarity) or "Rare")
+	local assets = ReplicatedStorage:FindFirstChild("Assets")
+	local characters = assets and assets:FindFirstChild("Characters")
+	local template = characters and characters:FindFirstChild("Char_" .. id)
+	local chips = {
+		{ text = string.upper(rarity), icon = "IconStar", color = Theme.rarity(rarity) },
+	}
+	local income = tonumber(p.income) or 0
+	if income > 0 then
+		table.insert(
+			chips,
+			{ text = `+{Format.short(income)} YEN/S`, icon = "IconYen", color = YEN_CHIP }
+		)
+	end
+	self:Reward({
+		title = "FREE GIFT!",
+		name = if row then string.upper(row.Name) else "A NEW HERO",
+		chips = chips,
+		model = template,
+		image = "IconGiftBig",
+		color = REWARD_GOLD,
+		rarity = rarity,
+		sound = "daily_claim",
+		hold = REWARD_HOLD,
+	})
+	if p.isNew then
+		task.delay(0.5, function()
+			Sound:Play("index_new")
+		end)
+	end
+end
+
 --- The modal confirmation dialog (Ui/Moments): info = { title, name, model?,
 --- image? / icon?, rows = { { label, from?, to, icon? } }, cost?, costKind?
 --- ("yen" | "robux"), canAfford?, confirmText?, color?, onConfirm,
@@ -1087,8 +1129,11 @@ function HudController:_bind()
 	end
 	Screens.button(card, "NoticeButton").Activated:Connect(function()
 		local page = self._noticePage
+		local action = self._noticeAction
 		self:_closeNotice()
-		if page then
+		if action then
+			action()
+		elseif page then
 			Screens.open(page)
 		end
 	end)
@@ -1478,11 +1523,17 @@ function HudController:KnitStart()
 					task.wait(0.2)
 				end
 				local nextUp = table.remove(queue, 1)
-				self:_grantMoment(nextUp)
-				self:Reveal(nextUp)
-				task.wait(1.6)
-				self:HideReveal()
-				task.wait(0.15)
+				if typeof(nextUp) == "table" and nextUp.reason == "gift" then
+					-- the free gift's hero (gift 1) gets the FREE GIFT! popup every other free gift gets
+					-- (owner, 2026-11-29: "the first gift is not showing that pop up animation effect")
+					self:_giftHero(nextUp)
+				else
+					self:_grantMoment(nextUp)
+					self:Reveal(nextUp)
+					task.wait(1.6)
+					self:HideReveal()
+					task.wait(0.15)
+				end
 			end
 			running = false
 		end)

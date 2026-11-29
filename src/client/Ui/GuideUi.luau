@@ -12,16 +12,16 @@
 --              under MIN_FIT. The HUD lifts THROW over it (HudController:SetGuide, from GuideUi.reserve()).
 --   pointer    a cartoon glove (GuideHand) that TAPS the one button a step needs, on whichever screen it is: it
 --              eases in, presses, sends one gold ripple out from its fingertip, eases back.
---   spotlight  ONE rounded hole in a dim sheet (a transparent frame with a very thick UIStroke: no seams, round
---              corners), with a thin bright edge. It opens wide and closes onto its target, and glides from one
---              target to the next (owner: v1's four dim panels "kinda bugged ... I was confused"). Never Active:
---              every tap still goes through.
+--   spotlight  ONE hole in a dim, with a thin gold rim. It opens wide and closes onto its target, and glides from
+--              one target to the next as ONE hole (owner: v1's four separately animated dim panels "kinda bugged ...
+--              I was confused"). Since 2026-11-29 the dim is four plain sheets laid round that one hole every frame
+--              (v2's single 4000-px UIStroke drew misplaced on phones). Never Active: every tap still goes through.
 --   edge       when the world target is off the screen: an arrow on the screen's edge turned toward it, with the
 --              distance. Kept out of a phone's thumbstick and jump corners.
 --
 -- The box, the hand and the edge arrow are laid out in the Guide canvas's own units from the targets'
--- AbsolutePosition (every screen here is IgnoreGuiInset with the same ScreenInsets: one absolute space); the
--- spotlight lives on the ScreenGui itself, in whole screen pixels (under the canvas: ZIndex 1 and 2, the canvas 3).
+-- AbsolutePosition (every screen here is IgnoreGuiInset with the same ScreenInsets: one absolute space); so is the
+-- spotlight (in the canvas, under everything else there: ZIndex 1 and 2).
 
 local ContentProvider = game:GetService("ContentProvider")
 local RunService = game:GetService("RunService")
@@ -87,6 +87,7 @@ local TYPE_BLIP = 4 -- a blip every this many letters (10 a second: owner, 2026-
 local SPOT_DIM = 0.42 -- the dim sheet's transparency when fully on
 local SPOT_PAD = 8 -- screen px round the focused element
 local SPOT_OPEN = 180 -- px the hole starts wider than its target (it closes onto it)
+local RIM_PX = 3 -- the hole's gold rim, screen px
 local INK = Color3.fromHex("0B0D2B")
 local GOLD = Color3.fromHex("FFC93C")
 local PIP_DONE, PIP_NOW, PIP_NEXT = GOLD, Color3.new(1, 1, 1), Color3.fromHex("3A4196")
@@ -115,9 +116,8 @@ local ripple: ImageLabel? = nil
 local edge: GuiObject? = nil
 local edgeArrow: ImageLabel? = nil
 local edgeText: TextLabel? = nil
-local hole: Frame? = nil
-local holeStroke: UIStroke? = nil
-local holeCorner: UICorner? = nil
+local hole: Frame? = nil -- the hole's box (the dim sheets stand round it)
+local dims: { Frame } = {}
 local rim: Frame? = nil
 local rimStroke: UIStroke? = nil
 local rimCorner: UICorner? = nil
@@ -151,26 +151,37 @@ local function guiObject(root: Instance, name: string): GuiObject?
 	return if found and found:IsA("GuiObject") then found else nil
 end
 
--- the spotlight's two frames, on the ScreenGui itself (whole screen pixels, under the canvas)
-local function makeSpot(parent: ScreenGui)
-	local sheet = Instance.new("Frame")
-	sheet.Name = "SpotHole"
-	sheet.BackgroundTransparency = 1
-	sheet.BorderSizePixel = 0
-	sheet.Active = false
-	sheet.Visible = false
-	sheet.ZIndex = 1 -- (never negative: at ZIndex -2 the sheet drew far too faint, measured in play)
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 18)
-	corner.Parent = sheet
-	local stroke = Instance.new("UIStroke")
-	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	stroke.Color = INK
-	stroke.Thickness = 4000 -- past every screen edge from anywhere on it
-	stroke.Transparency = 1
-	stroke.Parent = sheet
-	sheet.Parent = parent
-	hole, holeStroke, holeCorner = sheet, stroke, corner
+-- the spotlight, IN THE CANVAS (canvas units, under everything else there: ZIndex 1 and 2), placed exactly as the
+-- hand is. (Owner, 2026-11-29, on a phone: the visible area stood off the X, too big and the wrong shape. It was ONE
+-- rounded hole cut by a 4000-px UIStroke round a frame; on a small screen Roblox draws such a stroke misplaced, and
+-- the gold rim not at all. Now the dim is FOUR plain sheets round the hole, which draw the same on every device,
+-- and the gold rim is an ordinary thin stroke.) `hole` only marks the hole's box; the canvas does not clip.
+local DIM_REACH = 6000 -- canvas units each sheet reaches past the hole: past every screen edge at any scale
+
+local function makeSpot(parent: GuiObject)
+	local marker = Instance.new("Frame")
+	marker.Name = "SpotHole"
+	marker.BackgroundTransparency = 1
+	marker.BorderSizePixel = 0
+	marker.Active = false
+	marker.Visible = false
+	marker.ZIndex = 1
+	marker.Parent = parent
+	hole = marker
+	dims = {}
+	for _, name in { "SpotDimTop", "SpotDimBottom", "SpotDimLeft", "SpotDimRight" } do
+		local sheet = Instance.new("Frame")
+		sheet.Name = name
+		sheet.BackgroundColor3 = INK
+		sheet.BackgroundTransparency = 1
+		sheet.BorderSizePixel = 0
+		sheet.Active = false
+		sheet.Visible = false
+		-- (never negative: at ZIndex -2 the sheet drew far too faint, measured in play)
+		sheet.ZIndex = 1
+		sheet.Parent = parent
+		table.insert(dims, sheet)
+	end
 
 	local edgeFrame = Instance.new("Frame")
 	edgeFrame.Name = "SpotRim"
@@ -180,12 +191,12 @@ local function makeSpot(parent: ScreenGui)
 	edgeFrame.Visible = false
 	edgeFrame.ZIndex = 2
 	local rimRound = Instance.new("UICorner")
-	rimRound.CornerRadius = UDim.new(0, 18)
+	rimRound.CornerRadius = UDim.new(0, 8)
 	rimRound.Parent = edgeFrame
 	local line = Instance.new("UIStroke")
 	line.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	line.Color = Color3.fromHex("FFE680")
-	line.Thickness = 3
+	line.Thickness = RIM_PX
 	line.Transparency = 1
 	line.Parent = edgeFrame
 	edgeFrame.Parent = parent
@@ -275,7 +286,11 @@ function GuideUi.init(name: string, onSkip: () -> (), onBlip: (() -> ())?)
 	edge = Screens.frame(made, "EdgeArrow")
 	edgeArrow = Screens.image(edge :: GuiObject, "Arrow")
 	edgeText = Screens.label(made, "EdgeText")
-	makeSpot(made)
+	frame.ClipsDescendants = false
+	-- the dim reaches the real screen edges: under a phone's notch and status bar too (the ScreenGui clipped it to
+	-- the safe area, leaving bright bands at the sides and the top). The canvas itself still sits in the safe area.
+	made.ClipToDeviceSafeArea = false
+	makeSpot(frame)
 	frame.ZIndex = 3 -- the box and the hand over the spotlight's sheet
 	-- the guide's pictures are fetched now, not when the box first opens (the portrait came in late)
 	task.spawn(function()
@@ -554,27 +569,26 @@ local function placePointer(now: number)
 	end
 end
 
--- THE SPOTLIGHT: the hole eases onto what is focused (opening wide first), the sheet fades in; off, it fades out
+-- THE SPOTLIGHT: the hole eases onto what is focused (opening wide first), the sheets fade in; off, they fade out
 local function placeSpot(dt: number)
-	local sheet, stroke, edgeFrame, line = hole, holeStroke, rim, rimStroke
-	local g = gui
-	if not sheet or not stroke or not edgeFrame or not line or not g then
+	local marker, edgeFrame, line, sheets = hole, rim, rimStroke, dims
+	if not marker or not edgeFrame or not line or not canvas or #sheets < 4 then
 		return
 	end
+	local k = frameOf()
 	local focus = point.focus or target
 	local on = point.spot == true and focus ~= nil and GuideUi.visible(focus)
 	if on and focus then
-		local origin = g.AbsolutePosition
-		local low = focus.AbsolutePosition - origin - Vector2.new(SPOT_PAD, SPOT_PAD)
-		local high = focus.AbsolutePosition
-			- origin
-			+ focus.AbsoluteSize
-			+ Vector2.new(SPOT_PAD, SPOT_PAD)
+		-- canvas units, as the hand is placed (SPOT_PAD and SPOT_OPEN stay screen px)
+		local pad = Vector2.new(SPOT_PAD, SPOT_PAD) / k
+		local low = toCanvas(focus.AbsolutePosition) - pad
+		local high = toCanvas(focus.AbsolutePosition + focus.AbsoluteSize) + pad
 		local current = spotLow
 		if not current then
 			-- it opens wide round the target and closes onto it
-			current = low - Vector2.new(SPOT_OPEN, SPOT_OPEN)
-			spotHigh = high + Vector2.new(SPOT_OPEN, SPOT_OPEN)
+			local open = Vector2.new(SPOT_OPEN, SPOT_OPEN) / k
+			current = low - open
+			spotHigh = high + open
 		end
 		local a = math.min(1, dt * 11)
 		spotLow = current:Lerp(low, a)
@@ -589,25 +603,50 @@ local function placeSpot(dt: number)
 	end
 	local lowNow = spotLow
 	local visible = lowNow ~= nil and spotAlpha < 0.985
-	sheet.Visible = visible
+	marker.Visible = visible
 	edgeFrame.Visible = visible
+	for _, sheet in sheets do
+		sheet.Visible = visible
+	end
 	if not visible or not lowNow then
 		return
 	end
+	-- the hole's edges on WHOLE canvas units, every size derived from them: a UDim2 offset is a whole number, so a
+	-- position and a size rounded apart missed each other by a unit and left a hairline across the screen where two
+	-- sheets met (seen on a phone)
 	local x, y = math.floor(lowNow.X + 0.5), math.floor(lowNow.Y + 0.5)
-	local w = math.max(8, math.floor(spotHigh.X - lowNow.X + 0.5))
-	local h = math.max(8, math.floor(spotHigh.Y - lowNow.Y + 0.5))
-	local radius = UDim.new(0, math.floor(math.min(20, w / 2, h / 2)))
-	sheet.Position = UDim2.fromOffset(x, y)
-	sheet.Size = UDim2.fromOffset(w, h)
-	edgeFrame.Position = sheet.Position
-	edgeFrame.Size = sheet.Size
-	if holeCorner and rimCorner then
-		holeCorner.CornerRadius = radius
-		rimCorner.CornerRadius = radius
+	local x1 = math.max(math.floor(spotHigh.X + 0.5), x + 4)
+	local y1 = math.max(math.floor(spotHigh.Y + 0.5), y + 4)
+	local w, h = x1 - x, y1 - y
+	marker.Position = UDim2.fromOffset(x, y)
+	marker.Size = UDim2.fromOffset(w, h)
+	-- the four sheets: above and below run the whole width, left and right fill the band between them
+	local R = DIM_REACH
+	local top, bottom, left, right = sheets[1], sheets[2], sheets[3], sheets[4]
+	top.AnchorPoint = Vector2.new(0, 1)
+	top.Position = UDim2.fromOffset(x - R, y)
+	top.Size = UDim2.fromOffset(w + 2 * R, R)
+	bottom.AnchorPoint = Vector2.zero
+	bottom.Position = UDim2.fromOffset(x - R, y1)
+	bottom.Size = UDim2.fromOffset(w + 2 * R, R)
+	left.AnchorPoint = Vector2.new(1, 0)
+	left.Position = UDim2.fromOffset(x, y)
+	left.Size = UDim2.fromOffset(R, h)
+	right.AnchorPoint = Vector2.zero
+	right.Position = UDim2.fromOffset(x1, y)
+	right.Size = UDim2.fromOffset(R, h)
+	for _, sheet in sheets do
+		sheet.BackgroundTransparency = spotAlpha
 	end
-	stroke.Transparency = spotAlpha
-	-- the edge comes up with the sheet (steady: no pulsing border)
+	-- the gold rim just round the hole (a small round: the sheets' corners are square)
+	edgeFrame.Position = marker.Position
+	edgeFrame.Size = marker.Size
+	if rimCorner then
+		rimCorner.CornerRadius = UDim.new(0, math.min(6 / k, w / 2, h / 2))
+	end
+	-- (a stroke in the canvas is scaled with it: the rim stays RIM_PX screen px)
+	line.Thickness = RIM_PX / k
+	-- the edge comes up with the sheets (steady: no pulsing border)
 	line.Transparency = 1 - (1 - spotAlpha) / (1 - SPOT_DIM) * 0.9
 end
 
@@ -1119,6 +1158,9 @@ function GuideUi.hide()
 	if hole and rim then
 		hole.Visible = false
 		rim.Visible = false
+		for _, sheet in dims do
+			sheet.Visible = false
+		end
 	end
 end
 

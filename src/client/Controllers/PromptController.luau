@@ -449,9 +449,76 @@ function PromptController:_triggered(prompt: ProximityPrompt)
 	Screens.pop(Screens.frame(card.gui, "KeyCap"), 1.25)
 end
 
+-- OTHER PLAYERS' BASES (owner, 2026-11-29: "players shouldn't see the interaction buttons on others' stands, it
+-- feels annoying"): a prompt that belongs to a plot (attribute Plot: the slot sign, the gear signs, the training
+-- spots, the name board) is switched OFF on this client unless the plot is the player's own. The server refuses
+-- them anyway (InteractService: "That is not your plot"); this only stops them showing and taking E. The value the
+-- server gives Enabled (a locked court) is remembered, so a plot that becomes the player's gets it back.
+-- (Property signals are DEFERRED here: a flag set around our own write was already cleared when its signal ran,
+-- so our "off" was taken for the server's and a player's own base stayed dark. What we wrote is remembered
+-- instead, and a change to that same value is our own echo.)
+local serverEnabled: { [ProximityPrompt]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+local written: { [ProximityPrompt]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+local foreignWatched: { [ProximityPrompt]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+local ownPlot: number? = nil
+
+local function isForeign(prompt: ProximityPrompt): boolean
+	local plot = prompt:GetAttribute("Plot")
+	return typeof(plot) == "number" and plot ~= ownPlot
+end
+
+local function applyForeign(prompt: ProximityPrompt)
+	local want = if isForeign(prompt) then false else serverEnabled[prompt]
+	if want ~= nil and prompt.Enabled ~= want then
+		written[prompt] = want
+		prompt.Enabled = want
+	end
+end
+
+local function watchForeign(item: Instance)
+	if not item:IsA("ProximityPrompt") or foreignWatched[item] then
+		return
+	end
+	if item:GetAttribute("Plot") == nil then
+		return
+	end
+	foreignWatched[item] = true
+	serverEnabled[item] = item.Enabled
+	item:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if written[item] ~= nil and item.Enabled == written[item] then
+			return -- our own write
+		end
+		written[item] = nil
+		-- a change from the server, or from this client's own code on its own plot (CarryController)
+		serverEnabled[item] = item.Enabled
+		if item.Enabled and isForeign(item) then
+			task.defer(applyForeign, item)
+		end
+	end)
+	applyForeign(item)
+end
+
 function PromptController:KnitStart()
 	Screens.init()
 	self._hud = Knit.GetController("HudController")
+	local state = Knit.GetController("StateController")
+	local function readPlot(current: any)
+		local plot = if current and typeof(current.plot) == "number" then current.plot else nil
+		if plot ~= ownPlot then
+			ownPlot = plot
+			for prompt in foreignWatched do
+				if prompt.Parent then
+					applyForeign(prompt)
+				end
+			end
+		end
+	end
+	readPlot(state.State)
+	state:Observe(readPlot)
+	for _, d in workspace:GetDescendants() do
+		watchForeign(d)
+	end
+	workspace.DescendantAdded:Connect(watchForeign)
 	for _, d in workspace:GetDescendants() do
 		custom(d)
 	end

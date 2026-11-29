@@ -626,7 +626,7 @@
         ],
         [
          0,
-         244
+         158
         ]
        ]
       },
@@ -2149,747 +2149,6 @@
          ]
         }
        ]
-      },
-      {
-       "className": "Frame",
-       "name": "BtnIndexCell",
-       "properties": {
-        "Size": {
-         "UDim2": [
-          [
-           0,
-           72
-          ],
-          [
-           0,
-           72
-          ]
-         ]
-        },
-        "Position": {
-         "UDim2": [
-          [
-           0,
-           0
-          ],
-          [
-           0,
-           0
-          ]
-         ]
-        },
-        "AnchorPoint": {
-         "Vector2": [
-          0,
-          0
-         ]
-        },
-        "ZIndex": 0,
-        "BackgroundTransparency": 1,
-        "LayoutOrder": 2
-       },
-       "children": [
-        {
-         "className": "TextButton",
-         "name": "BtnIndex",
-         "properties": {
-          "Size": {
-           "UDim2": [
-            [
-             0,
-             72
-            ],
-            [
-             0,
-             72
-            ]
-           ]
-          },
-          "Position": {
-           "UDim2": [
-            [
-             0.5,
-             0
-            ],
-            [
-             0,
-             0
-            ]
-           ]
-          },
-          "AnchorPoint": {
-           "Vector2": [
-            0.5,
-            0
-           ]
-          },
-          "ZIndex": 0,
-          "BackgroundTransparency": 1,
-          "Text": "",
-          "AutoButtonColor": false
-         },
-         "attributes": {
-          "HoverScale": 1.06,
-          "HoverRotate": 0.0,
-          "HoverTime": 0.1,
-          "HoverStyle": "Back",
-          "PressScale": 0.94,
-          "PressTime": 0.08,
-          "OpensPage": "HeroIndex"
-         },
-         "children": [
-          {
-           "className": "Frame",
-           "name": "Shadow",
-           "properties": {
-            "Size": {
-             "UDim2": [
-              [
-               1,
-               -6
-              ],
-              [
-               1,
-               -10
-              ]
-             ]
-            },
-            "Position": {
-             "UDim2": [
-              [
-               0,
-               3
-              ],
-              [
-               0,
-               7
-              ]
-             ]
-            },
-            "ZIndex": 0,
-            "BackgroundColor3": {
-             "Color3": [
-              0.2784,
-              0.1804,
-              0.6392
-             ]
-            },
-            "BorderSizePixel": 0
-           },
-           "children": [
-            {
-             "className": "UICorner",
-             "name": "Corner",
-             "properties": {
-              "CornerRadius": {
-               "UDim": [
-                0,
-                20
-               ]
-              }
-             }
-            }
-           ]
-          },
-          {
-           "className": "Frame",
-           "name": "Face",
-           "properties": {
-            "Size": {
-             "UDim2": [
-              [
-               1,
-               -6
-              ],
-              [
-               1,
-               -10
-              ]
-             ]
-            },
-            "Position": {
-             "UDim2": [
-              [
-               0,
-               3
-              ],
-              [
-               0,
-               3
-              ]
-             ]
-            },
-            "ZIndex": 1,
-            "BackgroundColor3": {
-             "Color3": [
-              1.0,
-              1.0,
-              1.0
-             ]
-            }
-           },
-           "children": [
-            {
-             "className": "UICorner",
-             "name": "Corner",
-             "properties": {
-              "CornerRadius": {
-               "UDim": [
-                0,
-                20
-               ]
-              }
-             }
-            },
-            {
-             "className": "UIGradient",
-             "name": "Gradient",
-             "properties": {
-              "Rotation": -90,
-              "Color": {
-               "ColorSequence": {
-                "keypoints": [
-                 {
-                  "time": 0,
-                  "color": [
-                   0.6588,
-                   0.3333,
-                   0.9686
-                  ]
-                 },
-                 {
-                  "time": 1,
-                  "color": [
-                   0.7294,
-                   0.4431,
-                   1.0
-                  ]
-                 }
-                ]
-               }
-              }
-             }
-            },
-            {
-             "className": "UIStroke",
-             "name": "Stroke",
-             "properties": {
-              "Thickness": 3,
-              "ApplyStrokeMode": "Border",
-              "Color": {
-               "Color3": [
-                0.0431,
-                0.051,
-                0.1686
-               ]
-              }
-             }
-            },
-            {
-             "className": "ImageLabel",
-             "name": "Icon",
-             "properties": {
-              "Size": {
-               "UDim2": [
-                [
-                 0,
-                 40
-                ],
-                [
-                 0,
-                 40
-                ]
-               ]
-              },
-              "Position": {
-               "UDim2": [
-                [
-                 0.5,
-                 0
-                ],
-                [
-                 0,
-                 1
-                ]
-               ]
-              },
-              "AnchorPoint": {
-               "Vector2": [
-                0.5,
-                0
-               ]
-              },
-              "ZIndex": 0,
-              "BackgroundTransparency": 1,
-              "ScaleType": "Fit"
-             },
-             "attributes": {
-              "PendingIcon": "IconIndexBig",
-              "IconName": "IconIndexBig",
-              "IconKey": "IconIndexBig"
-             }
-            },
-            {
-             "className": "Frame",
-             "name": "BadgeCell",
-             "properties": {
-              "Size": {
-               "UDim2": [
-                [
-                 0,
-                 26
-                ],
-                [
-                 0,
-                 26
-                ]
-               ]
-              },
-              "Position": {
-               "UDim2": [
-                [
-                 1,
-                 6
-                ],
-                [
-                 0,
-                 -6
-                ]
-               ]
-              },
-              "AnchorPoint": {
-               "Vector2": [
-                1,
-                0
-               ]
-              },
-              "ZIndex": 4,
-              "Visible": false,
-              "BackgroundTransparency": 1
-             },
-             "children": [
-              {
-               "className": "Frame",
-               "name": "Badge",
-               "properties": {
-                "Size": {
-                 "UDim2": [
-                  [
-                   1,
-                   -4
-                  ],
-                  [
-                   1,
-                   -4
-                  ]
-                 ]
-                },
-                "Position": {
-                 "UDim2": [
-                  [
-                   0,
-                   2
-                  ],
-                  [
-                   0,
-                   2
-                  ]
-                 ]
-                },
-                "ZIndex": 5,
-                "BackgroundColor3": {
-                 "Color3": [
-                  0.9412,
-                  0.2667,
-                  0.2196
-                 ]
-                }
-               },
-               "children": [
-                {
-                 "className": "UICorner",
-                 "name": "Corner",
-                 "properties": {
-                  "CornerRadius": {
-                   "UDim": [
-                    0,
-                    13
-                   ]
-                  }
-                 }
-                },
-                {
-                 "className": "UIGradient",
-                 "name": "Gradient",
-                 "properties": {
-                  "Rotation": -90,
-                  "Color": {
-                   "ColorSequence": {
-                    "keypoints": [
-                     {
-                      "time": 0,
-                      "color": [
-                       0.8588,
-                       0.8588,
-                       0.8588
-                      ]
-                     },
-                     {
-                      "time": 1,
-                      "color": [
-                       1.0,
-                       1.0,
-                       1.0
-                      ]
-                     }
-                    ]
-                   }
-                  }
-                 }
-                },
-                {
-                 "className": "UIStroke",
-                 "name": "Stroke",
-                 "properties": {
-                  "Thickness": 2,
-                  "ApplyStrokeMode": "Border",
-                  "Color": {
-                   "Color3": [
-                    0.0431,
-                    0.051,
-                    0.1686
-                   ]
-                  }
-                 }
-                },
-                {
-                 "className": "TextLabel",
-                 "name": "BadgeText",
-                 "properties": {
-                  "Size": {
-                   "UDim2": [
-                    [
-                     0,
-                     18
-                    ],
-                    [
-                     0,
-                     20
-                    ]
-                   ]
-                  },
-                  "Position": {
-                   "UDim2": [
-                    [
-                     0.5,
-                     0
-                    ],
-                    [
-                     0.5,
-                     0
-                    ]
-                   ]
-                  },
-                  "AnchorPoint": {
-                   "Vector2": [
-                    0.5,
-                    0.5
-                   ]
-                  },
-                  "ZIndex": 0,
-                  "BackgroundTransparency": 1,
-                  "Text": "!",
-                  "TextScaled": true,
-                  "FontFace": {
-                   "Font": {
-                    "family": "rbxasset://fonts/families/LuckiestGuy.json",
-                    "weight": "Regular",
-                    "style": "Normal"
-                   }
-                  },
-                  "TextColor3": {
-                   "Color3": [
-                    1.0,
-                    1.0,
-                    1.0
-                   ]
-                  },
-                  "TextXAlignment": "Center"
-                 },
-                 "children": [
-                  {
-                   "className": "UIStroke",
-                   "name": "Stroke",
-                   "properties": {
-                    "Thickness": 1.5,
-                    "ApplyStrokeMode": "Contextual",
-                    "Color": {
-                     "Color3": [
-                      0.051,
-                      0.0588,
-                      0.1686
-                     ]
-                    },
-                    "LineJoinMode": "Bevel"
-                   }
-                  },
-                  {
-                   "className": "UITextSizeConstraint",
-                   "name": "SizeCap",
-                   "properties": {
-                    "MaxTextSize": 16,
-                    "MinTextSize": 9
-                   }
-                  },
-                  {
-                   "className": "UIPadding",
-                   "name": "Nudge",
-                   "properties": {
-                    "PaddingTop": {
-                     "UDim": [
-                      0,
-                      4
-                     ]
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "className": "UIStroke",
-                 "name": "Bevel",
-                 "properties": {
-                  "Thickness": 2,
-                  "ApplyStrokeMode": "Border",
-                  "BorderStrokePosition": "Inner",
-                  "BorderOffset": {
-                   "UDim": [
-                    0,
-                    -2
-                   ]
-                  },
-                  "ZIndex": 2,
-                  "Color": {
-                   "Color3": [
-                    1.0,
-                    1.0,
-                    1.0
-                   ]
-                  }
-                 },
-                 "children": [
-                  {
-                   "className": "UIGradient",
-                   "name": "Shade",
-                   "properties": {
-                    "Rotation": 90,
-                    "Transparency": {
-                     "NumberSequence": {
-                      "keypoints": [
-                       {
-                        "time": 0,
-                        "value": 0.3,
-                        "envelope": 0
-                       },
-                       {
-                        "time": 1,
-                        "value": 0.55,
-                        "envelope": 0
-                       }
-                      ]
-                     }
-                    }
-                   }
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "className": "TextLabel",
-             "name": "Caption",
-             "properties": {
-              "Size": {
-               "UDim2": [
-                [
-                 0,
-                 70
-                ],
-                [
-                 0,
-                 22
-                ]
-               ]
-              },
-              "Position": {
-               "UDim2": [
-                [
-                 0.5,
-                 0
-                ],
-                [
-                 1,
-                 -2
-                ]
-               ]
-              },
-              "AnchorPoint": {
-               "Vector2": [
-                0.5,
-                1
-               ]
-              },
-              "ZIndex": 4,
-              "BackgroundTransparency": 1,
-              "Text": "INDEX",
-              "TextScaled": true,
-              "FontFace": {
-               "Font": {
-                "family": "rbxasset://fonts/families/LuckiestGuy.json",
-                "weight": "Regular",
-                "style": "Normal"
-               }
-              },
-              "TextColor3": {
-               "Color3": [
-                1.0,
-                1.0,
-                1.0
-               ]
-              },
-              "TextXAlignment": "Center"
-             },
-             "children": [
-              {
-               "className": "UIStroke",
-               "name": "Stroke",
-               "properties": {
-                "Thickness": 2,
-                "ApplyStrokeMode": "Contextual",
-                "Color": {
-                 "Color3": [
-                  0.051,
-                  0.0588,
-                  0.1686
-                 ]
-                },
-                "LineJoinMode": "Bevel"
-               }
-              },
-              {
-               "className": "UITextSizeConstraint",
-               "name": "SizeCap",
-               "properties": {
-                "MaxTextSize": 18,
-                "MinTextSize": 9
-               }
-              },
-              {
-               "className": "UIPadding",
-               "name": "Nudge",
-               "properties": {
-                "PaddingTop": {
-                 "UDim": [
-                  0,
-                  4
-                 ]
-                }
-               }
-              },
-              {
-               "className": "UIGradient",
-               "name": "TextShade",
-               "properties": {
-                "Rotation": 90,
-                "Color": {
-                 "ColorSequence": {
-                  "keypoints": [
-                   {
-                    "time": 0,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 0.55,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 1,
-                    "color": [
-                     0.78,
-                     0.82,
-                     0.9
-                    ]
-                   }
-                  ]
-                 }
-                }
-               }
-              }
-             ]
-            },
-            {
-             "className": "UIStroke",
-             "name": "Bevel",
-             "properties": {
-              "Thickness": 3,
-              "ApplyStrokeMode": "Border",
-              "BorderStrokePosition": "Inner",
-              "BorderOffset": {
-               "UDim": [
-                0,
-                -4
-               ]
-              },
-              "ZIndex": 2,
-              "Color": {
-               "Color3": [
-                1.0,
-                1.0,
-                1.0
-               ]
-              }
-             },
-             "children": [
-              {
-               "className": "UIGradient",
-               "name": "Shade",
-               "properties": {
-                "Rotation": 90,
-                "Transparency": {
-                 "NumberSequence": {
-                  "keypoints": [
-                   {
-                    "time": 0,
-                    "value": 0.05,
-                    "envelope": 0
-                   },
-                   {
-                    "time": 1,
-                    "value": 0.8,
-                    "envelope": 0
-                   }
-                  ]
-                 }
-                }
-               }
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
       }
      ]
     },
@@ -2901,11 +2160,11 @@
        "UDim2": [
         [
          0,
-         76
+         68
         ],
         [
          0,
-         330
+         376
         ]
        ]
       },
@@ -2917,7 +2176,7 @@
         ],
         [
          0,
-         140
+         113
         ]
        ]
       },
@@ -2955,11 +2214,11 @@
          "UDim2": [
           [
            0,
-           72
+           64
           ],
           [
            0,
-           72
+           64
           ]
          ]
         },
@@ -2994,11 +2253,11 @@
            "UDim2": [
             [
              0,
-             72
+             64
             ],
             [
              0,
-             72
+             64
             ]
            ]
           },
@@ -3081,7 +2340,7 @@
               "CornerRadius": {
                "UDim": [
                 0,
-                20
+                18
                ]
               }
              }
@@ -3133,7 +2392,7 @@
               "CornerRadius": {
                "UDim": [
                 0,
-                20
+                18
                ]
               }
              }
@@ -3190,11 +2449,11 @@
                "UDim2": [
                 [
                  0,
-                 40
+                 36
                 ],
                 [
                  0,
-                 40
+                 36
                 ]
                ]
               },
@@ -3234,11 +2493,11 @@
                "UDim2": [
                 [
                  0,
-                 26
+                 23
                 ],
                 [
                  0,
-                 26
+                 23
                 ]
                ]
               },
@@ -3246,11 +2505,11 @@
                "UDim2": [
                 [
                  1,
-                 6
+                 5
                 ],
                 [
                  0,
-                 -6
+                 -5
                 ]
                ]
               },
@@ -3310,7 +2569,7 @@
                   "CornerRadius": {
                    "UDim": [
                     0,
-                    13
+                    12
                    ]
                   }
                  }
@@ -3367,7 +2626,7 @@
                    "UDim2": [
                     [
                      0,
-                     18
+                     16
                     ],
                     [
                      0,
@@ -3512,11 +2771,11 @@
                "UDim2": [
                 [
                  0,
-                 70
+                 62
                 ],
                 [
                  0,
-                 22
+                 20
                 ]
                ]
               },
@@ -3563,7 +2822,7 @@
                "className": "UIStroke",
                "name": "Stroke",
                "properties": {
-                "Thickness": 2,
+                "Thickness": 1.5,
                 "ApplyStrokeMode": "Contextual",
                 "Color": {
                  "Color3": [
@@ -3579,7 +2838,7 @@
                "className": "UITextSizeConstraint",
                "name": "SizeCap",
                "properties": {
-                "MaxTextSize": 18,
+                "MaxTextSize": 16,
                 "MinTextSize": 9
                }
               },
@@ -3592,43 +2851,6 @@
                   0,
                   4
                  ]
-                }
-               }
-              },
-              {
-               "className": "UIGradient",
-               "name": "TextShade",
-               "properties": {
-                "Rotation": 90,
-                "Color": {
-                 "ColorSequence": {
-                  "keypoints": [
-                   {
-                    "time": 0,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 0.55,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 1,
-                    "color": [
-                     0.78,
-                     0.82,
-                     0.9
-                    ]
-                   }
-                  ]
-                 }
                 }
                }
               }
@@ -3644,7 +2866,7 @@
               "BorderOffset": {
                "UDim": [
                 0,
-                -4
+                -3
                ]
               },
               "ZIndex": 2,
@@ -3696,11 +2918,11 @@
          "UDim2": [
           [
            0,
-           72
+           64
           ],
           [
            0,
-           72
+           64
           ]
          ]
         },
@@ -3735,11 +2957,11 @@
            "UDim2": [
             [
              0,
-             72
+             64
             ],
             [
              0,
-             72
+             64
             ]
            ]
           },
@@ -3822,7 +3044,7 @@
               "CornerRadius": {
                "UDim": [
                 0,
-                20
+                18
                ]
               }
              }
@@ -3874,7 +3096,7 @@
               "CornerRadius": {
                "UDim": [
                 0,
-                20
+                18
                ]
               }
              }
@@ -3931,11 +3153,11 @@
                "UDim2": [
                 [
                  0,
-                 40
+                 36
                 ],
                 [
                  0,
-                 40
+                 36
                 ]
                ]
               },
@@ -3975,11 +3197,11 @@
                "UDim2": [
                 [
                  0,
-                 26
+                 23
                 ],
                 [
                  0,
-                 26
+                 23
                 ]
                ]
               },
@@ -3987,11 +3209,11 @@
                "UDim2": [
                 [
                  1,
-                 6
+                 5
                 ],
                 [
                  0,
-                 -6
+                 -5
                 ]
                ]
               },
@@ -4051,7 +3273,7 @@
                   "CornerRadius": {
                    "UDim": [
                     0,
-                    13
+                    12
                    ]
                   }
                  }
@@ -4108,7 +3330,7 @@
                    "UDim2": [
                     [
                      0,
-                     18
+                     16
                     ],
                     [
                      0,
@@ -4253,11 +3475,11 @@
                "UDim2": [
                 [
                  0,
-                 70
+                 62
                 ],
                 [
                  0,
-                 22
+                 20
                 ]
                ]
               },
@@ -4304,7 +3526,7 @@
                "className": "UIStroke",
                "name": "Stroke",
                "properties": {
-                "Thickness": 2,
+                "Thickness": 1.5,
                 "ApplyStrokeMode": "Contextual",
                 "Color": {
                  "Color3": [
@@ -4320,7 +3542,7 @@
                "className": "UITextSizeConstraint",
                "name": "SizeCap",
                "properties": {
-                "MaxTextSize": 18,
+                "MaxTextSize": 16,
                 "MinTextSize": 9
                }
               },
@@ -4333,43 +3555,6 @@
                   0,
                   4
                  ]
-                }
-               }
-              },
-              {
-               "className": "UIGradient",
-               "name": "TextShade",
-               "properties": {
-                "Rotation": 90,
-                "Color": {
-                 "ColorSequence": {
-                  "keypoints": [
-                   {
-                    "time": 0,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 0.55,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 1,
-                    "color": [
-                     0.78,
-                     0.82,
-                     0.9
-                    ]
-                   }
-                  ]
-                 }
                 }
                }
               }
@@ -4385,7 +3570,7 @@
               "BorderOffset": {
                "UDim": [
                 0,
-                -4
+                -3
                ]
               },
               "ZIndex": 2,
@@ -4437,11 +3622,11 @@
          "UDim2": [
           [
            0,
-           72
+           64
           ],
           [
            0,
-           72
+           64
           ]
          ]
         },
@@ -4476,11 +3661,11 @@
            "UDim2": [
             [
              0,
-             72
+             64
             ],
             [
              0,
-             72
+             64
             ]
            ]
           },
@@ -4563,7 +3748,7 @@
               "CornerRadius": {
                "UDim": [
                 0,
-                20
+                18
                ]
               }
              }
@@ -4615,7 +3800,7 @@
               "CornerRadius": {
                "UDim": [
                 0,
-                20
+                18
                ]
               }
              }
@@ -4672,11 +3857,11 @@
                "UDim2": [
                 [
                  0,
-                 40
+                 36
                 ],
                 [
                  0,
-                 40
+                 36
                 ]
                ]
               },
@@ -4716,11 +3901,11 @@
                "UDim2": [
                 [
                  0,
-                 26
+                 23
                 ],
                 [
                  0,
-                 26
+                 23
                 ]
                ]
               },
@@ -4728,11 +3913,11 @@
                "UDim2": [
                 [
                  1,
-                 6
+                 5
                 ],
                 [
                  0,
-                 -6
+                 -5
                 ]
                ]
               },
@@ -4792,7 +3977,7 @@
                   "CornerRadius": {
                    "UDim": [
                     0,
-                    13
+                    12
                    ]
                   }
                  }
@@ -4849,7 +4034,7 @@
                    "UDim2": [
                     [
                      0,
-                     18
+                     16
                     ],
                     [
                      0,
@@ -4994,11 +4179,11 @@
                "UDim2": [
                 [
                  0,
-                 70
+                 62
                 ],
                 [
                  0,
-                 22
+                 20
                 ]
                ]
               },
@@ -5045,7 +4230,7 @@
                "className": "UIStroke",
                "name": "Stroke",
                "properties": {
-                "Thickness": 2,
+                "Thickness": 1.5,
                 "ApplyStrokeMode": "Contextual",
                 "Color": {
                  "Color3": [
@@ -5061,7 +4246,7 @@
                "className": "UITextSizeConstraint",
                "name": "SizeCap",
                "properties": {
-                "MaxTextSize": 18,
+                "MaxTextSize": 16,
                 "MinTextSize": 9
                }
               },
@@ -5076,43 +4261,6 @@
                  ]
                 }
                }
-              },
-              {
-               "className": "UIGradient",
-               "name": "TextShade",
-               "properties": {
-                "Rotation": 90,
-                "Color": {
-                 "ColorSequence": {
-                  "keypoints": [
-                   {
-                    "time": 0,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 0.55,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 1,
-                    "color": [
-                     0.78,
-                     0.82,
-                     0.9
-                    ]
-                   }
-                  ]
-                 }
-                }
-               }
               }
              ]
             },
@@ -5124,11 +4272,11 @@
                "UDim2": [
                 [
                  0,
-                 68
+                 60
                 ],
                 [
                  0,
-                 22
+                 20
                 ]
                ]
               },
@@ -5257,7 +4405,7 @@
                    "UDim2": [
                     [
                      0,
-                     62
+                     55
                     ],
                     [
                      0,
@@ -5404,7 +4552,7 @@
               "BorderOffset": {
                "UDim": [
                 0,
-                -4
+                -3
                ]
               },
               "ZIndex": 2,
@@ -5450,17 +4598,17 @@
       },
       {
        "className": "Frame",
-       "name": "BtnRebirthCell",
+       "name": "BtnIndexCell",
        "properties": {
         "Size": {
          "UDim2": [
           [
            0,
-           72
+           64
           ],
           [
            0,
-           72
+           64
           ]
          ]
         },
@@ -5489,17 +4637,17 @@
        "children": [
         {
          "className": "TextButton",
-         "name": "BtnRebirth",
+         "name": "BtnIndex",
          "properties": {
           "Size": {
            "UDim2": [
             [
              0,
-             72
+             64
             ],
             [
              0,
-             72
+             64
             ]
            ]
           },
@@ -5533,7 +4681,7 @@
           "HoverStyle": "Back",
           "PressScale": 0.94,
           "PressTime": 0.08,
-          "OpensPage": "Rebirth"
+          "OpensPage": "HeroIndex"
          },
          "children": [
           {
@@ -5567,9 +4715,9 @@
             "ZIndex": 0,
             "BackgroundColor3": {
              "Color3": [
-              0.6471,
-              0.6588,
-              0.1176
+              0.2784,
+              0.1804,
+              0.6392
              ]
             },
             "BorderSizePixel": 0
@@ -5582,7 +4730,7 @@
               "CornerRadius": {
                "UDim": [
                 0,
-                20
+                18
                ]
               }
              }
@@ -5634,7 +4782,7 @@
               "CornerRadius": {
                "UDim": [
                 0,
-                20
+                18
                ]
               }
              }
@@ -5650,17 +4798,17 @@
                  {
                   "time": 0,
                   "color": [
-                   1.0,
-                   0.7882,
-                   0.2353
+                   0.6588,
+                   0.3333,
+                   0.9686
                   ]
                  },
                  {
                   "time": 1,
                   "color": [
-                   1.0,
-                   0.8157,
-                   0.3373
+                   0.7294,
+                   0.4431,
+                   1.0
                   ]
                  }
                 ]
@@ -5691,11 +4839,11 @@
                "UDim2": [
                 [
                  0,
-                 40
+                 36
                 ],
                 [
                  0,
-                 40
+                 36
                 ]
                ]
               },
@@ -5722,9 +4870,9 @@
               "ScaleType": "Fit"
              },
              "attributes": {
-              "PendingIcon": "IconRebirthBig",
-              "IconName": "IconRebirthBig",
-              "IconKey": "IconRebirthBig"
+              "PendingIcon": "IconIndexBig",
+              "IconName": "IconIndexBig",
+              "IconKey": "IconIndexBig"
              }
             },
             {
@@ -5735,11 +4883,11 @@
                "UDim2": [
                 [
                  0,
-                 26
+                 23
                 ],
                 [
                  0,
-                 26
+                 23
                 ]
                ]
               },
@@ -5747,11 +4895,11 @@
                "UDim2": [
                 [
                  1,
-                 6
+                 5
                 ],
                 [
                  0,
-                 -6
+                 -5
                 ]
                ]
               },
@@ -5811,7 +4959,7 @@
                   "CornerRadius": {
                    "UDim": [
                     0,
-                    13
+                    12
                    ]
                   }
                  }
@@ -5868,7 +5016,7 @@
                    "UDim2": [
                     [
                      0,
-                     18
+                     16
                     ],
                     [
                      0,
@@ -6013,11 +5161,715 @@
                "UDim2": [
                 [
                  0,
-                 70
+                 62
                 ],
                 [
                  0,
-                 22
+                 20
+                ]
+               ]
+              },
+              "Position": {
+               "UDim2": [
+                [
+                 0.5,
+                 0
+                ],
+                [
+                 1,
+                 -2
+                ]
+               ]
+              },
+              "AnchorPoint": {
+               "Vector2": [
+                0.5,
+                1
+               ]
+              },
+              "ZIndex": 4,
+              "BackgroundTransparency": 1,
+              "Text": "INDEX",
+              "TextScaled": true,
+              "FontFace": {
+               "Font": {
+                "family": "rbxasset://fonts/families/LuckiestGuy.json",
+                "weight": "Regular",
+                "style": "Normal"
+               }
+              },
+              "TextColor3": {
+               "Color3": [
+                1.0,
+                1.0,
+                1.0
+               ]
+              },
+              "TextXAlignment": "Center"
+             },
+             "children": [
+              {
+               "className": "UIStroke",
+               "name": "Stroke",
+               "properties": {
+                "Thickness": 1.5,
+                "ApplyStrokeMode": "Contextual",
+                "Color": {
+                 "Color3": [
+                  0.051,
+                  0.0588,
+                  0.1686
+                 ]
+                },
+                "LineJoinMode": "Bevel"
+               }
+              },
+              {
+               "className": "UITextSizeConstraint",
+               "name": "SizeCap",
+               "properties": {
+                "MaxTextSize": 16,
+                "MinTextSize": 9
+               }
+              },
+              {
+               "className": "UIPadding",
+               "name": "Nudge",
+               "properties": {
+                "PaddingTop": {
+                 "UDim": [
+                  0,
+                  4
+                 ]
+                }
+               }
+              }
+             ]
+            },
+            {
+             "className": "UIStroke",
+             "name": "Bevel",
+             "properties": {
+              "Thickness": 3,
+              "ApplyStrokeMode": "Border",
+              "BorderStrokePosition": "Inner",
+              "BorderOffset": {
+               "UDim": [
+                0,
+                -3
+               ]
+              },
+              "ZIndex": 2,
+              "Color": {
+               "Color3": [
+                1.0,
+                1.0,
+                1.0
+               ]
+              }
+             },
+             "children": [
+              {
+               "className": "UIGradient",
+               "name": "Shade",
+               "properties": {
+                "Rotation": 90,
+                "Transparency": {
+                 "NumberSequence": {
+                  "keypoints": [
+                   {
+                    "time": 0,
+                    "value": 0.05,
+                    "envelope": 0
+                   },
+                   {
+                    "time": 1,
+                    "value": 0.8,
+                    "envelope": 0
+                   }
+                  ]
+                 }
+                }
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "className": "Frame",
+       "name": "BtnRebirthCell",
+       "properties": {
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           64
+          ],
+          [
+           0,
+           64
+          ]
+         ]
+        },
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "AnchorPoint": {
+         "Vector2": [
+          0,
+          0
+         ]
+        },
+        "ZIndex": 0,
+        "BackgroundTransparency": 1,
+        "LayoutOrder": 4
+       },
+       "children": [
+        {
+         "className": "TextButton",
+         "name": "BtnRebirth",
+         "properties": {
+          "Size": {
+           "UDim2": [
+            [
+             0,
+             64
+            ],
+            [
+             0,
+             64
+            ]
+           ]
+          },
+          "Position": {
+           "UDim2": [
+            [
+             0.5,
+             0
+            ],
+            [
+             0,
+             0
+            ]
+           ]
+          },
+          "AnchorPoint": {
+           "Vector2": [
+            0.5,
+            0
+           ]
+          },
+          "ZIndex": 0,
+          "BackgroundTransparency": 1,
+          "Text": "",
+          "AutoButtonColor": false
+         },
+         "attributes": {
+          "HoverScale": 1.06,
+          "HoverRotate": 0.0,
+          "HoverTime": 0.1,
+          "HoverStyle": "Back",
+          "PressScale": 0.94,
+          "PressTime": 0.08,
+          "OpensPage": "Rebirth"
+         },
+         "children": [
+          {
+           "className": "Frame",
+           "name": "Shadow",
+           "properties": {
+            "Size": {
+             "UDim2": [
+              [
+               1,
+               -6
+              ],
+              [
+               1,
+               -10
+              ]
+             ]
+            },
+            "Position": {
+             "UDim2": [
+              [
+               0,
+               3
+              ],
+              [
+               0,
+               7
+              ]
+             ]
+            },
+            "ZIndex": 0,
+            "BackgroundColor3": {
+             "Color3": [
+              0.6471,
+              0.6588,
+              0.1176
+             ]
+            },
+            "BorderSizePixel": 0
+           },
+           "children": [
+            {
+             "className": "UICorner",
+             "name": "Corner",
+             "properties": {
+              "CornerRadius": {
+               "UDim": [
+                0,
+                18
+               ]
+              }
+             }
+            }
+           ]
+          },
+          {
+           "className": "Frame",
+           "name": "Face",
+           "properties": {
+            "Size": {
+             "UDim2": [
+              [
+               1,
+               -6
+              ],
+              [
+               1,
+               -10
+              ]
+             ]
+            },
+            "Position": {
+             "UDim2": [
+              [
+               0,
+               3
+              ],
+              [
+               0,
+               3
+              ]
+             ]
+            },
+            "ZIndex": 1,
+            "BackgroundColor3": {
+             "Color3": [
+              1.0,
+              1.0,
+              1.0
+             ]
+            }
+           },
+           "children": [
+            {
+             "className": "UICorner",
+             "name": "Corner",
+             "properties": {
+              "CornerRadius": {
+               "UDim": [
+                0,
+                18
+               ]
+              }
+             }
+            },
+            {
+             "className": "UIGradient",
+             "name": "Gradient",
+             "properties": {
+              "Rotation": -90,
+              "Color": {
+               "ColorSequence": {
+                "keypoints": [
+                 {
+                  "time": 0,
+                  "color": [
+                   1.0,
+                   0.7882,
+                   0.2353
+                  ]
+                 },
+                 {
+                  "time": 1,
+                  "color": [
+                   1.0,
+                   0.8157,
+                   0.3373
+                  ]
+                 }
+                ]
+               }
+              }
+             }
+            },
+            {
+             "className": "UIStroke",
+             "name": "Stroke",
+             "properties": {
+              "Thickness": 3,
+              "ApplyStrokeMode": "Border",
+              "Color": {
+               "Color3": [
+                0.0431,
+                0.051,
+                0.1686
+               ]
+              }
+             }
+            },
+            {
+             "className": "ImageLabel",
+             "name": "Icon",
+             "properties": {
+              "Size": {
+               "UDim2": [
+                [
+                 0,
+                 36
+                ],
+                [
+                 0,
+                 36
+                ]
+               ]
+              },
+              "Position": {
+               "UDim2": [
+                [
+                 0.5,
+                 0
+                ],
+                [
+                 0,
+                 1
+                ]
+               ]
+              },
+              "AnchorPoint": {
+               "Vector2": [
+                0.5,
+                0
+               ]
+              },
+              "ZIndex": 0,
+              "BackgroundTransparency": 1,
+              "ScaleType": "Fit"
+             },
+             "attributes": {
+              "PendingIcon": "IconRebirthBig",
+              "IconName": "IconRebirthBig",
+              "IconKey": "IconRebirthBig"
+             }
+            },
+            {
+             "className": "Frame",
+             "name": "BadgeCell",
+             "properties": {
+              "Size": {
+               "UDim2": [
+                [
+                 0,
+                 23
+                ],
+                [
+                 0,
+                 23
+                ]
+               ]
+              },
+              "Position": {
+               "UDim2": [
+                [
+                 1,
+                 5
+                ],
+                [
+                 0,
+                 -5
+                ]
+               ]
+              },
+              "AnchorPoint": {
+               "Vector2": [
+                1,
+                0
+               ]
+              },
+              "ZIndex": 4,
+              "Visible": false,
+              "BackgroundTransparency": 1
+             },
+             "children": [
+              {
+               "className": "Frame",
+               "name": "Badge",
+               "properties": {
+                "Size": {
+                 "UDim2": [
+                  [
+                   1,
+                   -4
+                  ],
+                  [
+                   1,
+                   -4
+                  ]
+                 ]
+                },
+                "Position": {
+                 "UDim2": [
+                  [
+                   0,
+                   2
+                  ],
+                  [
+                   0,
+                   2
+                  ]
+                 ]
+                },
+                "ZIndex": 5,
+                "BackgroundColor3": {
+                 "Color3": [
+                  0.9412,
+                  0.2667,
+                  0.2196
+                 ]
+                }
+               },
+               "children": [
+                {
+                 "className": "UICorner",
+                 "name": "Corner",
+                 "properties": {
+                  "CornerRadius": {
+                   "UDim": [
+                    0,
+                    12
+                   ]
+                  }
+                 }
+                },
+                {
+                 "className": "UIGradient",
+                 "name": "Gradient",
+                 "properties": {
+                  "Rotation": -90,
+                  "Color": {
+                   "ColorSequence": {
+                    "keypoints": [
+                     {
+                      "time": 0,
+                      "color": [
+                       0.8588,
+                       0.8588,
+                       0.8588
+                      ]
+                     },
+                     {
+                      "time": 1,
+                      "color": [
+                       1.0,
+                       1.0,
+                       1.0
+                      ]
+                     }
+                    ]
+                   }
+                  }
+                 }
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Stroke",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "Color": {
+                   "Color3": [
+                    0.0431,
+                    0.051,
+                    0.1686
+                   ]
+                  }
+                 }
+                },
+                {
+                 "className": "TextLabel",
+                 "name": "BadgeText",
+                 "properties": {
+                  "Size": {
+                   "UDim2": [
+                    [
+                     0,
+                     16
+                    ],
+                    [
+                     0,
+                     20
+                    ]
+                   ]
+                  },
+                  "Position": {
+                   "UDim2": [
+                    [
+                     0.5,
+                     0
+                    ],
+                    [
+                     0.5,
+                     0
+                    ]
+                   ]
+                  },
+                  "AnchorPoint": {
+                   "Vector2": [
+                    0.5,
+                    0.5
+                   ]
+                  },
+                  "ZIndex": 0,
+                  "BackgroundTransparency": 1,
+                  "Text": "!",
+                  "TextScaled": true,
+                  "FontFace": {
+                   "Font": {
+                    "family": "rbxasset://fonts/families/LuckiestGuy.json",
+                    "weight": "Regular",
+                    "style": "Normal"
+                   }
+                  },
+                  "TextColor3": {
+                   "Color3": [
+                    1.0,
+                    1.0,
+                    1.0
+                   ]
+                  },
+                  "TextXAlignment": "Center"
+                 },
+                 "children": [
+                  {
+                   "className": "UIStroke",
+                   "name": "Stroke",
+                   "properties": {
+                    "Thickness": 1.5,
+                    "ApplyStrokeMode": "Contextual",
+                    "Color": {
+                     "Color3": [
+                      0.051,
+                      0.0588,
+                      0.1686
+                     ]
+                    },
+                    "LineJoinMode": "Bevel"
+                   }
+                  },
+                  {
+                   "className": "UITextSizeConstraint",
+                   "name": "SizeCap",
+                   "properties": {
+                    "MaxTextSize": 16,
+                    "MinTextSize": 9
+                   }
+                  },
+                  {
+                   "className": "UIPadding",
+                   "name": "Nudge",
+                   "properties": {
+                    "PaddingTop": {
+                     "UDim": [
+                      0,
+                      4
+                     ]
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "className": "UIStroke",
+                 "name": "Bevel",
+                 "properties": {
+                  "Thickness": 2,
+                  "ApplyStrokeMode": "Border",
+                  "BorderStrokePosition": "Inner",
+                  "BorderOffset": {
+                   "UDim": [
+                    0,
+                    -2
+                   ]
+                  },
+                  "ZIndex": 2,
+                  "Color": {
+                   "Color3": [
+                    1.0,
+                    1.0,
+                    1.0
+                   ]
+                  }
+                 },
+                 "children": [
+                  {
+                   "className": "UIGradient",
+                   "name": "Shade",
+                   "properties": {
+                    "Rotation": 90,
+                    "Transparency": {
+                     "NumberSequence": {
+                      "keypoints": [
+                       {
+                        "time": 0,
+                        "value": 0.3,
+                        "envelope": 0
+                       },
+                       {
+                        "time": 1,
+                        "value": 0.55,
+                        "envelope": 0
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "className": "TextLabel",
+             "name": "Caption",
+             "properties": {
+              "Size": {
+               "UDim2": [
+                [
+                 0,
+                 62
+                ],
+                [
+                 0,
+                 20
                 ]
                ]
               },
@@ -6064,7 +5916,7 @@
                "className": "UIStroke",
                "name": "Stroke",
                "properties": {
-                "Thickness": 2,
+                "Thickness": 1.5,
                 "ApplyStrokeMode": "Contextual",
                 "Color": {
                  "Color3": [
@@ -6080,7 +5932,7 @@
                "className": "UITextSizeConstraint",
                "name": "SizeCap",
                "properties": {
-                "MaxTextSize": 18,
+                "MaxTextSize": 16,
                 "MinTextSize": 9
                }
               },
@@ -6093,43 +5945,6 @@
                   0,
                   4
                  ]
-                }
-               }
-              },
-              {
-               "className": "UIGradient",
-               "name": "TextShade",
-               "properties": {
-                "Rotation": 90,
-                "Color": {
-                 "ColorSequence": {
-                  "keypoints": [
-                   {
-                    "time": 0,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 0.55,
-                    "color": [
-                     1,
-                     1,
-                     1
-                    ]
-                   },
-                   {
-                    "time": 1,
-                    "color": [
-                     0.78,
-                     0.82,
-                     0.9
-                    ]
-                   }
-                  ]
-                 }
                 }
                }
               }
@@ -6145,7 +5960,7 @@
               "BorderOffset": {
                "UDim": [
                 0,
-                -4
+                -3
                ]
               },
               "ZIndex": 2,
@@ -6215,7 +6030,7 @@
         ],
         [
          0,
-         390
+         344
         ]
        ]
       },
@@ -6719,7 +6534,7 @@
         ],
         [
          0,
-         456
+         410
         ]
        ]
       },
@@ -7063,7 +6878,7 @@
         ],
         [
          0,
-         526
+         480
         ]
        ]
       },
@@ -7358,7 +7173,7 @@
         ],
         [
          0,
-         596
+         550
         ]
        ]
       },

@@ -10,7 +10,7 @@
 
 local Schema = {}
 
-Schema.VERSION = 2
+Schema.VERSION = 3
 
 export type Profile = {
 	v: number,
@@ -183,6 +183,18 @@ local migrations: { [number]: (any) -> () } = {}
 migrations[1] = function(data: any)
 	data.dry = 0
 	data.aim = 0
+end
+
+-- v2 -> v3 (owner, 2026-11-29): the beginner guide went from NINE steps (stage, throw, place, catch3, train,
+-- food, squad, daily, index) to SEVEN (stage, throw, place, train, daily, food, index; Core/Guide). `guide`
+-- counts steps done, so an old count is read in the new list: only steps surely done count (old 6 and 7 =
+-- food done, daily not known); the client moves on at once past any whose fact is already on the save.
+local GUIDE_FROM_NINE = { 1, 2, 3, 3, 4, 4, 4, 6, 7 }
+migrations[2] = function(data: any)
+	local old = tonumber(data.guide)
+	if old and old >= 1 then
+		data.guide = GUIDE_FROM_NINE[math.min(math.floor(old), #GUIDE_FROM_NINE)]
+	end
 end
 
 --- Bring any stored table up to the current shape, in place, and return it.

@@ -15,7 +15,6 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local UserInputService = game:GetService("UserInputService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Net = require(ReplicatedStorage.Shared.Net)
@@ -25,6 +24,7 @@ local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
 local Throw = require(ReplicatedStorage.Shared.Core.Throw)
+local Icons = require(ReplicatedStorage.Shared.Config.Icons)
 
 local Ui = script.Parent.Parent.Ui
 local AdminPanel = require(Ui.AdminPanel)
@@ -56,15 +56,8 @@ local PAGES: { Types.Page } = {
 	require(Ui.Pages.TrainingBar),
 }
 
--- number keys open the main pages (design/plan/05-ui-ux.md, input table)
-local HOTKEYS: { [Enum.KeyCode]: string } = {
-	[Enum.KeyCode.One] = "FoodShop",
-	[Enum.KeyCode.Two] = "Squad",
-	[Enum.KeyCode.Three] = "HeroIndex",
-	[Enum.KeyCode.Four] = "Store",
-	[Enum.KeyCode.Five] = "PlaytimeGifts",
-	[Enum.KeyCode.Six] = "DailyRewards",
-}
+-- (The number keys used to open the main pages, design/plan/05: since UI v5.8 they are the HOTBAR's, 1 to 5
+-- hold a hero; pressing 1 held hero 1 AND opened the shop. Owner, 2026-11-29: the number row is the hotbar's alone.)
 
 -- HUD buttons that can carry a "!" badge
 local BADGED = { "BtnShop", "BtnRebirth", "BtnGift", "BtnDaily", "BtnIndex" }
@@ -98,6 +91,7 @@ local MenuController = Knit.CreateController({
 	_giftTimerCell = nil :: GuiObject?,
 	_giftCaption = nil :: GuiObject?,
 	_stationStatus = {} :: { [string]: { text: string, tone: string } },
+	_reachBase = nil :: number?, -- the furthest zone the Power reached when this session began
 })
 
 --- What each hub station's tag says, by the prompt's Action (food, daily, gift, index, summon): its text and
@@ -169,6 +163,34 @@ function MenuController:_route(name: string, from: string?): string
 	return name
 end
 
+-- ------------------------------------------------------------- zone progress --
+
+-- (owner, 2026-11-29: "when people train and reach a certain power and unlock a new zone, notify them like we do for
+-- foods", the NEW FOOD! card) Training lifts Power past the next zone's gate: a NEW ZONE! card with the zone's
+-- picture and a THROW button that takes the player to the throw spot, once per zone per session (only for a zone
+-- reached in this session: never for what the save already had).
+function MenuController:_zoneProgress(state: any, quiet: boolean)
+	local zones = Config.Zones
+	local reach = Throw.reach(zones, state.power, state.rebirth)
+	if self._reachBase == nil then
+		self._reachBase = reach
+	end
+	if reach > self._reachBase and not quiet then
+		local zone = zones[reach]
+		self._hud:Notice("zone:" .. zone.Id, {
+			icon = if Icons["ZoneBg_" .. zone.Id] then "ZoneBg_" .. zone.Id else "IconPower",
+			title = "NEW ZONE!",
+			body = `Your throws now reach {zone.Name}`,
+			button = "THROW",
+			buttonIcon = "IconThrow",
+			action = function()
+				local throw = Knit.GetController("ThrowController") :: any
+				throw:GoThrow()
+			end,
+		})
+	end
+end
+
 -- ----------------------------------------------------------------- badges --
 
 -- A "!" on a HUD button when there is something worth opening it for: a food
@@ -227,6 +249,7 @@ function MenuController:_refreshBadges()
 			page = "Rebirth",
 		})
 	end
+	self:_zoneProgress(state, quiet)
 	local today = Collection.dayOf(self:_now())
 	local session = self:_session()
 	flags.BtnDaily = Collection.dailyState(state.daily, today).canClaim
@@ -455,14 +478,6 @@ function MenuController:KnitStart()
 			task.wait(1)
 			self:_render("tick")
 			self:_refreshBadges()
-		end
-	end)
-
-	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
-		local page = HOTKEYS[input.KeyCode]
-		-- never over a throw sequence
-		if page and not processed and hud:Mode() ~= "cinematic" then
-			Screens.switch(page)
 		end
 	end)
 
