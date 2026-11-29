@@ -36,6 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "design" / "game.json"
 ICONS = ROOT / "assets" / "ui" / "icons_v4"
+# the owner's own pass / product icons (tools/ui/store_icons.py): a new item starts with its own picture
+STORE_ICONS = ROOT / "assets" / "ui" / "store_icons"
 API = "https://apis.roblox.com"
 
 PASS_NAME = {
@@ -270,12 +272,16 @@ def main() -> int:
             continue
         if kind == "pass":
             name, desc = pass_text(row, c)
-            icon = ICONS / f"{PASS_ICON.get(row['Key'], 'IconStoreBig')}.png"
+            icon = STORE_ICONS / f"{row['Key']}.png"
+            if not icon.exists():
+                icon = ICONS / f"{PASS_ICON.get(row['Key'], 'IconStoreBig')}.png"
             existing = have_pass.get(name)
             got = existing and (existing.get("gamePassId") or existing.get("id"))
         else:
             name, desc = product_text(row, c, premium, passes)
-            icon = ICONS / f"{KIND_ICON.get(row['Kind'], 'IconStoreBig')}.png"
+            icon = STORE_ICONS / f"{row['Key']}.png"
+            if not icon.exists():
+                icon = ICONS / f"{KIND_ICON.get(row['Kind'], 'IconStoreBig')}.png"
             existing = have_prod.get(name)
             got = existing and (existing.get("productId") or existing.get("id"))
         if got:

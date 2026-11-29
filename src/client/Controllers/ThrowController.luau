@@ -45,6 +45,7 @@ local FoodLook = require(script.Parent.Parent.Ui.FoodLook)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 local UiFx = require(script.Parent.Parent.Ui.UiFx)
 local Prices = require(script.Parent.Parent.Ui.Prices)
+local StoreText = require(script.Parent.Parent.Ui.StoreText)
 local Celebrate = require(script.Parent.Parent.Ui.Celebrate)
 local Theme = require(script.Parent.Parent.Ui.Theme)
 local Sound = require(script.Parent.SoundController)
@@ -440,6 +441,13 @@ function ThrowController:_bindUi()
 	if boost then
 		-- what THIS player pays (Ui/Prices), never config's default price
 		Prices.bind(Screens.label(gui, "LuckBoostPrice"), boost)
+		-- the product's own icon (the same art as on Roblox), else the clover
+		local icon = gui:FindFirstChild("LuckBoostIcon", true)
+		if icon and icon:IsA("ImageLabel") then
+			local key = StoreText.icon(boost, "IconLuckBig")
+			icon:SetAttribute("IconKey", key)
+			Screens.setIcon(icon, key)
+		end
 	end
 	Screens.button(gui, "LuckBoostBuy").Activated:Connect(function()
 		local menu = Knit.GetController("MenuController") :: any

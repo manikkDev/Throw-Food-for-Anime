@@ -7,6 +7,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
+local Icons = require(ReplicatedStorage.Shared.Config.Icons)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 
 local MAPS = Lookup.of(Config)
@@ -39,6 +40,26 @@ StoreText.KIND_ICONS = {
 	boosttrain = "IconTrain",
 	festival = "IconGift",
 } :: { [string]: string }
+
+--- The picture of a pass or product row: the owner's own icon for it (`StoreIcon_<Key>`, the SAME
+--- art as the item's icon on Roblox: tools/ui/store_icons.py), else `fallback` (the kind's glyph).
+function StoreText.icon(row: any, fallback: string): string
+	local key = if row and typeof(row.Key) == "string" then `StoreIcon_{row.Key}` else nil
+	if key and Icons[key] then
+		return key
+	end
+	return fallback
+end
+
+--- The gift product that sells pass `passKey`, if there is one.
+function StoreText.giftOf(passKey: string): any
+	for _, product in Config.Monetization.Products do
+		if product.Kind == "gift" and product.Pass == passKey then
+			return product
+		end
+	end
+	return nil
+end
 
 -- 12 -> "12", 1.75 -> "1.75", 1.5 -> "1.5"
 function StoreText.fmt(n: number): string

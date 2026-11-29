@@ -164,7 +164,7 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   Squad rows use it. The shines run on UiFx's loop (`sheens`), only while the page shows.
 - Gear and slot purchases go through a client confirmation (`Controllers/UpgradeController`, `HudController:Confirm`); prompts never spend. Prompts are drawn by `Controllers/PromptController` (Style Custom).
 - ROBUX PRICES (monetization v2, `design/plan/16-monetization-v2.md`, live 2026-11-28; MANAGED PRICING ready
-  2026-11-29, NOT yet approved or committed): Roblox owns what each player pays (regional 30-100% of the default,
+  2026-11-29, commit 714dc46; switching it on in Creator Hub is the owner's): Roblox owns what each player pays (regional 30-100% of the default,
   price tests, Roblox Plus -10%). EVERY price on screen comes from `src/client/Ui/Prices.luau`
   (`GetProductInfoAsync` on the client = `PriceInRobux`, what the dialog charges THIS player; `Prices.bind` /
   `text` / `value`; "..." while loading, the default if Roblox never answers): never write `row.Robux` into a
@@ -174,7 +174,12 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   (`Core/Pricing.canGift`); the client opens the dialog only on ok. config `Robux` = the DEFAULT price:
   `mint_monetization.py --prices` compares, `--prices --pull` copies Roblox's into the config (optimization may
   change it), and `--apply` refuses without `--override-managed` (it would undo optimized prices). Turning it
-  on is the owner's: Creator Hub > Monetization > Managed Pricing. A timed 2x Yen (`boostyen`, `profile.doubleYenUntil`) STACKS with the pass
+  on is the owner's: Creator Hub > Monetization > Managed Pricing (ON since 2026-11-29). ICONS (owner's art,
+  2026-11-29): ONE picture per pass and product, the same on Roblox and in the game:
+  `python tools/ui/store_icons.py build <folder>` (the owner's file names -> config keys in its `FILES`, 512 px
+  into `assets/ui/store_icons/<Key>.png`) -> `upload` (`assets/ui/ids_store_icons.json`, keys `StoreIcon_<Key>`)
+  -> `python tools/gen_icons.py` -> `listing` (sets each item's icon ON ROBLOX). In game `StoreText.icon(row,
+  fallback)` picks it: Store cards, the purchase celebration, the luck and 2x Training boost cards. A timed 2x Yen (`boostyen`, `profile.doubleYenUntil`) STACKS with the pass
   (`Income.Mods.boostYen`); a bought Festival is `EventService:BuyFestival`, and ThrowOdds follows it.
   A timed 2x Training (`boosttrain`, `profile.doubleTrainUntil`, 9 R$ / 5 min) stacks with its pass but NOT with
   the instant training packs (`TrainingService:_perRep(..., packed)`); it is offered on the training screen by

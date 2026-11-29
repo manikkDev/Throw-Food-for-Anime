@@ -27,6 +27,7 @@ local Levels = require(ReplicatedStorage.Shared.Core.Levels)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
 local Prices = require(script.Parent.Parent.Prices)
 local Screens = require(script.Parent.Parent.Screens)
+local StoreText = require(script.Parent.Parent.StoreText)
 local GroundLook = require(script.Parent.Parent.GroundLook)
 local UiFx = require(script.Parent.Parent.UiFx)
 local Types = require(script.Parent.Types)
@@ -364,6 +365,13 @@ function TrainingBar.init(context: Types.Ctx)
 		UiFx.setRarity(card, "Rare")
 		-- what THIS player pays (Ui/Prices), never config's default price
 		Prices.bind(Screens.label(gui, "TrainBoostPrice"), boostProduct)
+		-- the product's own icon (the same art as on Roblox), else the training glyph
+		local icon = card:FindFirstChild("TrainBoostIcon", true)
+		if icon and icon:IsA("ImageLabel") then
+			local key = StoreText.icon(boostProduct, "IconTrainBig")
+			icon:SetAttribute("IconKey", key)
+			Screens.setIcon(icon, key)
+		end
 		Screens.label(gui, "TrainBoostTitle").Text = "x2 POWER"
 		Screens.label(gui, "TrainBoostSub").Text = `FOR {boostProduct.Minutes} MIN`
 		Screens.button(gui, "TrainBoostBuy").Activated:Connect(function()

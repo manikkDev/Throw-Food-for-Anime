@@ -192,7 +192,13 @@ local function compose(p: any): Card?
 			chip = "GAME PASS",
 			color = GOLD,
 			rarity = "Legendary",
-			icon = (StoreText.PASS_ICONS[key] or "IconStore") .. "Big",
+			-- the owner's icon (the same art as on Roblox): a sent gift shows the GIFT's picture
+			icon = if p.kind == "gift"
+				then StoreText.icon(
+					StoreText.giftOf(key),
+					StoreText.icon(pass, (StoreText.PASS_ICONS[key] or "IconStore") .. "Big")
+				)
+				else StoreText.icon(pass, (StoreText.PASS_ICONS[key] or "IconStore") .. "Big"),
 			perks = {
 				StoreText.passDesc(pass),
 				"Active right now",
@@ -212,13 +218,13 @@ local function compose(p: any): Card?
 		chip = "BOOST",
 		color = Theme.CONFIRM,
 		rarity = "Epic",
-		icon = (StoreText.KIND_ICONS[kind] or "IconStore") .. "Big",
+		icon = StoreText.icon(product, (StoreText.KIND_ICONS[kind] or "IconStore") .. "Big"),
 		perks = {},
 	}
 	if kind == "lucky" then
 		card.color = Color3.fromHex("4ADE80")
-		-- the clover, as on the throw screen's luck card (the Lucky Throw icon read as a rice ball here)
-		card.icon = "IconLuckBig"
+		-- the pack's own icon (the lucky rice balls, the same art as on Roblox), else the clover
+		card.icon = StoreText.icon(product, "IconLuckBig")
 		card.perks = {
 			StoreText.productDesc(product),
 			`You have {tonumber(p.total) or product.Amount} Lucky Throws`,

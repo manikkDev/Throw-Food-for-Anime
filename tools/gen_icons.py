@@ -19,6 +19,8 @@ Sources (written by the roblox-ui skill's upload_icons.py, one per folder):
     assets/ui/ids_food_icons_v2.json  plan 13 food icons, rendered from the real food models (tools/ui/food_icons_v2.py):
                                     Food_<id> for the 51 foods. Read last: a food's own icon replaces a stand-in.
     assets/ui/ids_guide.json        the beginner guide's art (tools/ui/guide_art.py): GuidePath, the ground trail's chevron.
+    assets/ui/ids_store_icons.json  the owner's game pass and developer product icons (tools/ui/store_icons.py):
+                                    StoreIcon_<config key>, the same picture as the item's icon on Roblox.
     assets/ui/ids_cards.json        card-opening art (tools/ui/cards_art.py): CardBack, CardFrame_<Tier>, CardBanner_<Tier>,
                                     CardFoil, CardWindowShade, CardPortraitBg, CelebrateBackdrop, CelebrateBanner.
 
@@ -38,7 +40,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "shared" / "Config" / "Icons.luau"
 # Order matters: a later map overrides an earlier one key by key. v4 is last on purpose.
 MAPS = ["ids_icons.json", "ids_food_icons.json", "ids_patterns.json", "ids_icons_big.json", "ids_icons_v4.json", "ids_fx_v4.json",
-        "ids_zone_bg.json", "ids_cards.json", "ids_food_icons_v2.json", "ids_guide.json"]
+        "ids_zone_bg.json", "ids_cards.json", "ids_food_icons_v2.json", "ids_guide.json",
+        "ids_store_icons.json"]
 
 BANNER = """--!strict
 -- GENERATED FILE - DO NOT EDIT BY HAND.

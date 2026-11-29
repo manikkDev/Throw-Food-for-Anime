@@ -332,7 +332,11 @@ local function dressProduct(card: GuiObject, key: string, section: string)
 	Screens.label(card, "ProductDesc").Text = productDesc(product)
 	Prices.bind(Screens.label(card, "ProductPrice"), product)
 	dressWas(Screens.frame(card, "WasRow"), product)
-	Screens.setIcon(Screens.image(card, "CardIcon"), KIND_ICONS[product.Kind] or "IconStar")
+	-- the owner's icon for this product (the same art as on Roblox), else the kind's glyph
+	Screens.setIcon(
+		Screens.image(card, "CardIcon"),
+		StoreText.icon(product, KIND_ICONS[product.Kind] or "IconStar")
+	)
 	productCards[key] = card
 	applySticker(card, key)
 	local look = SECTIONS[section]
@@ -391,7 +395,11 @@ function Store.render(state: any)
 		if isNew then
 			Screens.label(card, "PassName").Text = passName(key)
 			Screens.label(card, "PassDesc").Text = passDesc(pass)
-			Screens.setIcon(Screens.image(card, "CardIcon"), PASS_ICONS[key] or "IconStar")
+			-- the owner's icon for this pass (the same art as on Roblox), else the pass's glyph
+			Screens.setIcon(
+				Screens.image(card, "CardIcon"),
+				StoreText.icon(pass, PASS_ICONS[key] or "IconStar")
+			)
 			Screens.frame(card, "StickerCell").Visible = false
 			buy.Activated:Connect(function()
 				buyPass(key)
