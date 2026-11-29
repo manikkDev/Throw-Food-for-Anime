@@ -44,8 +44,10 @@ export type EventName =
 	| "RewardClaim"
 	-- client -> server: (key: string, value) one setting; also tutorial step.
 	| "SettingSet"
-	-- client -> server: (targetUserId: number, passKey: string) who the next
+	-- client -> server: (targetUserId: number, giftKey: string) who the next
 	-- gift purchase is for. The grant itself only ever happens in ProcessReceipt.
+	-- server -> that client: (giftKey, ok: boolean, targetUserId) the answer (price
+	-- levels checked); the client opens Roblox's dialog only on ok.
 	| "StoreGiftTarget"
 	-- client -> server: (command: string, arg) owner-only event controls, and
 	-- Studio-only test grants. Refused for everyone else.

@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
+local Prices = require(script.Parent.Parent.Prices)
 local Screens = require(script.Parent.Parent.Screens)
 local Types = require(script.Parent.Types)
 
@@ -50,10 +51,16 @@ function OfflineEarnings.init(context: Types.Ctx)
 			saysDouble = true
 		end
 	end
-	price.Text = if not double
-		then ""
-		elseif saysDouble then tostring(double.Robux)
-		else `2X  {double.Robux}`
+	-- what THIS player pays (Ui/Prices), never config's default price
+	if not double then
+		price.Text = ""
+	elseif saysDouble then
+		Prices.bind(price, double)
+	else
+		Prices.bind(price, double, function(text: string): string
+			return `2X  {text}`
+		end)
+	end
 	Screens.button(gui, "ClaimButton").Activated:Connect(function()
 		ctx.fire("RewardClaim", "offline")
 	end)

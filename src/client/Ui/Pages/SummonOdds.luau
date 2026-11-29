@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
+local Prices = require(script.Parent.Parent.Prices)
 local Screens = require(script.Parent.Parent.Screens)
 local UiFx = require(script.Parent.Parent.UiFx)
 local Viewports = require(script.Parent.Parent.Viewports)
@@ -81,7 +82,8 @@ function SummonOdds.init(context: Types.Ctx)
 		local button = Screens.button(gui, "OddsBuy" .. amount)
 		if product then
 			Screens.label(button, "Count").Text = `BUY x{product.Amount}`
-			Screens.label(button, "Price").Text = tostring(product.Robux)
+			-- what THIS player pays (Ui/Prices), never config's default price
+			Prices.bind(Screens.label(button, "Price"), product)
 		end
 		button.Activated:Connect(function()
 			local state = ctx.state()

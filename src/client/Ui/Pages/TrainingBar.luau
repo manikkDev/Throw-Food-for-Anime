@@ -25,6 +25,7 @@ local Guide = require(ReplicatedStorage.Shared.Core.Guide)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Levels = require(ReplicatedStorage.Shared.Core.Levels)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
+local Prices = require(script.Parent.Parent.Prices)
 local Screens = require(script.Parent.Parent.Screens)
 local GroundLook = require(script.Parent.Parent.GroundLook)
 local UiFx = require(script.Parent.Parent.UiFx)
@@ -317,7 +318,8 @@ function TrainingBar.init(context: Types.Ctx)
 		end
 		UiFx.scan(card)
 		UiFx.setRarity(card, "Rare")
-		Screens.label(gui, "TrainBoostPrice").Text = tostring(boostProduct.Robux)
+		-- what THIS player pays (Ui/Prices), never config's default price
+		Prices.bind(Screens.label(gui, "TrainBoostPrice"), boostProduct)
 		Screens.label(gui, "TrainBoostTitle").Text = "x2 POWER"
 		Screens.label(gui, "TrainBoostSub").Text = `FOR {boostProduct.Minutes} MIN`
 		Screens.button(gui, "TrainBoostBuy").Activated:Connect(function()

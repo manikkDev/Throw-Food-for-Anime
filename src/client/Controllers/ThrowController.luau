@@ -44,6 +44,7 @@ local LUCK_BOOST = "LuckyThrow1" -- the one-throw luck boost (a developer produc
 local FoodLook = require(script.Parent.Parent.Ui.FoodLook)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 local UiFx = require(script.Parent.Parent.Ui.UiFx)
+local Prices = require(script.Parent.Parent.Ui.Prices)
 local Celebrate = require(script.Parent.Parent.Ui.Celebrate)
 local Theme = require(script.Parent.Parent.Ui.Theme)
 local Sound = require(script.Parent.SoundController)
@@ -437,7 +438,8 @@ function ThrowController:_bindUi()
 	Screens.label(gui, "LuckBoostSub").Text =
 		`NEXT THROW: {string.upper(Config.Throw.LuckyFloor or "Epic")}+`
 	if boost then
-		Screens.label(gui, "LuckBoostPrice").Text = tostring(boost.Robux)
+		-- what THIS player pays (Ui/Prices), never config's default price
+		Prices.bind(Screens.label(gui, "LuckBoostPrice"), boost)
 	end
 	Screens.button(gui, "LuckBoostBuy").Activated:Connect(function()
 		local menu = Knit.GetController("MenuController") :: any

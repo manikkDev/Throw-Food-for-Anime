@@ -13,6 +13,11 @@
 --     returns NotProcessedYet and Roblox retries
 --   * summon scrolls are paid random items: PolicyService decides who may see
 --     them, and the odds on screen are the same table the roll uses
+--   * Managed Pricing (regional prices): what a player pays is Roblox's, and a
+--     gift may go only to a player at the same or a LOWER price level
+--     (GetUsersPriceLevelsAsync, asked fresh for every gift; unknown = no), so
+--     nobody buys passes for others at a cheaper region's price. The server
+--     answers every gift request; the client opens the dialog only on a yes.
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
@@ -25,6 +30,7 @@ local Net = require(ReplicatedStorage.Shared.Net)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Collection = require(ReplicatedStorage.Shared.Core.Collection)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
+local Pricing = require(ReplicatedStorage.Shared.Core.Pricing)
 local Roll = require(ReplicatedStorage.Shared.Core.Roll)
 local Guard = require(script.Parent.Parent.Logic.Guard)
 
@@ -42,6 +48,8 @@ local StoreService = Knit.CreateService({
 	_owned = {} :: { [Player]: { [string]: boolean } },
 	_restricted = {} :: { [Player]: boolean },
 	_giftTarget = {} :: { [Player]: { userId: number, key: string } },
+	-- each gift request's number: an answer that arrives after a newer request is dropped
+	_giftSeq = {} :: { [Player]: number },
 	-- receipts granted in memory whose save has not been confirmed yet
 	_unsaved = {} :: { [Player]: { [string]: { also: Player? } } },
 	_random = Random.new(),
@@ -114,8 +122,9 @@ end
 
 --- Apply a product's effect. Errors are the caller's signal NOT to tell Roblox
 --- the purchase was handled. Returns a second player whose profile also
---- changed (the receiver of a gift) and must be saved too.
-function StoreService:GrantProduct(player: Player, product: any): Player?
+--- changed (the receiver of a gift) and must be saved too. `spent` is the Robux
+--- the receipt says were paid (regional prices differ from the config's).
+function StoreService:GrantProduct(player: Player, product: any, spent: number?): Player?
 	local profile = self._data:Get(player)
 	assert(profile, "no profile")
 	local also: Player? = nil
@@ -197,7 +206,7 @@ function StoreService:GrantProduct(player: Player, product: any): Player?
 	end
 	self._state:MarkDirty(player)
 	self._plots:Refresh(player)
-	self._telemetry:Custom(player, "Purchase", product.Robux, product.Key)
+	self._telemetry:Custom(player, "Purchase", spent or product.Robux, product.Key)
 	self._purchased:FireClient(player, shown)
 	return also
 end
@@ -251,8 +260,9 @@ function StoreService:_processReceipt(info: any): Enum.ProductPurchaseDecision
 		warn(`[StoreService] receipt for unknown product {info.ProductId}`)
 		return NOT_YET
 	end
+	local spent = tonumber(info.CurrencySpent)
 	local ok, result = pcall(function()
-		return self:GrantProduct(player, product)
+		return self:GrantProduct(player, product, spent)
 	end)
 	if not ok then
 		warn(`[StoreService] grant of {product.Key} failed for {player.Name}: {result}`)
@@ -290,6 +300,19 @@ function StoreService:TestRestrict(player: Player, restricted: boolean)
 	assert(RunService:IsStudio(), "TestRestrict is Studio only")
 	self._restricted[player] = restricted
 	self._state:MarkDirty(player)
+end
+
+--- May `player` gift to `receiver` under regional prices? Asks Roblox for both price levels now
+--- (YIELDS). (false, "unknown") when Roblox does not answer: a gift is never let through blind.
+function StoreService:_giftAllowed(player: Player, receiver: Player): (boolean, string?)
+	local ok, result = pcall(function()
+		return MarketplaceService:GetUsersPriceLevelsAsync({ player.UserId, receiver.UserId })
+	end)
+	if not ok then
+		warn(`[StoreService] price levels unavailable: {result}`)
+		return false, "unknown"
+	end
+	return Pricing.canGift(Pricing.levels(result), player.UserId, receiver.UserId)
 end
 
 -- A pass Roblox confirmed: remember it and give what it gives once.
@@ -399,12 +422,14 @@ function StoreService:KnitStart()
 		self._owned[player] = nil
 		self._restricted[player] = nil
 		self._giftTarget[player] = nil
+		self._giftSeq[player] = nil
 		self._unsaved[player] = nil
 	end)
 	-- a gift target can be chosen before the profile loads; a player who never
 	-- gets one is never "released"
 	Players.PlayerRemoving:Connect(function(player: Player)
 		self._giftTarget[player] = nil
+		self._giftSeq[player] = nil
 	end)
 
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(
@@ -436,16 +461,42 @@ function StoreService:KnitStart()
 		if not Guard.integer(userId, 1, 2 ^ 53) or not Guard.text(key, 40) then
 			return
 		end
+		-- every request replaces the last: a refused or older target never stays behind
+		self._giftTarget[player] = nil
+		local seq = (self._giftSeq[player] or 0) + 1
+		self._giftSeq[player] = seq
+		local function answer(yes: boolean)
+			self._giftRemote:FireClient(player, key, yes, userId)
+		end
 		local product = MAPS.product[key :: string]
 		local receiver = Players:GetPlayerByUserId(userId :: number)
 		if not product or product.Kind ~= "gift" or not receiver or receiver == player then
+			answer(false)
 			return
 		end
 		if self:Has(receiver, product.Pass) then
 			self._state:Toast(player, `{receiver.DisplayName} already has that pass`, "info")
+			answer(false)
+			return
+		end
+		local allowed, why = self:_giftAllowed(player, receiver)
+		-- Roblox took a moment to answer: a newer request, or either player leaving, wins
+		if self._giftSeq[player] ~= seq or not player.Parent or not receiver.Parent then
+			return
+		end
+		if not allowed then
+			self._state:Toast(
+				player,
+				if why == "region"
+					then `Can't gift {receiver.DisplayName}: prices differ`
+					else "Gifts can't be checked now. Try again soon.",
+				"info"
+			)
+			answer(false)
 			return
 		end
 		self._giftTarget[player] = { userId = userId :: number, key = key :: string }
+		answer(true)
 	end)
 end
 

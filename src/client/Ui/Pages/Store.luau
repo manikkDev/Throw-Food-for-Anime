@@ -17,7 +17,10 @@
 --
 -- Every description is built from the config values the server applies
 -- (StoreService, Luck, SquadService, TrainingService, ThrowController), so
--- nothing promises a perk the game does not grant. The odds are one press
+-- nothing promises a perk the game does not grant. Every price is what THIS
+-- player pays (Ui/Prices: regional, price-test and Roblox Plus prices), and the
+-- strike-through and BEST VALUE stickers are worked out from those same prices,
+-- so no saving is claimed that the player does not get. The odds are one press
 -- away (SEE ODDS) before any scroll can be bought, and the scroll tiles are
 -- not shown where paid random items are restricted (state.randomRestricted).
 
@@ -28,6 +31,9 @@ local UserInputService = game:GetService("UserInputService")
 local CardAura = require(script.Parent.Parent.CardAura)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
+local Net = require(ReplicatedStorage.Shared.Net)
+local Pricing = require(ReplicatedStorage.Shared.Core.Pricing)
+local Prices = require(script.Parent.Parent.Prices)
 local Screens = require(script.Parent.Parent.Screens)
 local StoreFx = require(script.Parent.Parent.StoreFx)
 local StoreText = require(script.Parent.Parent.StoreText)
@@ -165,6 +171,11 @@ local passKeys: { string } = {}
 local giftProducts: { [string]: any } = {} -- pass key -> its "gift" product
 local stickers: { [string]: string } = {} -- product key -> "BEST VALUE" | "GOOD VALUE" | "LIMITED"
 local giftTo: Player? = nil
+-- a gift waiting for the server's yes (StoreGiftTarget answers: price levels checked there)
+local pendingGift: { key: string, userId: number, at: number }? = nil
+local productCards: { [string]: GuiObject } = {} -- product key -> its card
+local wasRows: { [GuiObject]: any } = {} -- a strike-through row -> its product
+local scrollNotes: { [TextLabel]: any } = {} -- the "23 EACH" notes -> their scroll product
 local bestScrollIsTen = false
 local limitedHero: any = nil -- the "character" product of a Limited hero
 local featured: any = nil -- the rarest scroll hero
@@ -208,11 +219,8 @@ local function bulk(product: any): (number?, number?)
 	if not base or base == product or mine <= baseUnits then
 		return nil, nil
 	end
-	local was = math.floor(mine / baseUnits * base.Robux + 0.5)
-	if was <= product.Robux then
-		return nil, nil
-	end
-	return was, math.floor((1 - product.Robux / was) * 100 + 0.5)
+	-- the prices THIS player pays, both known, or no strike-through at all
+	return Pricing.bulk(mine, Prices.value(product), baseUnits, Prices.value(base))
 end
 
 -- 1392 -> "1,392"
@@ -229,18 +237,26 @@ end
 
 -- dress a WasRow / ScrollWas: the single-size total struck through on the dark chip, the saving on
 -- the red one, the pair fitted to the number and centred; hidden when the product is not a bulk buy
-local function dressWas(row: GuiObject, product: any)
+local function fillWas(row: GuiObject, product: any)
 	local was, save = bulk(product)
 	row.Visible = was ~= nil
 	if not was then
 		return
 	end
+	Screens.label(row, "OldPrice").Text = commas(was)
+	Screens.label(row, "SaveText").Text = `-{save}%`
+end
+
+local function dressWas(row: GuiObject, product: any)
+	if wasRows[row] then
+		fillWas(row, product)
+		return
+	end
+	wasRows[row] = product
 	local tag = Screens.frame(row, "OldTag")
 	local pill = Screens.frame(row, "SavePill")
 	local old = Screens.label(row, "OldPrice")
 	local strike = Screens.frame(row, "Strike")
-	old.Text = commas(was)
-	Screens.label(row, "SaveText").Text = `-{save}%`
 	-- TextBounds is in screen pixels and known only once laid out; sizes here are canvas pixels
 	local function fit()
 		local scale = row.AbsoluteSize.X / math.max(1, row.Size.X.Offset)
@@ -258,22 +274,26 @@ local function dressWas(row: GuiObject, product: any)
 		tag.Position = UDim2.new(0.5, -total // 2, 0.5, 0)
 		pill.Position = UDim2.new(0.5, -total // 2 + tagW - 4, 0.5, 0)
 	end
+	fillWas(row, product)
 	fit()
 	old:GetPropertyChangedSignal("TextBounds"):Connect(fit)
 	row:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 end
 
--- Stickers say only what the config says: in a kind sold in more than one
--- size, BEST VALUE on the cheapest per unit and GOOD VALUE on the runner-up
--- (three sizes or more); LIMITED on a hero whose Source is "Limited".
+-- Stickers say only what is true: in a kind sold in more than one size, BEST VALUE on the
+-- cheapest per unit and GOOD VALUE on the runner-up (three sizes or more); LIMITED on a hero
+-- whose Source is "Limited". Worked out from the prices THIS player pays (the default price
+-- until Roblox answers), and again whenever they change.
 local function deriveStickers()
+	table.clear(stickers)
 	local byKind: { [string]: { { key: string, price: number } } } = {}
 	for _, product in Config.Monetization.Products do
 		local per = units(product)
 		if per and per > 0 then
 			local list = byKind[product.Kind] or {}
 			byKind[product.Kind] = list
-			table.insert(list, { key = product.Key, price = product.Robux / per })
+			local price = Prices.value(product) or product.Robux
+			table.insert(list, { key = product.Key, price = price / per })
 		elseif product.Kind == "character" then
 			local hero = MAPS.premium[product.Hero]
 			if hero and hero.Source == "Limited" then
@@ -302,12 +322,32 @@ local function buyPass(key: string)
 	local target = giftTo
 	local gift = giftProducts[key]
 	if target and target.Parent and gift then
-		-- tell the server who the next gift purchase is for, then buy it; the
-		-- grant itself only ever happens in the server's receipt handler
+		-- tell the server who the gift is for; Roblox's dialog opens only on its yes (it checks
+		-- the two players' price levels: a gift never goes to a player who pays more). The grant
+		-- itself only ever happens in the server's receipt handler.
+		local ask = { key = gift.Key, userId = target.UserId, at = os.clock() }
+		pendingGift = ask
 		ctx.fire("StoreGiftTarget", target.UserId, gift.Key)
-		ctx.prompt(gift, false)
+		task.delay(6, function()
+			if pendingGift == ask then
+				pendingGift = nil
+				ctx.toast("The gift did not go through. Try again.", "info")
+			end
+		end)
 	elseif state.passes[key] ~= true then
 		ctx.prompt(MAPS.pass[key], true)
+	end
+end
+
+-- a product card's sticker; the shine is added the first time it has one
+local function applySticker(card: GuiObject, key: string)
+	local sticker = stickers[key]
+	local cell = Screens.frame(card, "StickerCell")
+	cell.Visible = sticker ~= nil
+	Screens.label(card, "StickerText").Text = sticker or ""
+	if sticker and not cell:GetAttribute("Shined") then
+		cell:SetAttribute("Shined", true)
+		StoreFx.shine(cell, 3.6)
 	end
 end
 
@@ -315,15 +355,11 @@ local function dressProduct(card: GuiObject, key: string, section: string)
 	local product = MAPS.product[key]
 	Screens.label(card, "ProductName").Text = productName(product)
 	Screens.label(card, "ProductDesc").Text = productDesc(product)
-	Screens.label(card, "ProductPrice").Text = tostring(product.Robux)
+	Prices.bind(Screens.label(card, "ProductPrice"), product)
 	dressWas(Screens.frame(card, "WasRow"), product)
 	Screens.setIcon(Screens.image(card, "CardIcon"), KIND_ICONS[product.Kind] or "IconStar")
-	local sticker = stickers[key]
-	Screens.frame(card, "StickerCell").Visible = sticker ~= nil
-	Screens.label(card, "StickerText").Text = sticker or ""
-	if sticker then
-		StoreFx.shine(Screens.frame(card, "StickerCell"), 3.6)
-	end
+	productCards[key] = card
+	applySticker(card, key)
 	local look = SECTIONS[section]
 	if look then
 		Screens.tint(card, look.face)
@@ -370,7 +406,7 @@ function Store.render(state: any)
 	local starterButton = Screens.button(gui, "StarterBuyButton")
 	Screens.label(starterButton, "StarterPrice").Text = if state.starterPack
 		then "OWNED"
-		elseif starter then tostring(starter.Robux)
+		elseif starter then Prices.text(starter)
 		else ""
 	Screens.setButtonState(
 		starterButton,
@@ -396,11 +432,11 @@ function Store.render(state: any)
 		local owned = state.passes[key] == true
 		local price = Screens.label(buy, "PassPrice")
 		if gift then
-			price.Text = `GIFT {gift.Robux}`
+			price.Text = `GIFT {Prices.text(gift)}`
 		elseif owned then
 			price.Text = "OWNED"
 		else
-			price.Text = tostring(pass.Robux)
+			price.Text = Prices.text(pass)
 		end
 		if owned and not gift then
 			Screens.setButtonState(buy, "state")
@@ -538,15 +574,18 @@ local function dressSummon()
 		tile.Visible = product ~= nil
 		if product then
 			Screens.label(tile, "ScrollCount").Text = `x{product.Amount}`
-			Screens.label(button, "Price").Text = tostring(product.Robux)
+			Prices.bind(Screens.label(button, "Price"), product)
 			Screens.setButtonState(button, "afford", nil, "IconRobux")
 			-- x1 says its price each; a bulk tile shows x1's price times the count struck through
 			-- and the saving (dressWas)
 			local note = Screens.label(tile, "ScrollNote")
-			note.Text = `{product.Robux} EACH`
+			Prices.bind(note, product, function(text: string): string
+				return `{text} EACH`
+			end)
 			local was = tile:FindFirstChild("ScrollWas", true)
-			note.Visible = was == nil or bulk(product) == nil
 			if was then
+				scrollNotes[note] = product
+				note.Visible = bulk(product) == nil
 				dressWas(was :: GuiObject, product)
 			end
 		end
@@ -616,7 +655,7 @@ local function dressFeatured()
 			then "LIMITED HERO"
 			else "NEW HERO"
 		local buy = Screens.button(limited, "LimitedHeroBuy")
-		Screens.label(buy, "LimitedHeroPrice").Text = tostring(limitedHero.Robux)
+		Prices.bind(Screens.label(buy, "LimitedHeroPrice"), limitedHero)
 		Screens.setButtonState(buy, "afford", nil, "IconRobux")
 		buy.Activated:Connect(function()
 			ctx.prompt(limitedHero, false)
@@ -664,6 +703,39 @@ function Store.init(context: Types.Ctx)
 		end
 	end
 	deriveStickers()
+	-- the server's answer to a gift target: (giftKey, ok, receiverUserId). Only a yes for the gift
+	-- still waiting opens Roblox's dialog; a no comes with the server's toast saying why.
+	task.spawn(function()
+		local remote = Net.client("StoreGiftTarget")
+		if not remote then
+			return
+		end
+		remote.OnClientEvent:Connect(function(key: unknown, ok: unknown, userId: unknown)
+			local ask = pendingGift
+			if not ask or ask.key ~= key or ask.userId ~= userId then
+				return
+			end
+			pendingGift = nil
+			local gift = MAPS.product[ask.key]
+			if ok == true and gift and os.clock() - ask.at < 10 then
+				ctx.prompt(gift, false)
+			end
+		end)
+	end)
+	-- prices are THIS player's (Ui/Prices): stickers, strike-throughs and notes follow them
+	Prices.changed(function()
+		deriveStickers()
+		for key, card in productCards do
+			applySticker(card, key)
+		end
+		for row, product in wasRows do
+			fillWas(row, product)
+		end
+		for note, product in scrollNotes do
+			note.Visible = bulk(product) == nil
+		end
+		bestScrollIsTen = stickers.SummonScroll10 == "BEST VALUE"
+	end)
 	-- the owner's VFX textures and flipbooks, one loop for all of them
 	StoreFx.bind(gui, Screens.frame(gui, "StoreScroll"))
 	dressSummon()

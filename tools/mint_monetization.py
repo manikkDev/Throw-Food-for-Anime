@@ -8,10 +8,17 @@ Needs the key scopes game-pass:write and developer-product:write (plan/08 input 
     python tools/mint_monetization.py            # list what would be made
     python tools/mint_monetization.py --create   # make the missing ones
     python tools/mint_monetization.py --prices   # list config prices that differ from Roblox's
-    python tools/mint_monetization.py --prices --apply   # set Roblox's prices to the config's
+    python tools/mint_monetization.py --prices --pull     # copy Roblox's default prices INTO the config
+    python tools/mint_monetization.py --prices --apply --override-managed   # push the config's to Roblox
 
-Roblox's price is the one players pay; the Store shows config.Monetization's Robux. The two must
-match, so after a price change in design/game.json run --prices --apply (and gen_config.py).
+MANAGED PRICING (owner 2026-11-29): Roblox owns the prices. Each player pays a regional / tested /
+Roblox Plus price, and the game SHOWS that player's own price (src/client/Ui/Prices.luau reads it
+from Roblox), never config.Monetization's Robux. The config's Robux is the DEFAULT price: the
+fallback on screen if Roblox never answers, the Store's sticker order before prices load, and the
+starting price of a newly created item. Price optimization may change an item's default price on
+Roblox; then `--prices` says "differ" and `--pull` brings the config in line (then gen_config.py).
+`--apply` would PUSH the config's price over Roblox's and undo an optimized price, so it refuses
+without --override-managed: use that only for a price change the owner asked for.
 """
 
 from __future__ import annotations
@@ -37,7 +44,7 @@ PASS_NAME = {
     "Vip": "VIP",
     "AutoThrow": "Auto Throw",
     "LuckyAura": "Lucky Aura",
-    "BigBench": "Big Bench",
+    "BigBench": "Big Backpack",
 }
 PASS_ICON = {
     "DoubleYen": "IconYenBig",
@@ -76,7 +83,7 @@ def pass_text(p: dict, c: dict) -> tuple[str, str]:
         f"+{c['Plot']['VipBonusSlots']} hero slots.",
         "AutoThrow": "Adds AUTO to your throw pad: it throws for you.",
         "LuckyAura": f"x{fmt(p.get('Luck', 1))} luck on every throw, forever.",
-        "BigBench": f"Your bench holds {p.get('BenchSlots')} heroes instead of {c['Plot']['BenchSlots']}.",
+        "BigBench": f"Your backpack holds {p.get('BenchSlots')} heroes instead of {c['Plot']['BenchSlots']}.",
     }
     return PASS_NAME[k], desc[k]
 
@@ -170,8 +177,9 @@ def list_all(key: str, url: str, field: str) -> list[dict]:
             return items
 
 
-def sync_prices(key: str, universe: int, mon: dict, apply: bool) -> int:
-    """Compare config prices with Roblox's live ones; with apply, PATCH Roblox to the config's."""
+def sync_prices(key: str, universe: int, mon: dict, apply: bool, pull: bool = False) -> int:
+    """Compare config prices with Roblox's default ones; with apply, PATCH Roblox to the config's;
+    with pull, copy Roblox's into `mon` (the caller writes design/game.json)."""
     pass_url = f"{API}/game-passes/v1/universes/{universe}/game-passes"
     prod_url = f"{API}/developer-products/v2/universes/{universe}/developer-products"
     live_pass = {int(g.get("gamePassId") or g.get("id")): g for g in list_all(key, pass_url + "/creator", "gamePasses")}
@@ -196,6 +204,10 @@ def sync_prices(key: str, universe: int, mon: dict, apply: bool) -> int:
         if now == row["Robux"]:
             print(f"same   {kind:7} {row['Key']:20} R${now}")
             continue
+        if pull and now is not None:
+            print(f"pull   {kind:7} {row['Key']:20} config R${row['Robux']} -> R${now} (Roblox's)")
+            row["Robux"] = now
+            continue
         print(f"{'set   ' if apply else 'differ'} {kind:7} {row['Key']:20} R${now} -> R${row['Robux']}")
         if not apply:
             continue
@@ -215,7 +227,21 @@ def main() -> int:
     ap.add_argument("--only", help="one Key, to try the write scope first")
     ap.add_argument("--prices", action="store_true", help="compare (and with --apply, set) prices")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--pull", action="store_true", help="with --prices: Roblox's default prices into the config")
+    ap.add_argument(
+        "--override-managed",
+        action="store_true",
+        help="allow --apply to push config prices over Roblox's (Managed Pricing owns them)",
+    )
     a = ap.parse_args()
+    if a.apply and not a.override_managed:
+        raise SystemExit(
+            "Managed Pricing owns the prices: --apply would overwrite Roblox's (possibly optimized) "
+            "default prices with the config's. Use --prices --pull to take Roblox's, or add "
+            "--override-managed for a price change the owner asked for."
+        )
+    if a.apply and a.pull:
+        raise SystemExit("--apply and --pull pull in opposite directions: pick one")
     key = os.environ.get("ROBLOX_API_KEY")
     if not key:
         raise SystemExit("ROBLOX_API_KEY is not set")
@@ -226,7 +252,11 @@ def main() -> int:
     premium = {h["Id"]: h for h in c.get("PremiumCharacters", [])}
     passes = {p["Key"]: p for p in mon["Passes"]}
     if a.prices:
-        return sync_prices(key, universe, mon, a.apply)
+        code = sync_prices(key, universe, mon, a.apply, a.pull)
+        if a.pull:
+            GAME.write_bytes((json.dumps(game, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+            print("design/game.json updated: run gen_config.py")
+        return code
 
     pass_url = f"{API}/game-passes/v1/universes/{universe}/game-passes"
     prod_url = f"{API}/developer-products/v2/universes/{universe}/developer-products"
@@ -263,7 +293,9 @@ def main() -> int:
             "description": desc,
             "price": row["Robux"],
             "isForSale": "true",
-            "isRegionalPricingEnabled": "false",
+            # Managed Pricing: every price the game shows is the player's own (Ui/Prices) and gifts
+            # check price levels (StoreService), so a new item takes regional prices too
+            "isRegionalPricingEnabled": "true",
         }
         body, ctype = multipart(fields, icon)
         status, data = request("POST", pass_url if kind == "pass" else prod_url, key, body, ctype)

@@ -29,6 +29,7 @@ local Throw = require(ReplicatedStorage.Shared.Core.Throw)
 local Ui = script.Parent.Parent.Ui
 local DevPanel = require(Ui.DevPanel)
 local FoodLook = require(Ui.FoodLook)
+local Prices = require(Ui.Prices)
 local Screens = require(Ui.Screens)
 local Celebrate = require(script.Parent.Parent.Ui.Celebrate)
 local Types = require(Ui.Pages.Types)
@@ -317,6 +318,12 @@ end
 function MenuController:KnitStart()
 	self._state = Knit.GetController("StateController")
 	Screens.init()
+	-- what THIS player pays (regional / test / Roblox Plus prices): every price on screen is
+	-- Roblox's (Ui/Prices); a change redraws what shows
+	Prices.start()
+	Prices.changed(function()
+		self:_render("render")
+	end)
 
 	local names: { Net.EventName } = {
 		"ShopBuy",

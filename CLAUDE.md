@@ -163,10 +163,18 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   rarity's colour (`FACES`: fill gradient, glass gloss, light bevel, a shine sweep from Rare, `Sparkle<n>` stars from Epic);
   Squad rows use it. The shines run on UiFx's loop (`sheens`), only while the page shows.
 - Gear and slot purchases go through a client confirmation (`Controllers/UpgradeController`, `HudController:Confirm`); prompts never spend. Prompts are drawn by `Controllers/PromptController` (Style Custom).
-- ROBUX PRICES (monetization v2, `design/plan/16-monetization-v2.md`, live 2026-11-28): the Store shows
-  `config.Monetization`'s Robux, but Roblox charges its OWN price. After any price edit in `design/game.json`:
-  `python tools/mint_monetization.py --prices --apply` (new rows: `--create` first), then `--prices` must print
-  "same" on every line. A timed 2x Yen (`boostyen`, `profile.doubleYenUntil`) STACKS with the pass
+- ROBUX PRICES (monetization v2, `design/plan/16-monetization-v2.md`, live 2026-11-28; MANAGED PRICING ready
+  2026-11-29, NOT yet approved or committed): Roblox owns what each player pays (regional 30-100% of the default,
+  price tests, Roblox Plus -10%). EVERY price on screen comes from `src/client/Ui/Prices.luau`
+  (`GetProductInfoAsync` on the client = `PriceInRobux`, what the dialog charges THIS player; `Prices.bind` /
+  `text` / `value`; "..." while loading, the default if Roblox never answers): never write `row.Robux` into a
+  label. Bulk strike-throughs and BEST VALUE stickers use the same live prices (`Core/Pricing.bulk`). Gifts:
+  the server asks `GetUsersPriceLevelsAsync` (server only) on every `StoreGiftTarget` and answers the client
+  (`giftKey, ok, userId`); a gift goes only to the same or a LOWER price level, unknown = no
+  (`Core/Pricing.canGift`); the client opens the dialog only on ok. config `Robux` = the DEFAULT price:
+  `mint_monetization.py --prices` compares, `--prices --pull` copies Roblox's into the config (optimization may
+  change it), and `--apply` refuses without `--override-managed` (it would undo optimized prices). Turning it
+  on is the owner's: Creator Hub > Monetization > Managed Pricing. A timed 2x Yen (`boostyen`, `profile.doubleYenUntil`) STACKS with the pass
   (`Income.Mods.boostYen`); a bought Festival is `EventService:BuyFestival`, and ThrowOdds follows it.
   A timed 2x Training (`boosttrain`, `profile.doubleTrainUntil`, 9 R$ / 5 min) stacks with its pass but NOT with
   the instant training packs (`TrainingService:_perRep(..., packed)`); it is offered on the training screen by
