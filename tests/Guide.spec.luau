@@ -17,11 +17,16 @@ return {
 		assert(Guide.COUNT == 9)
 		local names: { [string]: boolean } = {}
 		for index, step in Guide.STEPS do
-			assert(step.funnel ~= "" and not names[step.funnel], `step {index} has its own funnel name`)
+			assert(
+				step.funnel ~= "" and not names[step.funnel],
+				`step {index} has its own funnel name`
+			)
 			names[step.funnel] = true
 			assert(Guide.indexOf(step.id) == index)
 		end
-		assert(not Guide.STEPS[1].server and not Guide.STEPS[7].server and not Guide.STEPS[9].server)
+		assert(
+			not Guide.STEPS[1].server and not Guide.STEPS[7].server and not Guide.STEPS[9].server
+		)
 		assert(Guide.indexOf("nope") == nil)
 	end,
 
@@ -100,7 +105,10 @@ return {
 		assert(Levels.of(C, Guide.trainTarget(C)).level == C.Guide.TrainLevel)
 		assert(Levels.of(C, C.Training.StartPower).level < C.Guide.TrainLevel)
 		assert(C.Zones[2].PowerReq > Guide.trainTarget(C), "zone 2 is the later goal")
-		assert(C.Foods[2].Cost > 0 and C.Foods[1].Cost == 0, "the second food is the first one bought")
+		assert(
+			C.Foods[2].Cost > 0 and C.Foods[1].Cost == 0,
+			"the second food is the first one bought"
+		)
 		assert(C.Guide.RewardLuckyThrows >= 0 and C.Guide.FirstSweepScale >= 1)
 	end,
 }

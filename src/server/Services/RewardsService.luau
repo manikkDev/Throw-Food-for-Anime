@@ -47,8 +47,13 @@ function RewardsService:ClaimDaily(player: Player)
 	self._economy:Add(player, yen, "daily")
 	profile.luckyThrows += reward.luckyThrows
 	self._state:MarkDirty(player)
-	local extra = if reward.luckyThrows > 0 then ` and {reward.luckyThrows} Lucky Throws` else ""
-	self._state:Toast(player, `Day {state.streak}: +{Format.short(yen)} yen{extra}`, "good")
+	-- the big reward popup, not a toast (owner, 2026-11-29)
+	self._state:Reward(player, {
+		kind = "daily",
+		yen = yen,
+		luckyThrows = reward.luckyThrows,
+		streak = state.streak,
+	})
 end
 
 -- The first gift of the day is a guaranteed hero from the furthest zone the
@@ -75,15 +80,14 @@ function RewardsService:ClaimGift(player: Player, i: number): boolean
 	end
 	Collection.claimGift(profile.gifts, today(), i)
 	if i == 1 then
+		-- (the hero's own reveal is the moment: no toast over it)
 		self:_giftHero(player, profile)
-		self._state:Toast(player, "Gift: a new hero joined you!", "good")
 	else
 		local yen = self._economy:MinutesOfIncome(player, R.PlaytimeMinutes[i] / 2)
 		self._economy:Add(player, yen, "gift")
 		local throws = if i % 3 == 0 then 1 else 0
 		profile.luckyThrows += throws
-		local extra = if throws > 0 then " and a Lucky Throw" else ""
-		self._state:Toast(player, `Gift: +{Format.short(yen)} yen{extra}`, "good")
+		self._state:Reward(player, { kind = "gift", yen = yen, luckyThrows = throws })
 	end
 	self._state:MarkDirty(player)
 	return true

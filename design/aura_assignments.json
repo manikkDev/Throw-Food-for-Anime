@@ -26,7 +26,6 @@
    "size": 7.5,
    "reach": 7,
    "wearers": [
-    "Lawliet",
     "Kashimo"
    ]
   },
@@ -256,7 +255,7 @@
     "Yuno",
     "Kurapika",
     "Kirito",
-    "Qin Shi Huang",
+    "Lawliet",
     "Erwin",
     "Mikasa",
     "Aki Hayakawa",
@@ -706,6 +705,7 @@
    "size": 5.5,
    "reach": 5.5,
    "wearers": [
+    "Qin Shi Huang",
     "Tengen Uzui"
    ]
   },
@@ -2372,13 +2372,479 @@
    "why": "not named: kept the aura it wore under its nickname"
   },
   {
-   "id": "clockwork_butler",
-   "name": "Sweet-Tooth Detective",
-   "character": "Lawliet",
+   "id": "first_emperor",
+   "name": "First Emperor",
+   "character": "Qin Shi Huang",
    "rarity": "Premium",
    "zone": 12,
-   "aura": "S:ElectricBlue",
-   "why": "not named: kept the aura it wore under its nickname"
+   "aura": "P:20",
+   "why": "the owner gave it Tengen Uzui's aura",
+   "palette": {
+    "colours": {
+     "SPIN": [
+      [
+       0,
+       "FFD86A"
+      ],
+      [
+       0.5,
+       "E8303A"
+      ],
+      [
+       1,
+       "7A0F2A"
+      ]
+     ],
+     "LIGHT": [
+      [
+       0,
+       "FFD06A"
+      ],
+      [
+       0.5,
+       "E8303A"
+      ],
+      [
+       1,
+       "8A1030"
+      ]
+     ],
+     "SQUARE": [
+      [
+       0,
+       "FFE08A"
+      ],
+      [
+       0.5,
+       "E8303A"
+      ],
+      [
+       1,
+       "FFE08A"
+      ]
+     ],
+     "DUST": [
+      [
+       0,
+       "FFF2B0"
+      ],
+      [
+       0.5,
+       "FFC24A"
+      ],
+      [
+       1,
+       "7C6CFF"
+      ]
+     ],
+     "SPOTLIGHT": [
+      [
+       0,
+       "FFE6A0"
+      ],
+      [
+       1,
+       "D02838"
+      ]
+     ],
+     "SPOTLIGHT2": [
+      [
+       0,
+       "FFE6A0"
+      ],
+      [
+       1,
+       "D02838"
+      ]
+     ]
+    },
+    "brightness": {
+     "LIGHT": 0.55,
+     "SQUARE": 0.7,
+     "SPOTLIGHT": 0.8,
+     "SPOTLIGHT2": 0.8
+    },
+    "rate": {
+     "LIGHT": 0.6
+    },
+    "light": "FFB848"
+   },
+   "fx": [
+    {
+     "name": "StarCrux",
+     "texture": "rbxassetid://106676034954642",
+     "shape": "Sphere",
+     "style": "Surface",
+     "part": [
+      4.8,
+      6,
+      4.8
+     ],
+     "y": 3.2,
+     "rate": 3.2,
+     "life": [
+      0.55,
+      0.8
+     ],
+     "speed": [
+      0,
+      0
+     ],
+     "size": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       1.5
+      ],
+      [
+       0.6,
+       1.1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "colour": [
+      [
+       0,
+       "FFFFFF"
+      ],
+      [
+       0.35,
+       "FFE07A"
+      ],
+      [
+       1,
+       "FFB02E"
+      ]
+     ],
+     "rotation": [
+      0,
+      45
+     ],
+     "rotSpeed": [
+      -30,
+      30
+     ],
+     "brightness": 4,
+     "lightEmission": 1,
+     "zOffset": 0.6,
+     "light": "FFB848",
+     "lightRange": 12,
+     "lightBrightness": 1.2
+    },
+    {
+     "name": "StarCruxRed",
+     "texture": "rbxassetid://106676034954642",
+     "shape": "Sphere",
+     "style": "Surface",
+     "part": [
+      5.4,
+      6.4,
+      5.4
+     ],
+     "y": 3.4,
+     "rate": 1.6,
+     "life": [
+      0.55,
+      0.8
+     ],
+     "speed": [
+      0,
+      0
+     ],
+     "size": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       1.1
+      ],
+      [
+       0.6,
+       0.8
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       0.15
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "colour": [
+      [
+       0,
+       "FFE6EC"
+      ],
+      [
+       0.35,
+       "FF4A5E"
+      ],
+      [
+       1,
+       "B0102E"
+      ]
+     ],
+     "rotation": [
+      0,
+      45
+     ],
+     "rotSpeed": [
+      -30,
+      30
+     ],
+     "brightness": 4,
+     "lightEmission": 1,
+     "zOffset": 0.6
+    },
+    {
+     "name": "DragonRibbon",
+     "texture": "http://www.roblox.com/asset/?id=11557895555",
+     "shape": "Box",
+     "part": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "y": 0.18,
+     "orient": "VelocityPerpendicular",
+     "dir": "Top",
+     "rate": 2.6,
+     "life": [
+      1.0,
+      1.3
+     ],
+     "speed": [
+      0.01,
+      0.01
+     ],
+     "size": [
+      [
+       0,
+       3.4
+      ],
+      [
+       1,
+       7.6
+      ]
+     ],
+     "transparency": [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.6,
+       0.45
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "colour": [
+      [
+       0,
+       "FFE89A"
+      ],
+      [
+       0.45,
+       "E8303A"
+      ],
+      [
+       1,
+       "7A0F2A"
+      ]
+     ],
+     "rotation": [
+      0,
+      360
+     ],
+     "rotSpeed": [
+      150,
+      240
+     ],
+     "brightness": 2,
+     "lightEmission": 1,
+     "locked": true
+    },
+    {
+     "name": "Glitter",
+     "texture": "rbxassetid://106676034954642",
+     "shape": "Cylinder",
+     "style": "Volume",
+     "part": [
+      6,
+      5.6,
+      5.6
+     ],
+     "y": 3.0,
+     "rate": 12,
+     "life": [
+      0.5,
+      0.9
+     ],
+     "speed": [
+      0,
+      0.3
+     ],
+     "size": [
+      [
+       0,
+       0
+      ],
+      [
+       0.3,
+       0.45
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "transparency": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "colour": [
+      [
+       0,
+       "FFFFFF"
+      ],
+      [
+       0.4,
+       "FFE08A"
+      ],
+      [
+       1,
+       "8C7CFF"
+      ]
+     ],
+     "rotation": [
+      0,
+      45
+     ],
+     "rotSpeed": [
+      -60,
+      60
+     ],
+     "brightness": 4,
+     "lightEmission": 1
+    },
+    {
+     "name": "QiMotes",
+     "texture": "rbxassetid://12159555294",
+     "shape": "Cylinder",
+     "style": "Volume",
+     "part": [
+      0.4,
+      4.6,
+      4.6
+     ],
+     "y": 0.3,
+     "rate": 9,
+     "life": [
+      1.2,
+      1.8
+     ],
+     "speed": [
+      2,
+      3.8
+     ],
+     "size": [
+      [
+       0,
+       0.3
+      ],
+      [
+       0.6,
+       0.22
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "transparency": [
+      [
+       0,
+       0
+      ],
+      [
+       0.8,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "colour": [
+      [
+       0,
+       "FFF0B0"
+      ],
+      [
+       0.4,
+       "FFB43A"
+      ],
+      [
+       1,
+       "C0182E"
+      ]
+     ],
+     "spread": [
+      14,
+      14
+     ],
+     "accel": [
+      0,
+      1.2,
+      0
+     ],
+     "drag": 0.6,
+     "brightness": 3.5,
+     "lightEmission": 1
+    }
+   ]
   },
   {
    "id": "void_empress",
@@ -8951,13 +9417,13 @@
    "why": "Rare: the owner's Rare aura, in the hero's colour"
   },
   {
-   "id": "first_emperor",
-   "name": "First Emperor",
-   "character": "Qin Shi Huang",
+   "id": "clockwork_butler",
+   "name": "Sweet-Tooth Detective",
+   "character": "Lawliet",
    "rarity": "Rare",
    "zone": 8,
    "aura": "S:JackpotGreen",
-   "colour": "FFD24A",
+   "colour": "6FA8FF",
    "why": "Rare: the owner's Rare aura, in the hero's colour"
   },
   {

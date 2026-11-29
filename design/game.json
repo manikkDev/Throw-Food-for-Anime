@@ -1046,7 +1046,7 @@
         "Zone": 1,
         "Role": "Meal",
         "Luck": 1.45,
-        "Cost": 520.0
+        "Cost": 780.0
       },
       {
         "Id": "legend_ramen",
@@ -1055,7 +1055,7 @@
         "Zone": 1,
         "Role": "Signature",
         "Luck": 2.0,
-        "Cost": 1300.0
+        "Cost": 3900.0
       },
       {
         "Id": "ohagi",
@@ -2915,12 +2915,12 @@
         ]
       },
       {
-        "Id": "first_emperor",
-        "Name": "First Emperor",
+        "Id": "clockwork_butler",
+        "Name": "Sweet-Tooth Detective",
         "Zone": "isekai_crossroads",
         "Rarity": "Rare",
         "Favourite": "floor_boss_stew",
-        "Idle": "IdlePower"
+        "Idle": "IdleCool"
       },
       {
         "Id": "dragon_sin",
@@ -3913,11 +3913,11 @@
         "OddsPercent": 40
       },
       {
-        "Id": "clockwork_butler",
-        "Name": "Sweet-Tooth Detective",
+        "Id": "first_emperor",
+        "Name": "First Emperor",
         "Source": "Summon",
-        "Idle": "IdleCool",
-        "Look": "imported avatar: Lawliet",
+        "Idle": "IdlePower",
+        "Look": "imported avatar: Qin Shi Huang",
         "BestIncomeMult": 1.75,
         "OddsPercent": 27
       },

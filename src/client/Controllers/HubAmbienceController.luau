@@ -5,7 +5,10 @@
 --   * the summon altar's three magatama circle its mirror (Map.Hub.Sanctuary.Altar.Magatama1..3: attributes Orbit
 --     = the world centre, OrbitRadius, OrbitPhase, written by tools/studio/hub/district_sanctuary.luau)
 --   * the six featured heroes beside the shrine play their own idle (HeroController:Animate, the same clip as on
---     a pedestal) while the player is near, and stop when they leave
+--     a pedestal) while the player is near, and stop when they leave; each wears its own character aura (owner,
+--     2026-11-29: "so they look majestic"), the very template a caught hero wears, through Fx/Vfx's aura budget
+--     (nearest first, its range and count, the low-detail budget on phones), so the statues never cost more than
+--     heroes on a pedestal would
 --   * the floor seal under the altar flares when the local player buys a summon (the "Purchased" event)
 --   * the Rewards (tools/studio/hub/district_rewards.luau): the sparkle over the coin chest while the daily reward is
 --     READY (MenuController:StationStatus()), the garapon drum turns when the player claims a gift, and the ema wall's
@@ -26,6 +29,7 @@ local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Icons = require(ReplicatedStorage.Shared.Config.Icons)
 local Collection = require(ReplicatedStorage.Shared.Core.Collection)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
+local Vfx = require(script.Parent.Parent.Fx.Vfx)
 
 local NEAR = 140 -- studs from the player at which the shrine moves
 local ORBIT_SPEED = 0.35 -- radians a second
@@ -44,6 +48,7 @@ local HubAmbienceController = Knit.CreateController({
 	_orbit = {} :: { Orbiter },
 	_seal = nil :: BasePart?,
 	_heroes = {} :: { [Model]: AnimationTrack? },
+	_auras = setmetatable({}, { __mode = "k" }) :: { [Model]: boolean },
 	_glows = {} :: { BasePart }, -- the ema plaques whose zone reward waits (they pulse)
 	_giftsClaimed = nil :: number?,
 	_spinning = false,
@@ -100,6 +105,17 @@ function HubAmbienceController:_scan()
 			for _, model in stand:GetChildren() do
 				if model:IsA("Model") and model.Name:sub(1, 5) == "Char_" then
 					seen[model] = true
+					if not self._auras[model] then
+						-- once per model (a streamed-out copy that comes back is a new model)
+						self._auras[model] = true
+						local id = model:GetAttribute("HeroId")
+						local key = Vfx.heroAuraKey(
+							if typeof(id) == "string" then id else model.Name:sub(6)
+						)
+						if key then
+							Vfx.aura(model, {}, model:GetScale(), nil, key)
+						end
+					end
 					local near = (model:GetPivot().Position - here).Magnitude < NEAR
 					local track = self._heroes[model]
 					if near and not track then

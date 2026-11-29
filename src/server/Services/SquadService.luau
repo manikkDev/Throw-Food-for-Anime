@@ -34,6 +34,7 @@ export type Grant = {
 	income: number,
 	soldYen: number,
 	bar: boolean?, -- the catch went on the hotbar
+	bumped: string?, -- the hero id that left a full hotbar for the backpack to make room
 }
 
 local SquadService = Knit.CreateService({
@@ -132,6 +133,7 @@ function SquadService:Grant(
 	local soldYen = 0
 	local uid: string? = nil
 	local onBar = false
+	local bumped: string? = nil
 	if placement.action == "sold" then
 		soldYen += Income.sellValue(Config, income)
 	else
@@ -147,13 +149,24 @@ function SquadService:Grant(
 		end
 		local newUid, hero = Schema.newHero(profile, id, mut, size, source or "throw")
 		hero.slot = placement.slot
-		-- a hand throw's catch goes on the HOTBAR while it has room, else into the backpack
-		if
-			toBag
-			and placement.slot == 0
-			and Squad.onBar(profile.heroes) < Config.Plot.HotbarSlots
-		then
-			hero.bar = true
+		-- a hand throw's catch goes on the HOTBAR. A full hotbar makes room (owner, 2026-11-29: the
+		-- catch was in the hands but not on the bar): its weakest hero goes to the backpack (never a
+		-- premium one, never the one in the hands)
+		if toBag and placement.slot == 0 then
+			if Squad.onBar(profile.heroes) >= Config.Plot.HotbarSlots then
+				local out = Squad.weakestOnBar(
+					profile.heroes,
+					protect(incomeOf),
+					self._plots:Carrying(player)
+				)
+				if out and profile.heroes[out] then
+					profile.heroes[out].bar = nil
+					bumped = profile.heroes[out].id
+				end
+			end
+			if Squad.onBar(profile.heroes) < Config.Plot.HotbarSlots then
+				hero.bar = true
+			end
 		end
 		onBar = hero.bar == true
 		uid = newUid
@@ -177,6 +190,7 @@ function SquadService:Grant(
 		income = income,
 		soldYen = soldYen,
 		bar = onBar,
+		bumped = bumped,
 	}
 end
 

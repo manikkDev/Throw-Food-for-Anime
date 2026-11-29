@@ -35,13 +35,13 @@ function GroundLook.display(gear: number): Model?
 end
 
 --- The court (1 left, 2 right) that shows the ground of gear row `gear` for a player at
---- `rebirth`, or nil when that ground is not on the base now.
-function GroundLook.courtOf(gear: number, rebirth: number): number?
+--- `rebirth` who owns gear row `owned`, or nil when that ground is not on the base now.
+function GroundLook.courtOf(gear: number, rebirth: number, owned: number): number?
 	local row = Config.Training.Equipment[gear]
 	if not row then
 		return nil
 	end
-	for court, shown in Grounds.shown(Config, rebirth) do
+	for court, shown in Grounds.shown(Config, rebirth, owned) do
 		if shown.ground == row.Ground then
 			return court
 		end

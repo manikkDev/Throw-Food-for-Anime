@@ -13,6 +13,8 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local AuraConfig = require(ReplicatedStorage.Shared.Config.Auras)
+
 local HeroAura = {}
 
 export type Handle = { stop: () -> (), live: number }
@@ -64,9 +66,37 @@ local function scaleNS(ns: NumberSequence, k: number): NumberSequence
 	return NumberSequence.new(kps)
 end
 
-local function scaleEffects(root: Instance, k: number, rate: number)
+-- `dim` (Config/Auras.Dim, design/auras.json "dim"): the share of its light a GLARING aura keeps. Its particles' and
+-- beams' brightness and opacity, and its lights' brightness, scale by it: a few big white pieces (a sphere, wings)
+-- fuse into a white blur at maximum graphics, which thinning the rate cannot fix. LightEmission is NEVER touched:
+-- these textures are additive-only (black backgrounds), and below 1 their black squares show (found 2026-11-29).
+local function fade(ns: NumberSequence, keep: number): NumberSequence
+	local kps = {}
+	for _, p in ns.Keypoints do
+		table.insert(kps, NumberSequenceKeypoint.new(p.Time, 1 - (1 - p.Value) * keep, p.Envelope))
+	end
+	return NumberSequence.new(kps)
+end
+
+local function dimEffects(list: { Instance }, dim: number)
+	-- half the cut through brightness, half through opacity: the piece keeps its shape and colour, just less light
+	local part = math.sqrt(dim)
+	for _, e in list do
+		if e:IsA("ParticleEmitter") or e:IsA("Beam") then
+			e.Brightness *= part
+			e.Transparency = fade(e.Transparency, part)
+		elseif e:IsA("Light") then
+			e.Brightness *= dim
+		end
+	end
+end
+
+local function scaleEffects(root: Instance, k: number, rate: number, dim: number)
 	local list = root:GetDescendants()
 	table.insert(list, root)
+	if dim < 1 then
+		dimEffects(list, dim)
+	end
 	for _, e in list do
 		if e:IsA("ParticleEmitter") then
 			if k ~= 1 then
@@ -111,7 +141,8 @@ function HeroAura.attach(model: Model, key: string, scale: number?, rate: number
 	local made: { Instance } = {}
 	local spinners: { { weld: Weld, base: CFrame, spin: Vector3 } } = {}
 	local clone = template:Clone()
-	scaleEffects(clone, k, r)
+	local dims = (AuraConfig :: any).Dim
+	scaleEffects(clone, k, r, if dims and dims[key] then dims[key] else 1)
 	for _, group in clone:GetChildren() do
 		if group.Name == "Beams" then
 			for _, b in group:GetChildren() do

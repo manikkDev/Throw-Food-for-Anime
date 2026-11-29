@@ -19,7 +19,7 @@
 | 4 | Blood Fiend | Power | 10 | lucky_cat_mascot |
 | 5 | Control Devil | Makima | 10 | demon_lord_heir |
 | 6 | One-Eyed Ghoul | Ken Kaneki | 12 | phantom_thief |
-| 7 | Sweet-Tooth Detective | Lawliet | 12 | clockwork_butler |
+| 7 | First Emperor | Qin Shi Huang | 12 | first_emperor |
 | 8 | Illusion Overlord | Aizen Sosuke | 14 | void_empress |
 
 ## Mythic (14)
@@ -147,7 +147,7 @@
 | 14 | Wind Prodigy | Yuno | 6 | wind_prodigy |
 | 15 | Chain Avenger | Kurapika | 7 | chain_avenger |
 | 16 | Dual-Blade Gamer | Kirito | 8 | dual_blade_gamer |
-| 17 | First Emperor | Qin Shi Huang | 8 | first_emperor |
+| 17 | Sweet-Tooth Detective | Lawliet | 8 | clockwork_butler |
 | 18 | Commander Tactician | Erwin | 9 | commander_tactician |
 | 19 | Scarf Blade Soldier | Mikasa | 9 | scarf_blade_soldier |
 | 20 | Contract Hunter | Aki Hayakawa | 10 | contract_hunter |
@@ -353,7 +353,7 @@ Same 180 heroes, grouped by anime in lane order (zone 1 to 17). Inside each anim
 | 4 | Legendary | Slime Lord | Rimuru | slime_lord |
 | 5 | Epic | Ice General | Esdeath | ice_general |
 | 6 | Epic | Dragon Sin | Meliodas | dragon_sin |
-| 7 | Rare | First Emperor | Qin Shi Huang | first_emperor |
+| 7 | Rare | Sweet-Tooth Detective | Lawliet | clockwork_butler |
 | 8 | Rare | Dual-Blade Gamer | Kirito | dual_blade_gamer |
 | 9 | Uncommon | Master Spy Dad | Loid Forger | master_spy_dad |
 | 10 | Common | Return Runner | Subaru Natsuki | return_runner |
@@ -402,7 +402,7 @@ Same 180 heroes, grouped by anime in lane order (zone 1 to 17). Inside each anim
 
 | # | Rarity | In-game name | Character | Id |
 |---|---|---|---|---|
-| 1 | Premium | Sweet-Tooth Detective | Lawliet | clockwork_butler |
+| 1 | Premium | First Emperor | Qin Shi Huang | first_emperor |
 | 2 | Premium | One-Eyed Ghoul | Ken Kaneki | phantom_thief |
 | 3 | Mythic | Tyrant Demon Lord | Anos Voldigoad | tyrant_demon_lord |
 | 4 | Legendary | Shadow Mastermind | Cid Kagenou | shadow_mastermind |

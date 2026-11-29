@@ -22,7 +22,10 @@ return {
 			power = power * 1.012 + 1
 			local l = Levels.of(C, power)
 			assert(l.level >= last, `level fell at {power}`)
-			assert(power >= l.from and (power < l.to or l.progress == 1), `outside its level at {power}`)
+			assert(
+				power >= l.from and (power < l.to or l.progress == 1),
+				`outside its level at {power}`
+			)
 			last = l.level
 		end
 	end,

@@ -3250,7 +3250,7 @@
                       },
                       "ZIndex": 0,
                       "BackgroundTransparency": 1,
-                      "Text": "Sweet-Tooth Detective",
+                      "Text": "First Emperor",
                       "TextScaled": true,
                       "FontFace": {
                        "Font": {
@@ -4120,7 +4120,7 @@
                 }
                ],
                "attributes": {
-                "HeroId": "clockwork_butler"
+                "HeroId": "first_emperor"
                }
               },
               {
@@ -11339,7 +11339,7 @@
                      "UDim2": [
                       [
                        0,
-                       79
+                       80
                       ],
                       [
                        0,
@@ -11643,7 +11643,7 @@
                        "properties": {
                         "MaxSize": {
                          "Vector2": [
-                          46,
+                          47,
                           1000
                          ]
                         }

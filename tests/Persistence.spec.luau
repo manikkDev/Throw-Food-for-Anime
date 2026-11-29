@@ -55,10 +55,7 @@ local function storable(value: any, path: string)
 			assert(#value == count, `{path} is a sparse array (a DataStore drops its holes)`)
 		end
 	else
-		assert(
-			type(value) == "string" or type(value) == "boolean",
-			`{path} holds a {type(value)}`
-		)
+		assert(type(value) == "string" or type(value) == "boolean", `{path} holds a {type(value)}`)
 	end
 end
 
@@ -83,8 +80,7 @@ local function maxed(): any
 	end
 	local id = C.Characters[#C.Characters].Id
 	for i = 1, C.Plot.MaxSlots + bench do
-		local _, hero =
-			Schema.newHero(p, id, C.Mutations[1].Name, C.Sizes[1].Name, "summon")
+		local _, hero = Schema.newHero(p, id, C.Mutations[1].Name, C.Sizes[1].Name, "summon")
 		hero.slot = if i <= C.Plot.MaxSlots then i else 0
 		hero.stars = C.Plot.MaxStars
 		hero.bar = if i > C.Plot.MaxSlots and i <= C.Plot.MaxSlots + C.Plot.HotbarSlots

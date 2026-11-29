@@ -74,6 +74,42 @@ def hot_marks(spec: dict, worn: dict[str, str]) -> dict[str, float]:
     return out
 
 
+def dim_marks(spec: dict, worn: dict[str, str]) -> dict[str, float]:
+    """design/auras.json "dim" (hero id -> the share of its light the aura keeps) by aura KEY: the brightness and
+    light emission of its particles and beams, and its lights, scale by it (Fx/HeroAura). For a GLARE that thinning
+    the rate cannot fix: a few big white pieces (a sphere, wings) fused into a white blur at maximum graphics.
+    Heroes sharing a template share its mark: the lowest wins."""
+    out: dict[str, float] = {}
+    for hid, mark in spec.get("dim", {}).items():
+        if hid.startswith("_"):
+            continue
+        if hid not in worn:
+            raise SystemExit(f"FAIL dim: {hid} wears no aura")
+        if not 0 < mark < 1:
+            raise SystemExit(f"FAIL dim: {hid} = {mark}: a mark is a share between 0 and 1")
+        key = worn[hid]
+        out[key] = min(out.get(key, 1.0), mark)
+    return out
+
+
+def card_marks(spec: dict, worn: dict[str, str]) -> dict[str, dict[str, float]]:
+    """design/auras.json "card" (hero id -> { emitter name -> share of its rate ON A STORE CARD }) by aura
+    KEY. Only the store card's replay (src/client/Ui/CardAura.luau) reads it: the aura in the world is
+    untouched. 0 leaves the emitter off the card. A name may be "<Parent>.<Emitter>" for one copy."""
+    out: dict[str, dict[str, float]] = {}
+    for hid, marks in spec.get("card", {}).items():
+        if hid.startswith("_"):
+            continue
+        if hid not in worn:
+            raise SystemExit(f"FAIL card: {hid} wears no aura")
+        row = out.setdefault(worn[hid], {})
+        for name, mark in marks.items():
+            if not 0 <= mark <= 1:
+                raise SystemExit(f"FAIL card: {hid}.{name} = {mark}: a share between 0 and 1")
+            row[name] = min(row.get(name, 1.0), mark)
+    return out
+
+
 def render(spec: dict, game: dict) -> str:
     tiers = spec["tiers"]
     lines = [
@@ -90,6 +126,10 @@ def render(spec: dict, game: dict) -> str:
         "\tTiers: { [string]: string },",
         "\t--- aura key -> the share of its rate it may be DRAWN at (Core/AuraDensity): the hot auras only",
         "\tHot: { [string]: number },",
+        "\t--- aura key -> the share of its light it keeps (Fx/HeroAura): the glaring auras only",
+        "\tDim: { [string]: number },",
+        "\t--- aura key -> emitter name -> the share of its rate on a STORE CARD (Ui/CardAura); 0 = left off",
+        "\tCard: { [string]: { [string]: number } },",
         "\tBudget: Budget,",
         "\tLowDetail: Budget,",
         "} = {",
@@ -104,6 +144,15 @@ def render(spec: dict, game: dict) -> str:
     lines += ["\t},", "\tHot = {"]
     for key, mark in sorted(hot_marks(spec, worn).items()):
         lines.append(f"\t\t{key} = {lua(mark)},")
+    lines += ["\t},", "\tDim = {"]
+    for key, mark in sorted(dim_marks(spec, worn).items()):
+        lines.append(f"\t\t{key} = {lua(mark)},")
+    lines += ["\t},", "\tCard = {"]
+    for key, marks in sorted(card_marks(spec, worn).items()):
+        lines.append(f"\t\t{key} = {{")
+        for name, mark in sorted(marks.items()):
+            lines.append(f"\t\t\t[{json.dumps(name)}] = {lua(mark)},")
+        lines.append("\t\t},")
     b = spec["budget"]
     lo = b["low_detail"]
     lines += [

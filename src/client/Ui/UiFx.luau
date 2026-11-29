@@ -71,8 +71,8 @@ local records: { [ImageLabel]: Record } = {}
 local strokes: { [UIGradient]: number } = {}
 local patterns: { [UIGradient]: { drift: number, cycle: boolean, image: ImageLabel } } = {}
 local glows: { [UIStroke]: { colour: Color3, cycle: boolean } } = {}
--- premium faces' sweeping shines: a band crosses in `cross` s, then rests `rest` s
-local sheens: { [UIGradient]: { cross: number, rest: number, phase: number } } = {}
+-- premium faces' sweeping shines (see SHEEN_* below): moved EVERY frame, not on the 30 Hz step
+local sheens: { [UIGradient]: true } = {}
 local active: { [string]: boolean } = {}
 local connection: RBXScriptConnection? = nil
 local acc = 0
@@ -275,15 +275,6 @@ local function step(dt: number)
 			end
 		end
 	end
-	for gradient, beat in sheens do
-		if not gradient.Parent then
-			sheens[gradient] = nil
-		elseif shown(gradient.Parent) then
-			local cycle = beat.cross + beat.rest
-			local u = ((now + beat.phase) % cycle) / beat.cross
-			gradient.Offset = Vector2.new(if u <= 1 then -1.3 + 2.6 * u else 1.3, 0)
-		end
-	end
 	for stroke, beat in glows do
 		if not stroke.Parent then
 			glows[stroke] = nil
@@ -296,11 +287,43 @@ local function step(dt: number)
 	end
 end
 
+-- The premium faces' shine (owner 2026-11-29: the old one "goes too fast and looks bad"). One
+-- tempo for every rarity so a list reads as one calm wave: the band glides across in
+-- SHEEN_CROSS s with an ease in and out, rests, and comes again every SHEEN_CYCLE s; each row
+-- starts SHEEN_CASCADE s per screen px lower than the row above, so the light rolls DOWN the
+-- list instead of rows flashing at random. It moves every frame (on the 30 Hz step a band
+-- this wide visibly jumped).
+local SHEEN_CROSS = 2.6
+local SHEEN_CYCLE = 8
+local SHEEN_CASCADE = 1 / 650 -- s per px: about 0.17 s between two squad rows
+local SHEEN_FROM, SHEEN_TO = -1.25, 1.25
+
+local function glideSheens(now: number)
+	for gradient in sheens do
+		local holder = gradient.Parent
+		if not holder then
+			sheens[gradient] = nil
+		elseif holder:IsA("GuiObject") and shown(holder) then
+			local delay = holder.AbsolutePosition.Y * SHEEN_CASCADE
+			local u = ((now - delay) % SHEEN_CYCLE) / SHEEN_CROSS
+			local x = SHEEN_FROM
+			if u < 1 then
+				-- ease in and out (a cosine), so it drifts in, crosses, and settles out
+				x = SHEEN_FROM + (SHEEN_TO - SHEEN_FROM) * (1 - math.cos(math.pi * u)) / 2
+			end
+			gradient.Offset = Vector2.new(x, 0)
+		end
+	end
+end
+
 local function refresh()
 	local want = next(active) ~= nil
 	if want and not connection then
 		acc = 0
 		connection = RunService.Heartbeat:Connect(function(dt: number)
+			if next(sheens) then
+				glideSheens(os.clock())
+			end
 			acc += dt
 			if acc >= STEP then
 				local elapsed = math.min(acc, 0.25)
@@ -828,7 +851,7 @@ end
 --            shade (right, under the income and buttons)
 --   gloss    a glassy top half (white, fading out at the middle)
 --   bevel    the inner bevel ring in the rarity's light colour
---   shine    from Rare: a diagonal band of light crosses the face, then rests (faster when rarer)
+--   shine    from Rare: a soft diagonal band of light glides across now and then (brighter when rarer)
 --   sparkle  from Epic: little stars twinkling on the face (the loop's sparkles)
 -- Common and Uncommon keep it calm (fill, gloss and bevel only).
 
@@ -836,8 +859,7 @@ type Face = {
 	light: Color3,
 	base: Color3,
 	deep: Color3,
-	shine: number?, -- seconds the shine takes to cross (nil: none)
-	rest: number?, -- seconds between two shines
+	shine: number?, -- how white the shine's core gets, 0..1 (nil: no shine)
 	sparkles: number?,
 }
 
@@ -856,47 +878,41 @@ local FACES: { [string]: Face } = {
 		light = Color3.fromHex("A8DEFF"),
 		base = Color3.fromHex("1C78D8"),
 		deep = Color3.fromHex("0D2A66"),
-		shine = 1.1,
-		rest = 4.2,
+		shine = 0.2,
 	},
 	Epic = {
 		light = Color3.fromHex("E2BCFF"),
 		base = Color3.fromHex("8434E0"),
 		deep = Color3.fromHex("2E0F5C"),
-		shine = 1,
-		rest = 3.4,
+		shine = 0.24,
 		sparkles = 3,
 	},
 	Legendary = {
 		light = Color3.fromHex("FFE9A0"),
 		base = Color3.fromHex("D88A06"),
 		deep = Color3.fromHex("5A2E04"),
-		shine = 0.9,
-		rest = 2.6,
+		shine = 0.28,
 		sparkles = 5,
 	},
 	Mythic = {
 		light = Color3.fromHex("FFB3CB"),
 		base = Color3.fromHex("D11F5E"),
 		deep = Color3.fromHex("4A0A2B"),
-		shine = 0.85,
-		rest = 2.2,
+		shine = 0.3,
 		sparkles = 6,
 	},
 	Secret = {
 		light = Color3.fromHex("FF7AA8"),
 		base = Color3.fromHex("7A1340"),
 		deep = Color3.fromHex("0C0610"),
-		shine = 0.8,
-		rest = 2,
+		shine = 0.3,
 		sparkles = 6,
 	},
 	Premium = {
 		light = Color3.fromHex("FFC6E3"),
 		base = Color3.fromHex("D63C8C"),
 		deep = Color3.fromHex("4E0D36"),
-		shine = 0.9,
-		rest = 2.6,
+		shine = 0.28,
 		sparkles = 4,
 	},
 }
@@ -907,15 +923,26 @@ local GLOSS = NumberSequence.new({
 	NumberSequenceKeypoint.new(0.5, 1),
 	NumberSequenceKeypoint.new(1, 1),
 })
-local SHEEN = NumberSequence.new({
-	NumberSequenceKeypoint.new(0, 1),
-	NumberSequenceKeypoint.new(0.4, 1),
-	NumberSequenceKeypoint.new(0.47, 0.72),
-	NumberSequenceKeypoint.new(0.5, 0.5),
-	NumberSequenceKeypoint.new(0.53, 0.72),
-	NumberSequenceKeypoint.new(0.6, 1),
-	NumberSequenceKeypoint.new(1, 1),
-})
+-- the shine's band: a wide soft glow with a gentle brighter core (no hard edge anywhere);
+-- `strength` = how white its middle gets (0..1)
+local function sheenBand(strength: number): NumberSequence
+	local function at(t: number, share: number): NumberSequenceKeypoint
+		return NumberSequenceKeypoint.new(t, 1 - strength * share)
+	end
+	return NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.3, 1),
+		at(0.38, 0.18),
+		at(0.44, 0.55),
+		at(0.48, 0.9),
+		at(0.5, 1),
+		at(0.52, 0.9),
+		at(0.56, 0.55),
+		at(0.62, 0.18),
+		NumberSequenceKeypoint.new(0.7, 1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+end
 
 -- a full-face layer (made once, found again by name)
 local function layer(face: GuiObject, name: string, z: number): Frame
@@ -994,21 +1021,17 @@ function UiFx.premiumFace(card: GuiObject, rarity: string?)
 		bevel.Transparency = 0.35
 	end
 
-	-- shine: a diagonal band crossing the face now and then
+	-- shine: a soft diagonal band gliding across now and then (glideSheens moves it)
 	local sheen = face:FindFirstChild("PremiumSheen")
 	if look.shine then
 		local band = layer(face, "PremiumSheen", 3)
 		band.BackgroundTransparency = 0
 		local bandGradient = gradientIn(band, "Band")
-		bandGradient.Rotation = 18
-		bandGradient.Transparency = SHEEN
-		bandGradient.Color = ColorSequence.new(look.light:Lerp(W, 0.6))
-		bandGradient.Offset = Vector2.new(-1.3, 0)
-		sheens[bandGradient] = {
-			cross = look.shine,
-			rest = look.rest or 3,
-			phase = math.random() * 4,
-		}
+		bandGradient.Rotation = 22
+		bandGradient.Transparency = sheenBand(look.shine)
+		bandGradient.Color = ColorSequence.new(look.light:Lerp(W, 0.7))
+		bandGradient.Offset = Vector2.new(SHEEN_FROM, 0)
+		sheens[bandGradient] = true
 	elseif sheen then
 		sheen:Destroy()
 	end

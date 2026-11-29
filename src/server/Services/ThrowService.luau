@@ -107,6 +107,12 @@ function ThrowService:_handle(
 	if not Throw.validCharge(T, charge) then
 		return self:_refuse(player, "bad charge")
 	end
+	-- (plan 22) the owner's panel locked this player's throws for a while
+	local locked = player:GetAttribute("TFALockThrow")
+	if typeof(locked) == "number" and locked > os.time() then
+		self._state:Toast(player, "Throwing is locked for you right now", "bad")
+		return self:_refuse(player, "throw locked")
+	end
 	local now = os.clock()
 	local last = self._last[player]
 	if last and now - last < T.ServerCooldownSeconds then
@@ -257,8 +263,11 @@ function ThrowService:_handle(
 	local z = Throw.landingZ(Config.World, Config.Zones, zoneIndex, depth)
 	self:_focus(player, x, z, flight, flight + LAND_PAUSE + reveal + 1.5)
 	-- a hand throw's catch is on the hotbar AND in the hands (owner, 2026-11-28: "we should have the npc
-	-- equipped on our hand" when set down at the base); it stays held until placed or put away
-	if grant.uid and grant.bar and auto ~= true then
+	-- equipped on our hand" when set down at the base); it stays held until placed or put away. With the
+	-- hotbar full it sits in the backpack and is STILL in the hands (owner, 2026-11-29: the 11th catch
+	-- "wasn't even in my hands"): placed, it leaves the backpack; put away, it stays there
+	local held = grant.uid ~= nil and grant.action == "bench" and auto ~= true
+	if held and grant.uid then
 		self._plots:SetCarry(player, grant.uid, 0, true)
 	end
 	self._result:FireClient(player, {
@@ -287,6 +296,8 @@ function ThrowService:_handle(
 		income = grant.income,
 		soldYen = grant.soldYen,
 		bar = grant.bar,
+		held = held,
+		bumped = grant.bumped,
 		flavorMatch = MAPS.character[roll.id].Favourite == food.Id,
 		food = food.Id,
 	})

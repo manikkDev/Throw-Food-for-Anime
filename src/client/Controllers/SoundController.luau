@@ -4,7 +4,7 @@
 --   Music    music_* and amb_*      (Settings "music")
 --   Effects  everything else        (Settings "sfx")
 --
--- It owns the music bed (music_home from join, music_festival_hour while
+-- It owns the music bed (the home playlist music_home .. music_home_5 from join, music_festival_hour while
 -- Festival Hour runs, crossfaded), the zone ambience under a throw's flight,
 -- the caps on clips longer than their moment, and the throttles on sounds
 -- that can fire many times a second. UI sounds are hooked here once (every
@@ -20,6 +20,7 @@ local TweenService = game:GetService("TweenService")
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Sfx = require(ReplicatedStorage.Shared.Sfx)
+local Boot = require(ReplicatedStorage.Shared.Boot)
 local Screens = require(script.Parent.Parent.Ui.Screens)
 
 -- Clips longer than their moment, stopped with a CAP_FADE fade after this many
@@ -200,6 +201,14 @@ local SILENT_BUTTONS: { [string]: boolean } = {
 }
 
 local MUSIC_FADE = 1.5
+-- The home music is a PLAYLIST (owner 2026-11-29: one song on repeat got old). Five calm, Japanese / anime
+-- tracks from Roblox's licensed library (assets/sfx/manifest.json, music_home .. music_home_5), played in order and
+-- round again: city pop, koto, lofi, piano, bossa nova, so a beat and a calm piece take turns. Their volumes were
+-- set from measured loudness so no track jumps out. The bank keeps them `looped` (Sfx never times them out, which
+-- would cut a track that loaded late); the playlist turns looping off and moves on when a track really ends.
+local HOME = "music_home"
+local PLAYLIST = { "music_home", "music_home_2", "music_home_3", "music_home_4", "music_home_5" }
+local TRACK_FADE = 2
 -- the first six zones have a recorded ambience bed (assets/sfx/manifest.json: amb_<zone id>)
 local AMBIENCE_BEDS = 6
 local AMBIENCE_FADE = 0.5
@@ -221,6 +230,8 @@ local SoundController = Knit.CreateController({
 	_lastAt = {} :: { [string]: number },
 	_music = nil :: Sound?,
 	_musicRole = "",
+	_wantMusic = nil :: string?,
+	_track = 0, -- the playlist's track now playing (0: none yet)
 	_ambience = nil :: Sound?,
 	_ambienceRole = "",
 	_volumes = { music = 0.6, sfx = 0.8 } :: { [string]: number },
@@ -322,15 +333,49 @@ end
 
 -- crossfade the music bed to `role`
 function SoundController:_setMusic(role: string)
+	-- not under the loading screen, which plays its own calm track (plan 19): the bed that is wanted
+	-- starts when the curtains have lifted
+	self._wantMusic = role
+	if not Boot.ready() then
+		return
+	end
 	if role == self._musicRole then
 		return
 	end
 	self._musicRole = role
 	local old = self._music
-	self._music = self:Play(role, nil, { fadeIn = if old then MUSIC_FADE else 2 })
+	local fade = if old then MUSIC_FADE else 2
+	self._music = if role == HOME
+		then self:_nextTrack(fade)
+		else self:Play(role, nil, { fadeIn = fade })
 	if old then
 		fadeOut(old, MUSIC_FADE)
 	end
+end
+
+-- Start the playlist's next track (after Festival Hour it goes on from where it was). A track that fails to play is
+-- skipped; if every one fails the bed stays silent rather than looping on errors.
+function SoundController:_nextTrack(fade: number, tries: number?): Sound?
+	local tried = tries or 0
+	if tried >= #PLAYLIST then
+		return nil
+	end
+	self._track = self._track % #PLAYLIST + 1
+	local sound = self:Play(PLAYLIST[self._track], nil, { fadeIn = fade })
+	if not sound then
+		return self:_nextTrack(fade, tried + 1)
+	end
+	sound.Looped = false
+	sound.Ended:Once(function()
+		-- still the bed (not replaced by Festival Hour, not faded out): hand over to the next track
+		if self._music == sound and self._musicRole == HOME then
+			self._music = self:_nextTrack(TRACK_FADE)
+			pcall(function()
+				sound:Destroy()
+			end)
+		end
+	end)
+	return sound
 end
 
 --- Festival Hour's music while it runs, the home theme otherwise (FxController
@@ -385,6 +430,12 @@ end
 function SoundController:KnitStart()
 	task.spawn(Sfx.preload)
 	self:_setMusic("music_home")
+	if not Boot.ready() then
+		task.spawn(function()
+			Boot.wait()
+			self:_setMusic(self._wantMusic or "music_home")
+		end)
+	end
 
 	local state = Knit.GetController("StateController")
 	state:Observe(function(snapshot: any)

@@ -62,6 +62,7 @@ function StateService:KnitInit()
 	self._snapshot = Net.server("StateSnapshot")
 	self._tick = Net.server("StateTick")
 	self._toast = Net.server("Toast")
+	self._reward = Net.server("RewardShown")
 	self._clientReadyRemote = Net.server("ClientReady")
 	self._settingSet = Net.server("SettingSet")
 end
@@ -74,6 +75,11 @@ end
 --- A short notice on the player's screen. kind: "good" | "bad" | "info".
 function StateService:Toast(player: Player, text: string, kind: string?)
 	self._toast:FireClient(player, text, kind or "info")
+end
+
+--- The big reward popup on the player's screen (a daily reward, a free gift, a cookbook): see Net "RewardShown".
+function StateService:Reward(player: Player, payload: { [string]: any })
+	self._reward:FireClient(player, payload)
 end
 
 --- Seconds since this player's profile loaded in this server.

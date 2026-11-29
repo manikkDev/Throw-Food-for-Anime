@@ -58,6 +58,11 @@ export type EventName =
 	-- client -> server: (command: string, arg) owner-only event controls, and
 	-- Studio-only test grants. Refused for everyone else.
 	| "AdminCommand"
+	-- client -> server: (action: string, targetUserId: number?, arg) the owner's admin panel (plan 22,
+	-- OwnerService): refused for anyone but the owner (and Studio testers).
+	| "OwnerAction"
+	-- server -> the owner: { kind = "result" | "players" | "server" | "log", ... } the panel's answers.
+	| "OwnerReply"
 	-- server -> ONE client: the whole view of that player's saved state.
 	-- Sent on join and whenever something other than Yen/Power changes.
 	| "StateSnapshot"
@@ -85,6 +90,9 @@ export type EventName =
 	| "Purchased"
 	-- server -> ONE client: (text: string, kind: string) a short notice.
 	| "Toast"
+	-- server -> ONE client: a reward handed out with no purchase, shown as the big reward popup (HudController):
+	-- { kind = "daily" | "gift" | "cookbook", yen?, luckyThrows?, streak?, zone? (the world's name) }.
+	| "RewardShown"
 	-- server -> ALL clients: a rare-catch banner or an event message.
 	| "Announce"
 	-- server -> ALL clients: server luck and Festival Hour state.

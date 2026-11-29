@@ -475,6 +475,49 @@ STAGING = {
              "spread": [14, 14], "accel": [0, 1.5, 0], "drag": 0.6, "brightness": 3.5, "lightEmission": 1},
         ],
     },
+    # Qin Shi Huang (owner 2026-11-29: Tengen's aura, modified a little to his theme). Record of Ragnarok's First
+    # Emperor: blindfolded (mirror-touch synesthesia), and with it off he sees an opponent's weak points as STARS
+    # ("cruxes"); the dragon emperor; Qin's own colours black and gold, his robe imperial crimson, his bodysuit indigo.
+    # Tengen's set kept and re-themed, WITHOUT his fireworks (owner 2026-11-29: the bursting firecrackers fit Tengen
+    # only); the rose fireworks became STAR CRUXES glinting ON his body (the four-point glint, in front of him; the
+    # fireworks' warm light moved onto them); the gold ribbon a crimson DRAGON RIBBON coiling a little slower; the
+    # glitter fades to indigo (a night sky); the embers are slower QI MOTES.
+    "first_emperor": {
+        "fx": [
+            {"name": "StarCrux", "texture": "rbxassetid://106676034954642", "shape": "Sphere", "style": "Surface",
+             "part": [4.8, 6, 4.8], "y": 3.2, "rate": 3.2, "life": [0.55, 0.8], "speed": [0, 0],
+             "size": [[0, 0], [0.25, 1.5], [0.6, 1.1], [1, 0]],
+             "transparency": [[0, 0], [0.7, 0.1], [1, 1]],
+             "colour": [[0, "FFFFFF"], [0.35, "FFE07A"], [1, "FFB02E"]],
+             "rotation": [0, 45], "rotSpeed": [-30, 30], "brightness": 4, "lightEmission": 1, "zOffset": 0.6,
+             "light": "FFB848", "lightRange": 12, "lightBrightness": 1.2},
+            {"name": "StarCruxRed", "texture": "rbxassetid://106676034954642", "shape": "Sphere", "style": "Surface",
+             "part": [5.4, 6.4, 5.4], "y": 3.4, "rate": 1.6, "life": [0.55, 0.8], "speed": [0, 0],
+             "size": [[0, 0], [0.25, 1.1], [0.6, 0.8], [1, 0]],
+             "transparency": [[0, 0], [0.7, 0.15], [1, 1]],
+             "colour": [[0, "FFE6EC"], [0.35, "FF4A5E"], [1, "B0102E"]],
+             "rotation": [0, 45], "rotSpeed": [-30, 30], "brightness": 4, "lightEmission": 1, "zOffset": 0.6},
+            {"name": "DragonRibbon", "texture": "http://www.roblox.com/asset/?id=11557895555", "shape": "Box",
+             "part": [0.2, 0.2, 0.2], "y": 0.18, "orient": "VelocityPerpendicular", "dir": "Top",
+             "rate": 2.6, "life": [1.0, 1.3], "speed": [0.01, 0.01],
+             "size": [[0, 3.4], [1, 7.6]],
+             "transparency": [[0, 0.2], [0.6, 0.45], [1, 1]],
+             "colour": [[0, "FFE89A"], [0.45, "E8303A"], [1, "7A0F2A"]],
+             "rotation": [0, 360], "rotSpeed": [150, 240], "brightness": 2, "lightEmission": 1, "locked": True},
+            {"name": "Glitter", "texture": "rbxassetid://106676034954642", "shape": "Cylinder", "style": "Volume",
+             "part": [6, 5.6, 5.6], "y": 3.0, "rate": 12, "life": [0.5, 0.9], "speed": [0, 0.3],
+             "size": [[0, 0], [0.3, 0.45], [1, 0]],
+             "transparency": [[0, 0.1], [1, 0.4]],
+             "colour": [[0, "FFFFFF"], [0.4, "FFE08A"], [1, "8C7CFF"]],
+             "rotation": [0, 45], "rotSpeed": [-60, 60], "brightness": 4, "lightEmission": 1},
+            {"name": "QiMotes", "texture": "rbxassetid://12159555294", "shape": "Cylinder", "style": "Volume",
+             "part": [0.4, 4.6, 4.6], "y": 0.3, "rate": 9, "life": [1.2, 1.8], "speed": [2, 3.8],
+             "size": [[0, 0.3], [0.6, 0.22], [1, 0]],
+             "transparency": [[0, 0], [0.8, 0.2], [1, 1]],
+             "colour": [[0, "FFF0B0"], [0.4, "FFB43A"], [1, "C0182E"]],
+             "spread": [14, 14], "accel": [0, 1.2, 0], "drag": 0.6, "brightness": 3.5, "lightEmission": 1},
+        ],
+    },
     # Kaido: the azure dragon's thunder storm. A Beast-Pirates violet STORM CLOUD rolling round his shoulders (not
     # additive, so it darkens like a real cloud), big THUNDER ARCS cracking on a shell round him (an original bolt,
     # work/kaido/bolt.py, uploaded 2026-11-25), a THUNDER SHOCKWAVE swirling out on the floor (his Thunder Bagua), cyan
@@ -757,6 +800,22 @@ PALETTES = {
         "rate": {"LIGHT": 0.6},
         "light": "FFA040",
     },
+    # Qin Shi Huang on Tengen's Cool Vapor (owner 2026-11-29): the same layers and numbers, re-themed: imperial gold
+    # to crimson to a deep wine (his robe) instead of gold-orange-red; the rising dust ends in indigo (his bodysuit,
+    # a night sky for the stars he reads); the floor sigil gold with a crimson peak.
+    "first_emperor": {
+        "colours": {
+            "SPIN": [[0, "FFD86A"], [0.5, "E8303A"], [1, "7A0F2A"]],
+            "LIGHT": [[0, "FFD06A"], [0.5, "E8303A"], [1, "8A1030"]],
+            "SQUARE": [[0, "FFE08A"], [0.5, "E8303A"], [1, "FFE08A"]],
+            "DUST": [[0, "FFF2B0"], [0.5, "FFC24A"], [1, "7C6CFF"]],
+            "SPOTLIGHT": [[0, "FFE6A0"], [1, "D02838"]],
+            "SPOTLIGHT2": [[0, "FFE6A0"], [1, "D02838"]],
+        },
+        "brightness": {"LIGHT": 0.55, "SQUARE": 0.7, "SPOTLIGHT": 0.8, "SPOTLIGHT2": 0.8},
+        "rate": {"LIGHT": 0.6},
+        "light": "FFB848",
+    },
     # Diavolo (ShadowMonarch): colour ONLY (owner: "it's already really good, just match the colour"); every brightness,
     # size and rate is the pack's. King Crimson: crimson body, hot pink (his hair) on the hottest cores, deep wine
     # shadows and smoke, a magenta hint of erased time; the near-black outline layers untouched (keepDark).
@@ -870,7 +929,14 @@ WEARS = {
     # owner 2026-11-25: "give the aura of endeavor to mereleona and ace ... endeavor's aura would be perfect"
     "crimson_lioness": ("P:55", "Endeavor"),  # Mereoleona (was P:96)
     "blazing_pirate": ("P:55", "Endeavor"),  # Ace (was P:93)
+    # owner 2026-11-29: Qin Shi Huang, moved to Premium (Lawliet's slot), wears Tengen's aura modified to his theme
+    # (PALETTES + STAGING "first_emperor")
+    "first_emperor": ("P:20", "Tengen Uzui"),
 }
+# an aura converted at a fixed tier, not its rarest wearer's (2026-11-29 swap of Lawliet and Qin Shi Huang): P:20 stays
+# at Tengen's approved conversion (C) now that a Premium hero wears it too; ElectricBlue stays at E for Kashimo now
+# that Lawliet (Premium) left it
+TIER_PIN = {"P:20": "C", "S:ElectricBlue": "E"}
 # Epic and up that the owner did not name and that had no nickname aura: picked to suit them
 PICKS = {
     "staff_angel_mentor": ("P:97", "an angel"),  # Whis: ANGEL
@@ -896,7 +962,7 @@ RARE_COLOURS = {
     "Yuno": "4CE0B3",  # wind spirit
     "Kurapika": "FF2D55",  # scarlet eyes
     "Kirito": "3D5AFE",  # black swordsman's blue
-    "Qin Shi Huang": "FFD24A",  # the first emperor's gold
+    "Lawliet": "6FA8FF",  # a cool detective's blue (his premium aura was ElectricBlue; Rare since 2026-11-29)
     "Erwin": "2E8B57",  # survey corps green
     "Mikasa": "E53935",  # red scarf
     "Aki Hayakawa": "FF8C42",  # fox devil
@@ -1096,8 +1162,9 @@ def plan() -> None:
         users = [o for o in out if o["aura"] == a["ref"]
                  or any(x["aura"] == a["ref"] for x in o.get("extras", []))]
         best = min((o["rarity"] for o in users), key=lambda r: rank[r], default="Epic")
-        t = tiers[TIER_OF[best]]
-        a.update(tier=TIER_OF[best], cap=t["cap"], size=t["size"], reach=t["reach"],
+        tier = TIER_PIN.get(a["ref"], TIER_OF[best])
+        t = tiers[tier]
+        a.update(tier=tier, cap=t["cap"], size=t["size"], reach=t["reach"],
                  wearers=[o["character"] for o in users])
     for o in out:  # every fx needs these or the Studio builder dies on a nil (a comment once swallowed a key)
         for f in o.get("fx", []):

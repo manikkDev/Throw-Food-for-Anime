@@ -366,7 +366,56 @@
       "volume": 0.18,
       "looped": true,
       "kind": "Music",
-      "source": "Roblox Creator Store, free, inserted by id. No upload."
+      "source": "Roblox Creator Store, free, inserted by id. No upload.",
+      "note": "home playlist 1/5 (SoundController PLAYLIST): Japanese city pop; mean loudness 154.7, the reference"
+    },
+    {
+      "role": "music_home_2",
+      "id": 107401137151251,
+      "name": "Shimmering Koto Dreams",
+      "creator": "DistrokidOfficial",
+      "length": 194.8,
+      "volume": 0.18,
+      "looped": true,
+      "kind": "Music",
+      "source": "Roblox Creator Store, free, inserted by id. No upload.",
+      "note": "home playlist 2/5: traditional koto; mean loudness 151.9, steady (64 intro .. 189)"
+    },
+    {
+      "role": "music_home_3",
+      "id": 108900946659666,
+      "name": "Soft Japanese Lofi",
+      "creator": "DistrokidOfficial",
+      "length": 126.05,
+      "volume": 0.12,
+      "looped": true,
+      "kind": "Music",
+      "source": "Roblox Creator Store, free, inserted by id. No upload.",
+      "note": "home playlist 3/5: anime lofi beat; mean loudness 227.4 (louder: volume 0.12), steady (130 .. 270)"
+    },
+    {
+      "role": "music_home_4",
+      "id": 80984356265213,
+      "name": "Anime Piano Pages",
+      "creator": "DistrokidOfficial",
+      "length": 163.48,
+      "volume": 0.145,
+      "looped": true,
+      "kind": "Music",
+      "source": "Roblox Creator Store, free, inserted by id. No upload.",
+      "note": "home playlist 4/5: soft anime piano; mean loudness 192.1, the steadiest piano (154 .. 240)"
+    },
+    {
+      "role": "music_home_5",
+      "id": 109641416149400,
+      "name": "Sakura Breeze Bossa Nova",
+      "creator": "DistrokidOfficial",
+      "length": 124.24,
+      "volume": 0.18,
+      "looped": true,
+      "kind": "Music",
+      "source": "Roblox Creator Store, free, inserted by id. No upload.",
+      "note": "home playlist 5/5: light cafe bossa, leads back into the city pop; mean loudness 157.4, very steady (127 .. 181)"
     },
     {
       "role": "music_festival_hour",
@@ -1247,10 +1296,11 @@
       "name": "Medium Size Waterfall 2 (SFX)",
       "creator": "ProSoundEffects",
       "length": 105.621,
-      "volume": 0.22,
+      "volume": 0.14,
       "looped": true,
       "kind": "SoundEffect",
-      "source": "Roblox Creator Store, free, inserted by id. No upload."
+      "source": "Roblox Creator Store, free, inserted by id. No upload.",
+      "note": "owner 2026-11-29: too loud standing near the waterfall court; 0.22 -> 0.14 (about -4 dB)"
     },
     {
       "role": "falls_split",

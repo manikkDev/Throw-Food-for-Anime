@@ -30,6 +30,7 @@ local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
+local Owner = require(ReplicatedStorage.Shared.Core.Owner)
 local Make = require(script.Parent.Make)
 local Theme = require(script.Parent.Theme)
 
@@ -181,37 +182,125 @@ local function button(
 	return b
 end
 
--- a wrapping row of controls
+-- A wrapping row of controls, laid out HERE rather than by a wrapping UIListLayout (owner, 2026-11-29: "every
+-- buttons are overlapping"): a Wraps list inside an AutomaticSize row reported ONE line of height, so the
+-- wrapped buttons spilled over the next heading and row. Each control is placed left to right in LayoutOrder,
+-- a new line starts when the next one would pass the page's inner width, every line is as tall as its
+-- tallest control and centres the others, and the row takes exactly the height of its lines. It lays itself
+-- out again whenever a control is added, removed, resized or shown/hidden.
+local ROW_GAP = 8 -- between controls, and between lines
+local ROW_W = CONTENT_W - 12 - 16 - 8 -- the page's padding (left 12, right 16) and its scroll bar
+
+local function layoutRow(row: Frame)
+	local kids: { GuiObject } = {}
+	for _, kid in row:GetChildren() do
+		if kid:IsA("GuiObject") and kid.Visible then
+			table.insert(kids, kid)
+		end
+	end
+	-- in LayoutOrder, and in the order they were made where it is the same (many share 0)
+	table.sort(kids, function(a, b)
+		if a.LayoutOrder ~= b.LayoutOrder then
+			return a.LayoutOrder < b.LayoutOrder
+		end
+		return ((a:GetAttribute("FlowIndex") or 0) :: number)
+			< (b:GetAttribute("FlowIndex") or 0) :: number
+	end)
+	-- break into lines
+	local lines: { { kids: { GuiObject }, h: number } } = {}
+	local line = { kids = {} :: { GuiObject }, h = 0 }
+	local x = 0
+	for _, kid in kids do
+		local w = math.min(kid.Size.X.Scale * ROW_W + kid.Size.X.Offset, ROW_W)
+		if #line.kids > 0 and x + w > ROW_W then
+			table.insert(lines, line)
+			line = { kids = {}, h = 0 }
+			x = 0
+		end
+		table.insert(line.kids, kid)
+		line.h = math.max(line.h, kid.Size.Y.Offset)
+		x += w + ROW_GAP
+	end
+	if #line.kids > 0 then
+		table.insert(lines, line)
+	end
+	-- place them
+	local y = 0
+	for i, each in lines do
+		local lx = 0
+		for _, kid in each.kids do
+			local w = math.min(kid.Size.X.Scale * ROW_W + kid.Size.X.Offset, ROW_W)
+			kid.AnchorPoint = Vector2.zero
+			kid.Position = UDim2.fromOffset(lx, y + math.floor((each.h - kid.Size.Y.Offset) / 2))
+			lx += w + ROW_GAP
+		end
+		y += each.h + (if i < #lines then ROW_GAP else 0)
+	end
+	row.Size = UDim2.new(1, 0, 0, y)
+end
+
 local function flow(parent: Instance, order: number): Frame
 	local row = Make.frame(parent, {
 		Name = "Row" .. order,
 		BackgroundTransparency = 1,
 		Size = UDim2.fromScale(1, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
+		AutomaticSize = Enum.AutomaticSize.None,
 		LayoutOrder = order,
 	})
-	local layout = Make.list(row, Enum.FillDirection.Horizontal, 8)
-	layout.Wraps = true
-	layout.VerticalAlignment = Enum.VerticalAlignment.Center
-	layout.Padding = UDim.new(0, 8)
+	local queued = false
+	local made = 0
+	local function queue()
+		if not queued then
+			queued = true
+			task.defer(function()
+				queued = false
+				if row.Parent then
+					layoutRow(row)
+				end
+			end)
+		end
+	end
+	row.ChildAdded:Connect(function(kid: Instance)
+		if kid:IsA("GuiObject") then
+			made += 1
+			kid:SetAttribute("FlowIndex", made)
+			kid:GetPropertyChangedSignal("Size"):Connect(queue)
+			kid:GetPropertyChangedSignal("Visible"):Connect(queue)
+			kid:GetPropertyChangedSignal("LayoutOrder"):Connect(queue)
+		end
+		queue()
+	end)
+	row.ChildRemoved:Connect(queue)
 	return row
 end
 
 local function heading(parent: Instance, value: string, order: number, note: string?)
+	-- a section after the first stands a little clear of the controls above it, with a faint rule
+	local top = if order > 1 then 12 else 0
 	local holder = Make.frame(parent, {
 		Name = "Heading" .. order,
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, if note then 44 else 26),
+		Size = UDim2.new(1, 0, 0, top + (if note then 44 else 26)),
 		LayoutOrder = order,
 	})
+	if top > 0 then
+		Make.frame(holder, {
+			Name = "Rule",
+			Position = UDim2.fromOffset(0, 4),
+			Size = UDim2.new(1, 0, 0, 2),
+			BackgroundColor3 = Color3.fromRGB(70, 78, 150),
+			BackgroundTransparency = 0.4,
+		})
+	end
 	text(holder, value:upper(), {
+		Position = UDim2.fromOffset(0, top),
 		Size = UDim2.new(1, 0, 0, 24),
 		TextColor3 = SELECTED,
 		TextSize = 20,
 	})
 	if note then
 		text(holder, note, {
-			Position = UDim2.fromOffset(0, 24),
+			Position = UDim2.fromOffset(0, top + 24),
 			Size = UDim2.new(1, 0, 0, 18),
 			TextSize = 14,
 			TextColor3 = Color3.fromRGB(201, 205, 245),
@@ -377,7 +466,18 @@ local function placeOf(target: Instance): Vector3?
 		local cf, size = target:GetBoundingBox()
 		return cf.Position + Vector3.new(0, size.Y / 2, 0)
 	end
-	return nil
+	-- a Folder (a plot's Pedestals): the middle of its parts, on top of them
+	local low, high = Vector3.one * math.huge, -Vector3.one * math.huge
+	for _, part in target:GetDescendants() do
+		if part:IsA("BasePart") then
+			low = low:Min(part.Position - part.Size / 2)
+			high = high:Max(part.Position + part.Size / 2)
+		end
+	end
+	if low.X == math.huge then
+		return nil
+	end
+	return Vector3.new((low.X + high.X) / 2, high.Y, (low.Z + high.Z) / 2)
 end
 
 -- pivot the local character onto `target` (dropped onto the ground under it)
@@ -418,7 +518,9 @@ end
 -- --------------------------------------------------------------- build --
 
 local function build(state: any, run: (command: string, arg: any) -> (), tools: Tools?)
-	local studio = state.studio == true
+	-- (owner, 2026-11-29) every tab in Studio, and for the owner's account in a live server too
+	local studio = state.studio == true or Owner.is(Players.LocalPlayer.UserId)
+	local live = state.studio ~= true
 	local screen = Make.screen("TestPanel", 40)
 	screen.Enabled = true
 	local uiScale = screen:FindFirstChildOfClass("UIScale") :: UIScale
@@ -430,6 +532,27 @@ local function build(state: any, run: (command: string, arg: any) -> (), tools: 
 		Size = UDim2.fromOffset(72, 30),
 		BackgroundTransparency = 0.2,
 	})
+	-- (owner, 2026-11-29: the panel in a live game too) on a phone the corner is Roblox's jump button: the TEST
+	-- button sits just above the owner's crown there (Ui/AdminPanel puts the crown left of the jump button)
+	local function placeOpener()
+		local camera = workspace.CurrentCamera
+		local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
+		local small = math.min(view.X, view.Y) <= 500
+		if UserInputService.TouchEnabled and (small or not UserInputService.KeyboardEnabled) then
+			local s = uiScale.Scale
+			opener.Position =
+				UDim2.new(1, -104 / s, 1, -(14 + 58 * math.clamp(view.Y / 720, 0.75, 1.2) + 8) / s)
+			-- (at a phone's scale the 72 x 30 button was 34 px wide and cut its word to "TES")
+			opener.Size = UDim2.fromOffset(48 / s, 22 / s)
+		else
+			opener.Position = UDim2.new(1, -6, 1, -6)
+			opener.Size = UDim2.fromOffset(72, 30)
+		end
+	end
+	placeOpener()
+	if workspace.CurrentCamera then
+		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(placeOpener)
+	end
 
 	local DOCK = UDim2.new(1, -12, 0.5, 0)
 	local frame = Make.frame(screen, {
@@ -459,7 +582,7 @@ local function build(state: any, run: (command: string, arg: any) -> (), tools: 
 		TextSize = 22,
 		TextStrokeTransparency = 0,
 	})
-	local mode = if studio then "STUDIO" else "OWNER"
+	local mode = if live then "LIVE  -  your real save" else "STUDIO"
 	if state.mock then
 		mode ..= "  -  saving is OFF"
 	end
@@ -1099,20 +1222,12 @@ local function build(state: any, run: (command: string, arg: any) -> (), tools: 
 	-- --------------------------------------------------------- World --
 	do
 		local p = page("World")
-		heading(p, "Teleport", 1, "Moves only your character (client side).")
+		heading(p, "Teleport", 1, "Your character only. The throw spot goes the normal THROW way.")
 		local tpRow = flow(p, 2)
 		button(tpRow, "My throw spot", Make.INFO, function()
-			local plot = myPlot()
-			local stage = workspace:FindFirstChild("Map")
-			stage = stage and stage:FindFirstChild("HubV2")
-			stage = stage and stage:FindFirstChild("ThrowStage")
-			local index = plot and plot:GetAttribute("Plot")
-			say(
-				teleport(
-					stage and index and stage:FindFirstChild("ThrowSpot" .. index),
-					"my throw spot"
-				)
-			)
+			-- the one shared spot in the middle of the stage, the way the HUD's THROW button goes there
+			-- (the old per-plot ThrowSpot parts are archived)
+			fire("ThrowPad", "go")
 		end, { Size = UDim2.fromOffset(160, 44) })
 		button(tpRow, "My plot", Make.INFO, function()
 			local plot = myPlot()
@@ -1129,7 +1244,14 @@ local function build(state: any, run: (command: string, arg: any) -> (), tools: 
 	if studio then
 		-- -------------------------------------------------------- Danger --
 		local p = page("Danger")
-		heading(p, "Wipe my profile", 1, "Resets everything on this profile. Asks first.")
+		heading(
+			p,
+			"Wipe my profile",
+			1,
+			if live
+				then "LIVE SERVER: this wipes your REAL save for good. Asks first."
+				else "Resets everything on this profile. Asks first."
+		)
 		local wipeRow = flow(p, 2)
 		local armed = 0
 		local wipe: TextButton
@@ -1185,7 +1307,8 @@ end
 --- AdminCommand; `tools` gives the client helpers their remotes and the HUD.
 function DevPanel.update(state: any, run: (command: string, arg: any) -> (), tools: Tools?)
 	latest = state
-	local allowed = state.studio == true or state.admin == true
+	-- Studio testers, and in a live server the owner's account alone (Core/Owner)
+	local allowed = state.studio == true or Owner.is(Players.LocalPlayer.UserId)
 	if allowed and not gui then
 		build(state, run, tools)
 	end

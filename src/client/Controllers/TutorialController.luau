@@ -33,6 +33,7 @@ local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Grounds = require(ReplicatedStorage.Shared.Core.Grounds)
 local Guide = require(ReplicatedStorage.Shared.Core.Guide)
+local Boot = require(ReplicatedStorage.Shared.Boot)
 local Levels = require(ReplicatedStorage.Shared.Core.Levels)
 local Lookup = require(ReplicatedStorage.Shared.Core.Lookup)
 local World = require(ReplicatedStorage.Shared.Core.World)
@@ -269,7 +270,7 @@ function TutorialController:_court(state: any): (Vector3?, string)
 	local best: Vector3? = nil
 	local bestDistance = math.huge
 	local name = "the training post"
-	for court, shown in Grounds.shown(Config, state.rebirth or 0) do
+	for court, shown in Grounds.shown(Config, state.rebirth or 0, state.gear or 0) do
 		local spot = plot:FindFirstChild("TrainSpot" .. court)
 		if shown and not shown.locked and spot and spot:IsA("BasePart") then
 			local at = GuidePath.ground(spot.Position)
@@ -1019,7 +1020,6 @@ function TutorialController:_tick(dt: number)
 		title = if beat then beat.title else view.title,
 		detail = if beat then beat.detail else view.detail,
 		chip = if beat then nil else view.chip,
-		place = if self:_onSpot() then "left" else "top",
 	})
 	-- the hand (and its spotlight) comes a moment after a new line starts, and not during a pause
 	local key = `{view.ui or ""}|{view.title}`
@@ -1115,6 +1115,13 @@ function TutorialController:KnitStart()
 	end
 
 	task.spawn(function()
+		-- not under the loading screen (plan 19): the guide's first line is typed out for a player who
+		-- is in the game, with their base and the guide's pictures loaded
+		Boot.wait()
+		-- a breath after the curtains: the player sees their base first, then the guide's box pops in
+		if Boot.waited() then
+			task.wait(0.9)
+		end
 		local last = os.clock()
 		while true do
 			task.wait(TICK)

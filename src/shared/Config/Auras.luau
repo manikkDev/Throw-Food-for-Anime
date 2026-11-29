@@ -11,6 +11,10 @@ local Auras: {
 	Tiers: { [string]: string },
 	--- aura key -> the share of its rate it may be DRAWN at (Core/AuraDensity): the hot auras only
 	Hot: { [string]: number },
+	--- aura key -> the share of its light it keeps (Fx/HeroAura): the glaring auras only
+	Dim: { [string]: number },
+	--- aura key -> emitter name -> the share of its rate on a STORE CARD (Ui/CardAura); 0 = left off
+	Card: { [string]: { [string]: number } },
 	Budget: Budget,
 	LowDetail: Budget,
 } =
@@ -199,7 +203,7 @@ local Auras: {
 			H_chain_avenger = "C",
 			H_clap_brother = "C",
 			H_classroom_mastermind = "C",
-			H_clockwork_butler = "A",
+			H_clockwork_butler = "C",
 			H_cold_prodigy_winger = "B",
 			H_commander_tactician = "C",
 			H_contract_hunter = "C",
@@ -216,7 +220,7 @@ local Auras: {
 			H_destroyer_cat = "E",
 			H_dragon_sin = "E",
 			H_dual_blade_gamer = "C",
-			H_first_emperor = "C",
+			H_first_emperor = "B",
 			H_flame_pillar = "C",
 			H_flashy_shinobi = "B",
 			H_fox_smile_traitor = "C",
@@ -315,12 +319,21 @@ local Auras: {
 		},
 		Hot = {
 			H_black_swordsman = 0.4,
-			H_clockwork_butler = 0.4,
 			H_decay_villain = 0.4,
 			H_lightning_duelist = 0.4,
 			H_limitless_teacher = 0.4,
 			H_panther_espada = 0.4,
 			H_quiet_bomber = 0.4,
+		},
+		Dim = {
+			H_limitless_teacher = 0.45,
+			H_staff_angel_mentor = 0.35,
+		},
+		Card = {
+			Hogyoku = {
+				["DarkStreak"] = 0,
+				["Streak"] = 0,
+			},
 		},
 		Budget = { MaxLive = 10, Range = 110, ParticleBudget = 2200, RateScale = 1 },
 		LowDetail = { MaxLive = 5, Range = 70, ParticleBudget = 700, RateScale = 0.5 },

@@ -634,7 +634,7 @@
           278
          ],
          "attrs": {
-          "HeroId": "clockwork_butler"
+          "HeroId": "first_emperor"
          },
          "pattern": {
           "name": "dots",
@@ -720,7 +720,7 @@
           },
           {
            "type": "label",
-           "text": "Sweet-Tooth Detective",
+           "text": "First Emperor",
            "size": [
             0,
             150,
@@ -2225,7 +2225,7 @@
              "textStroke": 2.5,
              "name": "Price",
              "samples": [
-              "79",
+              "49",
               "999"
              ],
              "font": "display",
@@ -2348,7 +2348,7 @@
              "textStroke": 2.5,
              "name": "Price",
              "samples": [
-              "199",
+              "119",
               "999"
              ],
              "font": "display",
@@ -2418,7 +2418,7 @@
            "text": "<unbound>",
            "size": [
             0,
-            79,
+            80,
             0,
             20
            ],
@@ -2440,7 +2440,7 @@
            "transparent": true,
            "size": [
             0,
-            79,
+            80,
             0,
             31
            ],
@@ -2461,7 +2461,7 @@
              "text": "<unbound>",
              "size": [
               0,
-              46,
+              47,
               0,
               31
              ],
@@ -2471,13 +2471,13 @@
              "textStroke": 2.5,
              "name": "Price",
              "samples": [
-              "599",
+              "369",
               "999"
              ],
              "font": "display",
              "maxText": 26,
              "autoX": true,
-             "capW": 46
+             "capW": 47
             }
            ],
            "layout": {

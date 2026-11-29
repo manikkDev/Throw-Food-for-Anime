@@ -37,6 +37,34 @@ local PALETTES: { { Color3 } } = {
 	{ hex("FF9F1A"), hex("FFE85A"), hex("3BA0FF") }, -- 17 Planet of Gods: aura orange, gold, sky
 }
 
+-- One bright TEXT colour per world for its tags on dark chips (owner, 2026-11-29: the Food Shop's WORLD tags
+-- should tell the worlds apart). Each follows its world's look; neighbours are far apart, and every one is
+-- light enough to read on the navy chip.
+local TAGS: { Color3 } = {
+	hex("FFA43B"), -- 1 Hidden Leaf Village: leaf orange
+	hex("D29BFF"), -- 2 Demon Slayer Corps: wisteria
+	hex("5CCBFF"), -- 3 Grand Line: sea blue
+	hex("FF6B6B"), -- 4 Hero Academy: hero red
+	hex("8FA2FF"), -- 5 Blue Lock: electric periwinkle
+	hex("5BE38F"), -- 6 Clover Kingdom: clover green
+	hex("FFE066"), -- 7 Hunter Exam: licence gold
+	hex("C9F2FF"), -- 8 Isekai Crossroads: ice
+	hex("E3BE85"), -- 9 Wall Maria: stone
+	hex("FF7F4D"), -- 10 Public Safety: chainsaw orange
+	hex("FF6FD0"), -- 11 Bizarre Streets: menacing pink
+	hex("FFB566"), -- 12 Shadow Council: ember
+	hex("FFF27A"), -- 13 City Z: hero yellow
+	hex("F2F2F7"), -- 14 Soul Society: haori white
+	hex("A98BFF"), -- 15 Gate of Shadows: shadow violet
+	hex("3BF5DA"), -- 16 Shibuya: neon teal
+	hex("FFC94A"), -- 17 Planet of Gods: aura gold
+}
+
+--- World `index`'s tag text colour (white past the table).
+function ZoneStyle.tag(index: number): Color3
+	return TAGS[index] or Color3.new(1, 1, 1)
+end
+
 local MOTES = 3
 
 type Dress = {

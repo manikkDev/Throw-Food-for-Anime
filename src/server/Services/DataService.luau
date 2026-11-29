@@ -31,18 +31,6 @@ local Session = require(ReplicatedStorage.Shared.Core.Session)
 
 local STUDIO = RunService:IsStudio()
 
--- (pre-release audit, phase 2) Studio-only failure injection: workspace attribute TFADataFail =
--- "load" | "save" | "all" makes every profile read or write fail as a DataStore outage would, so
--- the kick-on-failed-load and the retry paths can be tested. A live server never reads it, and a
--- client cannot set a workspace attribute on the server.
-local function injected(kind: string): boolean
-	if not STUDIO then
-		return false
-	end
-	local mode = workspace:GetAttribute("TFADataFail")
-	return mode == "all" or mode == kind
-end
-
 local JOB = if game.JobId ~= ""
 	then game.JobId
 	else Session.studioJob(HttpService:GenerateGUID(false))
@@ -159,9 +147,6 @@ function DataService:_load(player: Player): any?
 		local tookOver = false
 		local waited = if busySince then os.clock() - busySince else 0
 		local ok, err = pcall(function()
-			if injected("load") then
-				error("TFADataFail: injected load failure")
-			end
 			self._store:UpdateAsync(key, function(record: any): any
 				-- the transform can run more than once: reset every time
 				profile, busy, tookOver = nil, false, false
@@ -215,9 +200,6 @@ function DataService:_save(player: Player, profile: any, release: boolean): stri
 	for attempt = 1, SAVE_ATTEMPTS do
 		local lost = false
 		local ok, err = pcall(function()
-			if injected("save") then
-				error("TFADataFail: injected save failure")
-			end
 			self._store:UpdateAsync(key, function(record: any): any
 				lost = false
 				local row = if type(record) == "table" then record else {}

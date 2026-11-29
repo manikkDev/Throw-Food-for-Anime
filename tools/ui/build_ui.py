@@ -25,7 +25,7 @@ import mangapop as mp  # noqa: E402  (applies the patches)
 from mangapop import ub  # noqa: E402
 import mp3  # noqa: E402,F401  (v3 system: emitter additions)
 import mp4  # noqa: E402,F401  (v4 system: thin strokes, lip only on buttons, type scale)
-import screens_v62 as screens  # noqa: E402  (UI v6.2: v6.1 + the zone picker and the gift screen, plan 21)
+import screens_v63 as screens  # noqa: E402  (UI v6.3: v6.2 + the training UPGRADE READY card)
 import verify_ui as vu  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 

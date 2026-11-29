@@ -98,4 +98,25 @@ return {
 		end
 		assert(Squad.fusePartners(heroes, "h1", 3, 3) == nil)
 	end,
+	["a full hotbar makes room: its weakest goes to the backpack, never the held one"] = function()
+		local heroes = {
+			h1 = { id = "a", stars = 0, slot = 0, bar = true },
+			h2 = { id = "b", stars = 0, slot = 0, bar = true },
+			h3 = { id = "c", stars = 0, slot = 0, bar = true },
+			h4 = { id = "d", stars = 0, slot = 0 }, -- backpack: never picked
+			h5 = { id = "e", stars = 0, slot = 2, bar = true }, -- on the plot: never picked
+		}
+		local worth = { a = 30, b = 10, c = 20, d = 1, e = 1 }
+		local function value(hero: any): number
+			return worth[hero.id]
+		end
+		assert(Squad.weakestOnBar(heroes, value) == "h2")
+		assert(Squad.weakestOnBar(heroes, value, "h2") == "h3", "the hero in the hands stays")
+		worth.b = 20
+		assert(Squad.weakestOnBar(heroes, value) == "h2", "a tie goes to the lowest uid")
+		local function paid(): number
+			return math.huge
+		end
+		assert(Squad.weakestOnBar(heroes, paid) == nil, "premium heroes never leave")
+	end,
 }

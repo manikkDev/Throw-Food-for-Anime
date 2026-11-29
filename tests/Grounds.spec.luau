@@ -286,4 +286,55 @@ return {
 			last = clip
 		end
 	end,
+	["the ground of the gear's next upgrade is always on show, each court offers only its own"] = function()
+		-- the owner's case (2026-11-29): rebirth 10, gear row 3 (tier 1, level III)
+		local shown = Grounds.shown(C, 10, 3)
+		assert(shown[1].ground == 1 and shown[1].locked == nil, "the Striking Post comes back")
+		assert(shown[2].ground == 6, "the newest ground keeps its court")
+		local post, orb = Grounds.offer(C, 1, 3), Grounds.offer(C, 6, 3)
+		assert(post.kind == "next" and post.row == 4, "the post offers Banded Post I")
+		assert(orb.kind == "ahead" and T.Equipment[orb.row :: number].Ground == 6)
+		assert(T.Equipment[orb.row :: number].Level == 1, "the orb waits for its first tier")
+		-- gear on the waterfall's tiers at rebirth 10: the waterfall replaces the orb on court 2
+		local falls = Grounds.shown(C, 10, 12)
+		assert(falls[2].ground == 2 and falls[1].ground == 5)
+		-- in step with the rebirths: nothing changes
+		for rebirth = 0, 10 do
+			for gear = 0, #T.Equipment do
+				local need = if gear > 0
+					then (T.Equipment[gear].RebirthReq or C.Zones[T.Equipment[gear].Zone].RebirthReq)
+					else 0
+				if need <= rebirth then
+					local with, without = Grounds.shown(C, rebirth, gear), Grounds.shown(C, rebirth)
+					local g = Grounds.gearGround(C, gear)
+					local nextNeed = if gear < #T.Equipment
+						then (
+							T.Equipment[gear + 1].RebirthReq
+							or C.Zones[T.Equipment[gear + 1].Zone].RebirthReq
+						)
+						else 0
+					if nextNeed <= rebirth then
+						assert(
+							with[1].ground == g or with[2].ground == g,
+							`rebirth {rebirth} gear {gear}: the next upgrade's ground is shown`
+						)
+					end
+					for court = 1, 2 do
+						assert(
+							Grounds.court(C, with[court].ground) == court,
+							"a ground keeps its side"
+						)
+						if with[court].ground ~= without[court].ground then
+							assert(with[court].ground == g, "only the gear's ground is swapped in")
+						end
+					end
+				end
+			end
+		end
+		-- a ground whose gear is all bought shows MAX; the very last gear is MAX everywhere
+		assert(Grounds.offer(C, 1, 9).kind == "max", "tier 3 level III bought: the post is done")
+		assert(Grounds.offer(C, 2, 9).kind == "next" and Grounds.offer(C, 2, 9).row == 10)
+		assert(Grounds.offer(C, 6, #T.Equipment).kind == "max")
+		assert(Grounds.offer(C, 5, #T.Equipment).kind == "max")
+	end,
 }

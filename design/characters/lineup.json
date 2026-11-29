@@ -417,7 +417,7 @@
    "Rarity": "Rare"
   },
   {
-   "Id": "first_emperor",
+   "Id": "clockwork_butler",
    "Zone": 8,
    "Rarity": "Rare"
   },
@@ -871,7 +871,7 @@
    "OddsPercent": 40
   },
   {
-   "Id": "clockwork_butler",
+   "Id": "first_emperor",
    "Zone": 12,
    "Source": "Summon",
    "BestIncomeMult": 1.75,

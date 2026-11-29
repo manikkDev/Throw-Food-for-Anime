@@ -22,6 +22,7 @@ local Net = require(ReplicatedStorage.Shared.Net)
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Format = require(ReplicatedStorage.Shared.Core.Format)
 local Progress = require(ReplicatedStorage.Shared.Core.Progress)
+local Grounds = require(ReplicatedStorage.Shared.Core.Grounds)
 local Vfx = require(script.Parent.Parent.Fx.Vfx)
 local GroundLook = require(script.Parent.Parent.Ui.GroundLook)
 local Sound = require(script.Parent.SoundController)
@@ -65,36 +66,59 @@ end
 
 -- --------------------------------------------------------------- dialogs --
 
-function UpgradeController:_confirmGear()
+-- the ground court `court` shows to this player (Core/Grounds, the server's own rule), or nil
+local function shownOn(state: any, court: number): Grounds.Shown?
+	return Grounds.shown(Config, state.rebirth or 0, state.gear or 0)[court]
+end
+
+-- A court's upgrade prompt (owner, 2026-11-29: the orb's prompt offered a Striking Post upgrade).
+-- It offers its OWN ground only: that ground's next tier; MAX LEVEL once its gear is all bought;
+-- the tier it starts at while the gear is still short of it. Without a court (an old prompt) it
+-- falls back to the court of the next upgrade.
+function UpgradeController:_confirmGear(court: number?)
 	local state = self._state.State
 	local hud = self._hud :: any
 	if not state or not hud then
 		return
 	end
-	local cost = Progress.nextGearCost(Config, state.gear)
+	local gear = state.gear or 0
+	local rebirth = state.rebirth or 0
+	local here = shownOn(state, court or GroundLook.courtOf(gear + 1, rebirth, gear) or 1)
+	if not here then
+		return
+	end
+	local ground = Config.Training.Grounds[here.ground]
+	if here.locked then
+		hud:Toast(`{ground.Name} opens at Rebirth {here.locked}`, "info")
+		return
+	end
+	local offer = Grounds.offer(Config, here.ground, gear)
+	local now = TR.Equipment[gear]
+	local perRep = if now then `+{Format.short(now.PowerPerRep)}` else "+0"
+	if offer.kind ~= "next" then
+		self:_showGround(here.ground, offer, perRep)
+		return
+	end
+	local cost = Progress.nextGearCost(Config, gear)
 	if not cost then
 		hud:Toast("Your training gear is maxed", "info")
 		return
 	end
-	local locked = lockText(TR.Equipment[state.gear + 1], state)
+	local nextRow = TR.Equipment[gear + 1]
+	local locked = lockText(nextRow, state)
 	if locked then
-		hud:Toast(`{TR.Equipment[state.gear + 1].Name} {locked}`, "bad")
+		hud:Toast(`{nextRow.Name} {locked}`, "bad")
 		return
 	end
-	local now = TR.Equipment[state.gear]
-	local nextRow = TR.Equipment[state.gear + 1]
 	local rows = {
 		{
 			label = "Power per rep",
-			from = if now then `+{Format.short(now.PowerPerRep)}` else "+0",
+			from = perRep,
 			to = `+{Format.short(nextRow.PowerPerRep)}`,
 			icon = "IconPower",
 		},
+		{ label = "Training ground", to = ground.Name, icon = "IconTrain" },
 	}
-	local ground = GroundLook.groundOf(state.gear + 1)
-	if ground then
-		table.insert(rows, { label = "Training ground", to = ground.Name, icon = "IconTrain" })
-	end
 	if not hud.Confirm then
 		self._buy:FireServer("gear")
 		return
@@ -102,9 +126,9 @@ function UpgradeController:_confirmGear()
 	self._dialog = hud:Confirm({
 		title = "UPGRADE GEAR",
 		name = nextRow.Name,
-		tag = GroundLook.tag(state.gear + 1),
+		tag = GroundLook.tag(gear + 1),
 		tagColor = GOLD,
-		model = GroundLook.display(state.gear + 1),
+		model = GroundLook.display(gear + 1),
 		rows = rows,
 		cost = cost,
 		costKind = "yen",
@@ -118,6 +142,78 @@ function UpgradeController:_confirmGear()
 		onConfirm = function()
 			self._buy:FireServer("gear")
 		end,
+	})
+end
+
+--- The next gear's upgrade dialog, from anywhere (the training screen's UPGRADE READY card, UI v6.3): the court
+--- that shows the next upgrade's ground.
+function UpgradeController:OfferGear()
+	self:_confirmGear(nil)
+end
+
+-- A court with nothing to buy: its ground at MAX LEVEL (its best look, what a rep gives, where the
+-- next upgrade is), or a ground the gear has not reached yet (the tier it starts at).
+function UpgradeController:_showGround(ground: number, offer: Grounds.Offer, perRep: string)
+	local state = self._state.State
+	local hud = self._hud :: any
+	if not state or not hud or not hud.Confirm then
+		if hud then
+			hud:Toast(`{Config.Training.Grounds[ground].Name} is at max level`, "info")
+		end
+		return
+	end
+	local row = offer.row
+	local name = Config.Training.Grounds[ground].Name
+	local gear = state.gear or 0
+	local nextRow = TR.Equipment[gear + 1]
+	local nextGround = if nextRow then Config.Training.Grounds[nextRow.Ground] else nil
+	if offer.kind == "ahead" and row then
+		local first = TR.Equipment[row]
+		self._dialog = hud:Confirm({
+			title = "TRAINING GEAR",
+			name = name,
+			tag = `STARTS AT TIER {first.Tier}`,
+			tagColor = GOLD,
+			model = GroundLook.display(row),
+			rows = {
+				{
+					label = "Power per rep",
+					from = perRep,
+					to = `+{Format.short(first.PowerPerRep)}`,
+					icon = "IconPower",
+				},
+				{
+					label = "Upgrade first",
+					to = if nextGround then nextGround.Name else "",
+					icon = "IconTrain",
+				},
+			},
+			blocked = `NEEDS TIER {first.Tier}`,
+			blockedIcon = "IconTrain",
+			color = GOLD,
+		})
+		return
+	end
+	-- MAX: the ground's last row (the very last gear for the last ground)
+	local _, lastTier = Grounds.tiers(Config, ground)
+	local best = lastTier * 3
+	self._dialog = hud:Confirm({
+		title = "TRAINING GEAR",
+		name = name,
+		tag = "MAX LEVEL",
+		tagColor = GOLD,
+		model = GroundLook.display(math.min(best, #TR.Equipment)),
+		rows = {
+			{ label = "Power per rep", to = perRep, icon = "IconPower" },
+			if nextGround
+					and nextRow
+					and nextRow.Ground ~= ground
+				then { label = "Next upgrade", to = nextGround.Name, icon = "IconTrain" }
+				else { label = "Training gear", to = "All bought", icon = "IconTrain" },
+		},
+		blocked = "MAX LEVEL",
+		blockedIcon = "IconStar",
+		color = GOLD,
 	})
 end
 
@@ -257,7 +353,9 @@ function UpgradeController:_paintMarker()
 		and not cinematic
 	-- the marker stands on the board of the ground the next level belongs to (the first court's
 	-- when that ground is not on the base yet)
-	local court = if state then GroundLook.courtOf(state.gear + 1, state.rebirth or 0) else nil
+	local court = if state
+		then GroundLook.courtOf(state.gear + 1, state.rebirth or 0, state.gear)
+		else nil
 	local stand = if model then model:FindFirstChild("GearSign" .. (court or 1)) else nil
 	-- the gear prompts turn gold while an upgrade is affordable (PromptController reads Accent)
 	for index = 1, #TR.Courts do
@@ -265,7 +363,8 @@ function UpgradeController:_paintMarker()
 		local prompt = sign and sign:FindFirstChildWhichIsA("ProximityPrompt", true)
 		local anchor = model and model:FindFirstChild("Ground" .. index)
 		if prompt then
-			prompt:SetAttribute("Accent", if ready then GOLD else nil)
+			-- (only the court whose ground the next upgrade is on)
+			prompt:SetAttribute("Accent", if ready and index == court then GOLD else nil)
 			-- (an empty court, or one whose set piece is missing, keeps its prompt off: PlotService)
 			prompt.Enabled = not self:_training()
 				and anchor ~= nil
@@ -313,7 +412,7 @@ end
 function UpgradeController:_arrive(gear: number)
 	local state = self._state.State
 	local model = state and plotModel(state.plot)
-	local court = if state then GroundLook.courtOf(gear, state.rebirth or 0) else nil
+	local court = if state then GroundLook.courtOf(gear, state.rebirth or 0, gear) else nil
 	local anchor = model and court and model:FindFirstChild("Ground" .. court)
 	if not anchor or not anchor:IsA("BasePart") then
 		return
@@ -368,7 +467,12 @@ function UpgradeController:KnitStart()
 		end
 		if action == "gear" then
 			if not self:_training() then
-				self:_confirmGear()
+				local court = prompt:GetAttribute("Court")
+				if typeof(court) ~= "number" then
+					local holder = prompt.Parent
+					court = holder and tonumber(holder.Name:match("^GearSign(%d+)$")) or nil
+				end
+				self:_confirmGear(court :: number?)
 			end
 		elseif action == "slot" then
 			self:_confirmSlot()

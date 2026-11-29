@@ -4,8 +4,12 @@
 --   box        THE GUIDE'S DIALOGUE BOX (owner, 2026-11-28: "my avatar next to it ... it should feel like I am
 --              guiding them", "typewriter effect on it with sfx"): the guide's portrait hanging off its left end
 --              (it bobs while it "talks"), a name tag, nine progress pips, the title, a two-line body typed out
---              letter by letter with a soft blip, a progress chip, the SKIP X. Top centre; top LEFT on the throw
---              spot (the meter's "Lands in" line has the centre there). Steps down under the toasts.
+--              letter by letter with a soft blip, a progress chip, the SKIP X. BOTTOM CENTRE, as dialogue sits in
+--              games (owner, 2026-11-29: at the top it "doesn't feel right", and on a phone Roblox's own buttons
+--              are up there), everywhere, the throw spot too. It measures what is under it every frame (the hotbar,
+--              the throw screen's buttons, the training bar, a hero card: BELOW) and stands just above the highest;
+--              what must stay clear over it (the training game: ABOVE) makes it scale down to fit the gap, never
+--              under MIN_FIT. The HUD lifts THROW over it (HudController:SetGuide, from GuideUi.reserve()).
 --   pointer    a cartoon glove (GuideHand) that TAPS the one button a step needs, on whichever screen it is: it
 --              eases in, presses, sends one gold ripple out from its fingertip, eases back.
 --   spotlight  ONE rounded hole in a dim sheet (a transparent frame with a very thick UIStroke: no seams, round
@@ -32,8 +36,6 @@ export type Box = {
 	title: string,
 	detail: string,
 	chip: string?,
-	--- "top" (centre) or "left" (the throw spot)
-	place: string?,
 }
 export type Point = {
 	--- dim the rest of the screen
@@ -44,10 +46,35 @@ export type Point = {
 	focus: GuiObject?,
 }
 
-local BOX_TOP = 16 -- the box's authored top (screens_v61 BOX_Y)
-local BOX_HEIGHT = 130
-local BOX_LEFT_X = 344 -- its centre on the throw spot: left edge 64, the portrait hanging to 12
-local TOAST_TOP, TOAST_CLEAR = 12, 8 -- HudController's toast lane, and the gap under it
+local BOX_WIDTH, BOX_HEIGHT = 560, 130 -- screens_v61 BOX_W, BOX_H
+local PORTRAIT_OUT = 70 -- how far the portrait hangs out past the box's left end (canvas px)
+local FLOOR_MIN = 12 -- the box's lowest bottom edge over the canvas's bottom (canvas px)
+local CLEAR = 10 -- the gap kept to what is under and over it (canvas px)
+local MIN_FIT = 0.72 -- the smallest the box is scaled to fit a narrow gap
+-- what the box stands on (screen, element) and what it must stay under (only when it shares the box's width)
+local BELOW = {
+	{ "HUD", "HeroBar" },
+	{ "Reveal", "HeroCard" },
+	{ "ThrowMeter", "ThrowButtonFace" },
+	{ "ThrowMeter", "LuckyThrowToggleCell" },
+	{ "ThrowMeter", "AutoToggleCell" },
+	{ "TrainingBar", "LevelBar" },
+	{ "TrainingBar", "TitleChipCell" },
+	{ "TrainingBar", "RepChipCell" },
+	{ "TrainingBar", "StopButtonCell" },
+}
+local ABOVE = {
+	{ "TrainingBar", "FocusText" },
+	{ "TrainingBar", "FocusRing" },
+	{ "TrainingBar", "TimingRing" },
+	{ "TrainingBar", "Rods" },
+	{ "TrainingBar", "BeatTrack" },
+	{ "TrainingBar", "SweepMeter" },
+	{ "TrainingBar", "ChargeMeter" },
+	-- the throw spot: the meter's foot and ODDS (the box fits the gap between them and THROW)
+	{ "ThrowMeter", "MeterBar" },
+	{ "ThrowMeter", "OddsButtonCell" },
+}
 local HAND = 76 -- the glove's size (canvas px; screens_v61)
 local FINGERTIP = Vector2.new(120 / 256, 16 / 256) -- where the fingertip is in its image (tools/ui/guide_art.py)
 local TAP_PERIOD = 1.15 -- seconds per tap
@@ -99,8 +126,13 @@ local shown: Box? = nil
 local typed = 0 -- letters of the body shown so far
 local typeTotal = 0
 local blipAt = 0
-local push = 0
-local place = "top"
+local holder: Frame? = nil -- the box's holder: its place at the bottom and its fit scale (the box keeps PopScale)
+local fitScale: UIScale? = nil
+local floor = 96 -- the box's bottom edge over the canvas's bottom now (canvas px), eased toward `floorWant`
+local floorWant = 96
+local fit, fitWant = 1, 1
+local below: { GuiObject } = {}
+local above: { GuiObject } = {}
 local target: GuiObject? = nil
 local point: Point = {}
 local lastPhase = 0
@@ -178,6 +210,26 @@ function GuideUi.init(name: string, onSkip: () -> (), onBlip: (() -> ())?)
 	-- the guide's words are the size the design shows on every screen (text caps do not scale by themselves)
 	Screens.followScale(made)
 	box = Screens.frame(made, "GuideCard")
+	-- the box's holder at the bottom centre: it carries the place and the fit scale, the box inside keeps its
+	-- PopScale (two UIScales on one object would fight)
+	local card = box :: GuiObject
+	local made2 = Instance.new("Frame")
+	made2.Name = "GuideCardHolder"
+	made2.BackgroundTransparency = 1
+	made2.BorderSizePixel = 0
+	made2.Active = false
+	made2.Size = UDim2.fromOffset(BOX_WIDTH, BOX_HEIGHT)
+	made2.AnchorPoint = Vector2.new(0.5, 1)
+	made2.Position = UDim2.new(0.5, 0, 1, -floor)
+	made2.ZIndex = card.ZIndex
+	made2.Parent = card.Parent
+	local fitter = Instance.new("UIScale")
+	fitter.Name = "FitScale"
+	fitter.Parent = made2
+	card.AnchorPoint = Vector2.new(0.5, 0.5)
+	card.Position = UDim2.fromScale(0.5, 0.5)
+	card.Parent = made2
+	holder, fitScale = made2, fitter
 	title = Screens.label(made, "StepTitle")
 	detail = Screens.label(made, "StepDetail")
 	chipText = Screens.label(made, "StepChipText")
@@ -304,9 +356,7 @@ local function flash(top: Color3, bottom: Color3, strength: number, seconds: num
 end
 
 local function boxPosition(): UDim2
-	return if place == "left"
-		then UDim2.fromOffset(BOX_LEFT_X, BOX_TOP + push)
-		else UDim2.new(0.5, 0, 0, BOX_TOP + push)
+	return UDim2.new(0.5, 0, 1, -floor)
 end
 
 --- What the guide says now (nil hides the box). A new line is typed out from its first letter; the chip
@@ -340,19 +390,6 @@ function GuideUi.say(view: Box?)
 			if i < view.step then PIP_DONE elseif i == view.step then PIP_NOW else PIP_NEXT
 		)
 	end
-	local where = view.place or "top"
-	if where ~= place then
-		place = where
-		if b.Visible then
-			TweenService:Create(
-				b,
-				TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-				{ Position = boxPosition() }
-			):Play()
-		else
-			b.Position = boxPosition()
-		end
-	end
 	if fresh then
 		t.Text = view.title
 		d.Text = view.detail
@@ -374,7 +411,14 @@ function GuideUi.say(view: Box?)
 		end
 	end
 	if not b.Visible then
-		b.Position = boxPosition()
+		-- it comes up straight where it belongs (no glide in from its last place)
+		floor, fit = floorWant, fitWant
+		if holder then
+			holder.Position = boxPosition()
+		end
+		if fitScale then
+			fitScale.Scale = fit
+		end
 		b.Visible = true
 		Screens.pop(b, 0.8)
 	elseif fresh and (was == nil or was.title ~= view.title) then
@@ -390,14 +434,14 @@ function GuideUi.done()
 	end
 end
 
---- Canvas px from the top of the screen the box takes up (0 when hidden or off to the left): the HUD's own
---- top-centre pieces step down under it.
+--- Canvas px from the BOTTOM of the screen the box takes up, its gap over it included (0 when hidden): the HUD
+--- lifts THROW over it and pages lay themselves out above it.
 function GuideUi.reserve(): number
 	local b = box
-	if not b or not b.Visible or place ~= "top" then
+	if not b or not b.Visible then
 		return 0
 	end
-	return BOX_TOP + BOX_HEIGHT
+	return floorWant + BOX_HEIGHT * fitWant + CLEAR
 end
 
 --- Point at `obj` (nil: no pointer): the glove taps it. See Point.
@@ -631,22 +675,50 @@ function GuideUi.edge(world: Vector3?, from: Vector3?)
 	e.Visible = true
 end
 
---- Push the box down by `toastHeight` canvas px of live toasts (the toasts hold the very top).
-function GuideUi.setToasts(toastHeight: number)
-	local b = box
-	if not b then
+--- (kept for the caller) The toasts hold the very top of the screen and the box the bottom: nothing to do.
+function GuideUi.setToasts(_toastHeight: number) end
+
+-- an element's box in canvas units: left, top, right, bottom (nil when it is not drawn)
+local function rectOf(o: GuiObject): (number?, number, number, number)
+	if not GuideUi.visible(o) then
+		return nil, 0, 0, 0
+	end
+	local k = frameOf()
+	local low = toCanvas(o.AbsolutePosition)
+	local size = o.AbsoluteSize / k
+	return low.X, low.Y, low.X + size.X, low.Y + size.Y
+end
+
+-- where the box stands this frame: just above the highest thing under it that shares its width, and as large as
+-- the gap up to what must stay clear over it allows
+local function measure()
+	local c = canvas
+	if not c then
 		return
 	end
-	local want = if toastHeight > 0
-		then math.max(0, TOAST_TOP + toastHeight + TOAST_CLEAR - BOX_TOP)
-		else 0
-	want = math.floor(want + 0.5)
-	if want ~= push then
-		push = want
-		TweenService
-			:Create(b, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Position = boxPosition() })
-			:Play()
+	local width, height = c.AbsoluteSize.X, c.AbsoluteSize.Y
+	local k = frameOf()
+	width, height = width / k, height / k
+	local spanLow = width / 2 - BOX_WIDTH / 2 - PORTRAIT_OUT
+	local spanHigh = width / 2 + BOX_WIDTH / 2
+	local want = FLOOR_MIN
+	for _, o in below do
+		local l, t, r, bottom = rectOf(o)
+		-- only what sits in the lower half and shares the box's width
+		if l and r > spanLow and l < spanHigh and bottom > height / 2 then
+			want = math.max(want, height - t + CLEAR)
+		end
 	end
+	local ceiling = 0
+	for _, o in above do
+		local l, _, r, bottom = rectOf(o)
+		if l and r > spanLow and l < spanHigh then
+			ceiling = math.max(ceiling, bottom + CLEAR)
+		end
+	end
+	local room = height - want - ceiling
+	floorWant = math.floor(want + 0.5)
+	fitWant = if ceiling > 0 then math.clamp(room / BOX_HEIGHT, MIN_FIT, 1) else 1
 end
 
 -- the body types itself out; the portrait sways while it "talks"
@@ -686,8 +758,49 @@ local function typeOut(dt: number, now: number)
 end
 
 --- Every frame while the guide shows: the typing, the pointer, the spotlight.
+-- the screens' pieces the box measures, looked up again now and then (a screen is built on first use)
+local resolvedAt = -math.huge
+local function resolve(now: number)
+	if now - resolvedAt < 2 then
+		return
+	end
+	resolvedAt = now
+	local function lookup(list: { { string } }): { GuiObject }
+		local out = {}
+		for _, item in list do
+			local ok, screen = pcall(Screens.get, item[1])
+			local found = ok and screen and screen:FindFirstChild(item[2], true)
+			if found and found:IsA("GuiObject") then
+				table.insert(out, found)
+			end
+		end
+		return out
+	end
+	below = lookup(BELOW)
+	above = lookup(ABOVE)
+end
+
+-- the box eases to where it should stand (and to the size the gap allows)
+local function placeBox(dt: number)
+	local h, f, b = holder, fitScale, box
+	if not h or not f or not b or not b.Visible then
+		return
+	end
+	measure()
+	local a = 1 - math.exp(-dt * 12)
+	floor += (floorWant - floor) * a
+	fit += (fitWant - fit) * a
+	if math.abs(floorWant - floor) < 0.5 then
+		floor = floorWant
+	end
+	h.Position = boxPosition()
+	f.Scale = fit
+end
+
 function GuideUi.step(dt: number)
 	local now = os.clock()
+	resolve(now)
+	placeBox(dt)
 	typeOut(dt, now)
 	placePointer(now)
 	placeSpot(dt)

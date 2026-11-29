@@ -50,6 +50,26 @@ function Squad.onBar(heroes: Heroes): number
 	return count
 end
 
+--- The hotbar hero that makes room for a new catch when the bar is full (owner, 2026-11-29: the catch
+--- was in the hands but not on the hotbar): the one worth least by `value`, never `except` (the one in
+--- the hands). Ties go to the lowest uid, so the choice is the same every time. Nil when none can go.
+function Squad.weakestOnBar(heroes: Heroes, value: (Hero) -> number, except: string?): string?
+	local pick: string? = nil
+	local pickValue = math.huge
+	for uid, hero in heroes do
+		if hero.slot <= 0 and hero.bar == true and uid ~= except then
+			local v = value(hero)
+			if v < pickValue or (v == pickValue and pick ~= nil and uid < pick) then
+				pick, pickValue = uid, v
+			end
+		end
+	end
+	if pickValue == math.huge then
+		return nil
+	end
+	return pick
+end
+
 --- Lowest free slot index, or nil when the plot is full.
 function Squad.freeSlot(heroes: Heroes, slots: number): number?
 	local taken = {}

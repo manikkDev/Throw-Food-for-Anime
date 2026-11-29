@@ -349,7 +349,9 @@ function HudController:_layout()
 	local bar = open and not Screens.isOpen() and not self._training
 	self:_setVisible("HeroBar", bar and not self._barEmpty)
 	self:_setVisible("ThrowButton", bar and not self._carrying)
-	self:_setVisible("StoreButton", bar and self._carrying)
+	-- (owner, 2026-11-29: not while the beginner guide runs: PUT IN BACKPACK stacked with the guide's box and pulled
+	-- the player off the steps; the guide tells them where the hero goes)
+	self:_setVisible("StoreButton", bar and self._carrying and not self._guideOn)
 	self:_placeToasts()
 end
 
@@ -359,7 +361,6 @@ end
 local TOP_STACK = { "TutorialHint", "Announcement", "NoticeCard" }
 local TOAST_TOP = 12 -- the toast lane's top edge (canvas px)
 local TOAST_CLEAR = 10 -- px between the toasts and what steps down under them
-local GUIDE_TOP = 16 -- the guide box's own top (Ui/GuideUi BOX_TOP)
 
 -- the height of the live toasts, in canvas px (0 when none shows)
 function HudController:_toastHeight(): number
@@ -404,11 +405,8 @@ function HudController:_placeToasts()
 	end
 	-- the hint and the announcement step down under the toasts (together, keeping their own spacing)
 	local height = if atBottom then 0 else self:_toastHeight()
-	-- what the stack must clear: the toasts, and the guide's box (which itself steps down under the toasts)
+	-- what the stack must clear: the toasts (the guide's box is at the bottom since 2026-11-29)
 	local below = if height > 0 then TOAST_TOP + height + TOAST_CLEAR else 0
-	if self._guideReserve > 0 then
-		below = self._guideReserve + math.max(0, below - GUIDE_TOP) + TOAST_CLEAR
-	end
 	-- measured from the highest of them that shows: the announcement alone (y 62) clears one toast as it is
 	local first = math.huge
 	for _, name in TOP_STACK do
@@ -577,9 +575,10 @@ function HudController:SetObjective(text: string)
 	self:_layout()
 end
 
---- The beginner guide is running (or not), and how much of the top of the screen its box takes (canvas px,
---- 0 when it is hidden or off to the side). While it runs no notice card comes up (a notice already up is
---- taken down and may come back afterwards), and the hint, the announcement and the notice step down under it.
+--- The beginner guide is running (or not), and how much of the BOTTOM of the screen its box takes (canvas px,
+--- its gap included; 0 when it is hidden). While it runs no notice card comes up (a notice already up is
+--- taken down and may come back afterwards). THROW / PUT IN BACKPACK lift over its box (owner, 2026-11-29: the
+--- box sits at the bottom, as dialogue does in games) and pages lay themselves out above it.
 function HudController:SetGuide(on: boolean, reserve: number)
 	local changed = false
 	if on ~= self._guideOn then
@@ -597,9 +596,11 @@ function HudController:SetGuide(on: boolean, reserve: number)
 		changed = true
 	end
 	if changed then
-		self:_placeToasts()
-		-- pages lay themselves out under the guide's box
-		Screens.setTopReserve(if want > 0 then want + 6 else 0)
+		self:_layout()
+		-- pages lay themselves out above the guide's box
+		Screens.setTopReserve(0)
+		-- (Screens' HUD layout stands THROW / PUT IN BACKPACK on the box from the same reserve)
+		Screens.setBottomReserve(if want > 0 then want + 6 else 0)
 	end
 end
 
@@ -802,6 +803,71 @@ end
 --- rarity? }. Queued; a tap or 2.8 s dismisses each. Never errors.
 function HudController:Reward(info: any)
 	Moments.reward(info)
+end
+
+-- (owner, 2026-11-29: "after claiming daily reward the alert should come up like a cool pop up with amazing effects
+-- and shines ... and that money sound", the free gifts "not a lame approach", a cookbook "like when we got the
+-- lucky throw after the tutorial") The server's RewardShown, as the unboxing reward popup (Ui/Moments: the plate,
+-- the turning light, the shine sweep), gold, with the cash register on the yen ones.
+local REWARD_GOLD = Color3.fromHex("FFC93C")
+local YEN_CHIP = Color3.fromHex("C98A00")
+local THROW_CHIP = Color3.fromHex("2E9E5B")
+function HudController:_rewardShown(p: any)
+	local yen = tonumber(p.yen) or 0
+	local throws = tonumber(p.luckyThrows) or 0
+	local throwText = if throws == 1 then "+1 LUCKY THROW" else `+{throws} LUCKY THROWS`
+	local yenText = `+{Format.short(yen)} YEN`
+	if p.kind == "daily" then
+		local streak = tonumber(p.streak) or 1
+		local chips = {
+			{ text = `DAY {streak} STREAK`, icon = "IconDaily", color = Color3.fromHex("D9480F") },
+		}
+		if throws > 0 then
+			table.insert(chips, { text = throwText, icon = "IconLuckyThrow", color = THROW_CHIP })
+		end
+		self:Reward({
+			title = "DAILY REWARD!",
+			name = yenText,
+			chips = chips,
+			image = "IconYenBig",
+			color = REWARD_GOLD,
+			rarity = "Legendary",
+			sound = "buy_success",
+		})
+	elseif p.kind == "gift" then
+		self:Reward({
+			title = "FREE GIFT!",
+			name = yenText,
+			chips = if throws > 0
+				then {
+					{ text = yenText, icon = "IconYen", color = YEN_CHIP },
+					{ text = throwText, icon = "IconLuckyThrow", color = THROW_CHIP },
+				}
+				else nil,
+			sub = "Keep playing: more gifts are on the way!",
+			image = "IconGiftBig",
+			color = REWARD_GOLD,
+			rarity = "Legendary",
+			sound = "buy_success",
+		})
+	elseif p.kind == "cookbook" then
+		self:Reward({
+			title = "COOKBOOK COMPLETE!",
+			name = `{tostring(p.zone or "World")} Cookbook`,
+			chips = {
+				{ text = throwText, icon = "IconLuckyThrow", color = THROW_CHIP },
+				{
+					text = `x{Config.Throw.LuckyThrowLuck} LUCK ON A THROW`,
+					icon = "IconLuck",
+					color = YEN_CHIP,
+				},
+			},
+			image = "IconLuckyThrowBig",
+			color = REWARD_GOLD,
+			rarity = "Legendary",
+			sound = "daily_claim",
+		})
+	end
 end
 
 --- The modal confirmation dialog (Ui/Moments): info = { title, name, model?,
@@ -1305,6 +1371,15 @@ function HudController:KnitStart()
 	if toast then
 		toast.OnClientEvent:Connect(function(text: string, kind: string)
 			self:Toast(text, kind)
+		end)
+	end
+	-- a reward handed out with no purchase (the daily reward, a free gift, a cookbook): the big reward popup
+	local rewardShown = Net.client("RewardShown")
+	if rewardShown then
+		rewardShown.OnClientEvent:Connect(function(payload: any)
+			if typeof(payload) == "table" then
+				self:_rewardShown(payload)
+			end
 		end)
 	end
 	-- a Robux purchase: the celebration over every screen (Ui/Celebrate)

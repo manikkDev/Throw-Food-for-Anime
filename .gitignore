@@ -33,3 +33,6 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# scratch output of tools/anim/mesh_probe.py
+assets/animations/specs/_probe_out/

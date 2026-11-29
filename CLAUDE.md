@@ -578,6 +578,39 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   vanish); the hub walk's paving is non-collidable (raycast for the first VISIBLE part); a frame with ZIndex below 0
   on a ScreenGui drew far too faint.
 
+- OWNER FIXES (2026-11-29; NOT yet approved or committed): the training "+N" pop rises from the screen's middle
+  (`TrainingController` `POP_HEIGHT`, sides alternate). A court shows the ground of the gear's NEXT upgrade when the
+  gear lags behind the rebirths (`Grounds.shown(cfg, rebirth, gear)`, every caller passes the gear) and its prompt
+  offers only its own ground (`Grounds.offer`: next / max / ahead; the confirm dialog's `blocked` shows MAX LEVEL or
+  NEEDS TIER n). Store-card-only aura trims: design/auras.json `card` (hero -> emitter -> share, 0 = off) ->
+  `Auras.Card`, read only by `Ui/CardAura` (Aizen's pressure streaks are off on the card). Gravity Chamber notes:
+  beat n keeps frame Note((n-1)%6+1) (re-assigning all six at once drew a frame half-updated: the hit note flashed
+  back); a hit pops and fades on the Hit ring, its stars and shockwave come from there. The Sanctuary statues wear
+  their aura via `Vfx.aura` (HubAmbienceController, the normal budget). Throw release: `Fx/ThrowRelease` (own
+  ScreenGui, ONE fixed spot mid-screen; owner rejected the burst at the marker: PERFECT = white blink + gold word
+  slammed and shaken + one hit sound, NICE = a small word), hand throws only. A hand catch always goes into the
+  hands AND onto the hotbar (ThrowService `held`): a full bar sends its weakest hero to the backpack (`Squad.weakestOnBar`, never premium,
+  never the held one; result field `bumped`, toast). Food Shop: WORLD tag text in `ZoneStyle.tag(world)`; a locked
+  food wears a veil + gold-ringed padlock + "REACH WORLD n" over its art (FoodShop `setLocked`). Previewing locks
+  needs powerRecord lowered too: Schema raises bestZone from powerRecord on load. Trap: a TweenService tween made
+  with a delay CANCELS a running tween on the same property at once; start late tweens with task.delay.
+
+- LOADING SCREEN (plan `design/plan/19-loading-screen.md`, 2026-11-29; NOT yet approved or committed): `src/first/`
+  -> `ReplicatedFirst.Loading` (LocalScript, the boot + watchdog) + `Screen` (ModuleScript: the code-built GUI, bar,
+  tips, stills, hub camera tour, SKIP, the hold on the player; NO ReplicatedStorage dependency, keep it lean).
+  `Controllers/LoadController` reports the stages (data, ui, world, sound) and ends it; CRITICAL work (state, own
+  plot, Guide/HUD pictures) is never skipped, the rest carries on in the background after SKIP or a cap. Anything
+  that must not start under it waits on `Shared/Boot.wait()` (player attrs `TFALoading` / `TFALoaded`; the guide
+  does). The HUD is hidden by `SetCinematic("loading")`. Studio tests: workspace attributes `TFALoadSlow` (seconds
+  per batch) and `TFALoadConnect` (seconds of pretend connect, shows the stills): REMOVE both before saving.
+  The title is the owner's LOGO (`assets/ui/logo/logo.png`, id in `assets/ui/logo/ids.json`, Screen `LOGO_ID`).
+  v2 (owner 2026-11-29): glass panel + step chips + rice ball on the bar; loading music = Creator Store id in
+  Screen (`MUSIC_ID`, APM "Bells and Harp (b)"), the home music waits for `Boot.ready()` (SoundController
+  `_wantMusic`); the end is a curtain wipe: `Released` fires under the curtains (camera, HUD back), `Reveal` when
+  they lift, `TFALoaded` when they are gone (the guide then waits 0.9 s more). A UIGradient on a TextButton tints
+  its own Text: put the words in a child label.
+  Trap: `rojo serve` does not pick up a change to default.project.json: restart it and press Connect in the plugin.
+
 - MOBILE HUD, PLOT BADGE, GIFT, ZONE PICKER (plan `design/plan/21-mobile-hud-gift-aim.md`, 2026-11-29; NOT yet
   approved or committed). `Ui/Screens.coreArea` = Roblox's top-left buttons in canvas px (TopbarInset is SCREEN px,
   AbsolutePosition counts from under the bar: add GetGuiInset; measure on the HUD's ScreenGui, a closed page's box
@@ -591,6 +624,18 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   HOTBAR v6.2: tiles keep 72 in the spec (16:9 thumbstick rule); `layoutHud` grows the bar (phone 1.3, mouse 1.15,
   touch: left edge right of 27%); money / tag TextScaled inside the tile; `HeroBarController` `TierRim` = a turning
   gradient in the mutation's colours, else the rarity's from Rare up, plus a light sweep from Legendary / any mutation.
+
+- OWNER ADMIN PANEL (plan `design/plan/22-owner-admin-panel.md`, 2026-11-29; NOT yet approved or committed):
+  - Server: `OwnerService` (remotes `OwnerAction` / `OwnerReply`) checks the owner ALONE (`Core/Owner`: RealSwertz's
+    user id; no Studio testers, not the config's AdminUserIds) on EVERY call and keeps an audit log (last 200).
+  - Client: `Ui/AdminPanel` v2 (code-built, a centred modal; Esc closes), opened by the gold crown bottom-right or F3. Sections: DASHBOARD,
+    PLAYERS (target), GIVE, NERF, MODERATE, ME, LOGS.
+  - Timed locks are player attributes (`TFALockTrain` / `TFALockThrow` / `TFAFrozen`), never saved; Training- and
+    ThrowService refuse under them.
+  - The TEST panel (DevPanel / AdminService dev commands) also works in a LIVE server for the owner alone (their real
+    save!); receipt / restricted / trailerfocus stay Studio-only.
+  - Bans use `Players:BanAsync`. Test clicks with `user_mouse_input` x/y are in GUI-inset space (screen y - 58):
+    use instance paths (`Window.Rail.Rail_<key>`) where you can.
 
 ## Known traps on this machine
 

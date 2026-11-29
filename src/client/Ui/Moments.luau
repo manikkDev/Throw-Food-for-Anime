@@ -142,6 +142,8 @@ export type RewardInfo = {
 	-- v4.3: up to three detail chips under the name ({ text, icon?, color? });
 	-- with none, `sub` shows as one line
 	chips: { { text: string?, icon: string?, color: Color3? } }?,
+	-- (2026-11-29) one more sound role played with the pop (a daily reward's cash register)
+	sound: string?,
 }
 
 local rewardQueue: { RewardInfo } = {}
@@ -266,6 +268,9 @@ local function showReward(info: RewardInfo)
 	Screens.sound("reward_whoosh")
 	task.delay(0.42, function()
 		Screens.sound("reward_pop")
+		if typeof(info.sound) == "string" then
+			Screens.sound(info.sound)
+		end
 		sweepOver(plate)
 	end)
 
@@ -551,6 +556,9 @@ export type ConfirmInfo = {
 	color: Color3?,
 	tag: string?, -- v4.3: a tier / rarity chip under the name ("TIER 6", "LEGENDARY")
 	tagColor: Color3?,
+	-- nothing to buy (a training ground at MAX LEVEL): the button is off and says this instead
+	blocked: string?,
+	blockedIcon: string?,
 	onConfirm: (() -> ())?,
 	onCancel: (() -> ())?,
 }
@@ -697,7 +705,18 @@ function Moments.confirm(info: ConfirmInfo?): Handle
 	end
 	local yes = Screens.button(gui, "ConfirmYes")
 	local yesText = Screens.label(yes, "YesText")
+	local blocked = str(data.blocked)
 	local function showAfford(can: boolean)
+		if blocked then
+			yes:SetAttribute("Allowed", false)
+			Screens.setButtonState(
+				yes,
+				"state",
+				blocked:upper(),
+				str(data.blockedIcon) or "IconStar"
+			)
+			return
+		end
 		yes:SetAttribute("Allowed", can)
 		if cost then
 			costText.TextColor3 = if can then yenColour :: Color3 else Theme.SOFT_RED

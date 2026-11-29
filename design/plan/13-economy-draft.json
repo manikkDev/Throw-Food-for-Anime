@@ -189,7 +189,7 @@
    "Zone": 1,
    "Role": "Meal",
    "Luck": 1.45,
-   "Cost": 520.0
+   "Cost": 780.0
   },
   {
    "Id": "legend_ramen",
@@ -198,7 +198,7 @@
    "Zone": 1,
    "Role": "Signature",
    "Luck": 2.0,
-   "Cost": 1300.0
+   "Cost": 3900.0
   },
   {
    "Id": "ohagi",

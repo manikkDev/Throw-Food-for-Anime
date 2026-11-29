@@ -521,9 +521,17 @@ function CardAura.attach(
 		c.part.CanCollide = false
 		c.part.CFrame = c.body.CFrame * c.rel
 	end
+	-- design/auras.json "card": an emitter that reads wrong as flat sprites on a card is thinned or left
+	-- off HERE only (Aizen's pressure streaks shot up like smoke from the floor); the world keeps it
+	local tame = (AuraConfig :: any).Card and (AuraConfig :: any).Card[key]
 	for _, d in model:GetDescendants() do
-		if d:IsA("ParticleEmitter") and d.Enabled then
-			local em = readEmitter(d, rate)
+		local share: number? = nil
+		if tame and d:IsA("ParticleEmitter") then
+			local parent = d.Parent
+			share = tame[(if parent then parent.Name else "") .. "." .. d.Name] or tame[d.Name]
+		end
+		if d:IsA("ParticleEmitter") and d.Enabled and share ~= 0 then
+			local em = readEmitter(d, rate * (share or 1))
 			if em then
 				table.insert(emitters, em)
 			end

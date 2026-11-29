@@ -40,7 +40,10 @@ return {
 			if lines then
 				speakers += 1
 				assert(#lines >= 2 and #lines <= 4, `{hero.Id} has {#lines} lines`)
-				assert(C.Rarities[hero.Rarity].Order >= from, `{hero.Id} is below FromRarity: never shown`)
+				assert(
+					C.Rarities[hero.Rarity].Order >= from,
+					`{hero.Id} is below FromRarity: never shown`
+				)
 				for _, line in lines do
 					assert(#line > 0 and #line <= 34, `{hero.Id}: "{line}"`)
 				end

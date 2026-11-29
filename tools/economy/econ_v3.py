@@ -45,6 +45,10 @@ ROLE_LUCK = (1.0, 1.45, 2.0)  # x the zone's base luck
 LUCK_GROWTH = 1.08  # the zone's base luck, zone on zone (zone 1 = 1.0)
 STALE = 0.5  # a food thrown into a zone later than its own
 FOOD_SHARE = (0.02, 0.07, 0.18)  # price as a share of what the zone pays in its target minutes
+# (owner, 2026-11-29: "extremely easy to get all three as soon as the tutorial ended") zone 1 lasts about 3 minutes
+# in the model, but the beginner guide keeps a new player there far longer, so its dishes cost more than the share
+# gives: x (Snack, Meal, Signature). The other zones' Signatures land 70-90% of the way through the zone already.
+FOOD_ZONE_MULT = {1: (1.0, 1.5, 3.0)}
 
 GEAR_LEVEL_MULT = (0.6, 1.0, 1.5)  # power per rep of levels I, II, III against the tier's base
 GEAR_LEVEL_TIME = (0.20, 0.35, 0.45)  # share of the zone's training a player does at each level
@@ -156,7 +160,7 @@ def generate(free: bool = False, factors: list[float] | None = None) -> dict:
     foods = []
     for n, (fid, name, flavor) in enumerate(FOODS):
         z, role = n // 3 + 1, n % 3
-        cost = 0 if n == 0 else zone_yen(z) * FOOD_SHARE[role]
+        cost = 0 if n == 0 else zone_yen(z) * FOOD_SHARE[role] * FOOD_ZONE_MULT.get(z, (1.0, 1.0, 1.0))[role]
         foods.append({"Id": fid, "Name": name, "Flavor": flavor, "Zone": z, "Role": ROLES[role],
                       "Luck": round(zone_luck(z) * ROLE_LUCK[role], 2), "Cost": nice(cost)})
 

@@ -27,6 +27,7 @@ local Progress = require(ReplicatedStorage.Shared.Core.Progress)
 local Throw = require(ReplicatedStorage.Shared.Core.Throw)
 
 local Ui = script.Parent.Parent.Ui
+local AdminPanel = require(Ui.AdminPanel)
 local DevPanel = require(Ui.DevPanel)
 local FoodLook = require(Ui.FoodLook)
 local Prices = require(Ui.Prices)
@@ -338,6 +339,8 @@ function MenuController:KnitStart()
 		"StoreGiftTarget",
 		"StoreGiftInfo",
 		"AdminCommand",
+		-- (the TEST panel's "My throw spot": the HUD's THROW path)
+		"ThrowPad",
 	}
 	for _, name in names do
 		local remote = Net.client(name)
@@ -426,6 +429,8 @@ function MenuController:KnitStart()
 
 	self._state:Observe(function(state: any)
 		self._stateAt = os.clock()
+		-- (plan 22) the owner's admin panel: built once the server says this player may use it
+		AdminPanel.update(state)
 		DevPanel.update(state, function(command: string, arg: any)
 			self:_fire("AdminCommand", command, arg)
 		end, {

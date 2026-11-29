@@ -153,7 +153,8 @@
   "Id": "first_emperor",
   "Name": "First Emperor",
   "Source": "Qin Shi Huang",
-  "Rig": "Workspace.Characters_R15/Qin Shi Huang (R15)"
+  "Rig": "Workspace.Characters_R15/Qin Shi Huang (R15)",
+  "Premium": true
  },
  {
   "Id": "proud_prince",
@@ -316,8 +317,7 @@
   "Id": "clockwork_butler",
   "Name": "Sweet-Tooth Detective",
   "Source": "Lawliet",
-  "Rig": "ServerStorage.CharacterSources.R15_Final/Lawliet (R15)",
-  "Premium": true
+  "Rig": "ServerStorage.CharacterSources.R15_Final/Lawliet (R15)"
  },
  {
   "Id": "phantom_thief",

@@ -81,7 +81,11 @@ function ShopService:BuyFood(player: Player, id: string)
 	then
 		profile.cookbook[zone.Id] = true
 		profile.luckyThrows += Config.Rewards.CookbookLuckyThrows
-		self._state:Toast(player, `{zone.Name} cookbook complete! +1 Lucky Throw`, "good")
+		self._state:Reward(player, {
+			kind = "cookbook",
+			zone = zone.Name,
+			luckyThrows = Config.Rewards.CookbookLuckyThrows,
+		})
 	end
 	self:_touchReach(profile)
 	self._state:MarkDirty(player)

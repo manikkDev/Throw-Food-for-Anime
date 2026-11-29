@@ -39,6 +39,7 @@ local FoodFx = require(script.Parent.Parent.Fx.FoodFx)
 local FoodHold = require(script.Parent.Parent.Fx.FoodHold)
 local Vfx = require(script.Parent.Parent.Fx.Vfx)
 local ScreenFade = require(script.Parent.Parent.Fx.ScreenFade)
+local ThrowRelease = require(script.Parent.Parent.Fx.ThrowRelease)
 
 local LUCK_BOOST = "LuckyThrow1" -- the one-throw luck boost (a developer product) sold on the throw screen
 local FoodLook = require(script.Parent.Parent.Ui.FoodLook)
@@ -225,8 +226,14 @@ function ThrowController:_send(value: number, auto: boolean)
 		Sound:Stop(self._charge, 0.1)
 		self._charge = nil
 	end
+	local perfect = Throw.isPerfect(T, charge)
 	if self._tapLabel then
-		self._tapLabel.Text = if Throw.isPerfect(T, charge) then "PERFECT!" else "NICE THROW!"
+		self._tapLabel.Text = if perfect then "PERFECT!" else "NICE THROW!"
+	end
+	-- the release itself (owner, 2026-11-29): a PERFECT gets an impact frame, a normal throw a small
+	-- NICE!, both in the middle of the screen. Not for Auto Throw, which lets go every few seconds
+	if not auto then
+		ThrowRelease.play(perfect)
 	end
 	-- a refused throw sends nothing back: free the pad again
 	task.delay(2.5, function()
@@ -235,6 +242,36 @@ function ThrowController:_send(value: number, auto: boolean)
 			self:_rearm()
 		end
 	end)
+end
+
+--- DIRECTOR (plan 20, the gameplay video; TEMPORARY, Studio only, workspace attribute TFATrailer): a REAL throw,
+--- the tap made the moment the marker is in the PERFECT band (or at marker height `at`, 0..1), aimed at zone
+--- `aim` (0 or nil = the furthest the throw reaches). Returns false when a throw cannot be made now.
+function ThrowController:DirectorThrow(aim: number?, at: number?): boolean
+	if
+		not (RunService:IsStudio() and workspace:GetAttribute("TFATrailer") == true)
+		or not self:_canThrow()
+	then
+		return false
+	end
+	if aim then
+		self._aim = if aim >= self:_reach() then 0 else math.max(aim, 0)
+	end
+	task.spawn(function()
+		local started = os.clock()
+		while os.clock() - started < 8 do
+			local value = self:_value()
+			local ready = if at
+				then math.abs(value - at) < 0.015
+				else Throw.isPerfect(T, chargeOf(value))
+			if ready and self:_canThrow() then
+				self:_tap()
+				return
+			end
+			RunService.RenderStepped:Wait()
+		end
+	end)
+	return true
 end
 
 -- the marker slides again
@@ -369,6 +406,20 @@ function ThrowController:_bindUi()
 		tapLabel.Position.Y.Scale,
 		tapLabel.Position.Y.Offset
 	)
+	-- While the beginner guide's box sits at the bottom (owner, 2026-11-29) the meter's foot, ODDS, the food icon
+	-- and this line make room for it (_placeTap); this is where each goes home to.
+	local odds = gui:FindFirstChild("OddsButtonCell", true)
+	self._oddsCell = if odds and odds:IsA("GuiObject") then odds else nil
+	self._meterBar = bar
+	self._tapHome = {
+		position = tapLabel.Position,
+		anchor = tapLabel.AnchorPoint,
+		size = tapLabel.Size,
+		align = tapLabel.TextXAlignment,
+		barSize = bar.Size,
+		odds = if self._oddsCell then self._oddsCell.Position else nil,
+		food = self._foodIcon.Position,
+	}
 	-- AIM: the arrows either side of the "Lands in" line step the zone (UI v5.1)
 	-- (the cell carries the button's lip: hide the cell, not only the button)
 	self._aimBack = cellOf(gui, "AimBack")
@@ -566,12 +617,63 @@ function ThrowController:_refreshUi()
 	end
 end
 
+-- ROOM FOR THE GUIDE'S BOX (owner, 2026-11-29: the beginner guide's box sits at the bottom, between THROW and the
+-- meter, and nothing may be covered or shrunk unreadable): while Screens' bottom reserve is up (the box is showing)
+-- the meter is GUIDE_SQUEEZE shorter at its foot, ODDS and the food icon rise with that foot, and "TAP TO THROW!"
+-- (whose home is under the meter, where the box now is) stands right-aligned to ODDS's left, on ODDS's line.
+-- Everything goes home when the box goes. The meter's insides are all laid out by scale, so they follow.
+local GUIDE_SQUEEZE = 30 -- canvas px: THROW's top (636) less ODDS's foot (511) is 125, the box needs 130 + two gaps
+local TAP_GAP = 14 -- canvas px between the moved line and ODDS
+local TAP_MOVED_WIDTH = 360
+local function lifted(item: GuiObject, home: UDim2, by: number)
+	local want = home + UDim2.fromOffset(0, -by)
+	if item.Position ~= want then
+		item.Position = want
+	end
+end
+function ThrowController:_placeTap()
+	local label, home, odds = self._tapLabel, self._tapHome, self._oddsCell
+	if not (label and home) then
+		return
+	end
+	local guided = Screens.getBottomReserve() > 0
+	local squeeze = if guided then GUIDE_SQUEEZE else 0
+	local bar, food = self._meterBar, self._foodIcon
+	if bar and home.barSize then
+		local want = home.barSize + UDim2.fromOffset(0, -squeeze)
+		if bar.Size ~= want then
+			bar.Size = want
+		end
+	end
+	if odds and home.odds then
+		lifted(odds, home.odds, squeeze)
+	end
+	if food and home.food then
+		lifted(food, home.food, squeeze)
+	end
+	if guided and odds and home.odds then
+		local left = odds.Position.X.Offset - odds.AnchorPoint.X * odds.Size.X.Offset
+		local middle = odds.Position.Y.Offset + (0.5 - odds.AnchorPoint.Y) * odds.Size.Y.Offset
+		label.AnchorPoint = Vector2.new(1, 0.5)
+		label.Position =
+			UDim2.new(odds.Position.X.Scale, left - TAP_GAP, odds.Position.Y.Scale, middle)
+		label.Size = UDim2.new(0, TAP_MOVED_WIDTH, home.size.Y.Scale, home.size.Y.Offset)
+		label.TextXAlignment = Enum.TextXAlignment.Right
+	elseif label.Position ~= home.position then
+		label.AnchorPoint = home.anchor
+		label.Position = home.position
+		label.Size = home.size
+		label.TextXAlignment = home.align
+	end
+end
+
 -- every frame the meter is up: the marker, what it is worth, where it lands
 function ThrowController:_tickMeter()
 	local state = self._state.State
 	if not state then
 		return
 	end
+	self:_placeTap()
 	local value = self:_value()
 	self._marker.Position = UDim2.fromScale(0.5, 1 - value)
 	local charge = chargeOf(value)
@@ -1272,10 +1374,20 @@ function ThrowController:_afterCatch(result: any, carrying: boolean?)
 	-- (not during the beginner guide: its own box is saying exactly this, plan 18)
 	local state = self._state.State
 	local guided = state ~= nil and Guide.active(state)
-	if result.action == "bench" and result.bar and not self._autoThrown and not guided then
+	if
+		result.action == "bench"
+		and (result.bar or result.held)
+		and not self._autoThrown
+		and not guided
+	then
 		local hud = self._hud :: any
 		if hud and hud.Toast then
 			hud:Toast("Walk to a pedestal and press E to place it!", "good")
+			-- a full hotbar made room for it: say who went to the backpack
+			local out = typeof(result.bumped) == "string" and MAPS.character[result.bumped] or nil
+			if out then
+				hud:Toast(`Hotbar full: {out.Name} to backpack`, "info")
+			end
 		end
 	end
 	if typeof(result.soldYen) == "number" and result.soldYen > 0 and root then

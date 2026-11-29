@@ -106,12 +106,18 @@ function TrainingService:Start(player: Player, court: number)
 	if self._sessions[player] then
 		self:Stop(player)
 	end
+	-- (plan 22) the owner's panel locked this player's training for a while
+	local locked = player:GetAttribute("TFALockTrain")
+	if typeof(locked) == "number" and locked > os.time() then
+		self._state:Toast(player, "Training is locked for you right now", "bad")
+		return
+	end
 	-- not with a hero in the hands: set it down first (owner's review of section 5)
 	if self._plots:Carrying(player) then
 		self._state:Toast(player, "Place your hero on a pedestal first!", "bad")
 		return
 	end
-	local shown = Grounds.shown(Config, profile.rebirth or 0)[court]
+	local shown = Grounds.shown(Config, profile.rebirth or 0, profile.gear or 0)[court]
 	local row = shown and Config.Training.Grounds[shown.ground]
 	if not shown or not row then
 		return
@@ -214,6 +220,11 @@ end
 function TrainingService:AddPower(player: Player, amount: number, memory: boolean?)
 	local profile = self._data:Get(player)
 	if not profile or amount <= 0 then
+		return
+	end
+	-- (plan 22) a training lock: training's own gains (memory = true) are refused; a paid pack still pays
+	local locked = player:GetAttribute("TFALockTrain")
+	if memory and typeof(locked) == "number" and locked > os.time() then
 		return
 	end
 	local before = Progress.rank(Config, profile.power).index

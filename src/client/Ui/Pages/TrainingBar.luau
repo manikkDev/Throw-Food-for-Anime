@@ -7,8 +7,8 @@
 -- A LEVEL (Core/Levels) is Power shown in short steps: ten levels to a title, the first ones a
 -- few reps each. Every rep slides the bar to its new fill and flashes its frame (the rep's own
 -- "+N" is TrainingController's RepPop); a new level empties the bar, pops the number and rings; a
--- new title raises the top banner (ctx.levelUp). When the next gear tier is affordable a
--- pulsing gold UPGRADE READY chip says where to buy it (the ground's board, F),
+-- new title raises the top banner (ctx.levelUp). When the next gear tier is affordable the
+-- UPGRADE READY card (UI v6.3) slides in right of the game (tap = STOP + the upgrade's dialog),
 -- with a chime the first time; a new piece of gear (bought anywhere) is an
 -- unboxing reward (ctx.reward) with its model, never a banner or a toast.
 --
@@ -18,7 +18,10 @@
 -- its X puts it away until the next session. While the boost runs it counts down.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+
+local Knit = require(ReplicatedStorage.Packages.Knit)
 
 local Config = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Guide = require(ReplicatedStorage.Shared.Core.Guide)
@@ -50,7 +53,6 @@ local barStroke: UIStroke? = nil
 local barStrokeColor = Color3.new(1, 1, 1)
 local barStrokeThick = 2
 local readyFor: number? = nil -- the gear tier the UPGRADE READY chime last rang for
-local pulse: Tween? = nil
 
 -- the 2x TRAINING card
 local BOOST_KEY = "TrainBoost5m"
@@ -137,37 +139,218 @@ local function dressBoost(state: any, now: number)
 		else `FOR {boostProduct.Minutes} MIN`
 end
 
--- the UPGRADE READY chip: shown pulsing, or hidden
-local function showReady(on: boolean)
-	local chip = Screens.frame(gui, "UpgradeReady")
-	if chip.Visible == on then
+-- THE UPGRADE READY CARD (UI v6.3, owner 2026-11-29: the old pill over STOP "looks very lame", sat in the way and
+-- "jittery float"ed: it scaled its own text 1 -> 1.05 on a loop, a pixel step at a time). A gold card right of the
+-- game (tools/ui/screens_v63.py): the next gear, what it gives per rep, a tap = STOP and the upgrade's dialog.
+-- It slides in with a flash; resting, ONLY THE LIGHT MOVES, every frame and eased (rays turn, the glow and the halo
+-- breathe, a shine sweeps across now and then, a ring pulses out of the arrow badge): nothing with text on it is
+-- scaled or moved while it rests.
+local CARD_SLIDE = 56 -- canvas px it slides in from (from the right)
+local CARD_IN = TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local CARD_OUT = TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local FLASH = TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local RAYS_TURN = 26 -- degrees per second
+local BREATHE = 2.1 -- radians per second
+local SHINE_EVERY, SHINE_CROSS = 3.4, 1.1 -- seconds
+local RING_EVERY, RING_GROW = 1.7, 1.25 -- seconds: a ring every RING_EVERY, growing for RING_GROW
+-- on a phone the card grows (its words are at the smallest legible size at 1), about its top-left corner, never
+-- past the HUD's right column (x 1184 on a 16:9 canvas; a wider screen gives half its extra width on this side)
+local CARD_PHONE = 1.22
+local COLUMN_LEFT, COLUMN_GAP = 1184, 10
+type Card = {
+	button: GuiButton,
+	home: UDim2,
+	scale: UIScale,
+	flash: Frame,
+	rays: ImageLabel,
+	glow: ImageLabel,
+	halo: ImageLabel,
+	shine: UIGradient?,
+	arrow: GuiObject,
+	ring: ImageLabel,
+	shown: boolean,
+	started: number,
+	moving: Tween?,
+	size: number,
+}
+local upCard: Card? = nil
+
+local function smooth(x: number): number
+	return x * x * (3 - 2 * x)
+end
+
+-- one frame of the resting card: only light moves
+local function stepCard()
+	local c = upCard
+	if not c or not c.shown or not gui.Enabled then
 		return
 	end
-	chip.Visible = on
-	local scale = chip:FindFirstChild("Pulse")
-	if not scale then
-		local made = Instance.new("UIScale")
-		made.Name = "Pulse"
-		made.Parent = chip
-		scale = made
+	local t = os.clock() - c.started
+	local breathe = 0.5 + 0.5 * math.sin(t * BREATHE)
+	c.rays.Rotation = (t * RAYS_TURN) % 360
+	c.glow.ImageTransparency = 0.05 + 0.3 * (1 - breathe)
+	c.halo.ImageTransparency = 0.12 + 0.36 * (1 - breathe)
+	local shine = c.shine
+	if shine then
+		local phase = t % SHINE_EVERY
+		local x = if phase < SHINE_CROSS then -1.3 + 2.6 * smooth(phase / SHINE_CROSS) else 1.3
+		shine.Offset = Vector2.new(x, 0)
 	end
-	if pulse then
-		pulse:Cancel()
-		pulse = nil
-	end
-	local uiScale = scale :: UIScale
-	uiScale.Scale = 1
-	if on then
-		Screens.pop(Screens.image(chip, "ReadyIcon"), 1.4)
-		local t = TweenService:Create(
-			uiScale,
-			TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
-			{ Scale = 1.05 }
-		)
-		pulse = t
-		t:Play()
+	-- the ring out of the arrow badge: grows from the badge's size and fades
+	local r = (t % RING_EVERY) / RING_GROW
+	if r < 1 then
+		local side = c.arrow.Size.X.Offset * (1 + 1.1 * smooth(r))
+		c.ring.Size = UDim2.fromOffset(side, side)
+		c.ring.ImageTransparency = 0.15 + 0.85 * r
+		c.ring.Visible = true
+	else
+		c.ring.Visible = false
 	end
 end
+
+-- the card's words: the next gear and what a rep gives with it
+local function dressCard(state: any)
+	local nextRow = Config.Training.Equipment[(state.gear or 0) + 1]
+	if not nextRow then
+		return
+	end
+	Screens.label(gui, "UpgradeName").Text = nextRow.Name
+	Screens.label(gui, "UpgradeGainText").Text = `+{Format.short(nextRow.PowerPerRep)} / REP`
+end
+
+-- the card's resting scale: 1, or bigger on a phone as far as the room on its right allows
+local function cardSize(c: Card): number
+	if not Screens.isPhone() then
+		return 1
+	end
+	local right = COLUMN_LEFT - COLUMN_GAP + Screens.extraWidth() / 2
+	local width = c.button.Size.X.Offset
+	local room = (right - c.home.X.Offset) / width
+	return math.clamp(room, 1, CARD_PHONE)
+end
+
+-- slide the card in (a flash, the light starts) or out
+local function showReady(on: boolean)
+	local c = upCard
+	if not c or c.shown == on then
+		return
+	end
+	c.shown = on
+	if c.moving then
+		c.moving:Cancel()
+		c.moving = nil
+	end
+	local away = c.home + UDim2.fromOffset(CARD_SLIDE, 0)
+	if on then
+		c.button.Position = away
+		c.size = cardSize(c)
+		c.scale.Scale = 0.82 * c.size
+		c.button.Visible = true
+		c.started = os.clock()
+		local slide = TweenService:Create(c.button, CARD_IN, { Position = c.home })
+		c.moving = slide
+		slide.Completed:Connect(function()
+			if c.moving == slide then
+				c.moving = nil
+			end
+		end)
+		slide:Play()
+		TweenService:Create(c.scale, CARD_IN, { Scale = c.size }):Play()
+		c.flash.BackgroundTransparency = 0.1
+		c.flash.Visible = true
+		TweenService:Create(c.flash, FLASH, { BackgroundTransparency = 1 }):Play()
+		stepCard()
+	else
+		local slide = TweenService:Create(c.button, CARD_OUT, { Position = away })
+		TweenService:Create(c.scale, CARD_OUT, { Scale = 0.9 * c.size }):Play()
+		c.moving = slide
+		slide.Completed:Connect(function(status)
+			if status == Enum.PlaybackState.Completed and not c.shown then
+				c.button.Visible = false
+			end
+		end)
+		slide:Play()
+	end
+end
+
+-- find the card's parts and give it its runtime pieces (the flash, the ring)
+local function initCard()
+	local button = gui:FindFirstChild("UpgradeCard", true)
+	if not (button and button:IsA("GuiButton")) then
+		return
+	end
+	local face = Screens.frame(button, "UpgradeFace")
+	local arrow = Screens.frame(button, "UpgradeArrow")
+	local scale = Instance.new("UIScale")
+	scale.Name = "EnterScale"
+	scale.Parent = button
+	-- the flash: a white sheet over the face's shape, faded out on entry
+	local flash = Instance.new("Frame")
+	flash.Name = "UpgradeFlash"
+	flash.Size = UDim2.fromScale(1, 1)
+	flash.BackgroundColor3 = Color3.new(1, 1, 1)
+	flash.BackgroundTransparency = 1
+	flash.BorderSizePixel = 0
+	flash.ZIndex = arrow.ZIndex + 2
+	flash.Visible = false
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 20)
+	corner.Parent = flash
+	flash.Parent = face
+	-- the ring that pulses out of the arrow badge (under it, round its centre)
+	local ring = Instance.new("ImageLabel")
+	ring.Name = "UpgradeRing"
+	ring.BackgroundTransparency = 1
+	ring.AnchorPoint = Vector2.new(0.5, 0.5)
+	ring.Position = UDim2.fromScale(0.5, 0.5)
+	ring.Size = arrow.Size
+	ring.ImageColor3 = Color3.fromHex("86EFAC")
+	ring.ZIndex = arrow.ZIndex - 1
+	ring.Visible = false
+	ring.Parent = arrow
+	Screens.setIcon(ring, "FxRing")
+	local shine = Screens.frame(button, "UpgradeShine"):FindFirstChildOfClass("UIGradient")
+	upCard = {
+		button = button,
+		home = button.Position,
+		scale = scale,
+		flash = flash,
+		rays = Screens.image(button, "UpgradeRays"),
+		glow = Screens.image(button, "UpgradeIconGlow"),
+		halo = Screens.image(button, "UpgradeHalo"),
+		shine = shine,
+		arrow = arrow,
+		ring = ring,
+		shown = false,
+		started = 0,
+		moving = nil,
+		size = 1,
+	}
+	-- a phone layout pass (rotation, a resize): the resting card takes its new size at once
+	Screens.PhoneLaid:Connect(function()
+		local c = upCard
+		if c and c.shown and not c.moving then
+			c.size = cardSize(c)
+			c.scale.Scale = c.size
+		end
+	end)
+	button.Visible = false
+	-- a tap: leave the ground, then the upgrade's own dialog (UpgradeController: what changes, the price, CONFIRM).
+	-- The upgrade never happens mid-session: the court it shows can change with the gear.
+	button.Activated:Connect(function()
+		ctx.fire("TrainSet", false)
+		task.delay(0.45, function()
+			local ok, upgrades = pcall(function()
+				return Knit.GetController("UpgradeController")
+			end)
+			if ok and upgrades and (upgrades :: any).OfferGear then
+				(upgrades :: any):OfferGear()
+			end
+		end)
+	end)
+	RunService.RenderStepped:Connect(stepCard)
+end
+
 -- the bar slides to its new fill (Screens.fill's geometry, tweened)
 local function slideFill(fraction: number)
 	local fill = Screens.frame(Screens.frame(gui, "LevelBar"), "Fill")
@@ -288,6 +471,16 @@ function TrainingBar.render(state: any)
 			if boostCard then
 				boostCard.Visible = false
 			end
+			-- the UPGRADE READY card goes with the session (the next one slides it in again)
+			local c = upCard
+			if c then
+				if c.moving then
+					c.moving:Cancel()
+					c.moving = nil
+				end
+				c.shown = false
+				c.button.Visible = false
+			end
 		end
 	end
 	if not training then
@@ -307,7 +500,12 @@ function TrainingBar.render(state: any)
 		else `+{Format.short(perRep)} / REP`
 
 	local cost = Progress.nextGearCost(Config, state.gear)
-	local ready = cost ~= nil and state.yen >= cost
+	-- (owner, 2026-11-29: not while the beginner guide runs: the player should train a little and press STOP as
+	-- the guide says, not wander off to the upgrade)
+	local ready = cost ~= nil and state.yen >= cost and not Guide.active(state)
+	if ready then
+		dressCard(state)
+	end
 	showReady(ready)
 	if ready and readyFor ~= state.gear then
 		readyFor = state.gear
@@ -338,7 +536,7 @@ function TrainingBar.init(context: Types.Ctx)
 		barStrokeColor = barStroke.Color
 		barStrokeThick = barStroke.Thickness
 	end
-	Screens.frame(gui, "UpgradeReady").Visible = false
+	initCard()
 	-- the 2x TRAINING card: price, buy (Roblox's dialog; the grant is the server's receipt), X to put away
 	for _, row in Config.Monetization.Products do
 		if row.Key == BOOST_KEY then

@@ -76,6 +76,127 @@ local function trailFor(foodId: string): (string, Color3?)
 end
 
 --- A food's landing: its effect (a Signature dish's own, else by role), the
+-- THE DISH STANDS ON THE GROUND (owner, 2026-11-29: "some foods are half inside the ground"). The resting height
+-- used to be worked out from the food's size in the HAND, but a landed dish is at its bigger flight size, and the
+-- lane's real surface is not exactly W.LaneY. Once it has landed at its final size: the ground under it from a ray
+-- (the first visible surface of the map or the terrain: no characters, no invisible walls, no water; the lane's
+-- paving need not collide), the dish's real lowest point from
+-- its parts, and the carrier is moved so that point sits just on the ground.
+local SIT_GAP = 0.04 -- studs between the dish and the ground
+local function groundUnder(at: Vector3): number?
+	local map = workspace:FindFirstChild("Map")
+	local params = RaycastParams.new()
+	params.IgnoreWater = true
+	-- the map and the terrain only (no characters, heroes or effects)
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = if map
+		then { map, workspace.Terrain }
+		else { workspace.Terrain }
+	local y = at.Y + 40
+	for _ = 1, 8 do
+		local hit = workspace:Raycast(Vector3.new(at.X, y, at.Z), Vector3.new(0, -120, 0), params)
+		if not hit then
+			return nil
+		end
+		local part = hit.Instance
+		if part:IsA("Terrain") or (part:IsA("BasePart") and part.Transparency < 0.95) then
+			return hit.Position.Y
+		end
+		-- an invisible part: look again from just under its top (a ray does not hit a part it starts inside)
+		y = hit.Position.Y - 0.01
+	end
+	return nil
+end
+
+-- NOTHING BETWEEN THE CAMERA AND THE SUBJECT (owner, 2026-11-29: the first throw, at the lowest Power, lands just
+-- inside zone 1's entrance; the landing camera, 30 studs back up the lane, stood behind the ledge's wall and showed
+-- nothing but the wall for a second or two). From `focus` toward `eye`: the first visible surface of the map or the
+-- terrain in the way pulls the eye in to VIEW_MARGIN in front of it (never closer than VIEW_MIN to the focus).
+local VIEW_MARGIN, VIEW_MIN = 1.5, 3
+local function clearSight(eye: Vector3, focus: Vector3): Vector3
+	local offset = eye - focus
+	local distance = offset.Magnitude
+	if distance < VIEW_MIN then
+		return eye
+	end
+	local unit = offset.Unit
+	local map = workspace:FindFirstChild("Map")
+	local params = RaycastParams.new()
+	params.IgnoreWater = true
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = if map
+		then { map, workspace.Terrain }
+		else { workspace.Terrain }
+	local along = 0
+	for _ = 1, 8 do
+		local hit = workspace:Raycast(focus + unit * along, unit * (distance - along), params)
+		if not hit then
+			return eye
+		end
+		local part = hit.Instance
+		local reach = (hit.Position - focus).Magnitude
+		if part:IsA("Terrain") or (part:IsA("BasePart") and part.Transparency < 0.95) then
+			return focus + unit * math.max(reach - VIEW_MARGIN, VIEW_MIN)
+		end
+		along = reach + 0.05 -- an invisible part: look on past it
+	end
+	return eye
+end
+
+-- THE SAFE LINE (owner, 2026-11-29, after clearSight alone: "it still showed the wall"). The lane's first studs
+-- hold the ledge wall (z 159..163) and zone 1's entrance banner, a 44 x 33 stud red cloth hanging across the lane
+-- mouth at z 166 that rays cannot hit (CanQuery off). A short throw lands near z 190, so the landing camera, 30
+-- studs back, stood at z 164: behind the banner, which filled the screen. No landing or reveal camera comes closer
+-- to the hub than W.LaneStartZ + SAFE_INTO_LANE; one that wanted to stops on that line and rises a little
+-- (SAFE_RISE per stud it was held) so the dish stays framed from above.
+local SAFE_INTO_LANE = 10
+local SAFE_RISE = 0.35
+local function safeEye(eye: Vector3): Vector3
+	local line = W.LaneStartZ + SAFE_INTO_LANE
+	if eye.Z >= line then
+		return eye
+	end
+	return Vector3.new(eye.X, eye.Y + (line - eye.Z) * SAFE_RISE, line)
+end
+
+-- the lowest point of everything visible in `model`, in world space
+local function lowestPoint(model: Instance): number?
+	local lowest: number? = nil
+	for _, piece in model:GetDescendants() do
+		if piece:IsA("BasePart") and piece.Transparency < 0.95 then
+			local half = piece.Size / 2
+			local cf = piece.CFrame
+			for _, sx in { -1, 1 } do
+				for _, sy in { -1, 1 } do
+					for _, sz in { -1, 1 } do
+						local y = (cf * Vector3.new(half.X * sx, half.Y * sy, half.Z * sz)).Y
+						if lowest == nil or y < lowest then
+							lowest = y
+						end
+					end
+				end
+			end
+		end
+	end
+	return lowest
+end
+
+--- Where the carrier must stand so the dish riding on it sits on the ground at (x, z): `target` with its Y
+--- corrected (the carrier upright at `target` while it measures), or `target` unchanged when it cannot tell.
+local function seated(ball: BasePart, target: Vector3): Vector3
+	local food = ball:FindFirstChildWhichIsA("Model")
+	if not food then
+		return target
+	end
+	ball.CFrame = CFrame.new(target)
+	local bottom = lowestPoint(food)
+	local floor = groundUnder(target)
+	if not bottom or not floor then
+		return target
+	end
+	return target + Vector3.new(0, floor + SIT_GAP - bottom, 0)
+end
+
 --- owner's rock-and-crack impact sized by the dish's weight, the sound of what
 --- it is made of and, for a Signature dish, its sting and accent. Returns the
 --- camera shake it earns.
@@ -435,7 +556,11 @@ function ThrowSequence.play(deps: Deps): boolean
 	end
 	local function pushIn(now: number)
 		local u = smooth((now - flightEnd) / math.max(tFinal - flightEnd, 0.01))
-		camera.CFrame = shaken(farCam:Lerp(lowCam, u))
+		local view = farCam:Lerp(lowCam, u)
+		local eye = clearSight(safeEye(view.Position), target + Vector3.new(0, 1, 0))
+		-- moved off its line (the safe line, a wall): it looks where it was looking, from where it may stand
+		local aim = view.Position + view.LookVector * (target - view.Position).Magnitude
+		camera.CFrame = shaken(if eye == view.Position then view else CFrame.lookAt(eye, aim))
 		camera.FieldOfView = baseFov - 4 * u
 	end
 
@@ -574,7 +699,12 @@ function ThrowSequence.play(deps: Deps): boolean
 			local secondHop = T.LandPauseSeconds * 0.3
 			local dusted = false
 			shake = landFood(deps.foodId, floor, ball)
+			local sat = false
 			flowing = frames(revealStart, function(now: number)
+				if not sat then
+					sat = true
+					target = seated(ball, target)
+				end
 				local since = now - flightEnd
 				local lift = 0
 				if since < firstHop then
@@ -597,6 +727,8 @@ function ThrowSequence.play(deps: Deps): boolean
 			end)
 		end
 		ball:SetAttribute("Tumble", false)
+		task.wait() -- (the landed flight size is applied on the Tumble change: measure after it)
+		target = seated(ball, target)
 		ball.CFrame = CFrame.new(target)
 		if trail then
 			trail.Enabled = false
@@ -1008,7 +1140,7 @@ function ThrowSequence.play(deps: Deps): boolean
 					end
 				end
 				kick *= 0.9
-				camera.CFrame = shaken(CFrame.lookAt(eye, at))
+				camera.CFrame = shaken(CFrame.lookAt(clearSight(safeEye(eye), at), at))
 				camera.FieldOfView = fov + kick
 				while stepped < rungs and now >= stepAt[stepped + 1] do
 					stepped += 1

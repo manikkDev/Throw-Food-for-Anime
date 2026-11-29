@@ -51,6 +51,10 @@ local player = Players.LocalPlayer
 
 local WHITE = Color3.new(1, 1, 1)
 local GOLD = Color3.fromHex("FFC93C")
+-- where a rep's "+N" rises from: the screen's middle, a little over the trainee's head
+local POP_HEIGHT = 0.36
+-- how long an answered Gravity Chamber note takes to pop and fade on the Hit ring
+local NOTE_POP_SECONDS = 0.2
 local GREEN = Color3.fromHex("48D687")
 local CYAN = Color3.fromHex("5FD8FF")
 local PALE = Color3.fromHex("BFE9FF")
@@ -78,6 +82,8 @@ type Live = {
 	focus: number,
 	awake: number, -- server time the awakening ends at
 	judged: number, -- the last beat an input was graded for
+	-- rhythm: the notes just answered (beat -> server time and colour): each pops and fades on the Hit ring
+	pops: { [number]: { at: number, colour: Color3 } },
 	grades: { [number]: string }, -- what this client graded each beat, until its rep has landed
 	landed: number, -- the last beat whose rep has been shown
 	combo: number,
@@ -100,6 +106,7 @@ local TrainingController = Knit.CreateController({
 	_warned = false,
 	_tapGloss = nil :: ColorSequence?,
 	_levelStamp = 0,
+	_popSide = 1,
 })
 
 local function character(): (Model?, Humanoid?, BasePart?)
@@ -313,6 +320,7 @@ function TrainingController:_begin(session: any)
 		focus = session.focus or 0,
 		awake = session.awake or 0,
 		judged = 0,
+		pops = {},
 		grades = {},
 		landed = 0,
 		combo = 0,
@@ -635,7 +643,13 @@ function TrainingController:_repPop(text: string)
 	end
 	label.Text = text
 	local stroke = label:FindFirstChildOfClass("UIStroke")
-	local home = template.Position + UDim2.fromOffset(math.random(-36, 36), math.random(-14, 14))
+	-- (owner, 2026-11-29: it sat far up on the left, by a plot badge) it rises from round the middle
+	-- of the screen, over the trainee, a little off centre each time and on the other side of the
+	-- centre from the rep before, so two reps close together never stack
+	self._popSide = -(self._popSide or 1)
+	pop.AnchorPoint = Vector2.new(0.5, 0.5)
+	local home =
+		UDim2.new(0.5, self._popSide * math.random(24, 96), POP_HEIGHT, math.random(-22, 22))
 	pop.Position = home + UDim2.fromOffset(0, 18)
 	pop.Visible = true
 	local scale = Instance.new("UIScale")
@@ -676,6 +690,19 @@ local function centreObject(): GuiObject?
 	return nil
 end
 
+-- Where a hit's shockwaves and stars come from, in the picture's parent: its centre, except on the
+-- beat track, where a note is struck on the Hit ring near its left end (owner, 2026-11-29: they burst
+-- out of the middle of the track, away from the note that was hit)
+local function burstAt(picture: GuiObject): UDim2
+	if picture.Name == "BeatTrack" then
+		local hit = picture:FindFirstChild("Hit")
+		local x = if hit and hit:IsA("GuiObject") then hit.Position.X.Scale else 0.16
+		return picture.Position
+			+ UDim2.fromOffset((x - picture.AnchorPoint.X) * picture.Size.X.Offset, 0)
+	end
+	return picture.Position
+end
+
 -- Shockwaves out of the button (two on a Perfect, one on a Good) and, on a Perfect, a white flash
 -- on its face and a squash.
 function TrainingController:_shock(colour: Color3, perfect: boolean)
@@ -685,13 +712,16 @@ function TrainingController:_shock(colour: Color3, perfect: boolean)
 		return
 	end
 	local face = child(find("TimingRing"), "TapFace")
-	local start = if face and face.Visible then face.AbsoluteSize.X else 120
+	local start = if face and face.Visible
+		then face.AbsoluteSize.X
+		elseif picture.Name == "BeatTrack" then 56
+		else 120
 	for i = 1, if perfect then 2 else 1 do
 		local ring = Instance.new("Frame")
 		ring.Name = "Shockwave"
 		ring.BackgroundTransparency = 1
 		ring.AnchorPoint = Vector2.new(0.5, 0.5)
-		ring.Position = picture.Position
+		ring.Position = burstAt(picture)
 		ring.Size = UDim2.fromOffset(start, start)
 		ring.ZIndex = 7
 		local corner = Instance.new("UICorner")
@@ -887,7 +917,7 @@ function TrainingController:_burst(colour: Color3, count: number)
 		star.ImageColor3 = colour
 		star.AnchorPoint = Vector2.new(0.5, 0.5)
 		star.Size = UDim2.fromOffset(30, 30)
-		star.Position = picture.Position
+		star.Position = burstAt(picture)
 		star.ZIndex = 8
 		star.Rotation = math.random(0, 360)
 		star.Parent = holder
@@ -895,7 +925,7 @@ function TrainingController:_burst(colour: Color3, count: number)
 		local reach = 80 + math.random() * 60
 		local info = TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 		TweenService:Create(star, info, {
-			Position = picture.Position
+			Position = burstAt(picture)
 				+ UDim2.fromOffset(math.cos(angle) * reach, math.sin(angle) * reach),
 			Size = UDim2.fromOffset(8, 8),
 			Rotation = star.Rotation + 220,
@@ -940,6 +970,12 @@ function TrainingController:_grade(
 	short: boolean
 )
 	live.judged = n
+	if live.game == "rhythm" then
+		live.pops[n] = {
+			at = self._state:ServerNow(),
+			colour = if grade == "perfect" then GOLD elseif grade == "good" then GREEN else MISS,
+		}
+	end
 	local combo = find("Combo")
 	if grade == "miss" then
 		live.combo = 0
@@ -1046,6 +1082,7 @@ function TrainingController:_press(lane: number?)
 	if Beat.rest(n, live.seed, live.rests) then
 		-- a tap in the gap: a slip (the server takes a little Focus for it)
 		live.judged = n
+		live.pops[n] = { at = now, colour = MISS }
 		live.combo = 0
 		local combo = find("Combo")
 		if combo then
@@ -1133,13 +1170,36 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 		local track = find("BeatTrack")
 		local hitAt = ((track and track:GetAttribute("HitAt")) or 0.16) :: number
 		local perSecond = ((track and track:GetAttribute("PerSecond")) or 0.27) :: number
+		-- every beat keeps ONE note frame (beat n -> Note((n - 1) mod 6 + 1)) for its whole ride: a frame
+		-- takes a new beat only while it is hidden off the right end. (Owner, 2026-11-29: an answered note
+		-- flashed back for a frame. All six frames used to move up one beat at once whenever the next beat
+		-- came up, and Roblox drew one frame with only part of those writes: the answered note back on the
+		-- Hit ring, a rest at full size.)
 		local first = math.max(1, upcoming - 1)
-		for i = 1, 6 do
-			local note = child(track, "Note" .. i)
+		for n = first, first + 5 do
+			local note = child(track, "Note" .. ((n - 1) % 6 + 1))
 			if note then
-				local n = first + i - 1
 				local x = hitAt + (Beat.moment(live.beat, n, live.seed) - elapsed) * perSecond
 				local rest = Beat.rest(n, live.seed, live.rests)
+				local stroke = note:FindFirstChildOfClass("UIStroke")
+				local pop = live.pops[n]
+				local popped = if pop then (now - pop.at) / NOTE_POP_SECONDS else 1
+				if n <= live.judged and pop and popped < 1 and not awake then
+					-- answered: it stays where it was hit, swells and fades in the grade's colour
+					local hitX = hitAt
+						+ (Beat.moment(live.beat, n, live.seed) - (pop.at - live.start))
+							* perSecond
+					local side = (if rest then 14 else 36) * (1 + 0.7 * popped)
+					note.Visible = true
+					note.Position = UDim2.fromScale(hitX, 0.5)
+					note.Size = UDim2.fromOffset(side, side)
+					note.BackgroundTransparency = 0.15 + 0.85 * popped
+					if stroke then
+						stroke.Transparency = popped
+					end
+					paint(note, pop.colour)
+					continue
+				end
 				note.Visible = not awake and n > live.judged and x > hitAt - 0.07 and x < 1.02
 				if note.Visible then
 					local side = if rest then 14 else 36
@@ -1147,7 +1207,6 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 					note.Size = UDim2.fromOffset(side, side)
 					local fade = math.clamp((x - 0.86) / 0.14, 0, 1)
 					note.BackgroundTransparency = if rest then 0.45 + 0.55 * fade else fade
-					local stroke = note:FindFirstChildOfClass("UIStroke")
 					if stroke then
 						stroke.Transparency = if rest then 1 else fade
 					end
@@ -1156,6 +1215,11 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 						if rest then GREY elseif n == upcoming and sweet then GREEN else WHITE
 					)
 				end
+			end
+		end
+		for n in live.pops do
+			if n < first then
+				live.pops[n] = nil
 			end
 		end
 		local hit = child(track, "Hit")
@@ -1357,11 +1421,78 @@ function TrainingController:_draw(live: Live, elapsed: number, awake: boolean, n
 	end
 end
 
+-- ROOM FOR THE GUIDE'S BOX (owner, 2026-11-29: the beginner guide's box sits at the bottom, nothing may be covered
+-- or shrunk unreadable; on a phone a squeezed box cut its text): while Screens' bottom reserve is up (the box is
+-- showing) the training game (the rings round TAP, the pictures, the hint and title over them, the grade, Focus)
+-- rises just enough that a full-size box fits between it and STOP under it (the UPGRADE READY card stands right of
+-- the game since UI v6.3, out of the box's way). Each item remembers what it was lifted by and where it was left, so a re-layout by the session code
+-- (which sets these positions from their homes) is taken as the new base.
+local GUIDE_LIFTED = {
+	"FocusRing",
+	"TimingRing",
+	"StationTitle",
+	"PerfectLabel",
+	"SweepMeter",
+	"Rods",
+	"BeatTrack",
+	"ChargeMeter",
+	"TapHint",
+	"FocusText",
+	"Combo",
+}
+local GUIDE_ROOM = 130 + 2 * 10 + 6 -- GuideUi's box, its two gaps, the HUD's margin (canvas px)
+-- what an item is lifted by now (0 when the session code has placed it again since)
+local function liftOf(item: GuiObject): number
+	local applied, left = item:GetAttribute("GuideLift"), item:GetAttribute("GuideLiftAt")
+	if typeof(applied) == "number" and typeof(left) == "UDim2" and item.Position == left then
+		return applied
+	end
+	return 0
+end
+-- an item's bottom edge where it stands without the lift (canvas px)
+local function baseBottom(item: GuiObject): number
+	return item.Position.Y.Scale * 720
+		+ item.Position.Y.Offset
+		+ (1 - item.AnchorPoint.Y) * item.Size.Y.Offset
+		+ liftOf(item)
+end
+local function topOf(item: GuiObject): number
+	return item.Position.Y.Scale * 720
+		+ item.Position.Y.Offset
+		- item.AnchorPoint.Y * item.Size.Y.Offset
+end
+function TrainingController:_guideRoom()
+	local lift = 0
+	if Screens.getBottomReserve() > 0 then
+		local under = find("StopButtonCell")
+		local ring, focus = find("TimingRing"), find("FocusText")
+		if under and ring then
+			local lowest = baseBottom(ring)
+			if focus and focus.Visible then
+				lowest = math.max(lowest, baseBottom(focus))
+			end
+			lift = math.max(0, math.ceil(lowest + GUIDE_ROOM - topOf(under)))
+		end
+	end
+	for _, name in GUIDE_LIFTED do
+		local item = find(name)
+		if item then
+			local done = liftOf(item)
+			if done ~= lift or item:GetAttribute("GuideLiftAt") ~= item.Position then
+				item.Position = item.Position + UDim2.fromOffset(0, done - lift)
+				item:SetAttribute("GuideLift", lift)
+				item:SetAttribute("GuideLiftAt", item.Position)
+			end
+		end
+	end
+end
+
 function TrainingController:_frame()
 	local live = self._live
 	if not live then
 		return
 	end
+	self:_guideRoom()
 	local now = self._state:ServerNow()
 	local elapsed = now - live.start
 	local awake = now < live.awake
@@ -1394,6 +1525,31 @@ function TrainingController:_frame()
 		self:_land(live, elapsed)
 	end
 	self:_draw(live, elapsed, awake, now)
+	if self._directorAuto and not awake then
+		self:_directorTap(live, elapsed)
+	end
+end
+
+--- DIRECTOR (plan 20, the gameplay video; TEMPORARY, Studio only, workspace attribute TFATrailer): a good
+--- player's hands for the tap games (ring, sweep, rhythm): each beat is pressed inside its PERFECT window, a rest
+--- is left alone. The press goes through the same path as a real tap, and the server grades it as usual.
+function TrainingController:DirectorAuto(on: boolean)
+	self._directorAuto = on
+		and RunService:IsStudio()
+		and workspace:GetAttribute("TFATrailer") == true
+end
+
+function TrainingController:_directorTap(live: any, elapsed: number)
+	if live.hold or live.lanes then
+		return
+	end
+	local n, gap = Beat.upcoming(live.beat, elapsed, live.seed, BEAT.GoodWindow)
+	if n <= live.judged or Beat.rest(n, live.seed, live.rests) then
+		return
+	end
+	if math.abs(gap) <= BEAT.PerfectWindow * 0.3 then
+		self:_press()
+	end
 end
 
 function TrainingController:KnitStart()

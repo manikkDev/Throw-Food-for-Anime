@@ -23,7 +23,6 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local PolicyService = game:GetService("PolicyService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Net = require(ReplicatedStorage.Shared.Net)
@@ -277,30 +276,6 @@ function StoreService:_processReceipt(info: any): Enum.ProductPurchaseDecision
 	-- double it; if the server dies before the save, Roblox retries and it is
 	-- granted then
 	return if self:_settle(player, receiptId) then GRANTED else NOT_YET
-end
-
---- (pre-release audit, phase 2) Studio only: run a made-up receipt for product `key` through the
---- REAL ProcessReceipt path, so grants, replays and failures can be tested without the purchase
---- dialog (a Studio test purchase once charged real Robux, July 2026). Returns the decision's name.
-function StoreService:TestReceipt(player: Player, key: string, purchaseId: string): string
-	assert(RunService:IsStudio(), "TestReceipt is Studio only")
-	local product = MAPS.product[key]
-	assert(product, `no product {key}`)
-	local decision = self:_processReceipt({
-		PlayerId = player.UserId,
-		ProductId = product.ProductId,
-		PurchaseId = purchaseId,
-		CurrencySpent = product.Robux,
-	})
-	return decision.Name
-end
-
---- (pre-release audit, phase 2) Studio only: answer as if PolicyService restricted (or allowed) paid
---- random items for this player.
-function StoreService:TestRestrict(player: Player, restricted: boolean)
-	assert(RunService:IsStudio(), "TestRestrict is Studio only")
-	self._restricted[player] = restricted
-	self._state:MarkDirty(player)
 end
 
 --- May `player` gift to `receiver` under regional prices? Asks Roblox for both price levels now

@@ -35,9 +35,9 @@ Why: **named** = you named the hero on that stand; **nickname** = you did not na
 | Aizen Sosuke | Illusion Overlord | ChromaticVoid | named |
 | Frieren | Elf Archmage | Stardust Fragment | pick: starry mage's sparkle |
 | Ken Kaneki | One-Eyed Ghoul | CrimsonFlame | nickname |
-| Lawliet | Sweet-Tooth Detective | ElectricBlue | nickname |
 | Makima | Control Devil | Hellzone Champion | named |
 | Marin Kitagawa | Cosplay Star | HeartFlame | nickname |
+| Qin Shi Huang | First Emperor | Cool Vapor (Tengen's aura), re-themed: imperial gold and crimson, no fireworks, star cruxes, a crimson dragon ribbon | owner's choice (2026-11-29) |
 | Power | Blood Fiend | BloodBubble | nickname |
 | Yoriichi Tsugikuni | First Sun Swordsman | Solar Flare | named |
 
@@ -166,13 +166,13 @@ Why: **named** = you named the hero on that stand; **nickname** = you did not na
 | Kakashi Hatake | Copy Ninja | Rare aura #7FD4FF | Rare |
 | Kirito | Dual-Blade Gamer | Rare aura #3D5AFE | Rare |
 | Kurapika | Chain Avenger | Rare aura #FF2D55 | Rare |
+| Lawliet | Sweet-Tooth Detective | Rare aura #6FA8FF | Rare |
 | Magna | Cursed Chain Brawler | Rare aura #FF4500 | Rare |
 | Megumi Fushiguro | Shadow Summoner | Rare aura #7B7BFF | Rare |
 | Mikasa | Scarf Blade Soldier | Rare aura #E53935 | Rare |
 | Nagi | Lazy Genius Striker | Rare aura #E0E6FF | Rare |
 | Naoya Zenin | Speed Heir | Rare aura #E6B800 | Rare |
 | Pucci | Gravity Priest | Rare aura #9C6ADE | Rare |
-| Qin Shi Huang | First Emperor | Rare aura #FFD24A | Rare |
 | Rengoku | Flame Pillar | Rare aura #E8261A | Rare |
 | Todo | Clap Brother | Rare aura #7E57C2 | Rare |
 | Todoroki | Frostflame Hero | Rare aura #A8E6FF | Rare |

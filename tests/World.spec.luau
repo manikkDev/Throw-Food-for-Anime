@@ -92,7 +92,10 @@ return {
 			assert(cz - cd / 2 >= W.PlotFrontZ + 2, "a court reaches into the base")
 			-- (owner, 2026-11-28: closer to the entrance, "but not too compact": 20 studs of open ground
 			-- between a court and the stage's back edge)
-			assert(cz + cd / 2 <= W.StageZ - W.StageBack - 20, "a court is crowding the throw stage")
+			assert(
+				cz + cd / 2 <= W.StageZ - W.StageBack - 20,
+				"a court is crowding the throw stage"
+			)
 		end
 		local signX, signZ = World.slotSign(W, 1, COUNT)
 		for _, side in { -1, 1 } do

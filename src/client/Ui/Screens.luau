@@ -792,6 +792,7 @@ local function hugEdges(canvas: GuiObject, extra: number)
 end
 
 local topReserve = 0
+local bottomReserve = 0
 local fitNow: (() -> ())? = nil
 -- text caps that follow the screen's scale (Screens.followScale): constraint -> its authored MaxTextSize
 local scaledCaps: { [UITextSizeConstraint]: number } = {}
@@ -821,6 +822,23 @@ function Screens.setTopReserve(px: number)
 			fitNow()
 		end
 	end
+end
+
+--- Canvas px at the BOTTOM of the screen that pages must leave free (the beginner guide's box since 2026-11-29;
+--- 0 = none): a page lays itself out above it, a little smaller if it must be.
+function Screens.setBottomReserve(px: number)
+	local want = math.max(0, math.floor(px + 0.5))
+	if want ~= bottomReserve then
+		bottomReserve = want
+		if fitNow then
+			fitNow()
+		end
+	end
+end
+
+--- The bottom reserve now in force (canvas px; 0 = none).
+function Screens.getBottomReserve(): number
+	return bottomReserve
 end
 
 --- How much wider than the 16:9 canvas the screen is, in canvas pixels.
@@ -998,7 +1016,10 @@ local function layoutHud(gui: ScreenGui, canvas: GuiObject, scale: number, view:
 	if bar then
 		phoneScale(bar, kbar)
 	end
-	-- THROW / STORE HERO stand on the hotbar: the gap between them is kept as the bar grows
+	-- THROW / STORE HERO stand on the hotbar: the gap between them is kept as the bar grows. While the beginner
+	-- guide's box sits at the bottom (owner, 2026-11-29) they stand on the box instead: `bottomReserve` is the room
+	-- it takes from the canvas's bottom, its gaps included (both anchored at their bottom: a more negative offset
+	-- is higher)
 	for _, name in { "ThrowButtonCell", "StoreButtonCell" } do
 		local part = hudPart(canvas, name)
 		if part then
@@ -1008,7 +1029,11 @@ local function layoutHud(gui: ScreenGui, canvas: GuiObject, scale: number, view:
 			phoneScale(part, math.min(kbar, THROW_MAX))
 			local home = authoredY[part]
 			local lift = if bar then bar.Size.Y.Offset * (kbar - 1) else 0
-			placeY(part, home.Offset - lift)
+			local y = home.Offset - lift
+			if bottomReserve > 0 then
+				y = math.min(y, -bottomReserve)
+			end
+			placeY(part, y)
 		end
 	end
 	Screens.PhoneLaid:Fire(phone)
@@ -1094,10 +1119,11 @@ local function fit()
 					reserve = math.max(reserve, coreBottom + CORE_PAD)
 				end
 			end
-			if reserve > 0 and height > 0 then
-				local room = REF_HEIGHT - reserve - 8
+			local floorReserve = if gui:GetAttribute("UIKind") == "page" then bottomReserve else 0
+			if (reserve > 0 or floorReserve > 0) and height > 0 then
+				local room = REF_HEIGHT - reserve - floorReserve - 8
 				factor = math.min(factor, room / height)
-				shift = reserve / 2
+				shift = (reserve - floorReserve) / 2
 			end
 			local wantY = (home :: number) + shift
 			if window.Position.Y.Offset ~= wantY then

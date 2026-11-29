@@ -37,8 +37,19 @@ function Grounds.newest(cfg: any, rebirth: number): number
 	return newest
 end
 
---- What each court shows at `rebirth`: `[court] = { ground, locked }`.
-function Grounds.shown(cfg: any, rebirth: number): { Shown }
+--- The ground the owner's NEXT gear upgrade belongs to (the last ground once the gear is maxed).
+function Grounds.gearGround(cfg: any, gear: number): number
+	local list = cfg.Training.Equipment
+	local row = list[math.clamp(gear + 1, 1, #list)]
+	return row.Ground
+end
+
+--- What each court shows at `rebirth`: `[court] = { ground, locked }`. With the owner's `gear`, the
+--- ground that gear's next upgrade belongs to is always one of them: a player whose gear lags behind
+--- their rebirths (the grounds open by rebirth, the gear is bought) sees that ground on its own court
+--- and the newest open ground of the other side on the other, so there is always a court to train
+--- the gear up on (owner, 2026-11-29: both courts offered a Striking Post upgrade at rebirth 10).
+function Grounds.shown(cfg: any, rebirth: number, gear: number?): { Shown }
 	local list = cfg.Training.Grounds
 	local newest = Grounds.newest(cfg, rebirth)
 	local other = if newest > 1 then newest - 1 else math.min(2, #list)
@@ -48,7 +59,42 @@ function Grounds.shown(cfg: any, rebirth: number): { Shown }
 		shown[Grounds.court(cfg, g)] =
 			{ ground = g, locked = if row.Rebirth > rebirth then row.Rebirth else nil }
 	end
+	if gear then
+		local behind = Grounds.gearGround(cfg, gear)
+		if behind < other and behind < newest and list[behind].Rebirth <= rebirth then
+			shown[Grounds.court(cfg, behind)] = { ground = behind, locked = nil }
+		end
+	end
 	return shown
+end
+
+export type Offer = {
+	--- "next": the gear's next upgrade is on this ground; "max": this ground's gear is all bought
+	--- (or every gear is); "ahead": the gear has not reached this ground's first tier yet
+	kind: string,
+	--- the gear row on offer ("next"), or this ground's first row ("ahead")
+	row: number?,
+}
+
+--- What the upgrade prompt of a court showing `ground` offers an owner on gear row `gear`: only
+--- this ground's own next tier, never another ground's.
+function Grounds.offer(cfg: any, ground: number, gear: number): Offer
+	local list = cfg.Training.Equipment
+	if gear >= #list then
+		return { kind = "max" }
+	end
+	local nextGround = list[gear + 1].Ground
+	if nextGround == ground then
+		return { kind = "next", row = gear + 1 }
+	elseif nextGround > ground then
+		return { kind = "max" }
+	end
+	for index, row in list do
+		if row.Ground == ground then
+			return { kind = "ahead", row = index }
+		end
+	end
+	return { kind = "max" }
 end
 
 --- The first and the last gear tier of a ground.

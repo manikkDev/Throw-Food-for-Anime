@@ -283,10 +283,9 @@ end
 
 -- The set pieces of a plot and what their boards say.
 function PlotService:_showGrounds(model: Instance, profile: any?)
-	local shown = if profile then Grounds.shown(Config, profile.rebirth or 0) else {}
 	local gear = if profile then profile.gear else 0
+	local shown = if profile then Grounds.shown(Config, profile.rebirth or 0, gear) else {}
 	local row = if profile then Config.Training.Equipment[gear] else nil
-	local nextRow = if profile then Config.Training.Equipment[gear + 1] else nil
 	for court = 1, #Config.Training.Courts do
 		local here: Grounds.Shown? = shown[court]
 		self:_showGround(model, court, here, gear)
@@ -299,10 +298,19 @@ function PlotService:_showGrounds(model: Instance, profile: any?)
 			trainPrompt.ObjectText = ground.Name
 			trainPrompt.ActionText = if here and here.locked then "Locked" else "Train"
 		end
+		-- the gear prompt offers THIS court's ground only (Grounds.offer): its next tier, MAX once
+		-- its gear is all bought, or the tier it starts at while the gear is still short of it
+		local offer = if here then Grounds.offer(Config, here.ground, gear) else nil
 		local sign = model:FindFirstChild("GearSign" .. court)
 		local gearPrompt = sign and sign:FindFirstChildWhichIsA("ProximityPrompt")
 		if gearPrompt then
-			gearPrompt.ObjectText = "Training gear"
+			gearPrompt:SetAttribute("Court", court)
+			gearPrompt.ObjectText = if ground then `{ground.Name} gear` else "Training gear"
+			gearPrompt.ActionText = if here and here.locked
+				then "Locked"
+				elseif offer and offer.kind == "max" then "Max level"
+				elseif offer and offer.kind == "ahead" then "Not yet"
+				else "Upgrade"
 		end
 		if not piece or not here or not ground or not row then
 			continue
@@ -317,10 +325,16 @@ function PlotService:_showGrounds(model: Instance, profile: any?)
 		-- (owner, 2026-11-28: "don't write too much, texts should be readable") three short lines, so
 		-- the scaled text comes out big: the ground, what a rep gives, what the next upgrade costs
 		setLabel(piece, "Level", `+{Format.short(row.PowerPerRep)} / REP`)
+		local offered = if offer and offer.row then Config.Training.Equipment[offer.row] else nil
 		setLabel(
 			piece,
 			"Next",
-			if nextRow then `UPGRADE {Format.short(nextRow.Cost)}` else "MAX LEVEL"
+			if offer
+					and offer.kind == "next"
+					and offered
+				then `UPGRADE {Format.short(offered.Cost)}`
+				elseif offer and offer.kind == "ahead" and offered then `NEEDS TIER {offered.Tier}`
+				else "MAX LEVEL"
 		)
 	end
 end

@@ -314,8 +314,8 @@
   },
   "H_clockwork_butler": {
    "custom": "tools/studio/export_preview_auras.luau",
-   "tier": "A",
-   "live": 49
+   "tier": "C",
+   "live": 200
   },
   "H_ghost_of_the_clan": {
    "custom": "tools/studio/export_preview_auras.luau",
@@ -739,8 +739,8 @@
   },
   "H_first_emperor": {
    "custom": "tools/studio/export_preview_auras.luau",
-   "tier": "C",
-   "live": 200
+   "tier": "B",
+   "live": 111
   },
   "H_commander_tactician": {
    "custom": "tools/studio/export_preview_auras.luau",
@@ -955,11 +955,22 @@
   "_note": "Auras that WASH OUT at maximum graphics (the hero turns into a white ball, or drowns in black smoke): hero id -> the share of its emitter rates the aura may be DRAWN at. Roblox draws about 0.4 of a rate in Studio's edit view (where the owner approved every aura) and all of it at maximum graphics, plus bloom; the game thins a hot aura on high graphics only, down to this mark (src/shared/Core/AuraDensity.luau, Fx/Vfx). 0.4 = exactly the density that was approved. Found and checked with tools/aura_judge.py (heroes on a real base at maximum graphics). Heroes sharing a template share the lowest mark. Audit of 2026-11-26: all 130 auras looked at; these seven are the ones thinning visibly helps. White-clothed heroes (Gin, Jiren, Jiraiya ...) glare at maximum graphics with NO aura at all: that is the map's bloom on white cloth, not their aura, so they carry no mark.",
   "limitless_teacher": 0.4,
   "lightning_duelist": 0.4,
-  "clockwork_butler": 0.4,
   "panther_espada": 0.4,
   "quiet_bomber": 0.4,
   "black_swordsman": 0.4,
   "decay_villain": 0.4
+ },
+ "dim": {
+  "_note": "Auras that GLARE at maximum graphics because of a few big white pieces (a sphere, wings) that thinning the rate cannot fix: hero id -> the share of its light the aura keeps (brightness and light emission of its particles and beams, its lights). Read by src/client/Fx/HeroAura.luau through Config/Auras.Dim. Owner 2026-11-29: the Limitless Teacher's sphere and the Staff Angel Mentor's wings were 'too much bright'.",
+  "limitless_teacher": 0.45,
+  "staff_angel_mentor": 0.35
+ },
+ "card": {
+  "_note": "STORE CARDS ONLY (src/client/Ui/CardAura.luau replays an aura as GUI sprites on a store card): hero id -> { emitter name -> share of its rate drawn on the card, 0 = left off }. The aura in the world is untouched. Owner, 2026-11-29: Aizen's pressure streaks shot up from the ground like smoke or flame, fast, on the Summon Scroll card.",
+  "void_empress": {
+   "DarkStreak": 0,
+   "Streak": 0
+  }
  },
  "budget": {
   "_note": "runtime (src/client/Fx/HeroAura.luau via Fx/Vfx): nearest heroes first; an aura beyond the range or the count is not built at all",
