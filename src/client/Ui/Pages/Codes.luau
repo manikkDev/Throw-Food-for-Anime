@@ -1,5 +1,5 @@
 --!strict
--- Codes - type a code, redeem it. The server answers a redeem with a Toast;
+-- Codes - type a code, redeem it. A good code answers with the big reward popup, a bad one with a Toast;
 -- the answer to the code just sent is also written under the box, so the
 -- player reads it where they are looking. Nothing here is rebuilt by a
 -- snapshot, so a half-typed code is never lost.
@@ -66,6 +66,20 @@ function Codes.init(context: Types.Ctx)
 				then Theme.CONFIRM
 				elseif kind == "bad" then Theme.DANGER
 				else Theme.WHITE
+		end)
+	end)
+	-- a good code answers with the big reward popup (HudController), not a toast: say it here too
+	task.spawn(function()
+		local shown = Net.client("RewardShown")
+		if not shown then
+			return
+		end
+		shown.OnClientEvent:Connect(function(payload: any)
+			if typeof(payload) == "table" and payload.kind == "code" then
+				sentAt = -math.huge
+				result.Text = `Redeemed {tostring(payload.code or "")}!`
+				result.TextColor3 = Theme.CONFIRM
+			end
 		end)
 	end)
 end

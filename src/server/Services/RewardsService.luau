@@ -127,15 +127,18 @@ function RewardsService:Redeem(player: Player, text: string)
 	local key = Collection.codeKey(text)
 	local reward = ServerConfig.Codes[key]
 	profile.codes[key] = true
+	local throws, yen = 0, 0
 	if reward.LuckyThrows then
-		profile.luckyThrows += reward.LuckyThrows
+		throws = reward.LuckyThrows
+		profile.luckyThrows += throws
 	end
 	if reward.YenMinutes then
-		local yen = self._economy:MinutesOfIncome(player, reward.YenMinutes)
+		yen = self._economy:MinutesOfIncome(player, reward.YenMinutes)
 		self._economy:Add(player, yen, "code")
 	end
 	self._state:MarkDirty(player)
-	self._state:Toast(player, "Code redeemed!", "good")
+	-- the big reward popup, like the daily reward (owner, 2026-11-29)
+	self._state:Reward(player, { kind = "code", code = key, yen = yen, luckyThrows = throws })
 end
 
 function RewardsService:KnitStart()

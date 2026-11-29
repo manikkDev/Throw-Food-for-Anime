@@ -144,6 +144,8 @@ export type RewardInfo = {
 	chips: { { text: string?, icon: string?, color: Color3? } }?,
 	-- (2026-11-29) one more sound role played with the pop (a daily reward's cash register)
 	sound: string?,
+	-- (2026-11-29) seconds it stays up before it goes by itself (REWARD_SECONDS when nil); a tap still closes it
+	hold: number?,
 }
 
 local rewardQueue: { RewardInfo } = {}
@@ -306,7 +308,8 @@ local function showReward(info: RewardInfo)
 			done = true
 		end
 	end)
-	while not done and os.clock() - t0 < REWARD_SECONDS do
+	local hold = if typeof(info.hold) == "number" then info.hold else REWARD_SECONDS
+	while not done and os.clock() - t0 < hold do
 		task.wait(0.05)
 	end
 	if tap then

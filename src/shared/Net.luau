@@ -91,7 +91,8 @@ export type EventName =
 	-- server -> ONE client: (text: string, kind: string) a short notice.
 	| "Toast"
 	-- server -> ONE client: a reward handed out with no purchase, shown as the big reward popup (HudController):
-	-- { kind = "daily" | "gift" | "cookbook", yen?, luckyThrows?, streak?, zone? (the world's name) }.
+	-- { kind = "daily" | "gift" | "cookbook" | "code", yen?, luckyThrows?, streak?, zone? (the world's name),
+	-- code? (the redeemed code) }.
 	| "RewardShown"
 	-- server -> ALL clients: a rare-catch banner or an event message.
 	| "Announce"
