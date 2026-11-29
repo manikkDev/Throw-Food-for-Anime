@@ -17,8 +17,8 @@ local GameConfig = {
 			3540923881,
 		},
 		ReceiptHistory = 100,
-		ProfileStore = "Profiles_v3",
-		ProfileStoreStudio = "Profiles_Dev_v3",
+		ProfileStore = "Profiles_v4",
+		ProfileStoreStudio = "Profiles_Dev_v4",
 		LeaderboardSeconds = 60,
 	},
 	Throw = {

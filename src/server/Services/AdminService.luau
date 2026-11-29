@@ -10,8 +10,7 @@
 --     resetdaily, clearcarry, announce, zone, rebirthnow, best, guide (the TEST panel, Ui/DevPanel,
 --     drives these)
 --     - shortcuts so every system can be tested without playing fifteen hours.
---       In a live server only the owner may run them (they change the owner's REAL save there), and
---       trailerfocus stays Studio-only.
+--       In a live server only the owner may run them (they change the owner's REAL save there).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -43,9 +42,6 @@ end
 local function isOwner(player: Player): boolean
 	return Owner.is(player.UserId)
 end
-
--- commands that must never run on a live server, owner or not: the trailer's camera focus
-local STUDIO_ONLY: { [string]: boolean } = { trailerfocus = true }
 
 function AdminService:_owner(player: Player, command: string, arg: any): boolean
 	if command == "festival" then
@@ -224,30 +220,6 @@ function AdminService:_dev(player: Player, command: string, arg: any): boolean
 	elseif command == "away" and Guard.number(arg) then
 		-- pretend the player was away for `arg` seconds (offline-pay test)
 		self._economy:BankAway(player, math.max(0, arg))
-	elseif
-		command == "trailerfocus"
-		and typeof(arg) == "Vector3"
-		and workspace:GetAttribute("TFATrailer") == true
-	then
-		-- DIRECTOR (plan 20, the gameplay video; TEMPORARY): stream the map in round `arg` for a camera shot far
-		-- from the player (the lane is 6,120 studs long and streams in round the replication focus)
-		local focus = workspace:FindFirstChild("TrailerFocus")
-		if not (focus and focus:IsA("BasePart")) then
-			local made = Instance.new("Part")
-			made.Name = "TrailerFocus"
-			made.Anchored = true
-			made.CanCollide = false
-			made.CanQuery = false
-			made.CanTouch = false
-			made.Transparency = 1
-			made.Size = Vector3.one
-			made.Parent = workspace
-			focus = made
-		end
-		(focus :: BasePart).Position = arg
-		player.ReplicationFocus = focus
-	elseif command == "trailerfocus" and arg == false then
-		player.ReplicationFocus = nil
 	else
 		return false
 	end
@@ -277,7 +249,7 @@ function AdminService:KnitStart()
 		if (isOwner(player) or STUDIO) and self:_owner(player, command, arg) then
 			return
 		end
-		if STUDIO or (isOwner(player) and not STUDIO_ONLY[command]) then
+		if STUDIO or isOwner(player) then
 			self:_dev(player, command, arg)
 		end
 	end)

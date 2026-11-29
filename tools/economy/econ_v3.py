@@ -472,7 +472,7 @@ def run_apply(_a) -> int:
         row["YenCost"] = new["YenCost"]
     cfg["Rebirth"]["Keeps"] = ["Heroes", "PlotSlots", "Equipment", "Foods", "Index", "Passes", "LuckyThrows",
                                "Settings", "Stats"]
-    cfg["Server"].update({"ProfileStore": "Profiles_v3", "ProfileStoreStudio": "Profiles_Dev_v3"})
+    cfg["Server"].update({"ProfileStore": "Profiles_v4", "ProfileStoreStudio": "Profiles_Dev_v4"})
     cfg["Sim"] = {"TrainShare": 0.5, "TapBonus": TAP_BONUS, "TapAfk": TAP_AFK, "TapTypical": TAP_TYPICAL,
                   "TapPerfect": TAP_PERFECT, "FoodShare": FOOD_SHARE, "GearShare": GEAR_SHARE,
                   "_note": "tools/economy/econ_v3.py: `check` plays this config against Pacing"}

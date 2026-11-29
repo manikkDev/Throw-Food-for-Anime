@@ -244,36 +244,6 @@ function ThrowController:_send(value: number, auto: boolean)
 	end)
 end
 
---- DIRECTOR (plan 20, the gameplay video; TEMPORARY, Studio only, workspace attribute TFATrailer): a REAL throw,
---- the tap made the moment the marker is in the PERFECT band (or at marker height `at`, 0..1), aimed at zone
---- `aim` (0 or nil = the furthest the throw reaches). Returns false when a throw cannot be made now.
-function ThrowController:DirectorThrow(aim: number?, at: number?): boolean
-	if
-		not (RunService:IsStudio() and workspace:GetAttribute("TFATrailer") == true)
-		or not self:_canThrow()
-	then
-		return false
-	end
-	if aim then
-		self._aim = if aim >= self:_reach() then 0 else math.max(aim, 0)
-	end
-	task.spawn(function()
-		local started = os.clock()
-		while os.clock() - started < 8 do
-			local value = self:_value()
-			local ready = if at
-				then math.abs(value - at) < 0.015
-				else Throw.isPerfect(T, chargeOf(value))
-			if ready and self:_canThrow() then
-				self:_tap()
-				return
-			end
-			RunService.RenderStepped:Wait()
-		end
-	end)
-	return true
-end
-
 -- the marker slides again
 function ThrowController:_rearm()
 	self._frozen = nil

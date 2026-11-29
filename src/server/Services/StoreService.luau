@@ -269,6 +269,11 @@ function StoreService:_processReceipt(info: any): Enum.ProductPurchaseDecision
 		return NOT_YET
 	end
 	Collection.recordReceipt(profile.receipts, receiptId, Config.Server.ReceiptHistory)
+	-- lifetime stats: what Roblox actually charged (CurrencySpent), and one more purchase; saved with the grant
+	profile.stats.purchases += 1
+	if spent and spent == spent and spent > 0 then
+		profile.stats.robuxSpent += spent
+	end
 	local pending = self._unsaved[player] or {}
 	self._unsaved[player] = pending
 	pending[receiptId] = { also = result }
@@ -338,6 +343,11 @@ function StoreService:_passBought(player: Player, pass: any)
 		if ownsPass(player, pass.ProductId) == true then
 			self:_confirmPass(player, pass)
 			self._telemetry:Custom(player, "Purchase", pass.Robux, pass.Key)
+			-- lifetime stats: a pass bought in the game, once Roblox confirmed it
+			local profile = self._data:Get(player)
+			if profile then
+				profile.stats.passesBought += 1
+			end
 			return
 		end
 		task.wait(attempt * 2)

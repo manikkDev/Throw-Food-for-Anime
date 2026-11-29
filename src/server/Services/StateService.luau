@@ -240,8 +240,18 @@ function StateService:KnitStart()
 	self._data:OnLoaded(function(player: Player)
 		self._joinedAt[player] = os.clock()
 		self._friends[player] = 0
-		-- a save from before the guide that is clearly past it never sees it (and gets no reward)
 		local profile = self._data:Get(player)
+		-- lifetime stats (Schema `stats`): one more session, and when it began
+		if profile then
+			local now = os.time()
+			local stats = profile.stats
+			stats.sessions += 1
+			if stats.firstJoin == 0 then
+				stats.firstJoin = now
+			end
+			stats.lastJoin = now
+		end
+		-- a save from before the guide that is clearly past it never sees it (and gets no reward)
 		if
 			profile
 			and profile.guide == 0
@@ -260,7 +270,15 @@ function StateService:KnitStart()
 			end)
 		end
 	end)
-	self._data:OnReleasing(function(player: Player)
+	self._data:OnReleasing(function(player: Player, profile: any)
+		-- the longest single visit (runs before the final save)
+		local joined = self._joinedAt[player]
+		if joined and profile then
+			local seconds = math.floor(os.clock() - joined)
+			if seconds > profile.stats.longestSession then
+				profile.stats.longestSession = seconds
+			end
+		end
 		self._clientReady[player] = nil
 		self._dirty[player] = nil
 		self._joinedAt[player] = nil

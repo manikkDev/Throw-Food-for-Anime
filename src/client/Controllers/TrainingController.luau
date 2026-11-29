@@ -1525,31 +1525,6 @@ function TrainingController:_frame()
 		self:_land(live, elapsed)
 	end
 	self:_draw(live, elapsed, awake, now)
-	if self._directorAuto and not awake then
-		self:_directorTap(live, elapsed)
-	end
-end
-
---- DIRECTOR (plan 20, the gameplay video; TEMPORARY, Studio only, workspace attribute TFATrailer): a good
---- player's hands for the tap games (ring, sweep, rhythm): each beat is pressed inside its PERFECT window, a rest
---- is left alone. The press goes through the same path as a real tap, and the server grades it as usual.
-function TrainingController:DirectorAuto(on: boolean)
-	self._directorAuto = on
-		and RunService:IsStudio()
-		and workspace:GetAttribute("TFATrailer") == true
-end
-
-function TrainingController:_directorTap(live: any, elapsed: number)
-	if live.hold or live.lanes then
-		return
-	end
-	local n, gap = Beat.upcoming(live.beat, elapsed, live.seed, BEAT.GoodWindow)
-	if n <= live.judged or Beat.rest(n, live.seed, live.rests) then
-		return
-	end
-	if math.abs(gap) <= BEAT.PerfectWindow * 0.3 then
-		self:_press()
-	end
 end
 
 function TrainingController:KnitStart()

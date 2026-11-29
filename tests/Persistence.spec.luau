@@ -107,6 +107,11 @@ local function maxed(): any
 	for i = 1, 200 do
 		p.codes[`CODE{i}`] = true
 	end
+	-- years of play: the lifetime stats at large values (they are counters, so their size never grows)
+	local stats = p.stats
+	stats.playSeconds, stats.sessions, stats.longestSession = 9.9e8 + 0.123456789, 1e6, 86400 * 3
+	stats.firstJoin, stats.lastJoin = 1795000000, 1895000000
+	stats.robuxSpent, stats.purchases, stats.passesBought = 1e7, 1e5, 6
 	return p
 end
 
@@ -195,6 +200,25 @@ return {
 		local p = maxed()
 		local back = serde.decode("json", serde.encode("json", p))
 		assert(deepEqual(p, back), "something changed on the way through JSON")
+	end,
+
+	["a new profile starts every lifetime stat at zero"] = function()
+		local stats = Schema.default(C).stats
+		for _, key in
+			{ "playSeconds", "sessions", "firstJoin", "lastJoin", "longestSession", "robuxSpent", "purchases", "passesBought" }
+		do
+			assert(stats[key] == 0, `stats.{key} does not start at 0`)
+		end
+	end,
+
+	["a save from before the lifetime stats gains them and keeps its own"] = function()
+		local old: any = Schema.default(C)
+		old.stats = { caught = 42, rarestOneIn = 900, rarestId = "x" }
+		local p = Schema.upgrade(old, C)
+		assert(p.stats.caught == 42 and p.stats.rarestOneIn == 900 and p.stats.rarestId == "x", "old stats lost")
+		assert(p.stats.playSeconds == 0 and p.stats.sessions == 0 and p.stats.robuxSpent == 0, "new stats missing")
+		local again = Schema.upgrade(p, C)
+		assert(again.stats.caught == 42 and again.stats.sessions == 0, "a second load changed the stats")
 	end,
 
 	["retries back off 1, 2, 4, 8 and stop growing"] = function()

@@ -44,6 +44,8 @@ export type Profile = {
 	guide: number,
 	guideOff: boolean,
 	settings: { [string]: any },
+	-- caught, rarestOneIn, rarestId, playSeconds, sessions, firstJoin, lastJoin, longestSession,
+	-- robuxSpent, purchases, passesBought (see Schema.default)
 	stats: { [string]: any },
 	lastSeen: number,
 	away: { yen: number, seconds: number },
@@ -109,7 +111,21 @@ function Schema.default(cfg: any): Profile
 			autoSellUncommon = false,
 			autoSellRare = false,
 		},
-		stats = { caught = 0, rarestOneIn = 0, rarestId = "" },
+		-- lifetime numbers about the player (counters and unix times only, never a growing log: per-event detail
+		-- goes to AnalyticsService). Kept in this one record so a right-to-erasure request deletes them with it.
+		stats = {
+			caught = 0,
+			rarestOneIn = 0,
+			rarestId = "",
+			playSeconds = 0, -- total time in the game (the income tick adds each second played)
+			sessions = 0, -- joins
+			firstJoin = 0, -- os.time() of the first join
+			lastJoin = 0, -- os.time() of the latest join
+			longestSession = 0, -- seconds
+			robuxSpent = 0, -- developer products, Roblox's own CurrencySpent per receipt
+			purchases = 0, -- developer product receipts granted
+			passesBought = 0, -- game passes bought inside the game (their price is Roblox's, not recorded)
+		},
 		lastSeen = 0,
 		-- offline earnings banked but not claimed yet (saved, so leaving
 		-- without tapping Claim does not throw them away)

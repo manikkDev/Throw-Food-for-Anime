@@ -175,3 +175,9 @@ music is licensed for Roblox only: the same cut must not go to YouTube with it.
 - Still to do: the owner reviews; the current game is published before uploading (the video must match the live
   game); then step 7 (delete the Director: TrailerController.luau, the DIRECTOR hooks in ThrowController and
   TrainingController, the `trailerfocus` dev command).
+
+### 2026-11-29: step 7 done (before the public launch)
+
+The Director is deleted: `TrailerController.luau`, `ThrowController:DirectorThrow`, `TrainingController:DirectorAuto` /
+`_directorTap` and their tick hook, and the `trailerfocus` dev command. To record again, revert that commit
+(`git log --oneline -- src/client/Controllers/TrailerController.luau` finds it).

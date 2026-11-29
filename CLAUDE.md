@@ -421,7 +421,7 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   food has its own model and icon since 2026-11-27). Food art: `design/foods.json` (size, turn, throw class) ->
   generate_mesh with the prompt starting `FOOD_<id>:` -> `tools/studio/foods/food_lab.luau` (judging row) ->
   `install_foods.py` -> `tools/ui/food_icons_v2.py` (then `--sheet` and LOOK, then `--upload`). Flight by the
-  template's `Throw` attribute: heave = level, spin = end over end, else a slow tumble. Saves: `Profiles_v3` / `Profiles_Dev_v3`.
+  template's `Throw` attribute: heave = level, spin = end over end, else a slow tumble. Saves: `Profiles_v4` / `Profiles_Dev_v4` (fresh for the public launch, 2026-11-29; the test-era `_v3` stores and `LB_*_v1`/`LB_Rarest_v2` are kept, unused).
 - THROW FEEL (plan 13 phase C, 2026-11-27; log in the plan's section 11). `src/client/Fx/FoodFx.luau` is the ONE
   place that says how a food is thrown: Snack = `ThrowTrail_Basic` + `Land_Impact`; Meal = `ThrowTrail_Meal` +
   `Land_Meal` + `Aroma_Meal`; Signature = its own `Sig_<id>_Trail` / `Sig_<id>_Land` + `Aroma_Signature`, a sting
@@ -636,6 +636,15 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
     save!); receipt / restricted / trailerfocus stay Studio-only.
   - Bans use `Players:BanAsync`. Test clicks with `user_mouse_input` x/y are in GUI-inset space (screen y - 58):
     use instance paths (`Window.Rail.Rail_<key>`) where you can.
+
+- PLAYER STATS + LAUNCH DATA (2026-11-29, before the public launch): fresh stores `Profiles_v4` / `Profiles_Dev_v4`
+  and `LB_Yen_v2`, `LB_Caught_v2`, `LB_Rarest_v3` (the test-era stores are kept, unused: nothing was deleted). Lifetime
+  stats live in the profile's `stats` (Schema): playSeconds (EconomyService tick), sessions / firstJoin / lastJoin
+  (StateService OnLoaded), longestSession (OnReleasing), robuxSpent (Roblox's CurrencySpent) / purchases (StoreService
+  receipts), passesBought. Counters and unix times only, never a growing log; per-event detail goes to AnalyticsService
+  (TelemetryService). RIGHT TO ERASURE: everything about a player is the key `p_{UserId}` in `Profiles_v4` plus the key
+  `{UserId}` in the three LB stores; the owner sets those as Creator Hub erasure templates. Pre-release test hooks
+  (TFADataFail, receipt, restricted) and the trailer Director were removed before launch (git history has them).
 
 ## Known traps on this machine
 

@@ -112,6 +112,8 @@ function EconomyService:KnitStart()
 			for player, profile in self._data:All() do
 				local income = self._state:Income(player)
 				profile.lastSeen = os.time()
+				-- lifetime play time (Schema stats): saved with every autosave, so a crash loses at most one
+				profile.stats.playSeconds += dt
 				if income > 0 then
 					local amount = income * dt
 					profile.yen += amount
