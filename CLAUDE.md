@@ -615,6 +615,9 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   they lift, `TFALoaded` when they are gone (the guide then waits 0.9 s more). A UIGradient on a TextButton tints
   its own Text: put the words in a child label.
   Trap: `rojo serve` does not pick up a change to default.project.json: restart it and press Connect in the plugin.
+  Trap (2026-11-30): the Rojo PLUGIN can drop its connection (a WebSocket error in its panel) while `rojo serve`
+  keeps running: nothing syncs, and play tests run OLD code. Check `netstat -ano | grep :34872` shows ESTABLISHED,
+  or read a new line of your script's Source in Studio, before trusting a play test; press Okay, then it reconnects.
 
 - UI V6.4 (owner 2026-11-29, `tools/ui/screens_v64.py`): INDEX is in the RIGHT column (chat covers the top-left).
   The right column (STORE, DAILY, GIFT, INDEX, REBIRTH, y 113) is AUTHORED at 64 px a button so five fit between the
@@ -647,6 +650,17 @@ Roblox game built almost entirely by AI agents with the SyphoDev Roblox skills
   - Bans use `Players:BanAsync`. Test clicks with `user_mouse_input` x/y are in GUI-inset space (screen y - 58):
     use instance paths (`Window.Rail.Rail_<key>`) where you can.
 
+- TAB PLAYER LIST (plan `design/plan/23-player-list.md`, v3 2026-11-30; NOT yet approved or committed; the owner
+  rejected v1's centred window and v2's left drawer in my own style): `Controllers/PlayerListController` is a
+  code-built DRAWER that slides in from the RIGHT, stops just left of the HUD's `RightColumn` and no lower than its
+  foot (ScreenGui `PlayerList` DisplayOrder 17, `Drawer`; plus a `PlayersChip` in Roblox's top bar). Built from the
+  game's own look (Luckiest Guy + ink outline + Nudge + TextShade, Cell -> Face insets so no outline leaves its box,
+  glossy buttons with lip and bevel, #232870 row cards). Ranks by Income / Yen / Rebirth / Caught; a tap opens a row
+  (six tiles + VISIT BASE / ADD FRIEND / PROFILE); open places carry their own INVITE. Data: server `RosterService`
+  writes public Player attributes `TFA_*` once a second. AFTER ANY CHANGE run `tools/studio/playerlist_fit_check.luau`
+  in the Client datamodel of a play session (bounds incl. outlines, text fit, overlaps, other screens covering it,
+  place): it must say 0 problems, on desktop AND in the phone emulator. Studio hook:
+  `LocalPlayer.PlayerListTest:Fire("open" | "close" | "sort", i | "pick", userId)`.
 - PLAYER STATS + LAUNCH DATA (2026-11-29): the LIVE stores are `Profiles_v3`, `LB_Yen_v1`, `LB_Caught_v1`,
   `LB_Rarest_v2` (Studio: `Profiles_Dev_v4`, `LB_*_Dev`). A switch to fresh stores was made and UNDONE the same day
   before it was published (owner: real players had already built their bases): NEVER rename a live store; a save's

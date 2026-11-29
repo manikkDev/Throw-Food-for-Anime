@@ -99,6 +99,7 @@ local ThrowController = Knit.CreateController({
 	Name = "ThrowController",
 	_busy = false,
 	_useLucky = false,
+	_luckyBadge = nil :: any,
 	_luckSeen = nil :: number?,
 	_tapArea = nil :: GuiButton?,
 	-- the zone the player aims at; 0 = as far as their Power reaches
@@ -293,6 +294,81 @@ local function cellOf(gui: Instance, name: string): GuiObject
 	return Screens.button(gui, name)
 end
 
+-- the corner count badge on the LUCKY toggle: the HUD's own "!" badge (red pill, ink outline, white bevel,
+-- Luckiest Guy), widened by its number, standing on the button's top-right corner like every badge in the HUD
+local function luckyBadge(button: GuiButton): { cell: Frame, text: TextLabel }?
+	local ok, made = pcall(function()
+		local cell = Instance.new("Frame")
+		cell.Name = "CountBadgeCell"
+		cell.BackgroundTransparency = 1
+		cell.AnchorPoint = Vector2.new(1, 0)
+		-- on the button's CELL (the button's own UIListLayout would place it in the row): the button sits 3 in from
+		-- the cell's top-right, so this stands the badge 5 past that corner
+		cell.Position = UDim2.new(1, 5, 0, -5)
+		cell.Size = UDim2.fromOffset(0, 26)
+		cell.AutomaticSize = Enum.AutomaticSize.X
+		cell.ZIndex = 20
+		cell.Parent = button.Parent or button
+		local pad = Instance.new("UIPadding")
+		pad.PaddingLeft = UDim.new(0, 2)
+		pad.PaddingRight = UDim.new(0, 2)
+		pad.PaddingTop = UDim.new(0, 2)
+		pad.PaddingBottom = UDim.new(0, 2)
+		pad.Parent = cell
+		local face = Instance.new("Frame")
+		face.Name = "Badge"
+		face.BackgroundColor3 = Color3.fromHex("F04438")
+		face.Size = UDim2.fromOffset(22, 22)
+		face.AutomaticSize = Enum.AutomaticSize.X
+		face.ZIndex = 20
+		face.Parent = cell
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = face
+		local grad = Instance.new("UIGradient")
+		grad.Rotation = -90
+		grad.Color = ColorSequence.new(Color3.fromHex("DBDBDB"), Color3.new(1, 1, 1))
+		grad.Parent = face
+		local stroke = Instance.new("UIStroke")
+		stroke.Thickness = 2
+		stroke.Color = Color3.fromHex("0B0D2B")
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.Parent = face
+		local inner = Instance.new("UIPadding")
+		inner.PaddingLeft = UDim.new(0, 6)
+		inner.PaddingRight = UDim.new(0, 6)
+		inner.Parent = face
+		local text = Instance.new("TextLabel")
+		text.Name = "BadgeText"
+		text.BackgroundTransparency = 1
+		text.Size = UDim2.fromOffset(10, 22)
+		text.AutomaticSize = Enum.AutomaticSize.X
+		text.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+		text.TextSize = 16
+		text.TextColor3 = Color3.new(1, 1, 1)
+		text.TextXAlignment = Enum.TextXAlignment.Center
+		text.Text = "0"
+		text.ZIndex = 21
+		text.Parent = face
+		local nudge = Instance.new("UIPadding")
+		nudge.PaddingTop = UDim.new(0, 4)
+		nudge.Parent = text
+		local ink = Instance.new("UIStroke")
+		ink.Thickness = 1.5
+		ink.Color = Color3.fromHex("0D0F2B")
+		ink.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+		ink.LineJoinMode = Enum.LineJoinMode.Bevel
+		ink.Parent = text
+		cell.Visible = false
+		return { cell = cell, text = text }
+	end)
+	if not ok then
+		warn(`[ThrowController] lucky badge failed inert: {made}`)
+		return nil
+	end
+	return made
+end
+
 function ThrowController:_bindUi()
 	local gui = Screens.get("ThrowMeter")
 	gui.Enabled = false
@@ -307,6 +383,7 @@ function ThrowController:_bindUi()
 	self._luckyCell = cellOf(gui, "LuckyThrowToggle")
 	self._luckyButton = Screens.button(gui, "LuckyThrowToggle")
 	self._luckyCount = Screens.label(gui, "LuckyCount")
+	self._luckyBadge = luckyBadge(self._luckyButton)
 	self._autoCell = cellOf(gui, "AutoToggle")
 	self._autoButton = Screens.button(gui, "AutoToggle")
 	self._autoState = Screens.label(gui, "AutoState")
@@ -415,7 +492,7 @@ function ThrowController:_bindUi()
 	end)
 	-- THE LUCK BOOST on the throw screen (owner, 2026-11-28, after the reference's "100x LUCK" card: "just the
 	-- normal luck", not the game pass): ONE Lucky Throw, a developer product, so the card is always up. The green
-	-- Robux button opens Roblox's purchase dialog, DETAILS the Store (lifting the spot's page block like ODDS
+	-- Robux button opens Roblox's purchase dialog, DETAILS the LUCKY THROW sheet (lifting the spot's page block like ODDS
 	-- does); a bought throw is switched on at once (_refreshUi)
 	local boost = nil
 	for _, row in Config.Monetization.Products do
@@ -484,12 +561,13 @@ function ThrowController:_bindUi()
 		if hud and hud.SetCinematic then
 			hud:SetCinematic("throwpad", false)
 		end
-		Screens.open("Store")
+		-- the LUCKY THROW sheet: normal next to lucky for every chance (Pages/LuckDetails), with its own buy button
+		Screens.open("LuckDetails")
 	end)
 	Screens.Closed:Connect(function(name: string)
 		local hud = self._hud :: any
 		if
-			(name == "ThrowOdds" or name == "Store")
+			(name == "ThrowOdds" or name == "Store" or name == "LuckDetails")
 			and self._locked
 			and hud
 			and hud.SetCinematic
@@ -511,6 +589,20 @@ function ThrowController:_bindUi()
 	self._luckyButton.Activated:Connect(function()
 		self._useLucky = not self._useLucky
 		self:_refreshUi()
+		-- (owner 2026-11-30: "we can't know when lucky is enabled", "x2 feels like 2x luck") say what it does
+		local hud = self._hud :: any
+		if hud and hud.Toast then
+			if self._useLucky then
+				hud:Toast(
+					`LUCKY THROW ON: x{T.LuckyThrowLuck} LUCK, NEVER BELOW {string.upper(
+						T.LuckyFloor
+					)}`,
+					"good"
+				)
+			else
+				hud:Toast("LUCKY THROW OFF: SAVED FOR LATER", "info")
+			end
+		end
 	end)
 	self._autoButton.Activated:Connect(function()
 		self._auto = not self._auto
@@ -564,8 +656,15 @@ function ThrowController:_refreshUi()
 	if luckCard and luckCard:IsA("GuiObject") then
 		luckCard.Visible = not Guide.active(state)
 	end
-	self._luckyCount.Text = `x{throws}`
-	Screens.setButtonState(self._luckyButton, if self._useLucky then "gold" else "shipped")
+	-- LUCKY reads like AUTO beside it: ON (gold) / OFF (grey); how many Lucky Throws are owned sits in the
+	-- corner badge (owner 2026-11-30: "x2" read as 2x luck)
+	self._luckyCount.Text = if self._useLucky then "ON" else "OFF"
+	Screens.setButtonState(self._luckyButton, if self._useLucky then "gold" else "off")
+	local badge = self._luckyBadge
+	if badge then
+		badge.text.Text = tostring(math.min(throws, 999))
+		badge.cell.Visible = throws > 0
+	end
 	self._luckyCell.Visible = throws > 0
 	self._autoCell.Visible = state.passes ~= nil and state.passes.AutoThrow == true
 	Screens.setButtonState(self._autoButton, if self._auto then "afford" else "shipped")

@@ -37,6 +37,33 @@ local POP_OUT = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.
 local PIP_OFF = 0.75
 local CARD_BASE = Color3.fromHex("FFFFFF")
 
+-- REACH (owner 2026-11-30: "reduce the radius, it always gets misclicked even if we turn the screen ... we should
+-- only see the interact button when we are close"). Roblox measures a prompt's reach from the player to its
+-- PART'S CENTRE, so a big station (the food cart, the shrine) keeps a little more than a stand point the player
+-- walks onto. Set here on the client (the shown card and the key follow it; the server's own check is looser).
+-- A prompt not named here is held to DEFAULT_REACH_SHARE of what it shipped with, never under MIN_REACH.
+local REACH: { [string]: number } = {
+	TrainSpot1 = 6,
+	TrainSpot2 = 6,
+	GearSign1 = 6,
+	GearSign2 = 6,
+	PlaceHero = 5.5, -- a pedestal (CarryController names its prompt PlaceHero)
+	SlotSign = 7,
+	NameBoard = 9, -- hangs 9 studs up: 9 is about 6.5 along the ground
+	DailyChest = 7,
+	GiftBox = 7,
+	IndexBoard = 8,
+	FoodCart = 9,
+	SellBooth = 9,
+	Shrine = 11,
+}
+local DEFAULT_REACH_SHARE = 0.6
+local MIN_REACH = 5.5
+
+-- a TAP, not a touch: a finger that lands on a card to turn the camera must not press it (it fired on touch-down)
+local TAP_SECONDS = 0.45
+local TAP_SLOP = 14 -- screen px a finger may wander and still be a tap
+
 local PAD_NAMES: { [string]: string } = {
 	ButtonA = "A",
 	ButtonB = "B",
@@ -177,9 +204,29 @@ function PromptController:_place()
 	end
 end
 
+local reachSet: { [ProximityPrompt]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+
 local function custom(prompt: Instance)
-	if prompt:IsA("ProximityPrompt") and prompt.Style ~= Enum.ProximityPromptStyle.Custom then
+	if not prompt:IsA("ProximityPrompt") then
+		return
+	end
+	if prompt.Style ~= Enum.ProximityPromptStyle.Custom then
 		prompt.Style = Enum.ProximityPromptStyle.Custom
+	end
+	-- one card at a time: the nearest (several at once stacked up and were pressed by mistake)
+	if prompt.Exclusivity ~= Enum.ProximityPromptExclusivity.OneGlobally then
+		prompt.Exclusivity = Enum.ProximityPromptExclusivity.OneGlobally
+	end
+	if not reachSet[prompt] then
+		reachSet[prompt] = true
+		local key = if prompt.Name == "PlaceHero"
+			then "PlaceHero"
+			else (prompt.Parent and prompt.Parent.Name or "")
+		local want = REACH[key]
+			or math.max(MIN_REACH, prompt.MaxActivationDistance * DEFAULT_REACH_SHARE)
+		if want < prompt.MaxActivationDistance then
+			prompt.MaxActivationDistance = want
+		end
 	end
 end
 
@@ -269,8 +316,8 @@ function PromptController:_show(prompt: ProximityPrompt, input: Enum.ProximityPr
 	local template = made :: BillboardGui
 	-- pixel sized (like Roblox's own prompts), scaled to the screen
 	local camera = workspace.CurrentCamera
-	-- smaller than before (owner's review 4: "too big")
-	local k = 0.74 * (if camera then math.clamp(camera.ViewportSize.Y / 720, 0.62, 1.15) else 1)
+	-- smaller again (owner 2026-11-30: "reduce the size of the button"); a phone keeps a 44 px tall tap target
+	local k = 0.58 * (if camera then math.clamp(camera.ViewportSize.Y / 720, 0.7, 1.1) else 1)
 	local canvas = Screens.frame(template, "CanvasFrame")
 	local refW = canvas:GetAttribute("RefWidth")
 	local refH = canvas:GetAttribute("RefHeight")
@@ -326,25 +373,67 @@ function PromptController:_show(prompt: ProximityPrompt, input: Enum.ProximityPr
 	hit.Size = UDim2.fromScale(1, 1)
 	hit.ZIndex = 30
 	hit.Parent = cardFrame
+	-- a press counts only as a TAP: down and up within TAP_SECONDS, the finger kept within TAP_SLOP px. A hold
+	-- prompt starts holding on the way down and lets go if the finger slides off into a camera turn.
+	local downAt: number? = nil
+	local downPos = Vector2.zero
+	local holding = false
+	local function isPress(io: InputObject): boolean
+		return io.UserInputType == Enum.UserInputType.Touch
+			or io.UserInputType == Enum.UserInputType.MouseButton1
+	end
 	table.insert(
 		card.links,
 		hit.InputBegan:Connect(function(io: InputObject)
+			if isPress(io) then
+				downAt = os.clock()
+				downPos = Vector2.new(io.Position.X, io.Position.Y)
+				if prompt.HoldDuration > 0 then
+					holding = true
+					prompt:InputHoldBegin()
+				end
+			end
+		end)
+	)
+	table.insert(
+		card.links,
+		hit.InputChanged:Connect(function(io: InputObject)
 			if
-				io.UserInputType == Enum.UserInputType.Touch
-				or io.UserInputType == Enum.UserInputType.MouseButton1
+				downAt
+				and (
+					io.UserInputType == Enum.UserInputType.Touch
+					or io.UserInputType == Enum.UserInputType.MouseMovement
+				)
 			then
-				prompt:InputHoldBegin()
+				if (Vector2.new(io.Position.X, io.Position.Y) - downPos).Magnitude > TAP_SLOP then
+					downAt = nil
+					if holding then
+						holding = false
+						prompt:InputHoldEnd()
+					end
+				end
 			end
 		end)
 	)
 	table.insert(
 		card.links,
 		hit.InputEnded:Connect(function(io: InputObject)
-			if
-				io.UserInputType == Enum.UserInputType.Touch
-				or io.UserInputType == Enum.UserInputType.MouseButton1
-			then
+			if not isPress(io) then
+				return
+			end
+			local started = downAt
+			downAt = nil
+			if holding then
+				holding = false
 				prompt:InputHoldEnd()
+				return
+			end
+			local moved = (Vector2.new(io.Position.X, io.Position.Y) - downPos).Magnitude
+			if started and os.clock() - started <= TAP_SECONDS and moved <= TAP_SLOP then
+				prompt:InputHoldBegin()
+				task.defer(function()
+					prompt:InputHoldEnd()
+				end)
 			end
 		end)
 	)

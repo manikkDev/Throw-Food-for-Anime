@@ -6,7 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterGui = game:GetService("StarterGui")
 
 -- Roblox's player list is off: the game has its own boards, no leaderstats to list, and the
--- top-right corner belongs to the HUD (settings, boosts tray, the right column).
+-- top-right corner belongs to the HUD (settings, boosts tray, the right column). Tab opens the game's own
+-- list instead (Controllers/PlayerListController).
 pcall(function()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
 end)
